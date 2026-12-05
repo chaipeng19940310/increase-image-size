@@ -19,76 +19,76 @@
     {
       "id": "how-it-works",
       "title": "Prepare and check",
-      "body": "Use the requirements published by the site receiving your image. The result gives you the actual measurements to compare with those requirements.",
+      "body": "Start with the instructions beside the destination’s upload field. Look for three separate requirements: the allowed file size, the pixel dimensions and the accepted format. You can meet two of them and still have the file rejected on the third.",
       "steps": [
         {
           "title": "Choose an image",
-          "body": "Start with the original available to you, rather than a small copy from a messaging app. A clearer source gives you more to work with when a form specifies dimensions."
+          "body": "Choose the original photo or scan rather than a screenshot of it. A screenshot can include a border or background that counts toward the dimensions but leaves the picture itself too small. Check that the preview shows the image you meant to send."
         },
         {
           "title": "Set the requirements",
-          "body": "Enter the minimum size, maximum size, pixel dimensions and output format requested by the receiving site. If it gives a range, include both ends rather than guessing at a single number."
+          "body": "For a form that asks for a JPEG between 100 and 200 KB, select KB, enter 100 as the minimum and 200 as the maximum, and choose JPEG. If the form gives no preferred value inside that range, you do not need to invent an exact target."
         },
         {
           "title": "Review the result",
-          "body": "The finished file is decoded and checked against your entries. Inspect each result and any difference from the target before downloading; the receiving website makes the final decision."
+          "body": "Press Check image. Read the size of the finished file alongside its dimensions and format. A result of 150,000 bytes fits that example range, but if the form also requests a width of 600 pixels, check the width separately before you download."
         }
       ]
     },
     {
       "id": "file-size-and-dimensions",
       "title": "Bytes and pixels",
-      "body": "File size and pixel dimensions are different. Increasing the number of bytes does not necessarily improve image quality.",
+      "body": "A larger file and a larger picture are different requests. If a form says the file is too small, look at the unit in its message before changing the settings.",
       "items": [
         {
           "title": "File size",
-          "body": "KB or MB describes how much space the file takes. An upload form may reject a file below its minimum even when the picture looks large on screen."
+          "body": "KB and MB measure storage, not the area of the picture. This tool uses decimal units: 100 KB means 100,000 bytes. Use the byte count when a file manager rounds its display and you cannot tell which side of a limit the image falls on."
         },
         {
           "title": "Dimensions",
-          "body": "Pixel width and height describe the image itself. Enlarging a small image adds pixels but cannot recover detail that was not in the source."
+          "body": "Pixel width and height describe the picture from edge to edge. Increasing the width of a blurry scan does not recover a letter you could not read in the original. If fine print matters, a sharper scan is a better starting point."
         },
         {
           "title": "Shape",
-          "body": "Aspect ratio is the relationship between width and height. Changing both independently can stretch a face or signature; check the preview against the original."
+          "body": "Keep the aspect ratio locked to preserve the shape of a face or signature. For example, a 900 × 600 image becomes 600 × 400 when you reduce its width to 600. Making that same picture 600 × 600 without cropping would stretch it vertically."
         },
         {
           "title": "Encoding",
-          "body": "[Mozilla’s format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#jpeg_joint_photographic_experts_group_image) describes JPEG as a lossy format for still images. Re-saving can change the file size without changing its dimensions."
+          "body": "[Mozilla’s format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#jpeg_joint_photographic_experts_group_image) describes JPEG as a lossy format. Two exports of one photograph can have the same dimensions and different byte counts. Compare edges and small lettering in the preview rather than using a larger byte count as evidence of better detail."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "Before you upload",
-      "body": "A valid image and a matching measurement do not guarantee that a third-party form will accept the file. Read that form’s own instructions and check the downloaded image visually.",
+      "body": "A decoded image with matching measurements is ready for you to inspect. The receiving form still decides whether it accepts the picture, including any rules about the subject, framing or background.",
       "items": [
         {
           "title": "Format matters",
-          "body": "[Mozilla’s image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#png_portable_network_graphics) explains that PNG supports transparency; JPEG is unsuitable when a transparent background must be preserved."
+          "body": "A signature may look fine against white even if it has lost its transparent background. If the destination needs transparency, use a format it accepts that can preserve it, such as [PNG](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#png_portable_network_graphics). Changing a filename from .jpg to .png is not a conversion."
         },
         {
           "title": "Conflicting limits",
-          "body": "A strict byte range, dimensions and format may not all be achievable for every source. If a check fails, review the reported difference and the requirements before trying again."
+          "body": "If the result exceeds the maximum, check the reported difference before changing anything. When dimensions and format are mandatory, do not relax those fields just to get a passing size. When the form allows a smaller image, try a smaller width with the ratio locked and inspect the new output."
         },
         {
           "title": "Repeated work",
-          "body": "If you often use the same requirements, [compare the plans](/pricing/) for saved settings and reports. Read [how the tool works](/about/) or the [privacy policy](/privacy/) for more detail."
+          "body": "Keep the receiving form’s requirements with your original file so you can repeat the check when the picture changes. [Compare plans](/pricing/) to see what is available now, or read [how the tool works](/about/) and the [privacy policy](/privacy/)."
         },
         {
           "title": "Need help?",
-          "body": "If a result looks wrong, [contact support](/contact/) with the input and the result you expected. Avoid sending sensitive images unless necessary."
+          "body": "If the output does not match what you entered, [contact support](/contact/) with the requested range, unit, dimensions, output format and the measurements you received. You can describe the discrepancy without attaching a private portrait or signature."
         }
       ]
     },
     {
       "id": "return-to-tool",
       "title": "Prepare your image",
-      "body": "Check your image against the requirements above.",
+      "body": "Have the destination’s upload instructions handy when you check your file.",
       "items": [
         {
-          "title": "Increase image size now",
-          "body": "Return to the tool at the top of this page."
+          "title": "Check image",
+          "body": "Return to the tool with your original image."
         }
       ]
     }
