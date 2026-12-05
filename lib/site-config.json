@@ -654,6 +654,7 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
+  "analyticsTags": {},
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false

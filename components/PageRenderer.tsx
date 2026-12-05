@@ -10,6 +10,7 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import { SiteEvents, AnalyticsTags } from "./site/SiteEvents";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -418,6 +419,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {/* The site's measurement (owner-accounts.md, Events/Analytics): page_view
+            on every page view; the analytics platforms the owner configured load
+            on the production site only, ids from lib/site-config.json analyticsTags. */}
+        <SiteEvents />
+        <AnalyticsTags />
       </body>
     </html>
   );

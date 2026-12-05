@@ -192,6 +192,20 @@ export type SiteConfig = {
     backendMode?: "STATIC_ONLY" | "WORKER_REQUIRED";
   };
   fontLinks?: string[];
+  /** Analytics platform ids the owner added in Studio. The site's measurement
+   * reads this key and loads each configured platform on the production site
+   * only; a platform without its key is simply not loaded. */
+  analyticsTags?: {
+    ga4?: string | null;
+    clarity?: string | null;
+    cloudflare?: string | null;
+    gtm?: string | null;
+    plausible?: { src?: string; domain?: string } | null;
+  } | null;
+  /** How the site measures visitors. "aggregate" (this site) keeps no visitor
+   * data in the browser and sends no visit id; "session" would additionally
+   * need the consent control and fill sid on each event. */
+  runtimePrivacy?: { analytics?: "aggregate" | "session" | "none"; requiresConsent?: boolean };
   ogImage?: string | null;
   brandLogo?: string | null;
   assetPlan?: AssetPlanEntry[];
