@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9d0ff591-356-increase-image.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "increase-image-9d0ff591-preview"
+database_id = "5ac726cf-3dce-4be7-97fd-6d1520ba0239"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "increase-image-9d0ff591-production"
+database_id = "5d05a934-dae6-4b07-b581-bb4dde3472a2"

@@ -1,1 +1,8 @@
-{}
+{
+  "/images/sample-ridge.jpg": {
+    "src": "/images/derived/share/sample-ridge.c94df58c.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "c94df58cd3a2cdaac3e68c473f39b1ae73e6b337cd58b35289466b5ecdeb843a"
+  }
+}

@@ -1,0 +1,5 @@
+import {AccountArea} from '@/components/AccountArea';
+import type {SiteConfig} from '@/lib/site-config';
+import {chromeWords as w} from '@/lib/ui-strings';
+export function SiteHeader({config,currentPath}:{config:SiteConfig,currentPath:string}){const links=config.nav.map(n=><a key={n.href} href={n.href} aria-current={currentPath===n.href?'page':undefined}>{n.label}</a>);return <header><a className="skip" href="#main">{w.skip}</a><div className="bar"><a className="brand" href="/"><img src={config.brandLogo ?? undefined} width="32" height="32" alt=""/>{w.brand}</a><nav className="desktop">{links}</nav><div className="account desktop"><AccountArea/></div><details className="phoneMenu"><summary>{w.menu}</summary><nav>{links}<AccountArea layout="list"/></nav></details></div></header>}
+export function SiteFooter({config}:{config:SiteConfig}){return <footer><div className="footerGrid"><div><strong>{w.brand}</strong><p>{config.footerNote}</p></div>{(config.footerGroups ?? []).map(g=><div key={g.title}><h2>{g.title}</h2>{g.links.map(n=><a href={n.href} key={n.href}>{n.label}</a>)}</div>)}</div></footer>}

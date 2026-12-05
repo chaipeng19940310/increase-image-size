@@ -34,6 +34,11 @@
       "id": "rights",
       "title": "Your requests",
       "body": "You may request access to or deletion of information through the [contact form](/contact/). Applicable law may provide additional rights; see also the [terms of use](/terms/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
