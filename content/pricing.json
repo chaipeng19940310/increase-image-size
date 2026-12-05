@@ -2,23 +2,12 @@
   "title": "Image Size Tool Pricing",
   "description": "Compare image size tool pricing for occasional image checks and repeat upload work.",
   "h1": "Image size tool pricing",
-  "heroText": "Choose a plan for occasional image checks or repeated upload work.",
+  "heroText": "Check and download images for free. Pro plans are not available to buy yet.",
   "ctas": [
     {
-      "label": "Choose Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
+      "label": "Check image",
+      "href": "/#tool",
+      "primary": true
     }
   ],
   "sections": [
