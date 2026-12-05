@@ -260,7 +260,7 @@
         },
         {
           "type": "tool",
-          "variant": "一张白色工具卡，选图处就地变为实测照片与区间括线",
+          "variant": "white tool card; choosing an image turns it in place into the measured photo with range brackets",
           "capability": "check-image"
         },
         {
@@ -466,7 +466,7 @@
           },
           {
             "type": "tool",
-            "variant": "一张白色工具卡，选图处就地变为实测照片与区间括线",
+            "variant": "white tool card; choosing an image turns it in place into the measured photo with range brackets",
             "capability": "check-image"
           },
           {

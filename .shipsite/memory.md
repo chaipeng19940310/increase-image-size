@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-- 2026-12-05 · Maker chose build: In components/native/PrivacyPage.tsx, remove the explicit .tsx suffixes from the three imports at lines 2–4, preserving the resolved modules, exports, and rende — why: The latest sandbox gate compiled the app but failed TypeScript on exactly three imports in one page component. The earlier local passes and GitHub/Cloudflare connectivity reports describe separate publishing attempts; they do not clear this [seen 2×] (from run_26c348ee-f01)
+- 2026-12-05 · Maker chose build: Patch the existing home tool, not the plan or platform checks. Put id="minimum" on the real editable labeled field and check remaining spec inputs against their — why: The approved PRD and D01/D13–D17 already specify the right free, browser-local workflow. On the QA preview the existing sample loaded a real photo and rendered a blob download link for Original, but its button has no example marker and the (from run_291b18bc-635-infra-qa)
 
 ## Open issues
 _(none yet)_
