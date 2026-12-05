@@ -1,6 +1,8 @@
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
+import { TrackingSnippet } from "@/lib/tracking-snippet";
+import { AnalyticsTags } from "@/components/AnalyticsTags";
 
 // Why this file exists at all.
 //
@@ -100,6 +102,9 @@ export default function NotFound() {
             </nav>
           ) : null}
         </main>
+        {/* The site's first-party event snippet: a 404 view is a page view
+            too, so the measurement contract's page_view covers it. */}
+        <TrackingSnippet /><AnalyticsTags />
       </body>
     </html>
   );

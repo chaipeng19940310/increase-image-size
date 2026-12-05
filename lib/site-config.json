@@ -826,10 +826,16 @@
   ],
   "footerNote": "The receiving site decides whether to accept your image.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-3ERP71510N",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "increase-image-size.com"
+    }
   }
 }

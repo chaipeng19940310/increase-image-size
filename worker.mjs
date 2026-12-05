@@ -137,6 +137,24 @@ export default {
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+    // Serve-time environment handoff for the site's tracking snippet. The
+    // pages are exported once at build, so the snippet learns which
+    // environment it serves in from this meta tag, written from the same
+    // SHIPSITE_ENVIRONMENT var that gates preview mode here ("production" in
+    // production, "preview" on previews — wrangler.toml [vars]/[env.*.vars]).
+    // A meta tag needs no CSP hash; the snippet script itself is inline in
+    // every built page and hashed by the postbuild csp.json manifest.
+    const contentType = (headers.get("Content-Type") ?? "").toLowerCase();
+    let body = response.body;
+    if (response.status === 200 && contentType.includes("text/html")) {
+      const envName = String(env.SHIPSITE_ENVIRONMENT ?? "production").toLowerCase() === "preview" ? "preview" : "production";
+      let html = await response.text();
+      const tag = `<meta name="shipsite-environment" content="${envName}" />`;
+      if (html.includes("<head>")) html = html.replace("<head>", `<head>${tag}`);
+      else if (html.includes("</head>")) html = html.replace("</head>", `${tag}</head>`);
+      body = html;
+      headers.delete("Content-Length");
+    }
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
       const manifest = await loadCspManifest(env, request.url);
@@ -153,6 +171,6 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    return new Response(body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
