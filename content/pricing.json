@@ -1,0 +1,120 @@
+{
+  "title": "Image Size Tool Pricing",
+  "description": "Compare image size tool pricing for occasional image checks and repeat upload work.",
+  "h1": "Image size tool pricing",
+  "heroText": "Choose a plan for occasional image checks or repeated upload work.",
+  "ctas": [
+    {
+      "label": "Choose Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Monthly | Yearly",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Process, check and download one image at a time on your device."
+        },
+        {
+          "title": "Pro · Recommended",
+          "body": "$9 /month. Reuse upload requirements and keep a clear report of each image check."
+        },
+        {
+          "title": "Pro · Yearly",
+          "body": "$7.50 /month, save 17%; billed $90 yearly. For people who expect to prepare images throughout the year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Choose the workflow that fits your work.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Saved settings",
+              "0",
+              "20"
+            ],
+            "recordKey": "saved-settings",
+            "observedAt": "2026-12-05T12:54:14.657Z"
+          },
+          {
+            "cells": [
+              "Reports per month",
+              "0",
+              "200"
+            ],
+            "recordKey": "reports-per-month",
+            "observedAt": "2026-12-05T12:54:14.657Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05T12:54:14.657Z"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Secure checkout. Cancel anytime. See the [terms of use](/terms/) and [privacy policy](/privacy/), or [contact support](/contact/) about billing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does billing work?",
+      "answer": "Pro renews at the selected monthly or yearly interval until cancelled."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel your subscription before its next renewal. You can continue to use the free tool after the paid period ends."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Contact support about a refund and include the relevant transaction details. Your rights under applicable law are unaffected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

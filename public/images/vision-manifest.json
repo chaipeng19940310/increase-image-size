@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T14:14:31.885Z",
+  "assets": {
+    "/images/fine-leaf.jpg": {
+      "path": "/images/fine-leaf.jpg",
+      "width": 1489,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#88a305",
+        "#839c04",
+        "#7d9604",
+        "#778d03",
+        "#6f8701"
+      ],
+      "contentDescription": "Macro photograph of a green leaf showing a dense network of pale veins across the leaf surface.",
+      "subjectTags": [
+        "leaf",
+        "macro",
+        "veins",
+        "green",
+        "texture",
+        "nature"
+      ],
+      "composition": "texture",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "decorative-texture",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T14:14:31.885Z",
+      "sourceEtag": "647948b35f9ce365d4125d466f4260e4"
+    },
+    "/images/portrait-input.jpg": {
+      "path": "/images/portrait-input.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#0a0706",
+        "#a39e99",
+        "#a7a29e",
+        "#cec8c4",
+        "#270709"
+      ],
+      "contentDescription": "Studio portrait of a smiling young woman with reddish-brown hair wearing a maroon long-sleeve top and grey pinstripe trousers, seated against a plain light-grey background.",
+      "subjectTags": [
+        "portrait",
+        "woman",
+        "studio",
+        "smiling",
+        "plain-background"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T14:14:31.885Z",
+      "sourceEtag": "4e330bd9bc597db316a31e2004891e0a"
+    },
+    "/images/sample-ridge.jpg": {
+      "path": "/images/sample-ridge.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#2a6b76",
+        "#075969",
+        "#36373c",
+        "#1a1a21",
+        "#80898a"
+      ],
+      "contentDescription": "Wide view of alpine mountain ridges under a clear teal sky, with hazy layered peaks and dark forested slopes in the foreground.",
+      "subjectTags": [
+        "mountains",
+        "landscape",
+        "sky",
+        "haze",
+        "forest"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T14:14:31.885Z",
+      "sourceEtag": "b4bf13f7a36a79589a9c54001ce4b0c2"
+    },
+    "/images/written-stroke.jpg": {
+      "path": "/images/written-stroke.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c9c6c3",
+        "#b79b87",
+        "#595653",
+        "#bfb9b5",
+        "#c7bdb7"
+      ],
+      "contentDescription": "A hand uses a dip pen to write gold calligraphy reading 'Happy New Year' and '2021' on black paper cards, with red and black ink bottles nearby.",
+      "subjectTags": [
+        "calligraphy",
+        "handwriting",
+        "ink",
+        "pen",
+        "paper",
+        "new-year"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T14:14:31.885Z",
+      "sourceEtag": "78e857be5679f519ea959681d1da3c9a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T14:14:31.885Z"
+  }
+}

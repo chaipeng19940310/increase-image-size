@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/fine-leaf.jpg",
+    "/images/portrait-input.jpg",
+    "/images/sample-ridge.jpg",
+    "/images/vision-manifest.json",
+    "/images/written-stroke.jpg",
+    "/images/entities/saved-settings.svg",
+    "/images/entities/reports-per-month.svg"
+  ],
+  "missing": []
+}

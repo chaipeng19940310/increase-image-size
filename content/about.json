@@ -1,0 +1,52 @@
+{
+  "title": "About | Increase Image Size",
+  "description": "Learn who Increase Image Size is for and how its image checks work.",
+  "h1": "About Increase Image Size",
+  "heroText": "Increase Image Size helps people prepare images for upload requirements.",
+  "ctas": [
+    {
+      "label": "Check an image",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How checks work",
+      "body": "The tool reads an image and your requirements in your browser, then returns a downloadable file and checks its measurements. It depends on the browser being able to read and write the image."
+    },
+    {
+      "id": "scope",
+      "title": "What we leave out",
+      "body": "The tool does not offer image restoration or publish official rules for other sites."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs this site",
+      "body": "Increase Image Size is an independent site run by its owner. [Contact the site](/contact/) with questions or read the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}

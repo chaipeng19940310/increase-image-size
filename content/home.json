@@ -1,0 +1,126 @@
+{
+  "title": "Increase Image Size Free | Check Your Image",
+  "description": "Increase image size free and check your image against file size, pixel and format requirements before downloading.",
+  "h1": "Increase Image Size",
+  "heroText": "Increase image size and check the result against your upload requirements. Process one image free in your browser, with no account needed.",
+  "ctas": [
+    {
+      "label": "Increase image size",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Prepare and check",
+      "body": "Use the requirements published by the site receiving your image. The result gives you the actual measurements to compare with those requirements.",
+      "steps": [
+        {
+          "title": "Choose an image",
+          "body": "Start with the original available to you, rather than a small copy from a messaging app. A clearer source gives you more to work with when a form specifies dimensions."
+        },
+        {
+          "title": "Set the requirements",
+          "body": "Enter the minimum size, maximum size, pixel dimensions and output format requested by the receiving site. If it gives a range, include both ends rather than guessing at a single number."
+        },
+        {
+          "title": "Review the result",
+          "body": "The finished file is decoded and checked against your entries. Inspect each result and any difference from the target before downloading; the receiving website makes the final decision."
+        }
+      ]
+    },
+    {
+      "id": "file-size-and-dimensions",
+      "title": "Bytes and pixels",
+      "body": "File size and pixel dimensions are different. Increasing the number of bytes does not necessarily improve image quality.",
+      "items": [
+        {
+          "title": "File size",
+          "body": "KB or MB describes how much space the file takes. An upload form may reject a file below its minimum even when the picture looks large on screen."
+        },
+        {
+          "title": "Dimensions",
+          "body": "Pixel width and height describe the image itself. Enlarging a small image adds pixels but cannot recover detail that was not in the source."
+        },
+        {
+          "title": "Shape",
+          "body": "Aspect ratio is the relationship between width and height. Changing both independently can stretch a face or signature; check the preview against the original."
+        },
+        {
+          "title": "Encoding",
+          "body": "[Mozilla’s format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#jpeg_joint_photographic_experts_group_image) describes JPEG as a lossy format for still images. Re-saving can change the file size without changing its dimensions."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Before you upload",
+      "body": "A valid image and a matching measurement do not guarantee that a third-party form will accept the file. Read that form’s own instructions and check the downloaded image visually.",
+      "items": [
+        {
+          "title": "Format matters",
+          "body": "[Mozilla’s image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#png_portable_network_graphics) explains that PNG supports transparency; JPEG is unsuitable when a transparent background must be preserved."
+        },
+        {
+          "title": "Conflicting limits",
+          "body": "A strict byte range, dimensions and format may not all be achievable for every source. If a check fails, review the reported difference and the requirements before trying again."
+        },
+        {
+          "title": "Repeated work",
+          "body": "If you often use the same requirements, [compare the plans](/pricing/) for saved settings and reports. Read [how the tool works](/about/) or the [privacy policy](/privacy/) for more detail."
+        },
+        {
+          "title": "Need help?",
+          "body": "If a result looks wrong, [contact support](/contact/) with the input and the result you expected. Avoid sending sensitive images unless necessary."
+        }
+      ]
+    },
+    {
+      "id": "return-to-tool",
+      "title": "Prepare your image",
+      "body": "Check your image against the requirements above.",
+      "items": [
+        {
+          "title": "Increase image size now",
+          "body": "Return to the tool at the top of this page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use this for a signature?",
+      "answer": "Yes, if you have permission to use the image. Check that fine strokes remain readable in the downloaded result before sending it to the receiving site."
+    },
+    {
+      "question": "What if the form still rejects my image?",
+      "answer": "Check its complete instructions, including any rules about content, background or age of the image. The receiving site may apply checks beyond the measurements shown here."
+    },
+    {
+      "question": "Should I keep my original?",
+      "answer": "Yes. Keep the original separately so you can start again if the destination changes its requirements or the exported image looks unsuitable."
+    },
+    {
+      "question": "Why can two images with equal dimensions have different file sizes?",
+      "answer": "Their visual content and encoding can differ. A detailed photograph and a plain illustration may compress differently even when their width and height match."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Increase Image Size",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Check an image against upload size, dimensions and format requirements."
+      }
+    ]
+  }
+}
