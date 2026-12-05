@@ -112,6 +112,45 @@ try {
   await page.locator('[data-tool-state="success"]').waitFor({ timeout: 30000 });
   pass(`sample produced a result in ${Date.now() - sampleStart}ms`);
 
+  // --- heavy pick (~6 MB, QA's water-lilies profile): Start must enable in the
+  // same tick as the change event, well inside QA's 0.9 s disable window ------
+  const heavyPhoto = '.cache/fixtures/heavy-photo.jpg';
+  const noise = { width: 4000, height: 3000, channels: 3, noise: { type: 'gaussian', mean: 128, sigma: 40 } };
+  await sharp({ create: noise }).jpeg({ quality: 95 }).toFile(heavyPhoto);
+  if (statSync(heavyPhoto).size < 5.2e6) await sharp({ create: noise }).jpeg({ quality: 100 }).toFile(heavyPhoto);
+  const heavySize = statSync(heavyPhoto).size;
+  console.log(`fixture heavy-photo.jpg ${(heavySize / 1e6).toFixed(2)} MB 4000x3000`);
+  ok(heavySize >= 5e6, 'heavy fixture is at least 5 MB, QA\'s input profile', `${heavySize} bytes`);
+  // An unmet requirement first, so the heavy pick's own run shows every stated
+  // requirement beside its measured value and signed deviation.
+  await page.fill('#minimum', '100');
+  await page.fill('#maximum', '200');
+  await page.selectOption('#format', 'png');
+  const startButton = page.locator('[data-tool-primary="check-image"]');
+  const tPick = Date.now();
+  await page.setInputFiles('#image', heavyPhoto);
+  let enabledMs = -1;
+  while (Date.now() - tPick < 5000) {
+    const disabled = await startButton.evaluate((el) =>
+      el.getAttribute('aria-disabled') === 'true' || (el instanceof HTMLButtonElement && el.disabled) || el.getAttribute('aria-busy') === 'true');
+    if (!disabled) { enabledMs = Date.now() - tPick; break; }
+    await page.waitForTimeout(10);
+  }
+  ok(enabledMs >= 0 && enabledMs < 900, 'start enabled inside QA\'s 0.9 s window on a ~6 MB pick', `${enabledMs}ms`);
+  ok(enabledMs >= 0 && enabledMs < 250, 'start enables synchronously with the pick (≤250 ms)', `${enabledMs}ms`);
+
+  // --- a run that misses a requirement: the panel shows the measured value
+  // and the signed deviation right beside each stated requirement ------------
+  const missPanel = page.locator('[data-tool-state="success"]');
+  await missPanel.waitFor({ timeout: 90000 });
+  const missText = await missPanel.innerText();
+  ok(missText.includes('Outside requirements'), 'unmet requirement reports Outside requirements', missText.slice(0, 140));
+  ok(/Minimum:\s*100,000 bytes\s*\(\+[\d,]+\)/.test(missText), 'minimum line shows its measured value and deviation', (missText.match(/Minimum:[^\n]*/) ?? ['none'])[0]);
+  ok(/Maximum:\s*200,000 bytes\s*\(\+[\d,]+\)/.test(missText), 'missed maximum (38 MB result) shows the requirement with its signed deviation beside it', (missText.match(/Maximum:[^\n]*/) ?? ['none'])[0]);
+  await page.fill('#minimum', '500');
+  await page.fill('#maximum', '1500');
+  await page.selectOption('#format', 'original');
+
   // --- realistic run: 12 MP photo into a 500–1500 KB range -----------------
   await page.fill('#minimum', '500');
   await page.fill('#maximum', '1500');
