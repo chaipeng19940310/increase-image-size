@@ -217,7 +217,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     );
   }
   return (
-    <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
+    <div ref={root} className={className} data-shipsite-account="signed-in" data-shipsite-plan={plan} style={look.area}>
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>

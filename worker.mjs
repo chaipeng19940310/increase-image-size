@@ -101,6 +101,26 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// - In production the Worker also answers on its own *.workers.dev host (an
+//   old bookmark, or a visitor before the domain connected). A request there
+//   moves permanently to NEXT_PUBLIC_SITE_URL, same path and query, so
+//   connecting the domain later takes visitors and search ranking with it.
+//   The preview never redirects, the request host must be a workers.dev host,
+//   and a request already on the site's own host is left alone (no loop).
+//   Body-carrying methods keep method and body (308), like the http redirect.
+export function siteRedirectFor(requestUrl, env) {
+  if (String(env.SHIPSITE_ENVIRONMENT ?? "").toLowerCase() !== "production") return null;
+  let url, target;
+  try { url = new URL(requestUrl); target = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "")); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const targetHost = target.hostname.toLowerCase();
+  if (host === targetHost) return null;
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  url.protocol = target.protocol === "http:" ? "http:" : "https:";
+  url.host = target.host;
+  return url.toString();
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -115,6 +135,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const siteUrl = siteRedirectFor(request.url, env);
+    if (siteUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) return api(request,env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

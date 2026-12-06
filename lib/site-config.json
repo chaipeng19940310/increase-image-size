@@ -784,7 +784,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
+    "/fonts/schibsted.css"
   ],
   "ogImage": "/images/sample-ridge.jpg",
   "brandLogo": "/brand/logo.svg",
