@@ -1,0 +1,61 @@
+{
+  "title": "Terms of Use | Increase Image Size",
+  "description": "Read the terms for using Increase Image Size, subscriptions and support.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of Increase Image Size and its paid features.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the tool",
+      "body": "Use only images you have the right to process. Do not misuse the service, interfere with its operation or use it for unlawful purposes."
+    },
+    {
+      "id": "results",
+      "title": "Results and responsibility",
+      "body": "The tool checks the requirements you provide, but another website decides whether to accept your file. The service is provided as available; to the extent permitted by law, we are not liable for losses caused by reliance on the output."
+    },
+    {
+      "id": "billing",
+      "title": "Subscriptions and refunds",
+      "body": "Paid subscriptions renew at the selected billing interval until cancelled. Cancel before renewal to prevent the next charge; paid access continues through the current period.",
+      "items": [
+        {
+          "title": "Refund requests",
+          "body": "Contact us with your billing details about a refund. Any rights required by applicable law remain unaffected."
+        },
+        {
+          "title": "Billing questions",
+          "body": "Use the contact form for questions about your subscription."
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "title": "Ending access",
+      "body": "We may suspend access for misuse or unlawful activity. For questions, use the [contact form](/contact/); our [privacy policy](/privacy/) explains data handling."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

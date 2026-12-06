@@ -1,0 +1,16 @@
+{
+  "name": "Increase Image Size",
+  "short_name": "Increase Image Size",
+  "description": "Increase image file size, adjust dimensions and check your result against upload requirements in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#dcea91",
+  "theme_color": "#dcea91",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
