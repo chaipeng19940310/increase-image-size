@@ -1,0 +1,45 @@
+{
+  "title": "Contact | Increase Image Size",
+  "description": "Contact Increase Image Size about an image result, a feature request, billing or a privacy concern.",
+  "h1": "Contact",
+  "heroText": "Use the form to send a message about a result, a missing feature, billing or a privacy request.",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "About",
+      "href": "/about/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "details",
+      "title": "What to include",
+      "body": "For a wrong result, tell us the input format and dimensions, the result you expected and what the tool showed instead. Please do not send the image, a password or card details.",
+      "items": [
+        {
+          "title": "Feature request",
+          "body": "Describe the step in your upload workflow you cannot finish."
+        },
+        {
+          "title": "Billing or privacy",
+          "body": "For billing, include the relevant date and a reference if you have one. For a privacy request, tell us what information you want us to find or remove."
+        }
+      ]
+    },
+    {
+      "id": "external-forms",
+      "title": "Other upload forms",
+      "body": "If another website rejected your attachment and you need its official requirements, contact the organization that runs that form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://increase-image-size.com/contact/"
+  }
+}

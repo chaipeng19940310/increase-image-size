@@ -1,0 +1,29 @@
+{
+  "title": "About Increase Image Size",
+  "description": "Why Increase Image Size helps people check photos and signatures before attaching them to online forms.",
+  "h1": "About Increase Image Size",
+  "heroText": "For anyone who has reached the attachment field of a form and found that their photo or signature does not fit its rules.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "Check the actual file",
+      "body": "The [image tool](/) reads the file you choose and prepares a new copy in your browser. It checks that copy rather than treating the size you asked for as the size you got."
+    },
+    {
+      "id": "scope",
+      "title": "You bring the rules",
+      "body": "The tool does not maintain a directory of official form requirements or decide how a photo should be framed. Use the instructions published by the organization receiving your file."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs it",
+      "body": "Increase Image Size is an independent site run by its owner. If you spot a result that does not match the file you downloaded, [tell us what you saw](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "url": "https://increase-image-size.com/about/"
+  }
+}

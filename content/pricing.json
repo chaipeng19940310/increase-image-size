@@ -1,0 +1,104 @@
+{
+  "title": "Pricing | Increase Image Size — Tool pricing",
+  "description": "Compare the free tool with Pro for repeat image submissions, saved settings and verification reports.",
+  "h1": "Pricing",
+  "heroText": "Free is for preparing an image for a form. Pro is for people who prepare photos and signatures for forms regularly.",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Choose the billing period that fits how often you prepare files.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Prepare, check and download without an account."
+        },
+        {
+          "title": "Pro",
+          "body": "$9 a month. Reuse settings for recurring submissions and keep verification reports."
+        },
+        {
+          "title": "Pro",
+          "body": "$7.50 a month, billed $90 yearly. Save about 17% compared with monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Both plans handle one image per job.",
+      "table": {
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Saved presets on this device",
+              "Not included",
+              "20"
+            ],
+            "recordKey": "saved-presets-on-this-device",
+            "observedAt": "2026-12-05T12:54:14.657Z"
+          },
+          {
+            "cells": [
+              "Single-image verification reports per month",
+              "Not included",
+              "200"
+            ],
+            "recordKey": "single-image-verification-reports-per-month",
+            "observedAt": "2026-12-05T12:54:14.657Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05T12:54:14.657Z"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "For a question about your account, [write to us](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I buy Pro now?",
+      "answer": "Pro is not currently available to buy."
+    },
+    {
+      "question": "Will there be a renewal charge?",
+      "answer": "There is no new subscription or renewal charge from visiting this page. Review the billing schedule before agreeing to a subscription when purchases open."
+    },
+    {
+      "question": "Where can I check cancellation and refund terms?",
+      "answer": "See the [terms of use](/terms/) for the current sales status. Review the cancellation and refund terms before paying once purchases open."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Increase Image Size",
+        "item": "https://increase-image-size.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pricing",
+        "item": "https://increase-image-size.com/pricing/"
+      }
+    ]
+  }
+}

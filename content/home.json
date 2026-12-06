@@ -1,0 +1,118 @@
+{
+  "title": "Increase Image Size Free for Uploads",
+  "description": "Increase image size free for your next upload. Check the downloaded file against size, pixel and format requirements without signing in.",
+  "h1": "Increase Image Size",
+  "heroText": "Increase image size for an upload form. Work on one image at a time in your browser, free and without signing in.",
+  "ctas": [
+    {
+      "label": "Choose image",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "About",
+      "href": "/about/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Match your upload rules",
+      "body": "Keep the form’s instructions open while you prepare your image. Copy the requirements from the field where the file actually goes, rather than instructions for a different attachment on the same form.",
+      "steps": [
+        {
+          "title": "Bring over the limits",
+          "body": "For a form that says 50–100 KB, carry over both ends of the range. Include pixel dimensions and file type separately if the form specifies them."
+        },
+        {
+          "title": "Read the finished result",
+          "body": "The tool reopens the finished copy and measures its file size, dimensions and format. It marks each requirement the copy meets or misses. Attach the copy you reviewed, not the original."
+        }
+      ]
+    },
+    {
+      "id": "file-size-and-dimensions",
+      "title": "File size and dimensions",
+      "body": "KB describes how much space the file takes. Dimensions describe the grid of pixels it contains: 600 × 800 means 600 pixels across and 800 down.",
+      "items": [
+        {
+          "title": "Same dimensions, different bytes",
+          "body": "Two files can share the same pixel grid and take up different amounts of space. The [image format reference](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) explains how compression differs between formats."
+        },
+        {
+          "title": "Larger is not sharper",
+          "body": "Extra bytes do not recover missing detail from a blurred signature. If the strokes are already hard to read, start with a clearer scan rather than aiming for a heavier file."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Before you submit",
+      "body": "The receiving form makes the final decision. A photo can meet its technical rules and still fail a separate requirement about what appears in the frame.",
+      "items": [
+        {
+          "title": "Rules beyond the file",
+          "body": "Look for instructions about background color, head position or the space around a signature. Check the result visually against those instructions before sending it."
+        },
+        {
+          "title": "If a check misses",
+          "body": "Read which requirement fell short before changing the source. If the displayed result looks wrong, [describe the mismatch](/contact/) without attaching a private image."
+        }
+      ]
+    },
+    {
+      "id": "next-image",
+      "title": "Prepare your image",
+      "body": "Return to the tool when you have the form’s requirements."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep settings for another form?",
+      "answer": "Saved settings are part of the [Pro workflow](/pricing/)."
+    },
+    {
+      "question": "What happens to the photo I select?",
+      "answer": "See the [privacy policy](/privacy/) for what happens to files and how usage statistics are counted."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Increase Image Size",
+        "url": "https://increase-image-size.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I keep settings for another form?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Saved settings are part of the Pro workflow."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to the photo I select?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "See the privacy policy for what happens to files and how usage statistics are counted."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

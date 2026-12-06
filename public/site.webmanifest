@@ -1,0 +1,16 @@
+{
+  "name": "Increase Image Size",
+  "short_name": "Increase Image Size",
+  "description": "Increase image file size or pixel dimensions, check your actual export against upload limits, and download it without uploading your image.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2bd3f",
+  "theme_color": "#f2bd3f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

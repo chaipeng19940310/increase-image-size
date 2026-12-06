@@ -1,0 +1,55 @@
+{
+  "title": "Privacy Policy | Increase Image Size",
+  "description": "How Increase Image Size handles local images, usage counts, support messages and account information.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers the image tool and information you provide when you use other parts of the site.",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "image-files",
+      "title": "Images stay on your device",
+      "body": "Your browser reads, processes and checks your image locally, including photos of faces, children or signatures. Temporary image data is released when you clear it or close the page; you manage any copy you download.",
+      "items": [
+        {
+          "title": "No reuse of images",
+          "body": "We do not log image content or filenames or use your images to train models or make promotional material."
+        },
+        {
+          "title": "Saved settings",
+          "body": "Presets are stored on the device where you save them. Clearing site data in that browser removes its local settings."
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Counts and server logs",
+      "body": "We keep anonymous totals for page visits and tool actions, not device identifiers or a history of each visitor’s activity. Necessary server logs support security and operations."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and billing",
+      "body": "If you sign in with Google, account information is used to recognize you and maintain your session. When purchases are available, Stripe handles payment details and the site uses subscription information to manage access."
+    },
+    {
+      "id": "requests",
+      "title": "Messages and privacy requests",
+      "body": "Messages and reply details are used to respond and follow up. [Send a privacy request](/contact/) to ask about retention or to request access, correction or deletion of information we hold about you."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://increase-image-size.com/privacy/"
+  }
+}
