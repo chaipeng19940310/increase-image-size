@@ -829,6 +829,7 @@
   "analyticsTags": {
     "ga4": "G-3ERP71510N",
     "clarity": "zommcabzsy",
+    "gtm": "GTM-TPFDQZV3",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "increase-image-size.com"
