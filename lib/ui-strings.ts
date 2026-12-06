@@ -57,3 +57,5 @@ export const imageWords={bad:'This image could not be decoded. Choose another im
 export const navigationWords={skip:'Skip to content',menu:'Menu',nav:'Main navigation',faq:'Frequently asked questions'};
 export const contactWords={email:'Reply email',message:'Message',send:'Send message',sending:'Sending…',ok:'Your message has been stored.',failed:'Your message was not stored. Please try again.'};
 export const innerWords={tool:'Open the image size tool',prices:['$0','$9 / month','$7.50 / month'],buy:['','Choose Pro for $9 monthly','Choose Pro for $90 yearly']};
+
+export const updatedLabel="Last updated December 6, 2026";

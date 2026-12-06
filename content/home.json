@@ -19,52 +19,52 @@
     {
       "id": "how-it-works",
       "title": "Match your upload rules",
-      "body": "Keep the form’s instructions open while you prepare your image. Copy the requirements from the field where the file actually goes, rather than instructions for a different attachment on the same form.",
+      "body": "Start with the instructions beside the upload field. A form can ask for a portrait and a signature on the same page yet give each one a different size limit. Work on one attachment at a time and keep the original in case you need to start again.",
       "steps": [
         {
-          "title": "Bring over the limits",
-          "body": "For a form that says 50–100 KB, carry over both ends of the range. Include pixel dimensions and file type separately if the form specifies them."
+          "title": "Copy the range, not just the upper limit",
+          "body": "For a portrait between 50 and 100 KB, enter 50 as the minimum and 100 as the maximum. A file smaller than 50 KB can be just as unsuitable as one larger than 100 KB. If you want to aim somewhere inside that range, use the target in the advanced options. The target is a request, not the size of the finished download."
         },
         {
-          "title": "Read the finished result",
-          "body": "The tool reopens the finished copy and measures its file size, dimensions and format. It marks each requirement the copy meets or misses. Attach the copy you reviewed, not the original."
+          "title": "Check the copy you will attach",
+          "body": "Choose the image and start the check. The browser decodes your source, writes a new file and reopens that file to check it. Read the actual size beside the original size and compare the dimensions and format. Download from that result: selecting the original again in the receiving form would undo the work you just did."
         }
       ]
     },
     {
       "id": "file-size-and-dimensions",
-      "title": "File size and dimensions",
-      "body": "KB describes how much space the file takes. Dimensions describe the grid of pixels it contains: 600 × 800 means 600 pixels across and 800 down.",
+      "title": "When to change the pixels",
+      "body": "KB measures storage. Pixel dimensions describe a grid: a portrait 600 pixels wide by 800 pixels high contains 480,000 pixels. Those numbers do not tell you its file size. A finely textured background can need more bytes than a plain backdrop even when both portraits have the same dimensions.",
       "items": [
         {
-          "title": "Same dimensions, different bytes",
-          "body": "Two files can share the same pixel grid and take up different amounts of space. The [image format reference](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) explains how compression differs between formats."
+          "title": "Keep dimensions for a byte-only rule",
+          "body": "If the pixel grid is already right and the file is too small, leave width and height alone. The tool can increase the byte count using space inside the image format without enlarging the picture. The extra bytes do not make handwriting clearer or reveal detail missing from the source."
         },
         {
-          "title": "Larger is not sharper",
-          "body": "Extra bytes do not recover missing detail from a blurred signature. If the strokes are already hard to read, start with a clearer scan rather than aiming for a heavier file."
+          "title": "Resize only for a pixel rule",
+          "body": "Open the advanced options when a form asks for a specific width or height. Keep the aspect ratio locked to preserve the shape of the subject as you change one dimension. If the requested rectangle has a different shape, unlocking the ratio can stretch the picture. Compare the preview with the original before using it; a better-proportioned source may be preferable."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "Before you submit",
-      "body": "The receiving form makes the final decision. A photo can meet its technical rules and still fail a separate requirement about what appears in the frame.",
+      "body": "The receiving form makes the final decision. A valid file can still be the wrong attachment: check that the face is centered, the background is acceptable and the signature has not been clipped. Do not use a technically passing result if important detail has become unreadable.",
       "items": [
         {
-          "title": "Rules beyond the file",
-          "body": "Look for instructions about background color, head position or the space around a signature. Check the result visually against those instructions before sending it."
+          "title": "Match the accepted file type",
+          "body": "Use original format when the source type is already accepted. If a form asks specifically for JPEG, select JPEG rather than changing the filename extension: renaming a PNG does not change its contents. JPEG has no transparency, so inspect the background after converting a transparent logo or signature. Re-encoding can remove camera metadata; keep your original if that information matters."
         },
         {
-          "title": "If a check misses",
-          "body": "Read which requirement fell short before changing the source. If the displayed result looks wrong, [describe the mismatch](/contact/) without attaching a private image."
+          "title": "Read a missed check before retrying",
+          "body": "A readable export is still available when its size misses the requested range. Inspect the actual bytes before deciding what to change. If the form insists on both a tight maximum and large pixel dimensions, a photograph may fit more readily as JPEG than PNG, but change format only if the destination accepts it. If the source itself cannot be decoded, try opening it in a photo editor and saving a fresh supported copy."
         }
       ]
     },
     {
       "id": "next-image",
       "title": "Prepare your image",
-      "body": "Return to the tool when you have the form’s requirements."
+      "body": "Have the receiving form’s size range, pixel requirements and accepted format at hand. Choose the image you intend to attach and compare its checked copy with those instructions."
     }
   ],
   "faq": [
