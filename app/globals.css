@@ -14,7 +14,6 @@
   --muted: #4e5f5d;
   --accent: #0e5560;
   --accent-hover: #0a444d;
-  --accent-ink: #ffffff;
   --band: #0b3f46;
   --band-2: #0e5560;
   --band-ink: #eef4f2;
@@ -243,7 +242,7 @@
 
 .tool-primary, .tool .settings > button {
   min-height: 52px; border: none; border-radius: var(--radius-small);
-  background: var(--accent); color: var(--accent-ink);
+  background: var(--accent); color: #fff;
   font: inherit; font-weight: 700; font-size: 17px;
   padding: 12px 24px; cursor: pointer;
   transition: background 120ms ease;
@@ -338,7 +337,7 @@ table.data td[rowspan] { vertical-align: top; }
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 12px 26px;
-  background: var(--accent); color: var(--accent-ink);
+  background: var(--accent); color: #fff;
   border: none; border-radius: var(--radius-small);
   font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
   transition: background 120ms ease;
@@ -441,7 +440,7 @@ table.data td[rowspan] { vertical-align: top; }
   font-family: "Familjen Grotesk", sans-serif; font-weight: 700;
   width: 30px; height: 30px; border-radius: 999px;
   display: inline-grid; place-items: center;
-  background: var(--accent); color: var(--accent-ink); font-size: 15px;
+  background: var(--accent); color: #fff; font-size: 15px;
 }
 .page-steps li h3 { margin: 0; display: flex; align-items: center; gap: 12px; }
 .page-steps li p { margin: 0; max-width: 70ch; }
@@ -460,7 +459,7 @@ table.data td[rowspan] { vertical-align: top; }
 /* Plans extras */
 .plan-best { border: 2px solid var(--accent); }
 .plan-badge {
-  margin-top: -46px; align-self: start; justify-self: start;
+  margin: 0; align-self: start; justify-self: start;
   background: var(--gold); color: #fff; font-weight: 700; font-size: 13px;
   border-radius: 999px; padding: 5px 12px;
 }
@@ -515,5 +514,5 @@ table.table-checked tbody tr:last-child th, table.table-checked tbody tr:last-ch
 .page-sec.wide { max-width: var(--container); }
 .table-wrap table { min-width: 540px; }
 @media (max-width: 640px) {
-  .table-wrap { border: 1px solid var(--line, #d7e2e0); border-radius: 10px; padding: 4px; }
+  .table-wrap { border: 1px solid var(--line, #d7e2e0); border-radius: 10px; padding: 12px 10px; }
 }

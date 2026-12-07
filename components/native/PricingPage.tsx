@@ -22,7 +22,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
         <div className="hero-band">
           <div className="hero-inner">
             <h1>{content.h1}</h1>
-            <p>{content.heroText}</p>
+            <p>{renderCopy(content.heroText)}</p>
             <div className="cta-row">
               <a className="btn-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">
                 {monthly?.label ?? "Get Pro"}
@@ -72,4 +72,22 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
