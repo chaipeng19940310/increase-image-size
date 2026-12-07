@@ -1,7 +1,38 @@
-import {renderCopy} from './renderCopy';
-import type {NativeRouteProps} from './registry';
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {Container,Section} from '../Layout';
-import ImageTool from './ImageTool';
-import {imageWords,launchWords} from '@/lib/ui-strings';
-export default function HomePage({config,route,content}:NativeRouteProps){return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><Container><div className="intro"><h1>{content.h1}</h1><p className="lead">{renderCopy(content.heroText)}</p></div><ImageTool t={imageWords}/>{content.sections.map(s=><Section key={s.id} id={s.id} title={s.title} ><p>{renderCopy(s.body)}</p><div className="readingPoints">{(s.steps??s.items)?.map(point=><article key={point.title}><h3>{point.title}</h3><p>{renderCopy(point.body)}</p></article>)}</div></Section>)}{content.faq?.map(f=><details key={f.question}><summary>{f.question}</summary><p>{renderCopy(f.answer)}</p></details>)}<a href="#tool" className="button">{imageWords.start}</a><p><time itemProp="dateModified" dateTime="2026-12-05">{launchWords.updated}</time></p></Container></main><SiteFooter config={config}/></>}
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
+import { Container, Section } from "@/components/Layout";
+import { ImageSizeTool } from "./ImageSizeTool";
+import { PixelEnlarger } from "./PixelEnlarger";
+import {PageShell, PageHero, ContentSections, Faq, ToolClosing } from "./PageShell";
+import type { PageContent } from "@/lib/content";
+
+const PRO_OFFER = { id: "pro-monthly", tierId: "pro", href: "/api/pay/checkout?plan=pro" };
+
+export default function HomePage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
+  const strings = uiStringsFor(config.language);
+  return (
+    <PageShell config={config} current={route.path}>
+      <PageHero doc={content} />
+      <Container>
+        <div id="tool" className="tool-anchor">
+          <ImageSizeTool
+            strings={strings.sizeTool}
+            offer={{ ...PRO_OFFER, button: strings.sizeTool.offerButton, terms: strings.sizeTool.offerTerms }}
+          />
+        </div>
+      </Container>
+      <ContentSections sections={content.sections} />
+      <Section id="enlarger" title="Need a bigger picture, not a smaller file?" band>
+        <p>
+          The pixel enlarger below scales a photo up in your browser — pick a
+          size multiple and it redraws the image at the new dimensions. For
+          the full walkthrough, see{" "}
+          <a href="/increase-resolution-of-image/">increase resolution of image</a>.
+        </p>
+        <PixelEnlarger strings={strings.enlarger} offer={{ ...PRO_OFFER, button: strings.enlarger.offerButton, terms: strings.enlarger.offerTerms }} />
+      </Section>
+      <Faq faq={content.faq} />
+      <ToolClosing doc={content} href="#tool" />
+    </PageShell>
+  );
+}

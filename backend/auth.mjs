@@ -29,7 +29,7 @@ const unbase64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=
 async function claims(jwt,client,nonce){
  try{const [a,b,c]=jwt.split('.');const parse=s=>JSON.parse(new TextDecoder().decode(unbase64(s)));const head=parse(a),body=parse(b);
  if(head.alg!=='RS256'||body.aud!==client||!['accounts.google.com','https://accounts.google.com'].includes(body.iss)||!Number.isFinite(body.exp)||body.exp<=seconds()||body.nonce!==nonce||typeof body.sub!=='string'||!body.sub||body.email_verified!==true||typeof body.email!=='string')return null;
- const r=await fetch('https://www.googleapis.com/oauth2/v3/certs');if(!r.ok)return null;const {keys}=await r.json();const jwk=keys.find(k=>k.kid===head.kid);if(!jwk)return null;
+ const r=await fetch('https://oauth2.googleapis.com/oauth2/v3/certs');if(!r.ok)return null;const {keys}=await r.json();const jwk=keys.find(k=>k.kid===head.kid);if(!jwk)return null;
  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,unbase64(c),encode.encode(`${a}.${b}`))?body:null;
  }catch{return null;}

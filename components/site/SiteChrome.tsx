@@ -1,6 +1,120 @@
-'use client';
-import {usePathname} from 'next/navigation';
-import type {SiteConfig} from '@/lib/site-config';
-import {chromeWords as w} from '@/lib/ui-strings';
-export function SiteHeader({config}:{config:SiteConfig,currentPath:string}){const currentPath=usePathname();const links=config.nav.map(n=><a key={n.href} href={n.href} aria-current={currentPath===n.href?'page':undefined}>{n.label}</a>);return <header><a className="skip" href="#main">{w.skip}</a><div className="bar"><a className="brand" href="/"><img src={config.brandLogo ?? undefined} width="32" height="32" alt=""/>{w.brand}</a><nav className="desktop">{links}<a data-shipsite-google-login href="/api/auth/google/start">Sign in with Google</a></nav><details className="phoneMenu"><summary>{w.menu}</summary><nav>{links}<a data-shipsite-google-login href="/api/auth/google/start">Sign in with Google</a></nav></details></div></header>}
-export function SiteFooter({config}:{config:SiteConfig}){return <footer><div className="footerGrid"><div><strong>{w.brand}</strong><p>{config.footerNote}</p><p className="siteCredit">Made with <a href="https://shipsite.ai" rel="noopener">ShipSite.ai</a></p></div>{(config.footerGroups ?? []).map(g=><div key={g.title}><h2>{g.title}</h2>{g.links.map(n=><a href={n.href} key={n.href}>{n.label}</a>)}</div>)}</div></footer>}
+"use client";
+
+// The site's own header and footer. The page (a server component) reads
+// lib/site-config.ts and hands the whole site config down as props; this file
+// never imports site-config itself.
+
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { AccountArea } from "@/components/AccountArea";
+import type { SiteConfig } from "@/lib/site-config";
+
+export type NavLink = { label: string; href: string };
+export type FooterGroup = { title: string; links: NavLink[] };
+export type ChromeLabels = { skip?: string; openMenu: string; closeMenu: string; home: string };
+
+type HeaderProps = {
+  config: SiteConfig;
+  /** The chrome's words come from the server page (uiStringsFor there); a
+   * client component here keeps lib/ui-strings out of the client bundle. */
+  chrome: ChromeLabels;
+  /** Optional: pages that know their own path may pass it; otherwise the
+   * header reads the pathname itself so aria-current never needs a prop. */
+  currentPath?: string;
+};
+
+function ariaCurrent(href: string, current?: string): "page" | undefined {
+  if (!current) return undefined;
+  const a = href.replace(/\/+$/, "") || "/";
+  const b = current.replace(/\/+$/, "") || "/";
+  return a === b ? "page" : undefined;
+}
+
+export function SiteHeader({ config, chrome: labels, currentPath }: HeaderProps) {
+  const pathname = usePathname();
+  const current = currentPath ?? pathname ?? undefined;
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="site-header">
+      <div className="site-header__bar ss-container" data-open={open ? "" : undefined}>
+        <a href="/" className="site-brand" aria-label={labels.home}>
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" className="brand-logo" width={28} height={28} />
+          ) : (
+            <span className="site-brand__mark" aria-hidden="true">
+              ⇱
+            </span>
+          )}
+          <span className="site-brand__name">{config.brandName}</span>
+        </a>
+        <nav className="site-nav" aria-label="Main">
+          {config.nav.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={ariaCurrent(link.href, current)}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="site-header__end">
+          <AccountArea />
+        </div>
+        <button
+          type="button"
+          className="site-menu-btn"
+          aria-expanded={open}
+          aria-controls="site-phone-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? labels.closeMenu : labels.openMenu}
+        </button>
+      </div>
+      {open ? (
+        <nav id="site-phone-menu" className="site-phone-menu" aria-label="Main menu">
+          {config.nav.map((link) => (
+            <a key={link.href} href={link.href} aria-current={ariaCurrent(link.href, current)}>
+              {link.label}
+            </a>
+          ))}
+          <AccountArea layout="list" />
+        </nav>
+      ) : null}
+    </header>
+  );
+}
+
+type FooterProps = {
+  config: SiteConfig;
+};
+
+export function SiteFooter({ config }: FooterProps) {
+  return (
+    <footer className="site-footer">
+      <div className="ss-container">
+        <div className="site-footer__groups">
+          {(config.footerGroups ?? []).map((group) => (
+            <div key={group.title} className="site-footer__group">
+              <h2>{group.title}</h2>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="site-footer__small">
+          {config.footerNote ? <p>{config.footerNote}</p> : null}
+          <p>
+            © {new Date().getFullYear()} {config.brandName}. Your pictures never leave your device.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

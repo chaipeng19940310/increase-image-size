@@ -1,5 +1,14 @@
-import type {NativeRouteProps} from './registry';
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {Container,Section} from '../Layout';
-import {renderCopy} from './renderCopy';
-export default function TermsPage({config,route,content}:NativeRouteProps){return <><SiteHeader config={config} currentPath={route.path}/><main className="inner terms" id="main"><Container><h1>{content.h1}</h1><p className="lead">{renderCopy(content.heroText)}</p>{content.sections.map(s=><Section id={s.id} key={s.id} title={s.title}><p>{renderCopy(s.body)}</p>{s.items?.map(i=><div key={i.title}><h3>{i.title}</h3><p>{renderCopy(i.body)}</p></div>)}</Section>)}{content.ctas.filter(a=>a.action!=="checkout").map(a=><a href={a.href} key={a.href}>{a.label}</a>)}{content.faq?.map(f=><details key={f.question}><summary>{f.question}</summary><p>{renderCopy(f.answer)}</p></details>)}</Container></main><SiteFooter config={config}/></>}
+import {PageShell, PageHero, ContentSections } from "./PageShell";
+import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+
+export default function TermsPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
+  return (
+    <PageShell config={config} current={route.path}>
+      <PageHero doc={content} />
+      <div className="legal">
+        <ContentSections sections={content.sections} />
+      </div>
+    </PageShell>
+  );
+}

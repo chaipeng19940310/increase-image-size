@@ -1,6 +1,73 @@
-import type {NativeRouteProps} from './registry';
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {Container,Section} from '../Layout';
-import {renderCopy} from './renderCopy';
-import {imageWords,launchWords} from '@/lib/ui-strings';
-export default function PricingPage({config,route,content}:NativeRouteProps){return <><SiteHeader config={config} currentPath={route.path}/><main className="inner pricing" id="main"><Container><h1>{content.h1}</h1><p className="lead">{renderCopy(content.heroText)}</p>{content.sections.map(s=><Section id={s.id} key={s.id} title={s.title}>{s.id!=='plans'&&<p>{renderCopy(s.body)}</p>}<div className="plans">{s.items?.map((item,i)=><article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p>{s.id==='plans'&&(i===0?<a href="/">{imageWords.start}</a>:<a data-shipsite-checkout={i===1?'pro':'pro-annual'} href={i===1?'/api/pay/checkout?plan=pro':'/api/pay/checkout?plan=pro-annual'}>{i===1?'Subscribe monthly':'Subscribe yearly'}</a>)}</article>)}</div>{s.table&&<div className="tableWrap"><table><thead><tr>{s.table.columns.map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{s.table.rows.map(r=><tr key={r.cells[0]}>{r.cells.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>}</Section>)}<p className="subscription-management">Already subscribed? <a href="/api/pay/portal">Manage your subscription or cancel</a>.</p>{content.faq?.map(f=><details key={f.question}><summary>{f.question}</summary><p>{renderCopy(f.answer)}</p></details>)}<p><time itemProp="dateModified" dateTime="2026-12-05">{launchWords.updated}</time></p></Container></main><SiteFooter config={config}/></>}
+import { Container, Section, Cards } from "@/components/Layout";
+import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import {
+  PageShell,
+  PageHero,
+  ContentSections,
+  renderCopy,
+  Faq,
+  type Sec,
+} from "./PageShell";
+
+/** The paid checkout for one tier: the click is the link, so the browser leaves at once. */
+function CheckoutLink({ product, price, children }: { product: string; price: string; children: string }) {
+  return (
+    <a
+      className="btn btn--primary tier__cta"
+      href={`/api/pay/checkout?plan=${product}`}
+      data-shipsite-checkout
+      data-product={product}
+    >
+      {children}
+      <span className="tier__price-note">{price}</span>
+    </a>
+  );
+}
+
+function PlansSection({ section }: { section: Sec }) {
+  const items = section.items ?? [];
+  const [free, monthly, yearly] = items;
+  return (
+    <Section id={section.id} title={section.title} lead={section.body}>
+      <Cards>
+        {[free, monthly, yearly].map((item, index) =>
+          item ? (
+            <div className="tier" key={item.title ?? index} data-tier={index === 0 ? "free" : "pro"}>
+              {index === 1 ? (
+                <p className="tier__badge">Most people start here</p>
+              ) : null}
+              <h3>{item.title}</h3>
+              <p>{renderCopy(item.body ?? "")}</p>
+              {index === 1 ? (
+                <CheckoutLink product="pro" price="$9/mo">Go Pro monthly</CheckoutLink>
+              ) : null}
+              {index === 2 ? (
+                <CheckoutLink product="pro-annual" price="$90/yr">Go Pro yearly</CheckoutLink>
+              ) : null}
+            </div>
+          ) : null,
+        )}
+      </Cards>
+      <p className="tier__manage">
+        Already subscribed?{" "}
+        <a className="quiet-link" href="/api/pay/portal" data-shipsite-billing-portal>
+          Manage or cancel your plan
+        </a>
+      </p>
+    </Section>
+  );
+}
+
+export default function PricingPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
+  return (
+    <PageShell config={config} current={route.path}>
+      <PageHero doc={content} />
+      {content.sections.map((section) =>
+        section.id === "plans" ? <PlansSection key={section.id} section={section} /> : null,
+      )}
+      <ContentSections sections={content.sections} skipIds={["plans"]} />
+      <Faq faq={content.faq} title="Billing questions" />
+    </PageShell>
+  );
+}

@@ -1,6 +1,26 @@
-import type {NativeRouteProps} from './registry';
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {Container,Section} from '../Layout';
-import {renderCopy} from './renderCopy';
-import ContactForm from './ContactForm';
-export default function ContactPage({config,route,content}:NativeRouteProps){return <><SiteHeader config={config} currentPath={route.path}/><main className="inner contact" id="main"><Container><h1>{content.h1}</h1><p className="lead">{renderCopy(content.heroText)}</p><div className="support"><ContactForm/><aside>{content.sections.map(s=><Section id={s.id} key={s.id} title={s.title}><p>{renderCopy(s.body)}</p>{s.items?.map(i=><div key={i.title}><h3>{i.title}</h3><p>{renderCopy(i.body)}</p></div>)}</Section>)}</aside></div>{content.ctas.filter(a=>a.action!=="checkout").map(a=><a href={a.href} key={a.href}>{a.label}</a>)}{content.faq?.map(f=><details key={f.question}><summary>{f.question}</summary><p>{renderCopy(f.answer)}</p></details>)}</Container></main><SiteFooter config={config}/></>}
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
+import { Container, Section } from "@/components/Layout";
+import {PageShell, PageHero, ContentSections, renderCopy } from "./PageShell";
+import type { PageContent } from "@/lib/content";
+import { ContactForm } from "./ContactForm";
+
+export default function ContactPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
+  const strings = uiStringsFor(config.language);
+  return (
+    <PageShell config={config} current={route.path}>
+      <PageHero doc={content} />
+      <ContentSections sections={content.sections} skipIds={["form-note"]} />
+      <Container>
+        <Section id="form" title="Write to us">
+          <ContactForm strings={strings.contact} />
+          {content.sections
+            .filter((section) => section.id === "form-note")
+            .map((section) => (
+              <p key={section.id}>{renderCopy(section.body ?? "")}</p>
+            ))}
+        </Section>
+      </Container>
+    </PageShell>
+  );
+}

@@ -1,8 +1,8 @@
 {
-  "/images/sample-ridge.jpg": {
-    "src": "/images/derived/share/sample-ridge.7ab185d8.1200x630.jpg",
+  "/images/portrait-input.jpg": {
+    "src": "/images/derived/share/portrait-input.170a0bbe.1200x630.jpg",
     "width": 1200,
     "height": 630,
-    "sha": "7ab185d8e00628f42d68688865016e2b073217ca1b39cf8eeb94a20c2c9ad266"
+    "sha": "170a0bbe8f5f75447ffb604d0a32fb66edc37a35634d577a2f9e181e2bf802c4"
   }
 }

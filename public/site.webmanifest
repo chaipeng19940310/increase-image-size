@@ -1,11 +1,11 @@
 {
   "name": "Increase Image Size",
   "short_name": "Increase Image Size",
-  "description": "Increase image file size, adjust dimensions and check your result against upload requirements in your browser.",
+  "description": "Increase image file size in KB or image resolution in pixels, free in your browser. Set your target, verify the result and download — nothing is uploaded.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#dcea91",
-  "theme_color": "#dcea91",
+  "background_color": "#f2f3ee",
+  "theme_color": "#f2f3ee",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -52,8 +52,8 @@
     ]
   },
   "/images/sample-ridge.jpg": {
-    "width": 2560,
-    "height": 1707,
+    "width": 1880,
+    "height": 1253,
     "variants": [
       {
         "src": "/images/derived/sample-ridge.w480.avif",
