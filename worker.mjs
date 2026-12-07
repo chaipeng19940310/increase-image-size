@@ -111,10 +111,30 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// In production a request that arrives on the Worker's own workers.dev host
+// moves to the site's public address, so connecting a domain later moves
+// visitors and search ranking with it. The preview never redirects.
+export function siteRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const site = env.NEXT_PUBLIC_SITE_URL;
+  if (!site) return null;
+  let url, siteUrl;
+  try { url = new URL(requestUrl); siteUrl = new URL(site); } catch { return null; }
+  if (url.hostname.toLowerCase() === siteUrl.hostname.toLowerCase()) return null;
+  if (!url.hostname.toLowerCase().endsWith(".workers.dev")) return null;
+  url.protocol = siteUrl.protocol;
+  url.host = siteUrl.host;
+  return url.toString();
+}
+
 export default {
   async fetch(request, env) {
+    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    const redirectHeaders = preview ? { "X-Robots-Tag": "noindex, nofollow" } : {};
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...redirectHeaders } });
+    const siteUrl = siteRedirectFor(request.url, env);
+    if (siteUrl) return new Response(null, { status: request.method === "GET" || request.method === "HEAD" ? 301 : 308, headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600", ...redirectHeaders } });
     if (new URL(request.url).pathname.startsWith("/api/")) return api(request,env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -128,7 +148,9 @@ export default {
     // without a declared type is served as plain text, so the block message
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
-    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    // Preview hosts stay out of search: every page answers with a noindex
+    // robots header. Production says neither.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

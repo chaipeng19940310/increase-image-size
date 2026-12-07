@@ -59,3 +59,12 @@ export const contactWords={email:'Reply email',message:'Message',send:'Send mess
 export const innerWords={tool:'Open the image size tool',prices:['$0','$9 / month','$7.50 / month'],buy:['','Choose Pro for $9 monthly','Choose Pro for $90 yearly']};
 
 export const updatedLabel="Last updated December 6, 2026";
+
+// Shared inner-page words (English-only site: one record, no key table).
+export const pageWords = {
+  faqTitle: "Frequently asked questions",
+  contactFormTitle: "Send a message",
+  updated: "Last updated December 6, 2026",
+  bestValue: "Best value",
+  backToTool: "Open the tool",
+} as const;

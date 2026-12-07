@@ -37,6 +37,11 @@
       "id": "rights",
       "title": "Your rights",
       "body": "You can ask what is kept about you or ask for it to be deleted through the [contact page](/contact/). Deleting your account removes its data; server logs expire on their own schedule."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
