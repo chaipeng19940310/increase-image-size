@@ -1,16 +1,16 @@
 {
-  "title": "Increase Image Size Free | Check Your Image",
-  "description": "Increase image size free and check your image against file size, pixel and format requirements before downloading.",
-  "h1": "Increase Image Size",
-  "heroText": "Increase image size and check the result against your upload requirements. Process one image free in your browser, with no account needed.",
+  "title": "Increase Image Size – Free Online Image Size & KB Tool",
+  "description": "Increase image size in KB or pixels free in your browser. Upload one photo, set your target file size, dimensions and format, and check the result before you download.",
+  "h1": "Increase image size in KB or pixels",
+  "heroText": "Upload a photo, set the file size, pixel dimensions and format you need, and download a result that has been checked against those targets. Increase Image Size runs entirely in your browser, so your photo never leaves your device, and a single image is free with no sign-up. Need more pixels instead of more KB? The pixel enlarger on [increase resolution of image](/increase-resolution-of-image/) does that job.",
   "ctas": [
     {
-      "label": "Increase image size",
+      "label": "Resize my image now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Compare plans",
+      "label": "See what Pro adds",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,97 +18,120 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "Prepare and check",
-      "body": "Start with the instructions beside the destination’s upload field. Look for three separate requirements: the allowed file size, the pixel dimensions and the accepted format. You can meet two of them and still have the file rejected on the third.",
+      "title": "How it works",
+      "body": "Three steps, and the tool verifies the finished file, not just your settings.",
       "steps": [
         {
-          "title": "Choose an image",
-          "body": "Choose the original photo or scan rather than a screenshot of it. A screenshot can include a border or background that counts toward the dimensions but leaves the picture itself too small. Check that the preview shows the image you meant to send."
+          "title": "Upload one image",
+          "body": "Pick a JPEG, PNG or WebP file from your device. The photo is read in your browser and is never uploaded to a server."
         },
         {
-          "title": "Set the requirements",
-          "body": "For a form that asks for a JPEG between 100 and 200 KB, select KB, enter 100 as the minimum and 200 as the maximum, and choose JPEG. If the form gives no preferred value inside that range, you do not need to invent an exact target."
+          "title": "Set your targets",
+          "body": "Enter the file size in KB, the pixel width and height, and the output format the form asks for. Keep the aspect ratio locked, or change it if the form demands exact dimensions."
         },
         {
-          "title": "Review the result",
-          "body": "Press Check image. Read the size of the finished file alongside its dimensions and format. A result of 150,000 bytes fits that example range, but if the form also requests a width of 600 pixels, check the width separately before you download."
+          "title": "Check and download",
+          "body": "The tool re-reads the finished file and shows its actual file size, pixel dimensions and format beside each target, so you download only when every line passes."
         }
       ]
     },
     {
       "id": "file-size-and-dimensions",
-      "title": "Bytes and pixels",
-      "body": "A larger file and a larger picture are different requests. If a form says the file is too small, look at the unit in its message before changing the settings.",
+      "title": "File size and dimensions are different",
+      "body": "Upload forms ask for either a maximum or minimum size in KB, or fixed pixel dimensions. They are not the same thing, and the tool checks both.",
       "items": [
         {
-          "title": "File size",
-          "body": "KB and MB measure storage, not the area of the picture. This tool uses decimal units: 100 KB means 100,000 bytes. Use the byte count when a file manager rounds its display and you cannot tell which side of a limit the image falls on."
-        },
-        {
-          "title": "Dimensions",
-          "body": "Pixel width and height describe the picture from edge to edge. Increasing the width of a blurry scan does not recover a letter you could not read in the original. If fine print matters, a sharper scan is a better starting point."
-        },
-        {
-          "title": "Shape",
-          "body": "Keep the aspect ratio locked to preserve the shape of a face or signature. For example, a 900 × 600 image becomes 600 × 400 when you reduce its width to 600. Making that same picture 600 × 600 without cropping would stretch it vertically."
-        },
-        {
-          "title": "Encoding",
-          "body": "[Mozilla’s format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#jpeg_joint_photographic_experts_group_image) describes JPEG as a lossy format. Two exports of one photograph can have the same dimensions and different byte counts. Compare edges and small lettering in the preview rather than using a larger byte count as evidence of better detail."
+          "title": "Both lines matter",
+          "body": "A file can hit the KB target and still be rejected for the wrong pixel dimensions. A minimum size is met by raising quality or dimensions; a maximum trims quality."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the tool checks on the finished file",
+        "columns": [
+          "Check",
+          "What it means",
+          "Example requirement"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "File size",
+              "How many KB the finished file weighs",
+              "Under 200 KB, or at least 20 KB"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Pixel dimensions",
+              "Width and height in pixels",
+              "Exactly 600 x 600 pixels"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Output format",
+              "JPEG, PNG or WebP",
+              "JPEG only"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Aspect ratio",
+              "Width divided by height",
+              "1:1 square"
+            ],
+            "status": "working"
+          }
+        ]
+      }
     },
     {
       "id": "limitations",
-      "title": "Before you upload",
-      "body": "A decoded image with matching measurements is ready for you to inspect. The receiving form still decides whether it accepts the picture, including any rules about the subject, framing or background.",
+      "title": "What it will not do",
+      "body": "Honest limits, so you know before you start.",
       "items": [
         {
-          "title": "Format matters",
-          "body": "A signature may look fine against white even if it has lost its transparent background. If the destination needs transparency, use a format it accepts that can preserve it, such as [PNG](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#png_portable_network_graphics). Changing a filename from .jpg to .png is not a conversion."
+          "title": "No quality gain",
+          "body": "Making a photo bigger in KB or pixels does not add real detail. A small image enlarged stays soft; this tool meets upload rules, not retouching."
         },
         {
-          "title": "Conflicting limits",
-          "body": "If the result exceeds the maximum, check the reported difference before changing anything. When dimensions and format are mandatory, do not relax those fields just to get a passing size. When the form allows a smaller image, try a smaller width with the ratio locked and inspect the new output."
+          "title": "One image at a time",
+          "body": "The free tool processes a single image per job. Saved presets and monthly verification reports are part of Pro, on the pricing page."
         },
         {
-          "title": "Repeated work",
-          "body": "Keep the receiving form’s requirements with your original file so you can repeat the check when the picture changes. [Compare plans](/pricing/) to see what is available now, or read [how the tool works](/about/) and the [privacy policy](/privacy/)."
+          "title": "The form decides",
+          "body": "Many upload forms check the result themselves. The tool's verification tells you what the file actually is; a picky form can still apply its own rules."
         },
         {
-          "title": "Need help?",
-          "body": "If the output does not match what you entered, [contact support](/contact/) with the requested range, unit, dimensions, output format and the measurements you received. You can describe the discrepancy without attaching a private portrait or signature."
-        }
-      ]
-    },
-    {
-      "id": "return-to-tool",
-      "title": "Prepare your image",
-      "body": "Have the destination’s upload instructions handy when you check your file.",
-      "items": [
-        {
-          "title": "Check image",
-          "body": "Return to the tool with your original image."
+          "title": "Recent browser needed",
+          "body": "Processing happens in the browser, so a very old browser or a locked-down school device may not handle larger files."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Can I use this for a signature?",
-      "answer": "Yes, if you have permission to use the image. Check that fine strokes remain readable in the downloaded result before sending it to the receiving site."
+      "question": "Is my photo uploaded anywhere?",
+      "answer": "No. The file is read, resized and verified inside your own browser. Nothing is sent to a server, and the temporary copy is released when you close the page."
     },
     {
-      "question": "What if the form still rejects my image?",
-      "answer": "Check its complete instructions, including any rules about content, background or age of the image. The receiving site may apply checks beyond the measurements shown here."
+      "question": "Why is it free?",
+      "answer": "A single image costs nothing to process, so the tool does not need an account for one job. The paid Pro plan exists for people who submit photos often and want saved presets and verification reports."
     },
     {
-      "question": "Should I keep my original?",
-      "answer": "Yes. Keep the original separately so you can start again if the destination changes its requirements or the exported image looks unsuitable."
+      "question": "Can I increase image size in KB without losing the format?",
+      "answer": "Yes. You can keep JPEG or PNG and raise the file size by adjusting quality and dimensions. The output format is one of the checks the tool reports on the finished file."
     },
     {
-      "question": "Why can two images with equal dimensions have different file sizes?",
-      "answer": "Their visual content and encoding can differ. A detailed photograph and a plain illustration may compress differently even when their width and height match."
+      "question": "Does it work on a phone?",
+      "answer": "Yes. It runs in a mobile browser, and photos from a phone camera are a common input. Very old browsers may struggle with large files."
+    },
+    {
+      "question": "Where do I get help if a result looks wrong?",
+      "answer": "Write through the form on [contact](/contact/) and include your target file size or dimensions plus the result you got, so the problem can be reproduced."
     }
   ],
   "schema": {
@@ -117,10 +140,34 @@
       {
         "@type": "SoftwareApplication",
         "name": "Increase Image Size",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "description": "Check an image against upload size, dimensions and format requirements."
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ],
+        "url": "https://increase-image-size.com/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Increase Image Size",
+            "item": "https://increase-image-size.com/"
+          }
+        ]
       }
     ]
+  },
+  "hero": {
+    "src": "/images/portrait-input.jpg",
+    "alt": "A portrait photo ready for upload to an online image size tool",
+    "credit": "Mahyaddin Jabbarli via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/portrait-of-a-smiling-woman-in-red-sweater-37932383/"
   }
 }

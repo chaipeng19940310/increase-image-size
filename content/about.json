@@ -1,30 +1,30 @@
 {
-  "title": "About | Increase Image Size",
-  "description": "Learn who Increase Image Size is for and how its image checks work.",
+  "title": "About Increase Image Size",
+  "description": "Who runs Increase Image Size, how the browser-based image size tool works, what it does not do, and how to reach the site.",
   "h1": "About Increase Image Size",
-  "heroText": "Increase Image Size helps people prepare images for upload requirements.",
+  "heroText": "Increase Image Size is an independent site run by its owner. It exists for people who keep getting photos bounced by upload forms and need a file that passes, checked line by line.",
   "ctas": [
     {
-      "label": "Check an image",
+      "label": "Use the tool",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "method",
-      "title": "How checks work",
-      "body": "The tool checks one image at a time in your browser. You can download the result and compare its file size, dimensions and format with the upload requirements. If you often prepare images for the same form, [compare free and Pro plans](/pricing/) to see which features are available now."
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "The site is run by its owner as an independent project, with no company name behind it and no affiliation with any upload platform or photo tool it compares against. Questions, corrections and deletion requests go through the message form on [contact](/contact/)."
     },
     {
-      "id": "scope",
-      "title": "What we leave out",
-      "body": "The tool does not offer image restoration or publish official rules for other sites."
+      "id": "how-the-tool-works",
+      "title": "How the tool works",
+      "body": "The tool reads your file in the browser on your own device, processes it there, and re-reads the finished file to report its real file size, pixel dimensions and format against your targets. Nothing is uploaded or stored on a server, so no copy of your photo exists outside your device. That also sets the limits: a very old browser or a locked-down device may not process large files."
     },
     {
-      "id": "operator",
-      "title": "Who runs this site",
-      "body": "Increase Image Size is an independent site run by its owner. [Contact the site](/contact/) with questions or read the [privacy policy](/privacy/)."
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "It does not add detail to a photo, run AI enhancement, or promise that any third-party form will accept a result. It reports what the finished file is; the form has the final say. If you need more pixels rather than more KB, the guide to [increase resolution of image](/increase-resolution-of-image/) covers that job. Details of the paid plan are on [pricing](/pricing/)."
     }
   ],
   "schema": {
@@ -36,14 +36,14 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
+            "name": "Increase Image Size",
+            "item": "https://increase-image-size.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "About",
-            "item": "https://site.example/about/"
+            "item": "https://increase-image-size.com/about/"
           }
         ]
       }

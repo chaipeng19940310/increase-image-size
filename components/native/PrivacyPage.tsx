@@ -1,5 +1,0 @@
-import type { NativeRouteProps } from './registry.tsx';
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {Container,Section} from '../Layout';
-import {renderCopy} from './renderCopy';
-export default function PrivacyPage({config,route,content}:NativeRouteProps){return <><SiteHeader config={config} currentPath={route.path}/><main className="inner privacy" id="main"><Container><h1>{content.h1}</h1><p className="lead">{renderCopy(content.heroText)}</p><div className="policyIndex"><nav>{content.sections.map(s=><a key={s.id} href={"#"+s.id}>{s.title}</a>)}</nav><article>{content.sections.map(s=><Section id={s.id} key={s.id} title={s.title}><p>{renderCopy(s.body)}</p>{s.items?.map(i=><div key={i.title}><h3>{i.title}</h3><p>{renderCopy(i.body)}</p></div>)}</Section>)}</article></div>{content.ctas.filter(a=>a.action!=="checkout").map(a=><a href={a.href} key={a.href}>{a.label}</a>)}{content.faq?.map(f=><details key={f.question}><summary>{f.question}</summary><p>{renderCopy(f.answer)}</p></details>)}</Container></main><SiteFooter config={config}/></>}

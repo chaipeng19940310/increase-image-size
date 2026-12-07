@@ -5,8 +5,6 @@ import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
-import { TrackingSnippet } from "../lib/tracking-snippet";
-import { AnalyticsTags } from "./AnalyticsTags";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -388,8 +386,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
-        {fontLinks.some((href) => href.startsWith("https://fonts.googleapis.com")) ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
-        {fontLinks.some((href) => href.startsWith("https://fonts.gstatic.com")) ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
+        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
+        {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
         {/* W6-2: preload the font stylesheets so discovery does not wait for
             HTML parse order — the single cheapest FOUT/CLS cut available
             without self-hosting. display=swap already rides in each URL. */}
@@ -420,10 +418,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
-        {/* The site's own first-party event snippet (measurement contract):
-            page_view on every view, paywall_shown/cta_click from the funnel
-            delegate, and the queue drain for the site's components. */}
-        <TrackingSnippet /><AnalyticsTags />
       </body>
     </html>
   );

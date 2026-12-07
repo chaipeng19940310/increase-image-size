@@ -42,7 +42,7 @@ export type PaywallOffer = {
   id: string;
   /** The plan's tier id (data-product). */
   tierId: string;
-  /** The button's words with today's price: "Get Pro — $9/month". */
+  /** The button's words with today's price: "Get Studio — $2 first month". */
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
