@@ -1,12 +1,12 @@
 import { Container, Section, Cards } from "@/components/Layout";
+import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
 import {
   PageShell,
   PageHero,
   ContentSections,
   renderCopy,
   Faq,
-  type PageDoc,
-  type PageConfig,
   type Sec,
 } from "./PageShell";
 
@@ -59,7 +59,7 @@ function PlansSection({ section }: { section: Sec }) {
   );
 }
 
-export default function PricingPage({ route, content, config }: { route: { path: string }; content: PageDoc; config: PageConfig }) {
+export default function PricingPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
   return (
     <PageShell config={config} current={route.path}>
       <PageHero doc={content} />

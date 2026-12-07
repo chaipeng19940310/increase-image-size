@@ -113,7 +113,7 @@ export type EnglishUiStrings = {
   contact: ContactStrings;
 };
 
-const en: EnglishUiStrings = {
+export const englishStrings: EnglishUiStrings = {
   chrome: {
     skip: "Skip to content",
     openMenu: "Open menu",
@@ -225,7 +225,7 @@ const en: EnglishUiStrings = {
 export function uiStringsFor(language: string): EnglishUiStrings {
   // The site serves English only today; the shape keeps a second language a
   // data change, not a code change.
-  return en;
+  return englishStrings;
 }
 
-export const englishUiStrings = en;
+export const englishUiStrings = englishStrings;

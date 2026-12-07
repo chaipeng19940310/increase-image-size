@@ -1,12 +1,14 @@
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 import { Container } from "@/components/Layout";
 import { ImageSizeTool } from "./ImageSizeTool";
 import { PixelEnlarger } from "./PixelEnlarger";
-import { PageShell, PageHero, ContentSections, Faq, type PageDoc, type PageConfig } from "./PageShell";
+import {PageShell, PageHero, ContentSections, Faq } from "./PageShell";
+import type { PageContent } from "@/lib/content";
 
 const PRO_OFFER = { id: "pro-monthly", tierId: "pro", href: "/api/pay/checkout?plan=pro" };
 
-export default function HomePage({ route, content, config }: { route: { path: string }; content: PageDoc; config: PageConfig }) {
+export default function HomePage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language);
   return (
     <PageShell config={config} current={route.path}>

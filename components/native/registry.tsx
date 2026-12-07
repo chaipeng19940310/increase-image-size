@@ -11,14 +11,14 @@ import TermsPage from "./TermsPage";
 
 export type NativeRouteProps = { route: Route; content: PageContent; config: SiteConfig };
 
-const asNative = (c: unknown) => c as ComponentType<NativeRouteProps>;
-
+// Every composed route's own component, keyed by route path. Each one renders
+// its approved copy from content/ in order — no placeholder wraps here.
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
-  "/": asNative(HomePage),
-  "/increase-resolution-of-image/": asNative(ResolutionPage),
-  "/pricing/": asNative(PricingPage),
-  "/about/": asNative(AboutPage),
-  "/contact/": asNative(ContactPage),
-  "/privacy/": asNative(PrivacyPage),
-  "/terms/": asNative(TermsPage),
+  "/": HomePage,
+  "/increase-resolution-of-image/": ResolutionPage,
+  "/pricing/": PricingPage,
+  "/about/": AboutPage,
+  "/contact/": ContactPage,
+  "/privacy/": PrivacyPage,
+  "/terms/": TermsPage,
 };

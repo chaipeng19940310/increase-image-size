@@ -1,9 +1,11 @@
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 import { Container, Section } from "@/components/Layout";
-import { PageShell, PageHero, ContentSections, renderCopy, type PageDoc, type PageConfig } from "./PageShell";
+import {PageShell, PageHero, ContentSections, renderCopy } from "./PageShell";
+import type { PageContent } from "@/lib/content";
 import { ContactForm } from "./ContactForm";
 
-export default function ContactPage({ route, content, config }: { route: { path: string }; content: PageDoc; config: PageConfig }) {
+export default function ContactPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language);
   return (
     <PageShell config={config} current={route.path}>

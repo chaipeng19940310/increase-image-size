@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Container, Section, Points, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 
 export type Nav = { label: string; href: string };
 export type SecItem = { title?: string; body?: string };
@@ -20,7 +21,7 @@ export type Sec = {
   table?: SecTable;
 };
 export type PageDoc = {
-  title: string;
+  title?: string;
   description?: string;
   h1?: string;
   heroText?: string;
@@ -37,16 +38,7 @@ export type PageDoc = {
   sections: Sec[];
   faq?: { question: string; answer: string }[];
 };
-export type PageConfig = {
-  language: string;
-  brandName: string;
-  brandLogo: string | null;
-  nav: Nav[];
-  footerGroups: { title: string; links: Nav[] }[];
-  footerNote: string | null;
-};
-
-type ShellProps = { config: PageConfig; current?: string; children: ReactNode };
+type ShellProps = { config: SiteConfig; current?: string; children: ReactNode };
 
 /** Approved copy may carry [label](href) links; render them as anchors, never as literal text. */
 export function renderCopy(text: string): ReactNode {
@@ -69,15 +61,9 @@ export function PageShell({ config, current, children }: ShellProps) {
       <a className="skip-link" href="#main">
         {chrome.skip ?? "Skip to content"}
       </a>
-      <SiteHeader
-        nav={config.nav}
-        brandName={config.brandName}
-        brandLogo={config.brandLogo}
-        current={current}
-        labels={strings.chrome}
-      />
+      <SiteHeader config={config} currentPath={current} chrome={strings.chrome} />
       <main id="main">{children}</main>
-      <SiteFooter groups={config.footerGroups} note={config.footerNote} brandName={config.brandName} />
+      <SiteFooter config={config} />
     </>
   );
 }

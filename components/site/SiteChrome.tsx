@@ -1,22 +1,26 @@
 "use client";
 
 // The site's own header and footer. The page (a server component) reads
-// lib/site-config.ts and hands the nav, footer groups and brand down as props;
-// this file never imports site-config itself.
+// lib/site-config.ts and hands the whole site config down as props; this file
+// never imports site-config itself.
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
-import type { EnglishUiStrings } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 
 export type NavLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: NavLink[] };
+export type ChromeLabels = { skip?: string; openMenu: string; closeMenu: string; home: string };
 
 type HeaderProps = {
-  nav: NavLink[];
-  brandName: string;
-  brandLogo: string | null;
-  current?: string;
-  labels: EnglishUiStrings["chrome"];
+  config: SiteConfig;
+  /** The chrome's words come from the server page (uiStringsFor there); a
+   * client component here keeps lib/ui-strings out of the client bundle. */
+  chrome: ChromeLabels;
+  /** Optional: pages that know their own path may pass it; otherwise the
+   * header reads the pathname itself so aria-current never needs a prop. */
+  currentPath?: string;
 };
 
 function ariaCurrent(href: string, current?: string): "page" | undefined {
@@ -26,23 +30,25 @@ function ariaCurrent(href: string, current?: string): "page" | undefined {
   return a === b ? "page" : undefined;
 }
 
-export function SiteHeader({ nav, brandName, brandLogo, current, labels }: HeaderProps) {
+export function SiteHeader({ config, chrome: labels, currentPath }: HeaderProps) {
+  const pathname = usePathname();
+  const current = currentPath ?? pathname ?? undefined;
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="site-header__bar ss-container" data-open={open ? "" : undefined}>
         <a href="/" className="site-brand" aria-label={labels.home}>
-          {brandLogo ? (
-            <img src={brandLogo} alt="" width={28} height={28} />
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" className="brand-logo" width={28} height={28} />
           ) : (
             <span className="site-brand__mark" aria-hidden="true">
               ⇱
             </span>
           )}
-          <span className="site-brand__name">{brandName}</span>
+          <span className="site-brand__name">{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label="Main">
-          {nav.map((link) => (
+          {config.nav.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -68,7 +74,7 @@ export function SiteHeader({ nav, brandName, brandLogo, current, labels }: Heade
       </div>
       {open ? (
         <nav id="site-phone-menu" className="site-phone-menu" aria-label="Main menu">
-          {nav.map((link) => (
+          {config.nav.map((link) => (
             <a key={link.href} href={link.href} aria-current={ariaCurrent(link.href, current)}>
               {link.label}
             </a>
@@ -81,17 +87,15 @@ export function SiteHeader({ nav, brandName, brandLogo, current, labels }: Heade
 }
 
 type FooterProps = {
-  groups: FooterGroup[];
-  note: string | null;
-  brandName: string;
+  config: SiteConfig;
 };
 
-export function SiteFooter({ groups, note, brandName }: FooterProps) {
+export function SiteFooter({ config }: FooterProps) {
   return (
     <footer className="site-footer">
       <div className="ss-container">
         <div className="site-footer__groups">
-          {groups.map((group) => (
+          {(config.footerGroups ?? []).map((group) => (
             <div key={group.title} className="site-footer__group">
               <h2>{group.title}</h2>
               <ul>
@@ -105,9 +109,9 @@ export function SiteFooter({ groups, note, brandName }: FooterProps) {
           ))}
         </div>
         <div className="site-footer__small">
-          {note ? <p>{note}</p> : null}
+          {config.footerNote ? <p>{config.footerNote}</p> : null}
           <p>
-            © {new Date().getFullYear()} {brandName}. Your pictures never leave your device.
+            © {new Date().getFullYear()} {config.brandName}. Your pictures never leave your device.
           </p>
         </div>
       </div>
