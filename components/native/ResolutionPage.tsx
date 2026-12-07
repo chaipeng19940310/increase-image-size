@@ -22,7 +22,7 @@ export default function ResolutionPage({ route, content, config }: { route: { pa
       </Container>
       <ContentSections sections={content.sections} />
       <Faq faq={content.faq} />
-      <ToolClosing doc={content} />
+      <ToolClosing doc={content} href="#tool" />
     </PageShell>
   );
 }

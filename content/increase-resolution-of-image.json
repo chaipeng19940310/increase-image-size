@@ -2,11 +2,11 @@
   "title": "Increase Resolution of Image – Free Pixel Enlarger",
   "description": "Increase image resolution in pixels free in your browser. Pick a target size or scale, keep the aspect ratio, and download the enlarged image as JPEG or WebP.",
   "h1": "Increase resolution of an image",
-  "heroText": "Upload a photo and raise its resolution in pixels without leaving your browser. Increase Image Size resamples the picture to the pixel dimensions you need, keeps the aspect ratio intact, and gives you a clean enlarged file to download. It is free for a single image, and no sign-up is needed.",
+  "heroText": "Upload a photo and raise its resolution in pixels in your browser — free for a single image, no sign-up.",
   "ctas": [
     {
       "label": "Enlarge an image now",
-      "href": "/",
+      "href": "#tool",
       "primary": true
     },
     {

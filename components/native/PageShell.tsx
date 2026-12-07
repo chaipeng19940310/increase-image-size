@@ -189,16 +189,15 @@ export function Faq({ faq, id = "faq", title = "Questions" }: { faq?: { question
 }
 
 /** The page's end: one line of approved copy and its action back to the tool. */
-export function ToolClosing({ doc }: { doc: PageDoc }) {
+export function ToolClosing({ doc, href, title }: { doc: PageDoc; href?: string; title?: string }) {
   const cta = doc.ctas?.find((item) => item.primary) ?? doc.ctas?.[0];
   if (!cta) return null;
-  const last = doc.sections[doc.sections.length - 1];
   return (
     <Closing
       id="closing"
-      title={last?.title ?? cta.label}
+      title={title ?? cta.label}
       action={
-        <a className="btn btn--primary" href={cta.href}>
+        <a className="btn btn--primary" href={href ?? cta.href}>
           {cta.label}
         </a>
       }

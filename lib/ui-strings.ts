@@ -122,7 +122,7 @@ export const englishStrings: EnglishUiStrings = {
   },
   sizeTool: {
     dropLabel: "Choose a picture",
-    dropHint: "JPEG, PNG or WebP · up to 30 MB · never leaves your device",
+    dropHint: "JPEG, PNG or WebP · up to 30 MB",
     chooseFile: "Choose a picture",
     changeFile: "Change picture",
     noFile: "No picture chosen yet",
@@ -161,7 +161,7 @@ export const englishStrings: EnglishUiStrings = {
     sizeExplain: "Checked against your minimum, target and maximum",
     download: "Download",
     startOver: "Check another picture",
-    privacyLine: "Runs in your browser — the picture is never uploaded.",
+    privacyLine: "Runs in your browser — never uploaded.",
     offerTitle: "Doing this every week?",
     offerBullets: [
       "Save your minimum/target/maximum as reusable presets",
@@ -173,7 +173,7 @@ export const englishStrings: EnglishUiStrings = {
   },
   enlarger: {
     dropLabel: "Choose a picture",
-    dropHint: "JPEG, PNG or WebP · up to 30 MB · never leaves your device",
+    dropHint: "JPEG, PNG or WebP",
     chooseFile: "Choose a picture",
     changeFile: "Change picture",
     noFile: "No picture chosen yet",
@@ -198,7 +198,7 @@ export const englishStrings: EnglishUiStrings = {
     pass: "Pass",
     download: "Download",
     startOver: "Enlarge another picture",
-    privacyLine: "Runs in your browser — the picture is never uploaded.",
+    privacyLine: "Runs in your browser — never uploaded.",
     offerTitle: "Enlarging client work?",
     offerBullets: [
       "Save scale and width as reusable presets",
