@@ -514,5 +514,8 @@ table.table-checked tbody tr:last-child th, table.table-checked tbody tr:last-ch
 .page-sec.wide { max-width: var(--container); }
 .table-wrap table { min-width: 540px; }
 @media (max-width: 640px) {
-  .table-wrap { border: 1px solid var(--line, #d7e2e0); border-radius: 10px; padding: 12px 10px; }
+  .table-wrap table { min-width: 0; }
+  table.table-checked { font-size: 14px; min-width: 0; }
+  table.table-checked th, table.table-checked td { padding: 9px 8px; }
+  table.table-checked thead th { font-size: 13px; }
 }
