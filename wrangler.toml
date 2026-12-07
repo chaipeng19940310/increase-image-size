@@ -39,8 +39,6 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-STRIPE_MONTHLY_PRICE = "price_1UjYlK7JY3eZ68JhWEIPwtve"
-STRIPE_ANNUAL_PRICE = "price_1UjYlL7JY3eZ68Jh7tB6WoKQ"
 NEXT_PUBLIC_SITE_URL = "https://prj-9d0ff591-356-increase-image.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -61,11 +59,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-STRIPE_MONTHLY_PRICE = "price_1UjYlM7JY3eZ68Jhy474esia"
-STRIPE_ANNUAL_PRICE = "price_1UjYlO7JY3eZ68JhOzMr2Ntv"
-# The site's own domain is live and bound to this Worker (apex + www): canonical,
-# sitemap, robots and the production workers.dev redirect all take this.
-NEXT_PUBLIC_SITE_URL = "https://increase-image-size.com"
+NEXT_PUBLIC_SITE_URL = "https://prj-9d0ff591-356-increase-image.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.preview.d1_databases]]

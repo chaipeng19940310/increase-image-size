@@ -1,5 +1,3 @@
-import { auth } from './auth.mjs';
-import { payment } from './payment.mjs';
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 // Shipsite starter first-party events sink (measurement contract,
 // .shipsite/plan/owner-accounts.md "Analytics"): POST /api/_site/events takes
@@ -26,13 +24,7 @@ const EVENTS_RATE_LIMIT=240;
 let storePromise=null,lastPrune=0;
 function ensureStore(env){
   storePromise??=env.DB.batch([
-    // accounts carries the profile columns the Google callback writes and
-    // identity reads (0004_accounts_profile.sql added them to the databases
-    // created from 0001, which had only id/google_sub/created_at).
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, created_at INTEGER NOT NULL, email TEXT, name TEXT)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, user_sub TEXT NOT NULL, user_email TEXT NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime(\'now\')))'),
-    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_shipsitesessions_sub ON shipsite_sessions(user_sub)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS payment_events (event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, applied_at TEXT NOT NULL DEFAULT (datetime(\'now\')))'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, created_at INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS login_intents (state_hash TEXT PRIMARY KEY, browser_hash TEXT NOT NULL, nonce TEXT NOT NULL, next TEXT NOT NULL, expires_at INTEGER NOT NULL)'),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), kind TEXT NOT NULL CHECK(kind IN ('session','buyer')), expires_at INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('checkout','event')), account_id TEXT REFERENCES accounts(id), tier TEXT, status TEXT NOT NULL, provider_session TEXT UNIQUE, provider_customer TEXT, provider_subscription TEXT, provider_event TEXT UNIQUE, created_at INTEGER NOT NULL, expires_at INTEGER)"),
@@ -51,8 +43,6 @@ export async function api(request,env){
  if(p==='/api/auth/config' && method==='GET')return json({sign_in_ready:Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)});
  if(p==='/api/auth/google/start' && (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET))return request.headers.get('accept')?.includes('text/html')?Response.redirect(u.origin+'/',302):json({error:'google_auth_not_configured'},409);
  if(p==='/api/auth/me' && method==='GET' && !request.headers.get('cookie'))return json({signed_in:false,account_id:null});
- if(p.startsWith('/api/pay/')){await ensureStore(env);return payment(request,env);}
- if(p.startsWith('/api/auth/')){await ensureStore(env);return auth(request,env);}
  if(p==='/api/_site/contact' && method==='POST'){
  if(request.headers.get('origin') && request.headers.get('origin')!==u.origin)return json({error:'invalid_origin'},403);
  const raw=await request.text(); if(raw.length>20000)return json({error:'invalid_message'},400);

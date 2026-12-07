@@ -1,54 +1,36 @@
 {
-  "title": "Contact | Increase Image Size",
-  "description": "Contact Increase Image Size about a result, feature, billing or privacy request.",
-  "h1": "Contact Increase Image Size",
-  "heroText": "Use the form on this page to send a message about the image tool or your account.",
+  "title": "Contact Increase Image Size",
+  "description": "Write to the site's owner through the message form: a result that looks wrong, a missing format, a billing question or a deletion request.",
+  "h1": "Contact",
+  "heroText": "The message form below goes straight to the site's owner. There is no support desk or phone line, so a clear message gets the fastest answer.",
   "ctas": [],
   "sections": [
     {
-      "id": "message",
+      "id": "what-to-write",
       "title": "What to include",
-      "body": "Tell us what you need help with, without sending sensitive images unless necessary.",
-      "items": [
-        {
-          "title": "An unexpected result",
-          "body": "Describe the input, the result you got and the result you expected."
-        },
-        {
-          "title": "A feature or billing question",
-          "body": "Describe the feature you need or include the relevant plan and transaction details."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Explain your request and provide enough information for us to identify the relevant message or account."
-        }
-      ]
+      "body": "For a result that looks wrong, include the image's input details and the result you expected. For a billing question, include the name on the plan and roughly when you were charged; for anything else, just describe it in your own words."
     },
     {
-      "id": "scope",
-      "title": "What we cannot do",
-      "body": "We cannot change another website’s upload rules or decide whether it accepts an image. See the [privacy policy](/privacy/) or return to the [image tool](/)."
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "The owner cannot help with forms run by other organisations: if a government or company portal rejects your photo after the checked numbers matched, the portal's own support decides, and the [terms](/terms/) say so plainly."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Contact",
-            "item": "https://site.example/contact/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Increase Image Size",
+        "item": "https://increase-image-size.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://increase-image-size.com/contact/"
       }
     ]
   }

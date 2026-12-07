@@ -1,8 +1,6 @@
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
-import { TrackingSnippet } from "@/lib/tracking-snippet";
-import { AnalyticsTags } from "@/components/AnalyticsTags";
 
 // Why this file exists at all.
 //
@@ -91,7 +89,7 @@ export default function NotFound() {
         <main id="main">
           <h1>{copy.heading}</h1>
           <p>{copy.body}</p>
-          <p><a href="/">{copy.home}</a></p>
+          <p><a style={{display:'inline-flex',alignItems:'center',minHeight:44}} href="/">{copy.home}</a></p>
           {siteConfig.nav.filter((item) => item.href !== "/").length > 0 ? (
             <nav aria-label={copy.heading}>
               <ul>
@@ -102,9 +100,6 @@ export default function NotFound() {
             </nav>
           ) : null}
         </main>
-        {/* The site's first-party event snippet: a 404 view is a page view
-            too, so the measurement contract's page_view covers it. */}
-        <TrackingSnippet /><AnalyticsTags />
       </body>
     </html>
   );

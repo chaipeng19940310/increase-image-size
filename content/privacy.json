@@ -1,65 +1,59 @@
 {
-  "title": "Privacy Policy | Increase Image Size",
-  "description": "How Increase Image Size handles images, usage data and support requests.",
+  "title": "Privacy Policy — Increase Image Size",
+  "description": "Your images are processed in your browser and never uploaded. This page lists everything the site stores: anonymous aggregate counts, server logs, support messages and account data.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains how Increase Image Size handles information when you use the tool or contact us.",
+  "heroText": "Images are processed inside your browser and are not uploaded to this site's servers. This page lists every kind of data the site keeps, why, and for how long.",
   "ctas": [],
   "sections": [
     {
       "id": "images",
-      "title": "Images on your device",
-      "body": "Images and outputs are processed on your device, including photos that may contain faces, signatures or children. Temporary data is released when you close the page or clear it; you manage downloaded files."
+      "title": "Your images",
+      "body": "An image you process is read, resized and checked on your device, and released from memory when you close the page or clear it. It is never sent to the site, and because photos may contain faces, signatures or children, the site's design keeps them on your device so no copy exists anywhere else."
     },
     {
-      "id": "records",
-      "title": "Usage and records",
-      "body": "Anonymous aggregate counts measure page visits and actions without building user profiles. Server logs support security and troubleshooting; images, their contents and file names are not logged.",
+      "id": "data-kept",
+      "title": "What the site does keep",
+      "body": "Four kinds of data exist, and this list is complete.",
       "items": [
         {
-          "title": "Support",
-          "body": "Messages you send are used to respond to your request and retained as needed to handle it."
+          "title": "Anonymous aggregate counts",
+          "body": "Counters such as jobs processed, with no image data and no way to tie a count to a person."
         },
         {
-          "title": "Accounts and payments",
-          "body": "Account information supports access to paid features; payment records support billing and legal obligations. The payment provider handles full payment card details."
+          "title": "Necessary server logs",
+          "body": "Standard request logs the hosting needs to run and protect the site, kept for a short period."
+        },
+        {
+          "title": "Support messages",
+          "body": "What you write through the contact form, kept as long as needed to answer and resolve it."
+        },
+        {
+          "title": "Account and billing data",
+          "body": "If you buy Pro, the email and billing records needed to run the subscription through Stripe."
         }
       ]
     },
     {
-      "id": "storage",
-      "title": "Storage and choices",
-      "body": "Necessary storage supports security, sign-in and checkout when used. Saved settings use functional storage; analytics do not use device identifiers, and advertising storage is not enabled."
-    },
-    {
       "id": "rights",
-      "title": "Your requests",
-      "body": "You may request access to or deletion of information through the [contact form](/contact/). Applicable law may provide additional rights; see also the [terms of use](/terms/)."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your rights",
+      "body": "You can ask what is kept about you or ask for it to be deleted through the [contact page](/contact/). Deleting your account removes its data; server logs expire on their own schedule."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Privacy",
-            "item": "https://site.example/privacy/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Increase Image Size",
+        "item": "https://increase-image-size.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy Policy",
+        "item": "https://increase-image-size.com/privacy/"
       }
     ]
   }

@@ -72,8 +72,8 @@
     },
     "/images/sample-ridge.jpg": {
       "path": "/images/sample-ridge.jpg",
-      "width": 2560,
-      "height": 1707,
+      "width": 1880,
+      "height": 1253,
       "orientation": "landscape",
       "dominantColors": [
         "#2a6b76",
@@ -82,7 +82,7 @@
         "#1a1a21",
         "#80898a"
       ],
-      "contentDescription": "Wide view of forested mountain ridges receding in layers of haze, photographed from a parkway overlook.",
+      "contentDescription": "Wide view of alpine mountain ridges under a clear teal sky, with hazy layered peaks and dark forested slopes in the foreground.",
       "subjectTags": [
         "mountains",
         "landscape",
@@ -90,12 +90,6 @@
         "haze",
         "forest"
       ],
-      "credit": {
-        "title": "Blue Ridge Parkway BLRI9231",
-        "creator": "U.S. National Park Service",
-        "license": "Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_Parkway_BLRI9231.jpg"
-      },
       "composition": "full-scene",
       "textDensity": "none",
       "qualityScore": 85,

@@ -1,51 +1,41 @@
 {
-  "title": "About | Increase Image Size",
-  "description": "Learn who Increase Image Size is for and how its image checks work.",
+  "title": "About Increase Image Size",
+  "description": "What this independent browser tool does for people who submit photos to forms, what it honestly leaves out, and who runs it.",
   "h1": "About Increase Image Size",
-  "heroText": "Increase Image Size helps people prepare images for upload requirements.",
-  "ctas": [
-    {
-      "label": "Check an image",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "A small, independent site run by its owner. It exists for one job: helping you get an image to meet a form's stated file size, pixel and format requirements, and showing you the checked result before you submit it.",
+  "ctas": [],
   "sections": [
     {
-      "id": "method",
-      "title": "How checks work",
-      "body": "The tool checks one image at a time in your browser. You can download the result and compare its file size, dimensions and format with the upload requirements. If you often prepare images for the same form, [compare free and Pro plans](/pricing/) to see which features are available now."
+      "id": "what-it-does",
+      "title": "What the tool does",
+      "body": "You give it an image and the numbers your form asks for; it returns a file that meets them and a pass line for each requirement. The whole job runs in your browser, so photos never leave your device and the free tool needs no account."
     },
     {
-      "id": "scope",
-      "title": "What we leave out",
-      "body": "The tool does not offer image restoration or publish official rules for other sites."
+      "id": "what-it-does-not",
+      "title": "What it does not do",
+      "body": "It does not sharpen or rebuild image detail, and it does not check official photo rules such as background colour or head position. It also cannot promise that a portal accepts any file, because portals apply their own checks: the tool guarantees the numbers it reports, nothing beyond them."
     },
     {
-      "id": "operator",
-      "title": "Who runs this site",
-      "body": "Increase Image Size is an independent site run by its owner. [Contact the site](/contact/) with questions or read the [privacy policy](/privacy/)."
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, with no company behind it. Questions go through the [contact page](/contact/), and the [privacy page](/privacy/) explains what the site does and does not keep."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About",
-            "item": "https://site.example/about/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Increase Image Size",
+        "item": "https://increase-image-size.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://increase-image-size.com/about/"
       }
     ]
   }
