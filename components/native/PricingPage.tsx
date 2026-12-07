@@ -40,15 +40,21 @@ function PlansSection({ section }: { section: Sec }) {
               <h3>{item.title}</h3>
               <p>{renderCopy(item.body ?? "")}</p>
               {index === 1 ? (
-                <CheckoutLink product="pro-monthly" price="$9/mo">Go Pro monthly</CheckoutLink>
+                <CheckoutLink product="pro" price="$9/mo">Go Pro monthly</CheckoutLink>
               ) : null}
               {index === 2 ? (
-                <CheckoutLink product="pro-yearly" price="$90/yr">Go Pro yearly</CheckoutLink>
+                <CheckoutLink product="pro-annual" price="$90/yr">Go Pro yearly</CheckoutLink>
               ) : null}
             </div>
           ) : null,
         )}
       </Cards>
+      <p className="tier__manage">
+        Already subscribed?{" "}
+        <a className="quiet-link" href="/api/pay/portal" data-shipsite-billing-portal>
+          Manage or cancel your plan
+        </a>
+      </p>
     </Section>
   );
 }

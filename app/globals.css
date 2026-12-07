@@ -675,3 +675,10 @@ a:hover { color: var(--accent); }
   .result { animation: none; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Billing portal entry on the pricing page */
+.tier__manage {
+  margin-top: var(--space-5, 32px);
+  font-size: 0.95rem;
+  color: var(--ink-muted, #56605a);
+}

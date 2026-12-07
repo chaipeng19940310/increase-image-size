@@ -1,9 +1,10 @@
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Container } from "@/components/Layout";
 import { ImageSizeTool } from "./ImageSizeTool";
+import { PixelEnlarger } from "./PixelEnlarger";
 import { PageShell, PageHero, ContentSections, Faq, type PageDoc, type PageConfig } from "./PageShell";
 
-const PRO_OFFER = { id: "pro-monthly", tierId: "pro", href: "/api/pay/checkout?plan=pro-monthly" };
+const PRO_OFFER = { id: "pro-monthly", tierId: "pro", href: "/api/pay/checkout?plan=pro" };
 
 export default function HomePage({ route, content, config }: { route: { path: string }; content: PageDoc; config: PageConfig }) {
   const strings = uiStringsFor(config.language);
@@ -19,6 +20,16 @@ export default function HomePage({ route, content, config }: { route: { path: st
         </div>
       </Container>
       <ContentSections sections={content.sections} />
+      <section className="section" id="enlarger" aria-labelledby="enlarger-title">
+        <div className="container tool-wrap">
+          <h2 id="enlarger-title">Need a bigger picture, not a smaller file?</h2>
+          <p>
+            The pixel enlarger below scales a photo up in your browser — pick a
+            size multiple and it redraws the image at the new dimensions.
+          </p>
+          <PixelEnlarger strings={strings.enlarger} offer={{ ...PRO_OFFER, button: strings.enlarger.offerButton, terms: strings.enlarger.offerTerms }} />
+        </div>
+      </section>
       <Faq faq={content.faq} />
     </PageShell>
   );

@@ -34,6 +34,7 @@ export type SizeToolStrings = {
   errRange: string;
   errUnreachable: string;
   errRead: string;
+  encodingAt: string;
   rowFormat: string;
   rowSize: string;
   rowDimensions: string;
@@ -143,6 +144,7 @@ const en: EnglishUiStrings = {
     notReadyNoFile: "Choose a picture first",
     workingLabel: "Fitting…",
     workingLine: "Re-encoding at different qualities to land inside your range…",
+    encodingAt: "Encoding at {quality}% quality…",
     resultHeading: "Verification report",
     errNoFile: "Choose a picture first, then run the check.",
     errRange: "Minimum cannot exceed the target, and the target cannot exceed the maximum.",

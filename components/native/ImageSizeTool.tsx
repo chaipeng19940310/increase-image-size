@@ -32,7 +32,7 @@ const PRO_OFFER: Offer = {
 type Row = { label: string; value: string; status?: "pass" | "warn" | "info" };
 type Outcome =
   | { kind: "idle" }
-  | { kind: "working" }
+  | { kind: "working"; stage?: string }
   | { kind: "error"; message: string }
   | { kind: "done"; rows: Row[]; quality: number | null; url: string; name: string; bytes: number; mime: string };
 
@@ -123,7 +123,7 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
         const rows: Row[] = [
           { label: strings.rowFormat, value: mime2 === "image/jpeg" ? "JPEG" : mime2 === "image/png" ? "PNG" : "WebP", status: "info" },
           dimsRow,
-          { label: strings.rowSize, value: `${fmtBytes(file.size, unit)} — ${strings.sizeExplain}`, status: "pass" },
+          { label: strings.rowSize, value: `${fmtBytes(file.size, unit)} — ${strings.minLabel}: ${numericMin} ${unit}`, status: "pass" },
         ];
         setOutcome({
           kind: "done",
@@ -158,10 +158,36 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
       if (mime === "image/png") {
         const blob = await encode(canvas, mime);
         best = { blob, quality: null };
-      } else {
-        // Walk quality downward: first landing inside [min, max] wins; near
+      } else if (maxBytes === Infinity && minBytes > 0) {
+        // Only a minimum constrains the size: binary-search for the smallest
+        // quality whose file still sits at or above it, so a large photo needs a
+        // handful of encodes rather than the whole ladder.
+        let lo = 0;
+        let hi = qualitySteps.length - 1;
+        let fit: { blob: Blob; quality: number } | null = null;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          const q = qualitySteps[mid];
+          setOutcome({ kind: "working", stage: strings.encodingAt.replace("{quality}", String(Math.round(q * 100))) });
+          const blob = await encode(canvas, mime, q);
+          if (blob.size >= minBytes) {
+            fit = { blob, quality: q };
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        if (fit) {
+          best = fit;
+        } else {
+          const q = qualitySteps[qualitySteps.length - 1];
+          best = { blob: await encode(canvas, mime, q), quality: q };
+        }
+      } else if (maxBytes === Infinity) {
+        // Walk quality downward: first landing inside [min, ∞) wins; near
         // misses against the minimum fall back to the largest quality tried.
         for (const q of qualitySteps) {
+          setOutcome({ kind: "working", stage: strings.encodingAt.replace("{quality}", String(Math.round(q * 100))) });
           const blob = await encode(canvas, mime, q);
           const size = blob.size;
           const inside = size >= minBytes && size <= maxBytes;
@@ -171,6 +197,32 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
           }
           best = { blob, quality: q };
           if (minBytes > 0 && size < minBytes) break;
+        }
+      } else {
+        // A maximum (or target) constrains the size: binary-search the largest
+        // quality whose file fits under it, so a large photo needs a handful of
+        // encodes rather than the whole ladder.
+        let lo = 0;
+        let hi = qualitySteps.length - 1;
+        let fit: { blob: Blob; quality: number } | null = null;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          const q = qualitySteps[mid];
+          setOutcome({ kind: "working", stage: strings.encodingAt.replace("{quality}", String(Math.round(q * 100))) });
+          const blob = await encode(canvas, mime, q);
+          if (blob.size <= maxBytes) {
+            fit = { blob, quality: q };
+            // Sizes fall as quality falls: this quality fits, so try a higher one.
+            hi = mid - 1;
+          } else {
+            lo = mid + 1;
+          }
+        }
+        if (fit) {
+          best = fit;
+        } else {
+          const q = qualitySteps[qualitySteps.length - 1];
+          best = { blob: await encode(canvas, mime, q), quality: q };
         }
       }
       if (!best) throw new Error("encode-failed");
@@ -335,7 +387,7 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
       <div className="tool__output" data-tool-output aria-live="polite">
         {outcome.kind === "working" ? (
           <p className="tool__working" role="status">
-            {strings.workingLine}
+            {outcome.stage ?? strings.workingLine}
           </p>
         ) : null}
         {outcome.kind === "error" ? (
