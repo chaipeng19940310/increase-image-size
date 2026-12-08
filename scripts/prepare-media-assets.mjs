@@ -3,12 +3,11 @@ import { readFile, writeFile, mkdir, readdir, lstat, realpath, rename, unlink } 
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import ts from 'typescript';
 import manifest from './media-runtime/manifest.json' with { type: 'json' };
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const here = dirname(fileURLToPath(import.meta.url));
-function importsRuntime(source, path, root) {
+function importsRuntime(ts, source, path, root) {
   const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
   let selected = false;
   const matches = specifier => {
@@ -23,6 +22,18 @@ function importsRuntime(source, path, root) {
   visit(tree); return selected;
 }
 
+let tsModule = null;
+async function loadTs() {
+  if (!tsModule) {
+    try {
+      tsModule = await import('typescript');
+    } catch {
+      return null;
+    }
+  }
+  return tsModule;
+}
+
 async function used(directory, root) {
   const info = await lstat(directory).catch(error => { if (error.code === 'ENOENT') return null; throw error; });
   if (!info || info.isSymbolicLink() || !info.isDirectory()) return false;
@@ -30,9 +41,17 @@ async function used(directory, root) {
     if (entry.isSymbolicLink() || ['node_modules', '.git', '.next', '.cache', 'dist', 'out'].includes(entry.name)) continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory() && await used(path, root)) return true;
-    if (entry.isFile() && /\.[cm]?[jt]sx?$/.test(entry.name) && path !== join(root, 'lib', 'media-transcription.ts') && importsRuntime(await readFile(path, 'utf8'), path, root)) return true;
+    if (entry.isFile() && /\.[cm]?[jt]sx?$/.test(entry.name) && path !== join(root, 'lib', 'media-transcription.ts')) {
+      if (srcUsesRuntime(await readFile(path, 'utf8'))) return true;
+      const ts = await loadTs();
+      if (ts && importsRuntime(ts, await readFile(path, 'utf8'), path, root)) return true;
+    }
   }
   return false;
+}
+
+function srcUsesRuntime(src) {
+  return src.includes('media-transcription');
 }
 
 async function ownedDirectory(root, path) {
