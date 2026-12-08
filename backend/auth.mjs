@@ -4,6 +4,12 @@ const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).joi
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
 const hash=async s=>hex(await crypto.subtle.digest('SHA-256',encode.encode(s)));
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}});
+// A visitor reaches these routes as a page navigation (Google's redirect), so
+// every failure answers a plain English HTML page, not raw JSON (the callback
+// used to answer {"error":"invalid_callback"} and the visitor saw a bare
+// object in the browser).
+const htmlPage=(title,text,status)=>new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${title} | Increase Image Size</title></head><body><main><h1>${title}</h1><p>${text}</p><p><a href="/">Return to the image tool</a> · <a href="/pricing/">View pricing</a></p></main></body></html>`,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
+const fail=(request,code,status,text)=>request.headers.get('accept')?.includes('text/html')?htmlPage('Sign-in',text,status):json({error:code},status);
 const sessionCookie=(name,val,age)=>`${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
 const loginCookie=(name,val,age)=>`__Host-${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
 function token(request,name){const prefix=name+'=';return request.headers.get('Cookie')?.split(';').map(c=>c.trim()).find(c=>c.startsWith(prefix))?.slice(prefix.length)||null;}
@@ -46,7 +52,7 @@ export async function auth(request,env){
  }
  if(request.method!=='GET')return json({error:'method_not_allowed'},405);
  if(p==='/api/auth/google/start'){
-  if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return json({error:'google_auth_not_configured'},409);
+  if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return fail(request,'google_auth_not_configured',503,'Google sign-in is not connected yet. Please try again later.');
   const next=safeNext(u.searchParams.get('returnTo')||u.searchParams.get('next')||'/');const state=random(),nonce=random(),browser=random();
   await env.DB.prepare('INSERT INTO login_intents(state_hash,browser_hash,nonce,next,expires_at) VALUES(?,?,?,?,?)').bind(await hash(state),await hash(browser),nonce,next,now+600).run();
   const params=new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,redirect_uri:cb,response_type:'code',scope:'openid email profile',state,nonce});
@@ -54,18 +60,18 @@ export async function auth(request,env){
  }
  if(p==='/api/auth/google/callback'){
   const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login');
-  if(!state||!browser)return json({error:'invalid_callback'},400);
+  if(!state||!browser)return fail(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.');
   const intent=await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,next').bind(await hash(state),await hash(browser),now).first();
-  if(!intent||!code)return json({error:'invalid_callback'},400);
+  if(!intent||!code)return fail(request,'invalid_callback',400,'Sign-in did not complete. Please try signing in again.');
   try{
    const resp=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,code,grant_type:'authorization_code',redirect_uri:cb})});
-   const body=await resp.json(),profile=resp.ok?await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce):null;if(!profile)return json({error:'login_denied'},403);
+   const body=await resp.json(),profile=resp.ok?await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce):null;if(!profile)return fail(request,'login_denied',403,'We could not verify your Google account. Please try signing in again.');
    const row=await env.DB.prepare('INSERT INTO accounts(id,google_sub,created_at,email,name) VALUES(?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name RETURNING id').bind(crypto.randomUUID(),profile.sub,now,profile.email,profile.name||profile.email).first();
    const t=random(),expires=new Date((now+2592000)*1000).toISOString();
    await env.DB.prepare('INSERT INTO shipsite_sessions(id,token_hash,user_sub,user_email,expires_at) VALUES(?,?,?,?,?)').bind(crypto.randomUUID(),await hash(t),profile.sub,profile.email,expires).run();
    const headers=[loginCookie('login','',0),sessionCookie('shipsite_session',t,2592000),sessionCookie('shipsite_session_hint','1',2592000),loginCookie('session','',0)];
    return redirect(intent.next,...headers);
-  }catch{return json({error:'login_unavailable'},502);}
+  }catch{return fail(request,'login_unavailable',502,'Google sign-in is temporarily unavailable. Please try again.');}
  }
  return json({error:'not_found'},404);
 }
