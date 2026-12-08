@@ -1,11 +1,11 @@
 {
-  "title": "Increase Resolution of Image – Free Pixel Enlarger",
-  "description": "Increase image resolution in pixels free in your browser. Pick a target size or scale, keep the aspect ratio, and download the enlarged image as JPEG or WebP.",
-  "h1": "Increase resolution of an image",
-  "heroText": "Upload a photo and raise its resolution in pixels in your browser — free for a single image, no sign-up.",
+  "title": "Make Image Bigger – Free Online Image Upscaler",
+  "description": "Make an image bigger free in your browser. Upload a photo, set the target pixel size or scale, and download the upscaled image as JPEG or WebP — no sign-up.",
+  "h1": "Make an image bigger",
+  "heroText": "Upload a photo and upscale it to the pixel size you need in your browser — free for a single image, no sign-up. The tool enlarges the real pixels in your file; it does not invent detail that was never captured.",
   "ctas": [
     {
-      "label": "Enlarge an image now",
+      "label": "Make an image bigger now",
       "href": "#tool",
       "primary": true
     },
@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "how-to-enlarge",
-      "title": "Enlarge the pixels in four steps",
+      "title": "Make an image bigger in four steps",
       "body": "The whole job takes under a minute. Nothing is uploaded to a server: the work happens on your device.",
       "steps": [
         {
@@ -26,22 +26,22 @@
           "body": "Choose a JPEG, PNG or WebP file from your device. The tool reads its current pixel dimensions and shows them beside the picture."
         },
         {
-          "title": "Set the target resolution",
+          "title": "Set the target size",
           "body": "Enter the width or height you need in pixels, or pick a scale such as 2x. The other side follows the aspect ratio, so the picture never stretches."
         },
         {
-          "title": "Enlarge",
+          "title": "Upscale",
           "body": "The tool resamples the image to the new pixel dimensions. You see the before and after sizes before anything is saved."
         },
         {
           "title": "Download",
-          "body": "Save the enlarged image as a JPEG or WebP file. If the result looks right, it is ready to use."
+          "body": "Save the bigger image as a JPEG or WebP file. If the result looks right, it is ready to use."
         }
       ]
     },
     {
       "id": "when-resolution-matters",
-      "title": "When higher resolution matters",
+      "title": "When you need a bigger image",
       "body": "Resolution is the count of pixels in the image. More pixels means finer detail when the image is viewed large or printed.",
       "items": [
         {
@@ -60,8 +60,8 @@
     },
     {
       "id": "resampling-limits",
-      "title": "What resampling can and cannot do",
-      "body": "Enlarging adds pixels by interpolation: the software estimates new pixels between the ones that exist. That is why image quality depends on where you start.",
+      "title": "What an upscaler can and cannot do",
+      "body": "Upscaling adds pixels by interpolation: the software estimates new pixels between the ones that exist. That is why image quality depends on where you start.",
       "items": [
         {
           "title": "Small steps hold up",
@@ -73,14 +73,14 @@
         },
         {
           "title": "Start from the best file",
-          "body": "An original photo straight from the camera enlarges far better than a screenshot or an image that has already been compressed and resized several times."
+          "body": "An original photo straight from the camera upscales far better than a screenshot or an image that has already been compressed and resized several times."
         }
       ]
     },
     {
       "id": "pixels-vs-bytes",
       "title": "Pixel dimensions and file size are different things",
-      "body": "Pixels decide how large an image can be displayed or printed. Kilobytes decide how much storage and bandwidth it costs. Raising the resolution raises the pixel count, and the file in bytes usually grows with it, but the two are set separately.",
+      "body": "Pixels decide how large an image can be displayed or printed. Kilobytes decide how much storage and bandwidth it costs. Making an image bigger raises the pixel count, and the file in bytes usually grows with it, but the two are set separately.",
       "image": {
         "src": "/images/sample-ridge.jpg",
         "alt": "A sharp landscape photo used to compare pixel dimensions at different enlargement scales",
@@ -91,12 +91,12 @@
   ],
   "faq": [
     {
-      "question": "How do I increase the resolution of an image for free?",
-      "answer": "Add the image to the tool at the top of this page, enter the pixel width or height you need, and download the result. Resampling runs in your browser, a single image is free, and no account is required."
+      "question": "How do I make an image bigger for free?",
+      "answer": "Add the image to the tool at the top of this page, enter the pixel width or height you need, and download the result. Upscaling runs in your browser, a single image is free, and no account is required."
     },
     {
-      "question": "Does enlarging an image add real detail?",
-      "answer": "No. Resampling estimates new pixels between existing ones, so a 2x enlargement keeps edges looking clean, but detail that was never captured cannot be recreated. The sharpest results come from starting with the largest original you have."
+      "question": "Does upscaling an image add real detail?",
+      "answer": "No. Upscaling estimates new pixels between existing ones, so a 2x enlargement keeps edges looking clean, but detail that was never captured cannot be recreated. The sharpest results come from starting with the largest original you have."
     },
     {
       "question": "What is the difference between resolution and file size?",
@@ -104,11 +104,11 @@
     },
     {
       "question": "Which file formats can I use and get back?",
-      "answer": "You can add a JPEG, PNG or WebP file and download the enlarged image as JPEG or WebP. JPEG suits photos; WebP usually gives a smaller file at the same visual quality."
+      "answer": "You can add a JPEG, PNG or WebP file and download the bigger image as JPEG or WebP. JPEG suits photos; WebP usually gives a smaller file at the same visual quality."
     },
     {
       "question": "How large should an image be for printing?",
-      "answer": "Aim for about 300 pixels per inch at the printed size: a 6×4 inch print needs roughly 1800×1200 pixels. Enter that target in the tool and it produces the enlarged file at those pixel dimensions."
+      "answer": "Aim for about 300 pixels per inch at the printed size: a 6×4 inch print needs roughly 1800×1200 pixels. Enter that target in the tool and it produces the upscaled file at those pixel dimensions."
     }
   ],
   "schema": {
@@ -116,7 +116,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "Increase Image Size",
+        "name": "Make Image Bigger – Free Online Image Upscaler",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "offers": {
@@ -131,18 +131,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I increase the resolution of an image for free?",
+            "name": "How do I make an image bigger for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Add the image to the tool at the top of this page, enter the pixel width or height you need, and download the result. Resampling runs in your browser, a single image is free, and no account is required."
+              "text": "Add the image to the tool at the top of this page, enter the pixel width or height you need, and download the result. Upscaling runs in your browser, a single image is free, and no account is required."
             }
           },
           {
             "@type": "Question",
-            "name": "Does enlarging an image add real detail?",
+            "name": "Does upscaling an image add real detail?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Resampling estimates new pixels between existing ones, so a 2x enlargement keeps edges looking clean, but detail that was never captured cannot be recreated."
+              "text": "No. Upscaling estimates new pixels between existing ones, so a 2x enlargement keeps edges looking clean, but detail that was never captured cannot be recreated."
             }
           },
           {
@@ -158,7 +158,7 @@
             "name": "Which file formats can I use and get back?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can add a JPEG, PNG or WebP file and download the enlarged image as JPEG or WebP."
+              "text": "You can add a JPEG, PNG or WebP file and download the bigger image as JPEG or WebP."
             }
           },
           {
@@ -183,7 +183,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Increase resolution of an image",
+            "name": "Make an image bigger",
             "item": "https://increase-image-size.com/increase-resolution-of-image/"
           }
         ]
