@@ -1,8 +1,8 @@
 {
-  "title": "Make Image Bigger – Free Online Image Upscaler",
-  "description": "Make an image bigger free in your browser. Upload a photo, set the target pixel size or scale, and download the upscaled image as JPEG or WebP — no sign-up.",
+  "title": "Image Enlarger – Make an Image Bigger Online Free",
+  "description": "Free online image enlarger: make an image bigger in your browser. Upload a photo, set the target pixel size or scale, and download the enlarged image as JPEG or WebP — no sign-up.",
   "h1": "Make an image bigger",
-  "heroText": "Upload a photo and upscale it to the pixel size you need in your browser — free for a single image, no sign-up. The tool enlarges the real pixels in your file; it does not invent detail that was never captured.",
+  "heroText": "Upload a photo and enlarge it to the pixel size you need in your browser — free for a single image, no sign-up. The tool enlarges the real pixels in your file; it does not invent detail that was never captured.",
   "ctas": [
     {
       "label": "Enlarge a picture now",
@@ -116,7 +116,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "Make Image Bigger – Free Online Image Upscaler",
+        "name": "Image Enlarger – Make an Image Bigger Online Free",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "offers": {
