@@ -775,3 +775,13 @@ a:hover { color: var(--accent); }
   font-size: 0.85rem;
   color: #5a6472;
 }
+
+/* Fact cards: the aside beside prose sections, so no section leaves an empty half. */
+.facts-card{border:1px solid rgba(0,0,0,.18);border-radius:12px;padding:20px 22px;background:var(--surface-alt,#f6f6f4)}
+.facts-card h3{margin:0 0 12px;font-size:1rem}
+.facts-list{display:grid;gap:10px;margin:0}
+.facts-list>div{display:grid;gap:2px}
+.facts-list dt{font-weight:600;font-size:.85rem;opacity:.8}
+.facts-list dd{margin:0}
+/* Leads and heroes wrap between phrases, not with a stub last line. */
+.lead,.ss-lead,.page-hero__text p{text-wrap:balance}

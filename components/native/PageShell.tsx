@@ -145,13 +145,13 @@ function DataTable({ table }: { table: SecTable }) {
 }
 
 /** The page's approved sections, in the content array's order. */
-export function ContentSections({ sections, skipIds = [] }: { sections: Sec[]; skipIds?: string[] }) {
+export function ContentSections({ sections, skipIds = [], asides = {} }: { sections: Sec[]; skipIds?: string[]; asides?: Record<string, ReactNode> }) {
   return (
     <>
       {sections
         .filter((section) => !skipIds.includes(section.id ?? ""))
         .map((section) => (
-          <Section key={section.id} id={section.id} title={section.title}>
+          <Section key={section.id} id={section.id} title={section.title} aside={asides[section.id ?? ""]}>
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
             {section.steps?.length ? (
               <Points
@@ -172,10 +172,10 @@ export function ContentSections({ sections, skipIds = [] }: { sections: Sec[]; s
 }
 
 /** The page-level questions and answers, under the sections. */
-export function Faq({ faq, id = "faq", title = "Questions" }: { faq?: { question: string; answer: string }[]; id?: string; title?: string }) {
+export function Faq({ faq, id = "faq", title = "Questions", aside }: { faq?: { question: string; answer: string }[]; id?: string; title?: string; aside?: ReactNode }) {
   if (!faq?.length) return null;
   return (
-    <Section id={id} title={title} band>
+    <Section id={id} title={title} band aside={aside}>
       <div className="faq-list">
         {faq.map((item) => (
           <div key={item.question} className="faq-item">

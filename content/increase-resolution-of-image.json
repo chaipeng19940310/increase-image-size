@@ -104,7 +104,7 @@
     },
     {
       "question": "Which file formats can I use and get back?",
-      "answer": "You can add a JPEG, PNG or WebP file and download the bigger image as JPEG or WebP. JPEG suits photos; WebP usually gives a smaller file at the same visual quality."
+      "answer": "The tool accepts JPEG, PNG and WebP files. For the result, JPEG suits photos, and WebP usually gives a smaller file at the same visual quality; pick the output format in the tool before saving."
     },
     {
       "question": "How large should an image be for printing?",
