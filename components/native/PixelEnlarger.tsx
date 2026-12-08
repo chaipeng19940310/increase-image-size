@@ -206,8 +206,7 @@ export function PixelEnlarger({ strings, offer }: { strings: EnlargerStrings; of
           type="button"
           className="btn btn--primary tool__primary"
           data-tool-primary
-          aria-disabled={!ready || !valuesValid ? "true" : undefined}
-          data-state={outcome.kind === "working" ? "working" : ready ? "ready" : "not-ready"}
+          data-state={outcome.kind === "working" ? "working" : "ready"}
           onClick={() => {
             if (!ready) {
               setOutcome({ kind: "error", message: strings.errNoFile });
