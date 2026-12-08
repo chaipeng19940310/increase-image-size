@@ -3,6 +3,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import HomePage from "./HomePage";
 import ResolutionPage from "./ResolutionPage";
+import GuidePage from "./GuidePage";
 import PricingPage from "./PricingPage";
 import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
@@ -16,6 +17,7 @@ export type NativeRouteProps = { route: Route; content: PageContent; config: Sit
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/increase-resolution-of-image/": ResolutionPage,
+  "/how-to-make-images-bigger/": GuidePage,
   "/pricing/": PricingPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,

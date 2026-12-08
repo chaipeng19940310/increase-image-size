@@ -212,6 +212,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/how-to-make-images-bigger/",
+      "contentKey": "how-to-make-images-bigger",
+      "role": "guide",
+      "title": "How to Make Images Bigger (Without Losing Quality)",
+      "description": "A step-by-step guide to making photos and pictures bigger in your browser — enlarge pixel dimensions or file size and check every result against your requirements, free.",
+      "index": true,
+      "navLabel": "How to make images bigger",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-to-make-images-bigger/"
     }
   ],
   "nav": [
@@ -226,6 +237,10 @@
     {
       "label": "Increase resolution",
       "href": "/increase-resolution-of-image/"
+    },
+    {
+      "label": "How to make images bigger",
+      "href": "/how-to-make-images-bigger/"
     }
   ],
   "navGroups": [],
@@ -1322,6 +1337,10 @@
         {
           "label": "Pixel enlarger",
           "href": "/increase-resolution-of-image/"
+        },
+        {
+          "label": "How to make images bigger",
+          "href": "/how-to-make-images-bigger/"
         },
         {
           "label": "Pricing",

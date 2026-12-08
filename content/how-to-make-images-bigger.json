@@ -1,0 +1,134 @@
+{
+  "title": "How to Make Images Bigger (Without Losing Quality)",
+  "description": "A step-by-step guide to making photos and pictures bigger in your browser — enlarge pixel dimensions or file size and check every result against your requirements, free.",
+  "h1": "How to Make Images Bigger (Without Losing Quality)",
+  "heroText": "An upload or print wants a bigger image than you have. This guide shows you how to make one in your browser — and how to know, before you download, that the result will actually pass.",
+  "ctas": [
+    {
+      "label": "Try it with your image",
+      "href": "/increase-resolution-of-image/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-bigger-means",
+      "title": "First, work out which kind of \"bigger\" you need",
+      "body": "Almost every rejected upload is one of two problems, and they are fixed in different places.",
+      "items": [
+        {
+          "title": "Bigger pixel dimensions",
+          "body": "The form or print shop wants a minimum resolution — say 1000 pixels wide. Your image is measured in pixels; making it bigger means resampling it to more of them. This is what \"enlarging\" usually means."
+        },
+        {
+          "title": "Bigger file size in KB",
+          "body": "Some forms reject files under a minimum number of kilobytes. Pixel dimensions can be fine while the file is too light, because heavy compression stripped bytes away. Fixing this means changing the format or compression, not necessarily the pixels."
+        }
+      ]
+    },
+    {
+      "id": "the-honest-rule",
+      "title": "The honest rule about quality",
+      "body": "Enlarging is resampling: the software estimates new pixels between the ones your file already has. It adds pixels or bytes, but never new detail. So \"without losing quality\" does not mean AI enhancement or miracles — it means choosing the right method, output format and settings so the file the website receives looks as good as the source allows. Any tool or service promising to invent detail is selling something this task does not need."
+    },
+    {
+      "id": "step-by-step",
+      "title": "Make the image bigger, step by step",
+      "body": "The whole job happens in the free browser tool — nothing uploads to a server, and no sign-in is needed.",
+      "items": [
+        {
+          "title": "1. Choose your image",
+          "body": "Pick the JPEG, PNG or WebP file from your device. Prefer the largest original you have; a photo straight from the camera enlarges better than a screenshot or a heavily compressed copy."
+        },
+        {
+          "title": "2. Decide your target",
+          "body": "Write down what the receiving site actually asks for: pixel dimensions, a minimum or maximum file size in KB, and the format it accepts. If the form only says \"clear photo, at least 50 KB\", that is a file-size target."
+        },
+        {
+          "title": "3. Set it in the tool",
+          "body": "Open the tool, add the image, and enter your target — dimensions, size limits and output format. Everything runs locally on your own device."
+        },
+        {
+          "title": "4. Read the result and download",
+          "body": "The tool processes the image and checks it against each requirement you entered. If every check passes, download the file and submit it."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-result",
+      "title": "How to read the result",
+      "body": "A processed file is only useful if it matches the requirement. The tool does not show you estimates of what the image might be: it re-decodes the actual exported file and checks each requirement against the real bytes. You see the true dimensions, the true file size and the true format, alongside the limits you set — and if anything falls short, it shows the actual value and how far off it is. That means you know whether the upload will pass before you download, not after a rejection email.",
+      "items": [
+        {
+          "title": "Passed checks",
+          "body": "Each requirement that the real exported file meets is marked as met, with the actual value shown beside it."
+        },
+        {
+          "title": "Shortfalls",
+          "body": "Anything missed shows the real measured value next to the limit, so you know exactly which setting to adjust."
+        }
+      ]
+    },
+    {
+      "id": "quality-choices",
+      "title": "The choices that affect quality",
+      "body": "Three settings decide whether your bigger image looks right and passes.",
+      "items": [
+        {
+          "title": "Output format",
+          "body": "JPEG suits photographs and gives small files; PNG keeps hard edges and text crisp but makes larger files. WebP sits in between — usually a smaller file than JPEG at similar visual quality. If the form dictates a format, match it; if not, JPEG for photos and PNG for screenshots and signatures is a safe default."
+        },
+        {
+          "title": "Keep the aspect ratio locked",
+          "body": "Changing width without height stretches or squashes the picture. Letting the other side follow the aspect ratio keeps the image looking natural; only unlock it if the form demands exact, differently-shaped dimensions."
+        },
+        {
+          "title": "Don't overshoot maximums",
+          "body": "Minimums reject too-small files, but maximums are just as real. A file above a stated KB limit or a stated resolution gets rejected exactly like a small one — set ceilings as deliberately as floors."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If something still isn't right",
+      "body": "Each common failure has a specific fix.",
+      "items": [
+        {
+          "title": "File is still too small in KB",
+          "body": "Switch the output format — JPEG to PNG typically adds bytes because there is less compression — or reduce compression on the JPEG. Raising the pixel dimensions also grows the file, but format and compression are the direct levers."
+        },
+        {
+          "title": "Dimensions were rejected",
+          "body": "Check you entered the requirement exactly as the form states it — width and height, not just one side — and that the aspect ratio stayed locked unless exact dimensions were demanded. Re-enter the target and process again."
+        },
+        {
+          "title": "Format not accepted",
+          "body": "Look for what the receiving site allows rather than what you prefer, and pick that as the output format. A PNG exported where only JPEG is allowed will bounce, however good the image looks."
+        }
+      ]
+    },
+    {
+      "id": "the-limit",
+      "title": "The one thing no tool can promise",
+      "body": "Whether the final file is accepted is always the receiving website's decision — its checker, its rules, its quirks. What this workflow promises is narrower and more useful: the file you download genuinely has the dimensions, size and format you set, verified against the real export, so the only thing left to decide is the website's. Try it with your own image in the free tool — it runs in your browser, nothing uploads, and no sign-in is needed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can enlarging an image really be done without losing quality?",
+      "answer": "It cannot add detail — enlarging estimates new pixels between existing ones. \"Without losing quality\" here means choosing the right method, format and settings so the exported file looks as good as the source allows and passes the checks it must pass."
+    },
+    {
+      "question": "How do I make a picture's file size bigger in KB without changing how it looks?",
+      "answer": "Change the compression or the output format: exporting a photo as PNG instead of a heavily compressed JPEG typically produces a larger file with the same pixels. Set a minimum KB limit in the tool and it checks the real exported file against it before you download."
+    },
+    {
+      "question": "Does my photo get uploaded to a server?",
+      "answer": "No. The processing and the checks run in your browser on your own device, and no account is required."
+    },
+    {
+      "question": "What if the website still rejects my enlarged image?",
+      "answer": "The final acceptance is always the receiving website's decision. Re-read its stated requirements, correct your targets in the tool, and re-export — the checks will show you exactly which value is off."
+    }
+  ]
+}
