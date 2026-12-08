@@ -5,8 +5,9 @@
 // verification report plus the download. Everything runs on the visitor's
 // device; no upload, no server.
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
+import { reportFirstPaidUse } from "@/components/FunnelReporter";
 import type { SizeToolStrings } from "@/lib/ui-strings";
 
 const KB = 1024;
@@ -62,6 +63,12 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
   const [dragOver, setDragOver] = useState(false);
   const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
   const [minimum, setMinimum] = useState("");
+  // first_paid_use: a paid plan's first completed result in this page load
+  // (measurement contract). The helper deduplicates in memory; a free
+  // account's run sends nothing.
+  useEffect(() => {
+    if (outcome.kind === "done") void reportFirstPaidUse();
+  }, [outcome.kind]);
   const [target, setTarget] = useState("");
   const [maximum, setMaximum] = useState("");
   const [unit, setUnit] = useState<"KB" | "MB">("KB");

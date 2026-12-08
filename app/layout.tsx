@@ -6,6 +6,7 @@
 import "./globals.css";
 
 import { AnalyticsTags } from "@/components/AnalyticsTags";
+import FunnelReporter from "@/components/FunnelReporter";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <AnalyticsTags />
+      <FunnelReporter />
       {children}
     </>
   );

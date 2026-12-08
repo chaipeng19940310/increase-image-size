@@ -4,8 +4,9 @@
 // size (a scale factor or an exact width), and hand back the enlarged file
 // with a before → after report. Everything runs on the visitor's device.
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
+import { reportFirstPaidUse } from "@/components/FunnelReporter";
 import type { EnlargerStrings } from "@/lib/ui-strings";
 
 const KB = 1024;
@@ -52,6 +53,11 @@ export function PixelEnlarger({ strings, offer }: { strings: EnlargerStrings; of
   const [exactWidth, setExactWidth] = useState("");
   const [format, setFormat] = useState("jpeg");
   const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
+  // first_paid_use: a paid plan's first completed result in this page load
+  // (measurement contract); deduplicated inside the helper, no-ops for free.
+  useEffect(() => {
+    if (outcome.kind === "done") void reportFirstPaidUse();
+  }, [outcome.kind]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const ready = Boolean(file);
