@@ -1357,6 +1357,8 @@
     }
   ],
   "footerNote": "Increase Image Size is an independent site and is not affiliated with any upload platform. Results are checked against the targets you set; individual forms may apply their own rules. Pro bills through Stripe and can be cancelled anytime.",
+  "contactEmail": "hello@increase-image-size.com",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-3ERP71510N",
     "clarity": "zommcabzsy",
