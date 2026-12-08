@@ -8,7 +8,7 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-
 // every failure answers a plain English HTML page, not raw JSON (the callback
 // used to answer {"error":"invalid_callback"} and the visitor saw a bare
 // object in the browser).
-const htmlPage=(title,text,status)=>new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${title} | Increase Image Size</title></head><body><main><h1>${title}</h1><p>${text}</p><p><a href="/">Return to the image tool</a> · <a href="/pricing/">View pricing</a></p></main></body></html>`,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
+const htmlPage=(title,text,status)=>new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${title} | Increase Image Size</title></head><body><main><h1>${title}</h1><p>${text}</p><p><a href="/api/auth/google/start?returnTo=/">Try signing in again</a> · <a href="/">Return to the image tool</a> · <a href="/pricing/">View pricing</a></p></main></body></html>`,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
 const fail=(request,code,status,text)=>request.headers.get('accept')?.includes('text/html')?htmlPage('Sign-in',text,status):json({error:code},status);
 const sessionCookie=(name,val,age)=>`${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
 const loginCookie=(name,val,age)=>`__Host-${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
@@ -32,10 +32,39 @@ export async function identity(request,env){
  return legacy?{id:legacy.account_id,googleSub:legacy.google_sub,email:legacy.email||null,name:legacy.name||null,customerId:legacy.provider_customer||legacy.stripe_customer_id||null}:null;
 }
 const unbase64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+// Google's signing keys are near-static: cache the JWKS per isolate for a
+// short TTL, and retry once when a fetch fails so one flaky request does not
+// fail a sign-in. When the token's kid is not in the cached set (Google has
+// rotated keys), refetch once before giving up.
+const SKEW=60;
+let jwksCache=null;
+async function fetchJwks(){
+ let lastError=null;
+ for(let attempt=0;attempt<2;attempt++){ // retry once on a fetch error
+  try{
+   const r=await fetch('https://oauth2.googleapis.com/oauth2/v3/certs');
+   if(!r.ok)throw new Error('jwks_'+r.status);
+   const {keys}=await r.json();
+   if(!Array.isArray(keys)||!keys.length)throw new Error('jwks_empty');
+   return keys;
+  }catch(e){lastError=e;}
+ }
+ throw lastError||new Error('jwks_unavailable');
+}
+async function jwks(){
+ const now=Date.now();
+ if(jwksCache&&now<jwksCache.expires)return jwksCache.keys;
+ try{const keys=await fetchJwks();jwksCache={keys,expires:now+3600000};return keys;}
+ catch{if(jwksCache)return jwksCache.keys;throw new Error('jwks_unavailable');}
+}
 async function claims(jwt,client,nonce){
  try{const [a,b,c]=jwt.split('.');const parse=s=>JSON.parse(new TextDecoder().decode(unbase64(s)));const head=parse(a),body=parse(b);
- if(head.alg!=='RS256'||body.aud!==client||!['accounts.google.com','https://accounts.google.com'].includes(body.iss)||!Number.isFinite(body.exp)||body.exp<=seconds()||body.nonce!==nonce||typeof body.sub!=='string'||!body.sub||body.email_verified!==true||typeof body.email!=='string')return null;
- const r=await fetch('https://oauth2.googleapis.com/oauth2/v3/certs');if(!r.ok)return null;const {keys}=await r.json();const jwk=keys.find(k=>k.kid===head.kid);if(!jwk)return null;
+ if(head.alg!=='RS256'||body.aud!==client||!['accounts.google.com','https://accounts.google.com'].includes(body.iss)||!Number.isFinite(body.exp)||body.exp<seconds()-SKEW||body.nonce!==nonce||typeof body.sub!=='string'||!body.sub||body.email_verified!==true||typeof body.email!=='string')return null;
+ let keys=await jwks();
+ let jwk=keys.find(k=>k.kid===head.kid);
+ if(!jwk&&jwksCache){ // maybe Google rotated keys since the cache was filled
+  try{jwksCache={keys:await fetchJwks(),expires:Date.now()+3600000};jwk=jwksCache.keys.find(k=>k.kid===head.kid);}catch{/* keep the cached set */}}
+ if(!jwk)return null;
  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,unbase64(c),encode.encode(`${a}.${b}`))?body:null;
  }catch{return null;}
@@ -60,12 +89,22 @@ export async function auth(request,env){
  }
  if(p==='/api/auth/google/callback'){
   const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login');
+  if(u.searchParams.get('error')==='access_denied')return fail(request,'login_denied',403,'You declined the Google sign-in request. To finish signing in, start again and choose Allow.');
   if(!state||!browser)return fail(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.');
   const intent=await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,next').bind(await hash(state),await hash(browser),now).first();
   if(!intent||!code)return fail(request,'invalid_callback',400,'Sign-in did not complete. Please try signing in again.');
   try{
    const resp=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,code,grant_type:'authorization_code',redirect_uri:cb})});
-   const body=await resp.json(),profile=resp.ok?await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce):null;if(!profile)return fail(request,'login_denied',403,'We could not verify your Google account. Please try signing in again.');
+   if(!resp.ok){
+    // A short, distinct English reason per case; never Google's raw body.
+    let reason='Google sign-in did not complete. Please try signing in again.';
+    if(resp.status===400||resp.status===401){
+     try{const b=await resp.json();if(b&&b.error==='access_denied')reason='You declined the Google sign-in request. To finish signing in, start again and choose Allow.';else reason='Your sign-in request has expired or was already used. Please try signing in again.';}catch{/* keep the default */}
+    }else if(resp.status>=500)reason='Google is temporarily having trouble. Please wait a moment and try signing in again.';
+    return fail(request,'login_denied',403,reason);
+   }
+   const body=await resp.json(),profile=await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce);
+   if(!profile)return fail(request,'login_denied',403,'We could not verify your Google account. Please try signing in again.');
    const row=await env.DB.prepare('INSERT INTO accounts(id,google_sub,created_at,email,name) VALUES(?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name RETURNING id').bind(crypto.randomUUID(),profile.sub,now,profile.email,profile.name||profile.email).first();
    const t=random(),expires=new Date((now+2592000)*1000).toISOString();
    await env.DB.prepare('INSERT INTO shipsite_sessions(id,token_hash,user_sub,user_email,expires_at) VALUES(?,?,?,?,?)').bind(crypto.randomUUID(),await hash(t),profile.sub,profile.email,expires).run();
