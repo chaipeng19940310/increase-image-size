@@ -49,7 +49,6 @@ const ipKey=async(request)=>Array.from(new Uint8Array(await crypto.subtle.digest
 export async function api(request,env){
  const u=new URL(request.url),p=u.pathname,method=request.method;
  if(p==='/api/auth/config' && method==='GET')return json({sign_in_ready:Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)});
- if(p==='/api/auth/google/start' && (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET))return request.headers.get('accept')?.includes('text/html')?Response.redirect(u.origin+'/',302):json({error:'google_auth_not_configured'},409);
  if(p==='/api/auth/me' && method==='GET' && !request.headers.get('cookie'))return json({signed_in:false,account_id:null});
  if(p.startsWith('/api/pay/')){await ensureStore(env);return payment(request,env);}
  if(p.startsWith('/api/auth/')){await ensureStore(env);return auth(request,env);}
