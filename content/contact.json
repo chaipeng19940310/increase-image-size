@@ -1,0 +1,48 @@
+{
+  "title": "Contact Increase Image Size",
+  "description": "Write to the Increase Image Size team through the message form: a wrong result, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact Increase Image Size",
+  "heroText": "This site is run by one person. The message form below goes straight to them, and messages are usually answered within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "The form handles four kinds of message.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the input you gave the tool and the result you expected, and attach or describe the image. That is what makes a wrong result possible to reproduce."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and what the tool would need to do for you."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Include the email address you paid with so the plan record can be found."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the email address it is tied to."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What the site cannot help with",
+      "body": "Copyright disputes about images you process, and support for other sites or tools, are outside what this form can handle."
+    },
+    {
+      "id": "form-note",
+      "title": "Include enough detail",
+      "body": "Say what you did, what you expected, and what happened. Messages written through the form are kept by the site so nothing is lost in transit."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Increase Image Size",
+    "url": "https://increase-image-size.com/contact/"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "title": "Make Image Bigger – Free Online Image Upscaler",
+  "description": "Make an image bigger free in your browser. Upload a photo, set the target pixel size or scale, and download the upscaled image as JPEG or WebP — no sign-up.",
+  "h1": "Make an image bigger",
+  "heroText": "Upload a photo and upscale it to the pixel size you need in your browser — free for a single image, no sign-up. The tool enlarges the real pixels in your file; it does not invent detail that was never captured.",
+  "ctas": [
+    {
+      "label": "Make an image bigger now",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-enlarge",
+      "title": "Make an image bigger in four steps",
+      "body": "The whole job takes under a minute. Nothing is uploaded to a server: the work happens on your device.",
+      "steps": [
+        {
+          "title": "Add your image",
+          "body": "Choose a JPEG, PNG or WebP file from your device. The tool reads its current pixel dimensions and shows them beside the picture."
+        },
+        {
+          "title": "Set the target size",
+          "body": "Enter the width or height you need in pixels, or pick a scale such as 2x. The other side follows the aspect ratio, so the picture never stretches."
+        },
+        {
+          "title": "Upscale",
+          "body": "The tool resamples the image to the new pixel dimensions. You see the before and after sizes before anything is saved."
+        },
+        {
+          "title": "Download",
+          "body": "Save the bigger image as a JPEG or WebP file. If the result looks right, it is ready to use."
+        }
+      ]
+    },
+    {
+      "id": "when-resolution-matters",
+      "title": "When you need a bigger image",
+      "body": "Resolution is the count of pixels in the image. More pixels means finer detail when the image is viewed large or printed.",
+      "items": [
+        {
+          "title": "Printing",
+          "body": "A print needs far more pixels than a screen. A 1000×1000 pixel image looks fine on a phone but turns soft on paper; roughly 300 pixels per inch is the usual target for a sharp print."
+        },
+        {
+          "title": "Platform rules",
+          "body": "Many platforms reject or shrink photos below a minimum, and some cap the maximum size a listing image may be. Matching the exact pixel dimensions the platform asks for avoids both problems."
+        },
+        {
+          "title": "Zooming and cropping",
+          "body": "Extra pixels give room to crop into a shot or let viewers zoom in without the image breaking into visible blocks."
+        }
+      ]
+    },
+    {
+      "id": "resampling-limits",
+      "title": "What an upscaler can and cannot do",
+      "body": "Upscaling adds pixels by interpolation: the software estimates new pixels between the ones that exist. That is why image quality depends on where you start.",
+      "items": [
+        {
+          "title": "Small steps hold up",
+          "body": "Doubling a photo usually looks close to the original at normal viewing distance."
+        },
+        {
+          "title": "Big steps soften",
+          "body": "Scale a small thumbnail to poster size and fine edges go blurry. No setting recreates detail that was never captured; the pixels in the source are the ceiling."
+        },
+        {
+          "title": "Start from the best file",
+          "body": "An original photo straight from the camera upscales far better than a screenshot or an image that has already been compressed and resized several times."
+        }
+      ]
+    },
+    {
+      "id": "pixels-vs-bytes",
+      "title": "Pixel dimensions and file size are different things",
+      "body": "Pixels decide how large an image can be displayed or printed. Kilobytes decide how much storage and bandwidth it costs. Making an image bigger raises the pixel count, and the file in bytes usually grows with it, but the two are set separately.",
+      "image": {
+        "src": "/images/sample-ridge.jpg",
+        "alt": "A sharp landscape photo used to compare pixel dimensions at different enlargement scales",
+        "credit": "Vazgen H via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/clear-sky-over-hills-15158458/"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I make an image bigger for free?",
+      "answer": "Add the image to the tool at the top of this page, enter the pixel width or height you need, and download the result. Upscaling runs in your browser, a single image is free, and no account is required."
+    },
+    {
+      "question": "Does upscaling an image add real detail?",
+      "answer": "No. Upscaling estimates new pixels between existing ones, so a 2x enlargement keeps edges looking clean, but detail that was never captured cannot be recreated. The sharpest results come from starting with the largest original you have."
+    },
+    {
+      "question": "What is the difference between resolution and file size?",
+      "answer": "Resolution is the pixel dimensions, width times height. File size is the bytes the file occupies, which depends on the format and compression. This site's main tool handles both, so you can fix the pixels and the KB separately."
+    },
+    {
+      "question": "Which file formats can I use and get back?",
+      "answer": "You can add a JPEG, PNG or WebP file and download the bigger image as JPEG or WebP. JPEG suits photos; WebP usually gives a smaller file at the same visual quality."
+    },
+    {
+      "question": "How large should an image be for printing?",
+      "answer": "Aim for about 300 pixels per inch at the printed size: a 6×4 inch print needs roughly 1800×1200 pixels. Enter that target in the tool and it produces the upscaled file at those pixel dimensions."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Make Image Bigger – Free Online Image Upscaler",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://increase-image-size.com/increase-resolution-of-image/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I make an image bigger for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add the image to the tool at the top of this page, enter the pixel width or height you need, and download the result. Upscaling runs in your browser, a single image is free, and no account is required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does upscaling an image add real detail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Upscaling estimates new pixels between existing ones, so a 2x enlargement keeps edges looking clean, but detail that was never captured cannot be recreated."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between resolution and file size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Resolution is the pixel dimensions, width times height. File size is the bytes the file occupies, which depends on the format and compression."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file formats can I use and get back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can add a JPEG, PNG or WebP file and download the bigger image as JPEG or WebP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How large should an image be for printing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aim for about 300 pixels per inch at the printed size: a 6×4 inch print needs roughly 1800×1200 pixels."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Increase Image Size",
+            "item": "https://increase-image-size.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Make an image bigger",
+            "item": "https://increase-image-size.com/increase-resolution-of-image/"
+          }
+        ]
+      }
+    ]
+  }
+}

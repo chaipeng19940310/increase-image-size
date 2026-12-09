@@ -1,0 +1,35 @@
+{
+  "title": "Terms of Use – Increase Image Size",
+  "description": "The terms for using Increase Image Size: free browser tools offered as-is, your responsibility for the images you process, and the paid plan terms.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover the free tools and the paid Pro plan on Increase Image Size. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Increase Image Size is an independent site run by its owner. Its browser tools resize and convert images on your device and are offered free for a single image per job. The paid Pro plan adds saved presets and size reports for $9 a month or $90 a year."
+    },
+    {
+      "id": "your-images",
+      "title": "Your images and responsibility",
+      "body": "You confirm you have the right to process any image you add. The site is not affiliated with any platform whose size requirements you match, and is independent of the brands named on its pages."
+    },
+    {
+      "id": "availability",
+      "title": "Availability and liability",
+      "body": "The tools are provided as-is, without a warranty of any particular result. The site is not liable for losses arising from use of the output."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and cancellation",
+      "body": "Pro bills through Stripe, monthly or yearly as chosen, and renews until cancelled. Cancelling stops the next renewal; the paid period already purchased runs to its end."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://increase-image-size.com/terms/"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "title": "Pricing – Increase Image Size",
+  "description": "Use the tool free for a single image. Pro is $9 a month or $90 a year with 20 saved presets and 200 size reports a month. Cancel anytime.",
+  "h1": "Simple pricing",
+  "heroText": "Every visitor can use the tool on the homepage free for a single image, no account needed. Pro is for people who resize photos regularly and want their settings saved and a monthly quota of size reports.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Two ways to pay for Pro: month by month, or one yearly payment. Both carry the same features; only the billing period differs.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. One image per job, right on the homepage. No account and no card. Try the tool first; upgrade only if you need saved presets and reports."
+        },
+        {
+          "title": "Pro",
+          "body": "$9 per month. 1 image per job, 20 saved presets, 200 size reports a month. For anyone who resizes to the same targets week after week."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$90 per year, the same features as monthly Pro. Works out to $7.50 a month, about 17% less than paying monthly."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "The table below lists only the rows where the plans differ.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro yearly"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9 per month"
+            ]
+          },
+          {
+            "cells": [
+              "Images per job",
+              "1",
+              "1"
+            ]
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "None",
+              "20"
+            ]
+          },
+          {
+            "cells": [
+              "Size reports",
+              "None",
+              "200 per month"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers to the questions buyers ask most.",
+      "items": [
+        {
+          "title": "Can I cancel?",
+          "body": "Yes, anytime. Cancelling stops the next renewal; the plan you already paid for stays active until the end of that period."
+        },
+        {
+          "title": "How does the yearly plan bill?",
+          "body": "A single payment of $90 covers twelve months. It renews once a year until you cancel."
+        },
+        {
+          "title": "What does a size report give me?",
+          "body": "A written record of an image's pixel dimensions and file size in KB, exactly as the tool measures them. The monthly quota is 200 reports."
+        },
+        {
+          "title": "Do I need an account to use the free tool?",
+          "body": "No. The homepage tool works without an account. You sign in only if you buy Pro."
+        },
+        {
+          "title": "Can I switch between monthly and yearly?",
+          "body": "Yes. Start the yearly plan and the monthly one stops renewing; you are only ever billed on one Pro plan."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout through Stripe. Cancel anytime."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Increase Image Size Pro",
+        "description": "Paid plan for the Increase Image Size tool: 20 saved presets and 200 size reports a month.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Increase Image Size"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "url": "https://increase-image-size.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "url": "https://increase-image-size.com/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

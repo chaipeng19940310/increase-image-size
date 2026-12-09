@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/fine-leaf.jpg",
+    "/images/portrait-input.jpg",
+    "/images/sample-ridge.jpg",
+    "/images/vision-manifest.json",
+    "/images/written-stroke.jpg",
+    "/images/entities/file-size.svg",
+    "/images/entities/pixel-dimensions.svg",
+    "/images/entities/output-format.svg",
+    "/images/entities/aspect-ratio.svg",
+    "/images/entities/price.svg",
+    "/images/entities/images-per-job.svg",
+    "/images/entities/saved-presets.svg",
+    "/images/entities/size-reports.svg"
+  ],
+  "missing": []
+}
