@@ -18,9 +18,14 @@ function track(name: string, props: EventProps = {}): void {
   const w = window as unknown as {
     __shipsiteEvents?: FunnelEvent[];
     gtag?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
   };
   w.__shipsiteEvents = w.__shipsiteEvents ?? [];
   w.__shipsiteEvents.push({ name, path, at: new Date().toISOString() });
+  // Clarity (owner-accounts.md "Events"): tag each recording with the
+  // event name and the funnel step, so Studio can filter on it.
+  w.clarity?.("event", name);
+  w.clarity?.("set", "funnel_step", name);
   if (process.env.NEXT_PUBLIC_BUILD_ENV === "production") w.gtag?.("event", name, props);
   const body = JSON.stringify({ name, path, props });
   if (typeof navigator.sendBeacon === "function") {
