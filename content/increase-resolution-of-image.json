@@ -1,11 +1,11 @@
 {
-  "title": "Image Enlarger – Make an Image Bigger Online Free",
-  "description": "Free online image enlarger: make an image bigger in your browser. Upload a photo, set the target pixel size or scale, and download the enlarged image as JPEG or WebP — no sign-up.",
-  "h1": "Make an image bigger",
-  "heroText": "Upload a photo and enlarge it to the pixel size you need in your browser — free for a single image, no sign-up. The tool enlarges the real pixels in your file; it does not invent detail that was never captured.",
+  "title": "Enlarge Image – Free Online Image Enlarger for Bigger Photos",
+  "description": "Enlarge image free online: the image enlarger makes bigger photos in your browser. Upload a picture, set the target pixels or a scale, and download the enlarged image as JPEG or WebP — no sign-up.",
+  "h1": "Enlarge image",
+  "heroText": "Enlarge an image to the pixel size you need, right in your browser — free for a single photo, no sign-up. This image enlarger makes bigger photos for print, listings and zooming; it adds real pixels by resampling, not invented detail.",
   "ctas": [
     {
-      "label": "Enlarge a picture now",
+      "label": "Enlarge an image now",
       "href": "#tool",
       "primary": true
     },
@@ -18,7 +18,7 @@
   "sections": [
     {
       "id": "how-to-enlarge",
-      "title": "Make an image bigger in four steps",
+      "title": "Enlarge an image in four steps",
       "body": "The whole job takes under a minute. Nothing is uploaded to a server: the work happens on your device. Starting from a size or KB target rather than pixels? See [how to make images bigger](/how-to-make-images-bigger/).",
       "steps": [
         {
@@ -116,7 +116,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "Image Enlarger – Make an Image Bigger Online Free",
+        "name": "Enlarge Image – Free Online Image Enlarger for Bigger Photos",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "offers": {
@@ -183,7 +183,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Make an image bigger",
+            "name": "Enlarge image",
             "item": "https://increase-image-size.com/increase-resolution-of-image/"
           }
         ]
