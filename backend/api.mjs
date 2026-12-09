@@ -11,7 +11,7 @@ const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control
 // secrets: the only identifier stored alongside an event is the anonymous
 // rate-limit key (a hash), and sid is stored only as the page sent it — this
 // site measures in "aggregate" mode and never sends one.
-const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use']);
+const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use','checkout','price_view']);
 // Only the Worker's own payment code writes these four, with evs_ ids (the
 // webhook and the checkout route): a payment the page reported is no payment,
 // so the endpoint refuses them with a 400 and stores nothing.

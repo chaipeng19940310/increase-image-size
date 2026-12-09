@@ -100,14 +100,6 @@
         {
           "title": "One image at a time",
           "body": "The free tool processes a single image per job. Saved presets and monthly verification reports are part of Pro, on the pricing page."
-        },
-        {
-          "title": "The form decides",
-          "body": "Many upload forms check the result themselves. The tool's verification tells you what the file actually is; a picky form can still apply its own rules."
-        },
-        {
-          "title": "Recent browser needed",
-          "body": "Processing happens in the browser, so a very old browser or a locked-down school device may not handle larger files."
         }
       ]
     }
@@ -124,14 +116,6 @@
     {
       "question": "Can I increase image size in KB without losing the format?",
       "answer": "Yes. You can keep JPEG or PNG and raise the file size by adjusting quality and dimensions. The output format is one of the checks the tool reports on the finished file."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. It runs in a mobile browser, and photos from a phone camera are a common input. Very old browsers may struggle with large files."
-    },
-    {
-      "question": "Where do I get help if a result looks wrong?",
-      "answer": "Write through the form on [contact](/contact/) and include your target file size or dimensions plus the result you got, so the problem can be reproduced."
     }
   ],
   "schema": {
