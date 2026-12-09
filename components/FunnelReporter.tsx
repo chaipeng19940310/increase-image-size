@@ -13,8 +13,7 @@ type EventProps = Record<string, string | number | boolean>;
 
 type FunnelEvent = { name: string; path: string; at: string };
 
-function track(name: string, props: EventProps = {}): void {
-  const path = window.location.pathname;
+export function track(name: string, props: EventProps = {}): void {  const path = window.location.pathname;
   const w = window as unknown as {
     __shipsiteEvents?: FunnelEvent[];
     gtag?: (...args: unknown[]) => void;
@@ -65,6 +64,18 @@ export async function reportFirstPaidUse(): Promise<void> {
 export default function FunnelReporter(): null {
   useEffect(() => {
     installShipsiteFunnel(track);
+    // visit: the first page view of the tab (static export = one page load
+    // per tab), so the owner sees each visit in the D1 record.
+    track("page_view", { entrance: true });
+    // checkout: pressed a checkout control (the paid funnel's key event).
+    const onCheckout = (event: MouseEvent): void => {
+      const el = (event.target as Element | null)?.closest?.("[data-shipsite-checkout]");
+      if (!el) return;
+      const url = new URL(el.getAttribute("href") ?? "/api/pay/checkout", window.location.href);
+      track("checkout", { plan: url.searchParams.get("plan") ?? "pro" });
+    };
+    document.addEventListener("click", onCheckout, true);
+    return () => document.removeEventListener("click", onCheckout, true);
   }, []);
   return null;
 }

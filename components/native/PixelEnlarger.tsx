@@ -6,7 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
-import { reportFirstPaidUse } from "@/components/FunnelReporter";
+import { reportFirstPaidUse, track } from "@/components/FunnelReporter";
 import type { EnlargerStrings } from "@/lib/ui-strings";
 
 const KB = 1024;
@@ -79,6 +79,7 @@ export function PixelEnlarger({ strings, offer }: { strings: EnlargerStrings; of
       return;
     }
     setOutcome({ kind: "working" });
+    track("task_start", { tool: "pixel-enlarger" });
     try {
       const bitmap = await createImageBitmap(file);
       const inWidth = bitmap.width;
@@ -120,6 +121,7 @@ export function PixelEnlarger({ strings, offer }: { strings: EnlargerStrings; of
         bytes: blob.size,
         mime,
       });
+      track("task_complete", { tool: "pixel-enlarger" });
     } catch {
       setOutcome({ kind: "error", message: strings.errRead });
     }
@@ -252,7 +254,7 @@ export function PixelEnlarger({ strings, offer }: { strings: EnlargerStrings; of
               </tbody>
             </table>
             <div className="result__actions">
-              <a className="btn btn--primary" href={outcome.url} download={outcome.name} data-download="enlarged-image">
+              <a className="btn btn--primary" href={outcome.url} download={outcome.name} data-download="enlarged-image" onClick={() => track("export", { tool: "pixel-enlarger" })}>
                 {strings.download}
               </a>
               <span className="result__meta">{outcome.name}</span>

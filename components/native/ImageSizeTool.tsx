@@ -7,7 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { OfferCard } from "@/components/Paywall";
-import { reportFirstPaidUse } from "@/components/FunnelReporter";
+import { reportFirstPaidUse, track } from "@/components/FunnelReporter";
 import type { SizeToolStrings } from "@/lib/ui-strings";
 
 const KB = 1024;
@@ -105,6 +105,7 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
       return;
     }
     setOutcome({ kind: "working" });
+    track("task_start", { tool: "image-size" });
     const scale = unit === "KB" ? KB : MB;
     const minBytes = numericMin > 0 ? numericMin * scale : 0;
     const aimBytes = numericTarget > 0 ? numericTarget * scale : minBytes;
@@ -141,6 +142,7 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
           bytes: file.size,
           mime: mime2,
         });
+        track("task_complete", { tool: "image-size" });
         return;
       }
 
@@ -267,6 +269,7 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
         bytes: size,
         mime,
       });
+      track("task_complete", { tool: "image-size" });
     } catch {
       setOutcome({ kind: "error", message: strings.errRead });
     }
@@ -420,7 +423,7 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
               </tbody>
             </table>
             <div className="result__actions">
-              <a className="btn btn--primary" href={outcome.url} download={outcome.name} data-download="report-image">
+              <a className="btn btn--primary" href={outcome.url} download={outcome.name} data-download="report-image" onClick={() => track("export", { tool: "image-size" })}>
                 {strings.download}
               </a>
               <span className="result__meta">{outcome.name}</span>
