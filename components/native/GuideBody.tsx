@@ -25,10 +25,10 @@ export default function GuideBody({ slug, content }: { slug: string; content: Gu
   const toolCta = content.ctas?.find((c) => c.primary) ?? content.ctas?.[0];
   return (
     <>
-      <SiteHeader active={`/${slug}/`} />
+      <SiteHeader config={siteConfig} currentPath={`/${slug}/`} />
       <main id="main">
         <header className="page-hero">
-          <div className="container narrow">
+          <div className="container">
             <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
             {toolCta ? (
@@ -90,7 +90,7 @@ export default function GuideBody({ slug, content }: { slug: string; content: Gu
           />
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

@@ -1,9 +1,10 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Header, Footer } from "@/components/Layout";
 import { AccountArea } from "@/components/AccountArea";
-import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-
-const t = uiStringsFor(siteConfig.language);
+import type { SiteConfig } from "@/lib/site-config";
 
 const FALLBACK_NAV = [
   { label: "Pricing", href: "/pricing/" },
@@ -20,6 +21,48 @@ function normalized(path: string): string {
   return path.replace(/\/+$/, "") || "/";
 }
 
+/** The site's header row: brand, the top links, one Guides menu, the account area. */
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const active = currentPath ?? pathname ?? "/";
+  const t = uiStringsFor(config.language);
+  const nav = config.nav?.length ? config.nav : FALLBACK_NAV;
+  const guides = config.navGroups?.find((g) => g.label === t.guidesMenu) ?? config.navGroups?.[0];
+  return (
+    <Header
+      brand={
+        <a className="ss-brand" href="/" aria-label="Increase Image Size — home">
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={20} height={20} />
+          ) : (
+            <span className="ss-brand-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2 14V8m0 6h6M14 2v6m0-6H8" />
+              </svg>
+            </span>
+          )}
+          <span className="ss-brand-name">Increase Image Size</span>
+        </a>
+      }
+      links={nav.map((l) => {
+        const isCurrent = normalized(l.href) === normalized(active);
+        return (
+          <a key={l.href} href={l.href} aria-current={isCurrent ? "page" : undefined}>
+            {l.label}
+          </a>
+        );
+      })}
+      group={
+        guides && guides.items.length
+          ? { label: guides.label, links: guides.items.map((l) => navLink(l.href, l.label, active)) }
+          : undefined
+      }
+      actions={<AccountArea />}
+      menuLabel={t.menuOpen}
+    />
+  );
+}
+
 function navLink(href: string, label: string, active?: string) {
   const isCurrent = active !== undefined && normalized(href) === normalized(active);
   return (
@@ -29,40 +72,12 @@ function navLink(href: string, label: string, active?: string) {
   );
 }
 
-/** The site's header row: brand, the top links, one Guides menu, the account area. */
-export function SiteHeader({ active }: { active?: string }) {
-  const nav = siteConfig.nav?.length ? siteConfig.nav : FALLBACK_NAV;
-  const guides = siteConfig.navGroups?.find((g) => g.label === t.guidesMenu) ?? siteConfig.navGroups?.[0];
-  return (
-    <Header
-      brand={
-        <a className="ss-brand" href="/" aria-label="Increase Image Size — home">
-          <span className="ss-brand-mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M2 14V8m0 6h6M14 2v6m0-6H8" />
-              <path d="M2 8l4-4M14 8l-4-4" opacity="0" />
-            </svg>
-          </span>
-          <span className="ss-brand-name">Increase Image Size</span>
-        </a>
-      }
-      links={nav.map((l) => navLink(l.href, l.label, active))}
-      group={
-        guides && guides.items.length
-          ? { label: guides.label, links: guides.items.map((l) => navLink(l.href, l.label)) }
-          : undefined
-      }
-      actions={<AccountArea />}
-      menuLabel={t.menuOpen}
-    />
-  );
-}
-
 /** The site's footer: one column per link group, then the small print. */
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const t = uiStringsFor(config.language);
   const groups =
-    siteConfig.footerGroups && siteConfig.footerGroups.length
-      ? siteConfig.footerGroups
+    config.footerGroups && config.footerGroups.length
+      ? config.footerGroups
       : [
           { title: "Product", links: [{ label: "Image size tool", href: "/" }, { label: "Pricing", href: "/pricing/" }] },
           { title: t.guidesMenu, links: FALLBACK_GUIDES },
@@ -80,7 +95,7 @@ export function SiteFooter() {
     <Footer
       smallprint={
         <span>
-          {siteConfig.footerNote ? `${siteConfig.footerNote} · ` : ""}
+          {config.footerNote ? `${config.footerNote} · ` : ""}
           © {new Date().getFullYear()} Increase Image Size
         </span>
       }

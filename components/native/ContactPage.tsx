@@ -46,7 +46,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <SiteHeader active="/contact/" />
+      <SiteHeader config={siteConfig} currentPath="/contact/" />
       <main id="main">
         <header className="page-hero">
           <div className="container narrow">
@@ -78,7 +78,7 @@ export default function ContactPage() {
           <Section key={section.id} id={section.id} title={section.title} lead={rich(section.body, section.id)} />
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

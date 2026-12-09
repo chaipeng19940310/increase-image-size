@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { rich } from "@/components/native/rich";
 
@@ -13,7 +14,7 @@ type LegalContent = {
 export default function LegalDoc({ slug, content }: { slug: string; content: LegalContent }) {
   return (
     <>
-      <SiteHeader active={`/${slug}/`} />
+      <SiteHeader config={siteConfig} currentPath={`/${slug}/`} />
       <main id="main">
         <header className="page-hero">
           <div className="container narrow">
@@ -30,7 +31,7 @@ export default function LegalDoc({ slug, content }: { slug: string; content: Leg
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

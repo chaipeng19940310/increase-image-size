@@ -18,7 +18,7 @@ export default function HomePage() {
   ];
   return (
     <>
-      <SiteHeader active="/" />
+      <SiteHeader config={siteConfig} currentPath="/" />
       <main id="main">
         <div className="hero-band">
           <div className="ss-container hero-grid">
@@ -101,7 +101,7 @@ export default function HomePage() {
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

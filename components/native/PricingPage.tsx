@@ -42,7 +42,7 @@ export default function PricingPage() {
   const faq = content.sections.find((s) => s.id === "faq");
   return (
     <>
-      <SiteHeader active="/pricing/" />
+      <SiteHeader config={siteConfig} currentPath="/pricing/" />
       <main id="main">
         <header className="page-hero">
           <div className="container">
@@ -142,7 +142,7 @@ export default function PricingPage() {
           </Section>
         )}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

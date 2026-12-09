@@ -10,7 +10,7 @@ const t = uiStringsFor(siteConfig.language);
 export default function AboutPage() {
   return (
     <>
-      <SiteHeader active="/about/" />
+      <SiteHeader config={siteConfig} currentPath="/about/" />
       <main id="main">
         <header className="page-hero">
           <div className="container">
@@ -41,7 +41,7 @@ export default function AboutPage() {
           </a>
         </Section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
