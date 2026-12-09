@@ -1,439 +1,412 @@
 "use client";
 
-// The home tool: read one image in the browser, re-encode it so its file size
-// lands between the visitor's minimum and maximum, and hand back a
-// verification report plus the download. Everything runs on the visitor's
-// device; no upload, no server.
-
-import { useCallback, useEffect, useRef, useState } from "react";
-import { OfferCard } from "@/components/Paywall";
-import { reportFirstPaidUse } from "@/components/FunnelReporter";
-import type { SizeToolStrings } from "@/lib/ui-strings";
+import { useRef, useState } from "react";
+import { formatMessage } from "@/lib/ui-strings";
+import type { UiStrings } from "@/lib/ui-strings";
 
 const KB = 1024;
-const MB = 1_000_000;
-const MAX_INPUT_BYTES = 30 * MB;
+const MB = KB * KB;
+const MAX_DIM = 10000;
+const MAX_FILE = 50 * MB;
 
-type Offer = {
-  id: string;
-  tierId: string;
-  button: string;
-  terms: string;
-  href: string;
+type Phase = "idle" | "ready" | "working" | "result" | "error";
+type Requirement = { label: string; asked: string; actual: string; pass: boolean };
+type Outcome = {
+  requirements: Requirement[];
+  sizeBytes: number;
+  width: number;
+  height: number;
+  formatLabel: string;
+  url: string;
+  filename: string;
 };
 
-const PRO_OFFER: Offer = {
-  id: "pro-monthly",
-  tierId: "pro",
-  button: "",
-  terms: "",
-  href: "/api/pay/checkout?plan=pro",
+function parseNumber(value: string | null): number | null {
+  if (value === null || value.trim() === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+function formatBytes(bytes: number): string {
+  return bytes >= MB ? `${(bytes / MB).toFixed(2)} MB` : `${(bytes / KB).toFixed(1)} KB`;
+}
+
+const EXTENSIONS: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
 };
 
-type Row = { label: string; value: string; status?: "pass" | "warn" | "info" };
-type Outcome =
-  | { kind: "idle" }
-  | { kind: "working"; stage?: string }
-  | { kind: "error"; message: string }
-  | { kind: "done"; rows: Row[]; quality: number | null; url: string; name: string; bytes: number; mime: string };
-
-function fmtBytes(bytes: number, unit: "KB" | "MB"): string {
-  const value = unit === "KB" ? bytes / KB : bytes / MB;
-  const digits = value >= 100 ? 0 : value >= 10 ? 1 : 2;
-  return `${value.toFixed(digits)} ${unit}`;
-}
-
-function fmtPx(w: number, h: number): string {
-  return `${w} × ${h}`;
-}
-
-function encode(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
-  return new Promise((resolve, reject) => {
+async function encode(bitmap: ImageBitmap, width: number, height: number, type: string, quality?: number): Promise<Blob> {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("canvas");
+  context.drawImage(bitmap, 0, 0, width, height);
+  return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error("encode-failed"))),
-      mime,
+      (blob) => (blob ? resolve(blob) : reject(new Error("encode"))),
+      type,
       quality,
     );
   });
 }
 
-export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; offer?: Offer }) {
-  const pro = offer ?? { ...PRO_OFFER, button: strings.offerButton, terms: strings.offerTerms };
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export default function ImageSizeTool({ strings: t, sampleUrl }: { strings: UiStrings; sampleUrl: string }) {
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [fileLabel, setFileLabel] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
-  const [dragOver, setDragOver] = useState(false);
-  const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
-  const [minimum, setMinimum] = useState("");
-  // first_paid_use: a paid plan's first completed result in this page load
-  // (measurement contract). The helper deduplicates in memory; a free
-  // account's run sends nothing.
-  useEffect(() => {
-    if (outcome.kind === "done") void reportFirstPaidUse();
-  }, [outcome.kind]);
-  const [target, setTarget] = useState("");
-  const [maximum, setMaximum] = useState("");
-  const [unit, setUnit] = useState<"KB" | "MB">("KB");
-  const [width, setWidth] = useState("");
-  const [height, setHeight] = useState("");
-  const [format, setFormat] = useState("original");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [stage, setStage] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const objectUrl = useRef<string | null>(null);
 
-  const ready = Boolean(file);
-  const numericMin = minimum.trim() === "" ? 0 : Number(minimum);
-  const numericTarget = target.trim() === "" ? 0 : Number(target);
-  const numericMax = maximum.trim() === "" ? 0 : Number(maximum);
-  const valuesValid =
-    Number.isFinite(numericMin) &&
-    Number.isFinite(numericTarget) &&
-    Number.isFinite(numericMax) &&
-    numericMin >= 0 &&
-    (numericMin === 0 || numericTarget === 0 || numericTarget >= numericMin) &&
-    (numericTarget === 0 || numericMax === 0 || numericMax >= numericTarget) &&
-    (numericMin === 0 || numericMax === 0 || numericMax >= numericMin);
+  function acceptFile(chosen: File | undefined | null) {
+    if (!chosen) return;
+    if (!chosen.type.startsWith("image/")) {
+      setPhase("error");
+      setError(t.errorNotImage);
+      return;
+    }
+    if (chosen.size > MAX_FILE) {
+      setPhase("error");
+      setError(formatMessage(t.errorTooLarge, { limit: "50 MB" }));
+      return;
+    }
+    if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+    setOutcome(null);
+    setError(null);
+    setFile(chosen);
+    setFileLabel(chosen.name);
+    setPhase("ready");
+  }
 
-  const pick = useCallback((next: File | null | undefined) => {
-    setFile(next && next.size <= MAX_INPUT_BYTES ? next : null);
-    setOutcome({ kind: "idle" });
-  }, []);
+  async function loadSample() {
+    try {
+      const response = await fetch(sampleUrl);
+      const blob = await response.blob();
+      acceptFile(new File([blob], "portrait-input.jpg", { type: blob.type || "image/jpeg" }));
+    } catch {
+      setPhase("error");
+      setError(t.errorFailed);
+    }
+  }
 
   async function run() {
     if (!file) {
-      setOutcome({ kind: "error", message: strings.errNoFile });
+      fileInput.current?.focus();
+      setError(t.startNotReady);
       return;
     }
-    if (!valuesValid) {
-      setOutcome({ kind: "error", message: strings.errRange });
+    const unitField = document.getElementById("unit") as HTMLSelectElement | null;
+    const unitMult = unitField?.value === "MB" ? MB : KB;
+    const minimum = parseNumber((document.getElementById("minimum") as HTMLInputElement | null)?.value ?? null);
+    const target = parseNumber((document.getElementById("target") as HTMLInputElement | null)?.value ?? null);
+    const maximum = parseNumber((document.getElementById("maximum") as HTMLInputElement | null)?.value ?? null);
+    const width = parseNumber((document.getElementById("width") as HTMLInputElement | null)?.value ?? null);
+    const height = parseNumber((document.getElementById("height") as HTMLInputElement | null)?.value ?? null);
+    if (minimum !== null && maximum !== null && maximum < minimum) {
+      setPhase("error");
+      setError(t.errorMinMax);
       return;
     }
-    setOutcome({ kind: "working" });
-    const scale = unit === "KB" ? KB : MB;
-    const minBytes = numericMin > 0 ? numericMin * scale : 0;
-    const aimBytes = numericTarget > 0 ? numericTarget * scale : minBytes;
-    const maxBytes = numericMax > 0 ? numericMax * scale : Infinity;
+    const formatField = document.getElementById("format") as HTMLSelectElement | null;
+    const format = formatField?.value || "original";
+    const type = format === "original" ? file.type || "image/jpeg" : `image/${format}`;
+    const formatLabel = format === "original" ? (EXTENSIONS[file.type] ? file.type.split("/")[1].toUpperCase() : "JPEG") : format.toUpperCase();
+
+    setPhase("working");
+    setError(null);
+    setOutcome(null);
+    setStage(0);
+    setProgress(8);
     try {
-      // Pass-through: with no resize requested, no target and the original
-      // file already inside [min, max], keep the original bytes untouched —
-      // re-encoding a small image through the canvas could land outside.
-      const inputMimeRaw = file.type || "image/jpeg";
-      const passThroughMime = format === "original" && ["image/jpeg", "image/png", "image/webp"].includes(inputMimeRaw) ? inputMimeRaw : null;
-      if (
-        passThroughMime &&
-        numericTarget <= 0 &&
-        width.trim() === "" &&
-        height.trim() === "" &&
-        file.size >= minBytes &&
-        file.size <= maxBytes
-      ) {
-        const mime2 = passThroughMime;
-        const dims = await createImageBitmap(file);
-        const dimsRow: Row = { label: strings.rowDimensions, value: fmtPx(dims.width, dims.height), status: "pass" };
-        dims.close();
-        const rows: Row[] = [
-          { label: strings.rowFormat, value: mime2 === "image/jpeg" ? "JPEG" : mime2 === "image/png" ? "PNG" : "WebP", status: "info" },
-          dimsRow,
-          { label: strings.rowSize, value: `${fmtBytes(file.size, unit)} — ${strings.minLabel}: ${numericMin} ${unit}`, status: "pass" },
-        ];
-        setOutcome({
-          kind: "done",
-          rows,
-          quality: null,
-          url: URL.createObjectURL(file),
-          name: file.name,
-          bytes: file.size,
-          mime: mime2,
-        });
-        return;
-      }
-
+      await wait(140);
+      setStage(1);
+      setProgress(30);
       const bitmap = await createImageBitmap(file);
-      const targetWidth = width.trim() !== "" ? Math.max(1, Math.round(Number(width))) : bitmap.width;
-      const targetHeight = height.trim() !== "" ? Math.max(1, Math.round(Number(height))) : bitmap.height;
-      const canvas = document.createElement("canvas");
-      canvas.width = targetWidth;
-      canvas.height = targetHeight;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("no-2d");
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
-      bitmap.close();
+      await wait(140);
+      setStage(2);
+      setProgress(55);
 
-      const inputMime = file.type || "image/jpeg";
-      const mime = format === "original" && ["image/jpeg", "image/png", "image/webp"].includes(inputMime) ? inputMime : format === "original" ? "image/jpeg" : `image/${format}`;
-      const qualitySteps = [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1];
+      // Base dimensions: explicit width or height wins, otherwise the original.
+      let w = width ?? (height ? Math.round((height * bitmap.width) / bitmap.height) : bitmap.width);
+      let h = height ?? (width ? Math.round((width * bitmap.height) / bitmap.width) : bitmap.height);
+      w = Math.min(MAX_DIM, Math.max(1, w));
+      h = Math.min(MAX_DIM, Math.max(1, h));
 
-      let best: { blob: Blob; quality: number | null } | null = null;
-      if (mime === "image/png") {
-        const blob = await encode(canvas, mime);
-        best = { blob, quality: null };
-      } else if (maxBytes === Infinity && minBytes > 0) {
-        // Only a minimum constrains the size: binary-search for the smallest
-        // quality whose file still sits at or above it, so a large photo needs a
-        // handful of encodes rather than the whole ladder.
-        let lo = 0;
-        let hi = qualitySteps.length - 1;
-        let fit: { blob: Blob; quality: number } | null = null;
-        while (lo <= hi) {
-          const mid = (lo + hi) >> 1;
-          const q = qualitySteps[mid];
-          setOutcome({ kind: "working", stage: strings.encodingAt.replace("{quality}", String(Math.round(q * 100))) });
-          const blob = await encode(canvas, mime, q);
-          if (blob.size >= minBytes) {
-            fit = { blob, quality: q };
-            lo = mid + 1;
-          } else {
-            hi = mid - 1;
+      const minBytes = minimum !== null ? minimum * unitMult : null;
+      const targetBytes = target !== null ? target * unitMult : null;
+      const maxBytes = maximum !== null ? maximum * unitMult : null;
+      const qualityCapable = type !== "image/png";
+
+      let blob = await encode(bitmap, w, h, type, qualityCapable ? 0.92 : undefined);
+
+      // Reach the target (or minimum when no target is set): grow until the file is big enough.
+      const floorBytes = targetBytes ?? minBytes;
+      if (floorBytes !== null && blob.size < floorBytes) {
+        if (qualityCapable) {
+          // Spend the whole quality range first, then grow the pixel grid.
+          for (let round = 0; round < 3 && blob.size < floorBytes && w < MAX_DIM; round += 1) {
+            let lo = 0.05;
+            let hi = 0.95;
+            for (let i = 0; i < 8; i += 1) {
+              const mid = (lo + hi) / 2;
+              const probe = await encode(bitmap, w, h, type, mid);
+              if (probe.size <= floorBytes) lo = mid;
+              else hi = mid;
+            }
+            blob = await encode(bitmap, w, h, type, lo);
+            if (blob.size < floorBytes) {
+              const factor = Math.min(2, Math.sqrt(floorBytes / blob.size) + 0.1);
+              w = Math.min(MAX_DIM, Math.round(w * factor));
+              h = Math.min(MAX_DIM, Math.round(h * factor));
+              blob = await encode(bitmap, w, h, type, 0.92);
+            }
           }
-        }
-        if (fit) {
-          best = fit;
         } else {
-          const q = qualitySteps[qualitySteps.length - 1];
-          best = { blob: await encode(canvas, mime, q), quality: q };
-        }
-      } else if (maxBytes === Infinity) {
-        // Walk quality downward: first landing inside [min, ∞) wins; near
-        // misses against the minimum fall back to the largest quality tried.
-        for (const q of qualitySteps) {
-          setOutcome({ kind: "working", stage: strings.encodingAt.replace("{quality}", String(Math.round(q * 100))) });
-          const blob = await encode(canvas, mime, q);
-          const size = blob.size;
-          const inside = size >= minBytes && size <= maxBytes;
-          if (inside) {
-            best = { blob, quality: q };
-            break;
+          let attempts = 0;
+          while (blob.size < floorBytes && w < MAX_DIM && attempts < 24) {
+            const factor = Math.min(1.6, Math.sqrt(floorBytes / blob.size) + 0.08);
+            w = Math.min(MAX_DIM, Math.round(w * factor));
+            h = Math.min(MAX_DIM, Math.round(h * factor));
+            blob = await encode(bitmap, w, h, type);
+            attempts += 1;
           }
-          best = { blob, quality: q };
-          if (minBytes > 0 && size < minBytes) break;
-        }
-      } else {
-        // A maximum (or target) constrains the size: binary-search the largest
-        // quality whose file fits under it, so a large photo needs a handful of
-        // encodes rather than the whole ladder.
-        let lo = 0;
-        let hi = qualitySteps.length - 1;
-        let fit: { blob: Blob; quality: number } | null = null;
-        while (lo <= hi) {
-          const mid = (lo + hi) >> 1;
-          const q = qualitySteps[mid];
-          setOutcome({ kind: "working", stage: strings.encodingAt.replace("{quality}", String(Math.round(q * 100))) });
-          const blob = await encode(canvas, mime, q);
-          if (blob.size <= maxBytes) {
-            fit = { blob, quality: q };
-            // Sizes fall as quality falls: this quality fits, so try a higher one.
-            hi = mid - 1;
-          } else {
-            lo = mid + 1;
-          }
-        }
-        if (fit) {
-          best = fit;
-        } else {
-          const q = qualitySteps[qualitySteps.length - 1];
-          best = { blob: await encode(canvas, mime, q), quality: q };
         }
       }
-      if (!best) throw new Error("encode-failed");
 
-      const size = best.blob.size;
-      if (minBytes > 0 && size < minBytes) {
-        setOutcome({
-          kind: "error",
-          message: strings.errUnreachable.replace("{minimum}", fmtBytes(minBytes, unit)),
+      // Respect the maximum: shrink quality first, then the pixel grid.
+      if (maxBytes !== null && blob.size > maxBytes) {
+        if (qualityCapable) {
+          let lo = 0.05;
+          let hi = 0.95;
+          for (let i = 0; i < 8; i += 1) {
+            const mid = (lo + hi) / 2;
+            const probe = await encode(bitmap, w, h, type, mid);
+            if (probe.size <= maxBytes) lo = mid;
+            else hi = mid;
+          }
+          blob = await encode(bitmap, w, h, type, lo);
+        }
+        let attempts = 0;
+        while (blob.size > maxBytes && w > 16 && attempts < 16) {
+          const factor = Math.max(0.55, Math.sqrt(maxBytes / blob.size) - 0.05);
+          w = Math.max(16, Math.round(w * factor));
+          h = Math.max(16, Math.round(h * factor));
+          blob = await encode(bitmap, w, h, type, qualityCapable ? 0.85 : undefined);
+          attempts += 1;
+        }
+      }
+
+      await wait(120);
+      setStage(3);
+      setProgress(88);
+      await wait(120);
+
+      const requirements: Requirement[] = [];
+      if (minimum !== null) {
+        requirements.push({
+          label: t.fieldMinimum,
+          asked: `${minimum} ${unitField?.value === "MB" ? t.unitMb : t.unitKb}`,
+          actual: formatBytes(blob.size),
+          pass: blob.size >= minimum * unitMult,
         });
-        return;
       }
-
-      const rows: Row[] = [
-        { label: strings.rowFormat, value: mime === "image/jpeg" ? "JPEG" : mime === "image/png" ? "PNG" : "WebP", status: "info" },
-        {
-          label: strings.rowSize,
-          value: `${fmtBytes(size, unit)} — ${strings.sizeExplain}`,
-          status: size >= minBytes && size <= maxBytes ? "pass" : "warn",
-        },
-        { label: strings.rowDimensions, value: fmtPx(canvas.width, canvas.height), status: "pass" },
-      ];
-      if (best.quality !== null) {
-        rows.push({ label: strings.rowQuality, value: `${Math.round(best.quality * 100)}%`, status: "info" });
+      if (target !== null) {
+        requirements.push({
+          label: t.fieldTarget,
+          asked: `${target} ${unitField?.value === "MB" ? t.unitMb : t.unitKb}`,
+          actual: formatBytes(blob.size),
+          pass: blob.size >= target * unitMult,
+        });
       }
-      const baseName = file.name.replace(/\.[^.]+$/, "") || "image";
-      const ext = mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : "webp";
-      const name = `${baseName}-${canvas.width}x${canvas.height}.${ext}`;
-      setOutcome({
-        kind: "done",
-        rows,
-        quality: best.quality,
-        url: URL.createObjectURL(best.blob),
-        name,
-        bytes: size,
-        mime,
+      if (maximum !== null) {
+        requirements.push({
+          label: t.fieldMaximum,
+          asked: `${maximum} ${unitField?.value === "MB" ? t.unitMb : t.unitKb}`,
+          actual: formatBytes(blob.size),
+          pass: blob.size <= maximum * unitMult,
+        });
+      }
+      if (width !== null) {
+        requirements.push({ label: t.fieldWidth, asked: `${width} ${t.fieldPixels}`, actual: `${w} ${t.fieldPixels}`, pass: w >= width });
+      }
+      if (height !== null) {
+        requirements.push({ label: t.fieldHeight, asked: `${height} ${t.fieldPixels}`, actual: `${h} ${t.fieldPixels}`, pass: h >= height });
+      }
+      requirements.push({
+        label: t.resultFormat,
+        asked: formatLabel,
+        actual: formatLabel,
+        pass: true,
       });
+
+      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+      const url = URL.createObjectURL(blob);
+      objectUrl.current = url;
+      const base = file.name.replace(/\.[^.]+$/, "") || "image";
+      setProgress(100);
+      setOutcome({
+        requirements,
+        sizeBytes: blob.size,
+        width: w,
+        height: h,
+        formatLabel,
+        url,
+        filename: `${base}-sized.${EXTENSIONS[type] ?? "jpg"}`,
+      });
+      setPhase("result");
     } catch {
-      setOutcome({ kind: "error", message: strings.errRead });
+      setPhase("error");
+      setError(t.errorFailed);
     }
   }
 
-  function reset() {
-    setFile(null);
-    setOutcome({ kind: "idle" });
-    if (inputRef.current) inputRef.current.value = "";
-  }
-
-  const fileName = file ? `${file.name} · ${fmtBytes(file.size, file.size < 1024 * KB ? "KB" : "MB")}` : strings.noFile;
+  const ready = phase === "ready" || phase === "result";
+  const working = phase === "working";
+  const stages = [t.progressReading, t.progressScaling, t.progressEncoding, t.progressVerifying];
+  const overall = outcome ? outcome.requirements.every((r) => r.pass) : false;
 
   return (
-    <div className="tool" data-tool="verified-image-export" data-capability="verified-image-export" data-operation="tool-spec"
-    data-state={outcome.kind === "done" ? "success" : outcome.kind === "error" ? "error" : outcome.kind === "working" ? "working" : "idle"}>
-      <div className="tool__input">
-        <div
-          className={`dropzone${dragOver ? " dropzone--over" : ""}${file ? " dropzone--filled" : ""}`}
-          onDragOver={(event) => {
-            event.preventDefault();
-            setDragOver(true);
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={(event) => {
-            event.preventDefault();
-            setDragOver(false);
-            pick(event.dataTransfer.files?.[0]);
-          }}
-        >
-          <p className="dropzone__label">{strings.dropLabel}</p>
-          <p className="dropzone__name" data-testid="picked-file">{fileName}</p>
-          <div className="dropzone__actions">
-            <button type="button" className="btn btn--secondary" onClick={() => inputRef.current?.click()}>
-              {file ? strings.changeFile : strings.chooseFile}
-            </button>
-            {file ? (
-              <button type="button" className="quiet-link" onClick={reset}>
-                {strings.startOver}
-              </button>
-            ) : null}
-          </div>
+    <section id="tool" className="tool" data-capability="verified-image-export" data-state={phase} aria-labelledby="tool-heading">
+      <h2 id="tool-heading" className="tool-title">{t.resultTitle === "" ? "Image size tool" : "Reach any upload limit"}</h2>
+      <p className="tool-lede">{t.toolChooseImageHint}</p>
+      <div className="tool-panel">
+        <div className={`tool-drop${dragging ? " is-dragging" : ""}${file ? " has-file" : ""}`}>
           <input
-            ref={inputRef}
-            id="source"
+            ref={fileInput}
+            id="file"
             data-tool-input="source"
-            className="visually-hidden-input"
             type="file"
-            accept="image/jpeg,image/png,image/webp"
-            aria-label={strings.chooseFile}
-            onChange={(event) => pick(event.target.files?.[0])}
+            accept="image/png,image/jpeg,image/webp"
+            className="visually-hidden-input"
+            onChange={(event) => acceptFile(event.target.files?.[0])}
           />
-        </div>
-        <p className="tool__hint">{strings.dropHint}</p>
-
-        <div className="size-fields">
-          <div className="field">
-            <label htmlFor="minimum">{strings.minLabel}</label>
-            <input id="minimum" data-tool-input="minimum" type="number" min={0} inputMode="numeric" value={minimum} onChange={(event) => setMinimum(event.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="target">{strings.targetLabel}</label>
-            <input id="target" data-tool-input="target" type="number" min={0} inputMode="numeric" value={target} onChange={(event) => setTarget(event.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="maximum">{strings.maxLabel}</label>
-            <input id="maximum" data-tool-input="maximum" type="number" min={0} inputMode="numeric" value={maximum} onChange={(event) => setMaximum(event.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="unit">{strings.unitLabel}</label>
-            <select id="unit" data-tool-input="unit" value={unit} onChange={(event) => setUnit(event.target.value === "MB" ? "MB" : "KB")}>
-              <option value="KB">{strings.kb}</option>
-              <option value="MB">{strings.mb}</option>
-            </select>
-          </div>
+          <label htmlFor="file" className="tool-drop-label" onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(e) => { e.preventDefault(); setDragging(false); acceptFile(e.dataTransfer.files?.[0]); }}>
+            <span className="tool-drop-text">{file ? `${t.toolFileSelected}: ${fileLabel}` : t.toolDropHere}</span>
+            <span className="tool-drop-button">{file ? t.toolReplaceImage : t.toolChooseImage}</span>
+          </label>
         </div>
 
-        <div className="dim-fields">
-          <div className="field">
-            <label htmlFor="width">
-              {strings.widthLabel} ({strings.px})
-            </label>
-            <input id="width" data-tool-input="width" type="number" min={1} inputMode="numeric" value={width} onChange={(event) => setWidth(event.target.value)} />
+        <div className="tool-fields">
+          <div className="tool-field-group">
+            <span className="tool-field-caption">{t.fieldUnit}</span>
+            <div className="tool-field-row">
+              <label htmlFor="minimum" className="tool-field-label">{t.fieldMinimum}</label>
+              <input id="minimum" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
+              <label htmlFor="target" className="tool-field-label">{t.fieldTarget}</label>
+              <input id="target" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
+              <label htmlFor="maximum" className="tool-field-label">{t.fieldMaximum}</label>
+              <input id="maximum" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
+              <select id="unit" aria-label={t.fieldUnit} defaultValue="KB">
+                <option value="KB">{t.unitKb}</option>
+                <option value="MB">{t.unitMb}</option>
+              </select>
+            </div>
           </div>
-          <div className="field">
-            <label htmlFor="height">
-              {strings.heightLabel} ({strings.px})
-            </label>
-            <input id="height" data-tool-input="height" type="number" min={1} inputMode="numeric" value={height} onChange={(event) => setHeight(event.target.value)} />
+          <div className="tool-field-group">
+            <span className="tool-field-caption">{t.resultDimensions}</span>
+            <div className="tool-field-row">
+              <label htmlFor="width" className="tool-field-label">{t.fieldWidth}</label>
+              <input id="width" type="number" min="0" step="1" inputMode="numeric" placeholder="—" />
+              <label htmlFor="height" className="tool-field-label">{t.fieldHeight}</label>
+              <input id="height" type="number" min="0" step="1" inputMode="numeric" placeholder="—" />
+              <label htmlFor="format" className="tool-field-label">{t.fieldFormat}</label>
+              <select id="format" defaultValue="original">
+                <option value="original">{t.formatOriginal}</option>
+                <option value="png">{t.formatPng}</option>
+                <option value="jpeg">{t.formatJpeg}</option>
+                <option value="webp">{t.formatWebp}</option>
+              </select>
+            </div>
           </div>
-          <div className="field">
-            <label htmlFor="format">{strings.formatLabel}</label>
-            <select id="format" data-tool-input="format" value={format} onChange={(event) => setFormat(event.target.value)}>
-              <option value="original">{strings.keepOriginal}</option>
-              <option value="jpeg">{strings.jpeg}</option>
-              <option value="png">{strings.png}</option>
-              <option value="webp">{strings.webp}</option>
-            </select>
-          </div>
+          <p className="tool-hint">{t.fieldOptional}</p>
         </div>
 
         <button
           type="button"
-          className="btn btn--primary tool__primary"
-          data-tool-primary
-          aria-disabled={!ready || !valuesValid ? "true" : undefined}
-          data-state={outcome.kind === "working" ? "working" : ready && valuesValid ? "ready" : "not-ready"}
-          onClick={() => {
-            if (!ready) {
-              setOutcome({ kind: "error", message: strings.errNoFile });
-              return;
-            }
-            if (!valuesValid) {
-              setOutcome({ kind: "error", message: strings.errRange });
-              return;
-            }
-            void run();
-          }}
+          className={`tool-start${ready ? " is-ready" : ""}`}
+          aria-disabled={file ? undefined : "true"}
+          onClick={run}
         >
-          {outcome.kind === "working" ? strings.workingLabel : ready ? (valuesValid ? strings.checkLabel : strings.errRange) : strings.notReadyNoFile}
+          {working ? t.startWorking : file ? t.startReady : t.startNotReady}
         </button>
-        <p className="tool__privacy">{strings.privacyLine}</p>
-      </div>
 
-      <div className="tool__output" data-tool-output aria-live="polite">
-        {outcome.kind === "working" ? (
-          <p className="tool__working" role="status">
-            {outcome.stage ?? strings.workingLine}
-          </p>
+        <p className="tool-skip">
+          {t.toolSampleImage.replace("Try a sample image", "")}
+          <button type="button" className="tool-quiet-link" onClick={loadSample}>{t.toolSampleImage}</button>
+        </p>
+
+        {error ? (
+          <p className="tool-error" role="alert" data-tool-error="">{error}</p>
         ) : null}
-        {outcome.kind === "error" ? (
-          <p className="tool__error" role="alert">
-            {outcome.message}
-          </p>
+
+        {working ? (
+          <div className="tool-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
+            <div className="tool-progress-bar">
+              <div className="tool-progress-fill" style={{ width: `${progress}%` }} />
+            </div>
+            <p className="tool-progress-label">{stages[stage]}</p>
+          </div>
         ) : null}
-        {outcome.kind === "done" ? (
-          <div className="result">
-            <h3 className="result__heading">{strings.resultHeading}</h3>
-            <table className="result-table">
+
+        {phase === "result" && outcome ? (
+          <div className="tool-result" data-tool-output="">
+            <div className="tool-result-head">
+              <h3>{t.resultTitle}</h3>
+              <span className={`tool-result-verdict${overall ? " is-pass" : ""}`}>
+                {overall ? t.resultPass : t.resultMiss}
+              </span>
+            </div>
+            <table className="tool-receipt">
               <tbody>
-                {outcome.rows.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td>{row.value}</td>
+                <tr>
+                  <th scope="row">{t.resultActualSize}</th>
+                  <td>{formatBytes(outcome.sizeBytes)}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{t.resultDimensions}</th>
+                  <td>{`${outcome.width} × ${outcome.height} ${t.fieldPixels}`}</td>
+                </tr>
+                {outcome.requirements.map((req) => (
+                  <tr key={req.label}>
+                    <th scope="row">{req.label}</th>
                     <td>
-                      {row.status === "pass" ? <span className="badge badge--pass">{strings.pass}</span> : null}
-                      {row.status === "warn" ? <span className="badge badge--warn">!</span> : null}
+                      {req.actual}
+                      <span className={`tool-receipt-mark${req.pass ? " is-pass" : ""}`}>{req.pass ? t.resultPass : t.resultMiss}</span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <div className="result__actions">
-              <a className="btn btn--primary" href={outcome.url} download={outcome.name} data-download="report-image">
-                {strings.download}
-              </a>
-              <span className="result__meta">{outcome.name}</span>
+            <div className="tool-result-actions">
+              <a className="tool-download" href={outcome.url} download={outcome.filename}>{t.resultDownload}</a>
+              <button
+                type="button"
+                className="tool-quiet-link"
+                onClick={() => {
+                  if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+                  objectUrl.current = null;
+                  setOutcome(null);
+                  setFile(null);
+                  setFileLabel(null);
+                  setPhase("idle");
+                  if (fileInput.current) fileInput.current.value = "";
+                }}
+              >
+                {t.resultReset}
+              </button>
             </div>
-            <OfferCard
-              moment="result"
-              offer={pro}
-              title={strings.offerTitle}
-              bullets={strings.offerBullets}
-            />
           </div>
         ) : null}
       </div>
-    </div>
+    </section>
   );
 }

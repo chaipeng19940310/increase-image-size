@@ -1,134 +1,222 @@
 {
-  "title": "How to Make Images Bigger (Without Losing Quality)",
-  "description": "A step-by-step guide to making photos and pictures bigger in your browser — enlarge pixel dimensions or file size and check every result against your requirements, free.",
-  "h1": "How to Make Images Bigger (Without Losing Quality)",
-  "heroText": "An upload or print wants a bigger image than you have. This guide shows you how to make one in your browser — and how to know, before you download, that the result will actually pass.",
+  "title": "Increase Image Size – How to Make Images Bigger for Any Upload",
+  "description": "A plain guide to making images bigger: resize pixel dimensions, meet a minimum size rule, keep image quality, and pass any site's upload requirements.",
+  "h1": "How to Make Images Bigger",
+  "heroText": "You have a picture a site rejects, and the fix is usually one of two things: more pixels, or a bigger file. This guide shows how to tell which one your upload needs, how to make images bigger without wrecking image quality, and how to check the result before you try again.",
   "ctas": [
     {
-      "label": "Try it with your image",
-      "href": "/increase-resolution-of-image/",
+      "label": "Make my image bigger now",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "See the image resolution guide",
+      "href": "/increase-resolution-of-image/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-bigger-means",
-      "title": "First, work out which kind of \"bigger\" you need",
-      "body": "Almost every rejected upload is one of two problems, and they are fixed in different places.",
+      "title": "Two ways an image gets bigger",
+      "body": "Upload rules can mean either. Knowing which one the site wants saves you a failed attempt.",
       "items": [
         {
-          "title": "Bigger pixel dimensions",
-          "body": "The form or print shop wants a minimum resolution — say 1000 pixels wide. Your image is measured in pixels; making it bigger means resampling it to more of them. This is what \"enlarging\" usually means."
+          "title": "More pixels",
+          "body": "The picture's pixel dimensions grow, for example from 800 × 600 to 1600 × 1200. Sites that ask for a minimum size in pixels want this."
         },
         {
-          "title": "Bigger file size in KB",
-          "body": "Some forms reject files under a minimum number of kilobytes. Pixel dimensions can be fine while the file is too light, because heavy compression stripped bytes away. Fixing this means changing the format or compression, not necessarily the pixels."
+          "title": "A larger file",
+          "body": "The file's size in kilobytes grows without the pixel count changing. Some forms and portals set a minimum file size to filter out thumbnails."
+        }
+      ],
+      "table": {
+        "caption": "Which fix fits which rule",
+        "columns": [
+          "What the site asks for",
+          "What to change"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Minimum 1000 px wide",
+              "Scale the pixel dimensions up"
+            ],
+            "status": "working",
+            "recordKey": "guide-rule-min-pixels",
+            "observedAt": "2026-12-05"
+          },
+          {
+            "cells": [
+              "Minimum 20 KB file",
+              "Enlarge or re-save so the file size grows"
+            ],
+            "status": "working",
+            "recordKey": "guide-rule-min-kb",
+            "observedAt": "2026-12-05"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "steps",
+      "title": "How to make an image bigger",
+      "body": "Four steps, and the last one is the check most people skip.",
+      "steps": [
+        {
+          "title": "Read the exact requirement",
+          "body": "Find the site's stated rule: a pixel size, a minimum size in KB, or a file type. Note the wording exactly."
+        },
+        {
+          "title": "Pick the right operation",
+          "body": "A pixel rule calls for resizing the dimensions. A KB rule calls for a file-size change, which resizing or re-saving as PNG can both produce."
+        },
+        {
+          "title": "Enlarge with a browser tool",
+          "body": "Most sites' upload requirements are met without installing anything: upload the image in a [browser-based resizer](https://imresizer.com/) or the Increase Image Size tool on our home page, set the target dimensions, and download the result. ImResizer has worked this way since 2015 and asks for no account."
+        },
+        {
+          "title": "Check before you re-upload",
+          "body": "Open the new file, confirm its dimensions and file size against the rule, and look it over at full size for visible quality loss."
         }
       ]
     },
     {
-      "id": "the-honest-rule",
-      "title": "The honest rule about quality",
-      "body": "Enlarging is resampling: the software estimates new pixels between the ones your file already has. It adds pixels or bytes, but never new detail. So \"without losing quality\" does not mean AI enhancement or miracles — it means choosing the right method, output format and settings so the file the website receives looks as good as the source allows. Any tool or service promising to invent detail is selling something this task does not need."
-    },
-    {
-      "id": "step-by-step",
-      "title": "Make the image bigger, step by step",
-      "body": "The whole job happens in the free browser tool — nothing uploads to a server, and no sign-in is needed.",
+      "id": "minimum-size",
+      "title": "Meeting a minimum size rule",
+      "body": "Minimum size rules appear on forms, job portals and marketplaces, and they are usually easy to satisfy with one pass.",
       "items": [
         {
-          "title": "1. Choose your image",
-          "body": "Pick the JPEG, PNG or WebP file from your device. Prefer the largest original you have; a photo straight from the camera enlarges better than a screenshot or a heavily compressed copy."
+          "title": "Know the two numbers",
+          "body": "One rule counts pixels, the other counts kilobytes. Enlarging dimensions in JPEG usually raises the file size too, so one change can clear both."
         },
         {
-          "title": "2. Decide your target",
-          "body": "Write down what the receiving site actually asks for: pixel dimensions, a minimum or maximum file size in KB, and the format it accepts. If the form only says \"clear photo, at least 50 KB\", that is a file-size target."
+          "title": "Overshoot slightly",
+          "body": "Aim a little above the minimum, not exactly on it. Rounding at the site's end can push an exact match just under the line."
         },
         {
-          "title": "3. Set it in the tool",
-          "body": "Open the tool, add the image, and enter your target — dimensions, size limits and output format. Everything runs locally on your own device."
-        },
-        {
-          "title": "4. Read the result and download",
-          "body": "The tool processes the image and checks it against each requirement you entered. If every check passes, download the file and submit it."
+          "title": "If you only need KB",
+          "body": "Specialised pages such as [Resize File's KB-size tool](https://resizefile.com/increase-image-size-in-kb/) exist just for raising a file's kilobyte count, and it processes images entirely in the browser."
         }
       ]
     },
     {
-      "id": "reading-the-result",
-      "title": "How to read the result",
-      "body": "A processed file is only useful if it matches the requirement. The tool does not show you estimates of what the image might be: it re-decodes the actual exported file and checks each requirement against the real bytes. You see the true dimensions, the true file size and the true format, alongside the limits you set — and if anything falls short, it shows the actual value and how far off it is. That means you know whether the upload will pass before you download, not after a rejection email.",
+      "id": "formats-and-quality",
+      "title": "Formats and image quality",
+      "body": "The file type you pick decides how well the bigger picture holds up.",
       "items": [
         {
-          "title": "Passed checks",
-          "body": "Each requirement that the real exported file meets is marked as met, with the actual value shown beside it."
+          "title": "PNG for sharp edges",
+          "body": "PNG stores every pixel without compression loss, so text, screenshots and logos stay crisp when enlarged. The trade-off is a larger file."
         },
         {
-          "title": "Shortfalls",
-          "body": "Anything missed shows the real measured value next to the limit, so you know exactly which setting to adjust."
+          "title": "JPEG for photos",
+          "body": "JPEG keeps photo files small, which is why most sites accept it. Each re-save applies a little compression, so avoid saving a JPEG repeatedly."
+        },
+        {
+          "title": "Enlarging cannot invent detail",
+          "body": "Making an image bigger stretches the pixels that exist. A small photo blown up several times looks soft no matter the tool; for real detail recovery, see our [guide to increasing the resolution of an image](/increase-resolution-of-image/)."
         }
       ]
     },
     {
-      "id": "quality-choices",
-      "title": "The choices that affect quality",
-      "body": "Three settings decide whether your bigger image looks right and passes.",
+      "id": "upload-requirements",
+      "title": "A quick upload requirements checklist",
+      "body": "Before your next attempt, run through the four checks that reject most uploads.",
       "items": [
         {
-          "title": "Output format",
-          "body": "JPEG suits photographs and gives small files; PNG keeps hard edges and text crisp but makes larger files. WebP sits in between — usually a smaller file than JPEG at similar visual quality. If the form dictates a format, match it; if not, JPEG for photos and PNG for screenshots and signatures is a safe default."
+          "title": "Format",
+          "body": "Most forms accept JPEG and PNG; some also take WebP. When a rule lists PNG explicitly, save to PNG rather than renaming the file."
         },
         {
-          "title": "Keep the aspect ratio locked",
-          "body": "Changing width without height stretches or squashes the picture. Letting the other side follow the aspect ratio keeps the image looking natural; only unlock it if the form demands exact, differently-shaped dimensions."
+          "title": "Dimensions and file size",
+          "body": "Match the stated pixel range or size range exactly, with a small margin."
         },
         {
-          "title": "Don't overshoot maximums",
-          "body": "Minimums reject too-small files, but maximums are just as real. A file above a stated KB limit or a stated resolution gets rejected exactly like a small one — set ceilings as deliberately as floors."
+          "title": "A modern browser",
+          "body": "Browser tools need a current browser such as Chrome, Edge, Firefox or Safari. Old versions are the usual reason an upload stalls."
+        },
+        {
+          "title": "When you need more than one at a time",
+          "body": "For batches, the [Pro plan](/pricing/) handles 30 images per job and saved presets."
         }
       ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "If something still isn't right",
-      "body": "Each common failure has a specific fix.",
-      "items": [
-        {
-          "title": "File is still too small in KB",
-          "body": "Switch the output format — JPEG to PNG typically adds bytes because there is less compression — or reduce compression on the JPEG. Raising the pixel dimensions also grows the file, but format and compression are the direct levers."
-        },
-        {
-          "title": "Dimensions were rejected",
-          "body": "Check you entered the requirement exactly as the form states it — width and height, not just one side — and that the aspect ratio stayed locked unless exact dimensions were demanded. Re-enter the target and process again."
-        },
-        {
-          "title": "Format not accepted",
-          "body": "Look for what the receiving site allows rather than what you prefer, and pick that as the output format. A PNG exported where only JPEG is allowed will bounce, however good the image looks."
-        }
-      ]
-    },
-    {
-      "id": "the-limit",
-      "title": "The one thing no tool can promise",
-      "body": "Whether the final file is accepted is always the receiving website's decision — its checker, its rules, its quirks. What this workflow promises is narrower and more useful: the file you download genuinely has the dimensions, size and format you set, verified against the real export, so the only thing left to decide is the website's. Try it with your own image in the free tool — it runs in your browser, nothing uploads, and no sign-in is needed."
     }
   ],
   "faq": [
     {
-      "question": "Can enlarging an image really be done without losing quality?",
-      "answer": "It cannot add detail — enlarging estimates new pixels between existing ones. \"Without losing quality\" here means choosing the right method, format and settings so the exported file looks as good as the source allows and passes the checks it must pass."
+      "question": "How do I make an image bigger without losing quality?",
+      "answer": "Enlarge once, to the size you need, and save as PNG so no extra compression is applied. The result stretches the original pixels, so a modest enlargement up to about 2× usually looks fine, while a photo blown up many times will look soft. Starting from the highest-quality original you have gives the best image quality."
     },
     {
-      "question": "How do I make a picture's file size bigger in KB without changing how it looks?",
-      "answer": "Change the compression or the output format: exporting a photo as PNG instead of a heavily compressed JPEG typically produces a larger file with the same pixels. Set a minimum KB limit in the tool and it checks the real exported file against it before you download."
+      "question": "Does making an image bigger increase its file size?",
+      "answer": "Almost always. More pixels means more data, and PNG grows the most because it stores every pixel losslessly. If a site only checks the file's size in KB and not the dimensions, enlarging the picture or re-saving it as PNG will pass that check."
     },
     {
-      "question": "Does my photo get uploaded to a server?",
-      "answer": "No. The processing and the checks run in your browser on your own device, and no account is required."
+      "question": "What format should I save the enlarged image in?",
+      "answer": "Save photos as JPEG to keep the file small, and screenshots, logos or anything with text as PNG, which keeps sharp edges exact. WebP is smaller than both and is accepted by many but not all sites, so follow the site's own list."
     },
     {
-      "question": "What if the website still rejects my enlarged image?",
-      "answer": "The final acceptance is always the receiving website's decision. Re-read its stated requirements, correct your targets in the tool, and re-export — the checks will show you exactly which value is off."
+      "question": "Can I do this without installing software?",
+      "answer": "Yes. Free browser tools including ImResizer and Resize File work in any current browser and process the picture on your device, and the tool on our [home page](/) works the same way."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Make Images Bigger",
+        "description": "A guide to resizing image dimensions and file size to meet upload requirements while keeping image quality.",
+        "author": {
+          "@type": "Organization",
+          "name": "Increase Image Size"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Increase Image Size",
+          "url": "https://increase-image-size.com/"
+        },
+        "mainEntityOfPage": "https://increase-image-size.com/how-to-make-images-bigger/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I make an image bigger without losing quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enlarge once, to the size you need, and save as PNG so no extra compression is applied. A modest enlargement up to about 2x usually looks fine, while a photo blown up many times will look soft. Starting from the highest-quality original you have gives the best image quality."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does making an image bigger increase its file size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Almost always. More pixels means more data, and PNG grows the most because it stores every pixel losslessly. If a site only checks the file's size in KB and not the dimensions, enlarging the picture or re-saving it as PNG will pass that check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What format should I save the enlarged image in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Save photos as JPEG to keep the file small, and screenshots, logos or anything with text as PNG, which keeps sharp edges exact. WebP is smaller than both and is accepted by many but not all sites, so follow the site's own list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I do this without installing software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Free browser tools work in any current browser and process the picture on your device, and the tool on our home page works the same way, with no sign-in for normal single-image use."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

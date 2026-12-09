@@ -1,231 +1,121 @@
 // The words the site's own code writes, in every language the site serves.
-//
 // Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, states and errors, the chrome's words,
-// the contact form. A page passes uiStringsFor(language) to its client tools
-// as props; a client component never imports lib/site-config.
+// from here: the tool's labels, buttons, progress and result states, error
+// messages, aria-labels, the header's and footer's own words. A component
+// never writes a sentence inline.
 
-export type SizeToolStrings = {
-  dropLabel: string;
-  dropHint: string;
-  chooseFile: string;
-  changeFile: string;
-  noFile: string;
-  minLabel: string;
-  targetLabel: string;
-  maxLabel: string;
-  unitLabel: string;
-  kb: string;
-  mb: string;
-  widthLabel: string;
-  heightLabel: string;
-  px: string;
-  formatLabel: string;
-  keepOriginal: string;
-  jpeg: string;
-  png: string;
-  webp: string;
-  checkLabel: string;
-  notReadyNoFile: string;
-  workingLabel: string;
-  workingLine: string;
-  resultHeading: string;
-  errNoFile: string;
-  errRange: string;
-  errUnreachable: string;
-  errRead: string;
-  encodingAt: string;
-  rowFormat: string;
-  rowSize: string;
-  rowDimensions: string;
-  rowQuality: string;
-  pass: string;
-  warnAboveMax: string;
-  warnNearMin: string;
-  sizeExplain: string;
-  download: string;
-  startOver: string;
-  privacyLine: string;
-  offerTitle: string;
-  offerBullets: string[];
-  offerButton: string;
-  offerTerms: string;
-};
+/** Every string the site's code uses, in the primary language. */
+const primary = {
+  // chrome
+  menuOpen: "Open menu",
+  chipExactKilobyte: "Exact kilobyte target",
+  chipWidthHeight: "Width & height limits",
+  chipFormats: "PNG, JPEG, WebP",
+  chipInBrowser: "Runs in your browser",
+  proofLabel: "Checked receipt",
+  proofPass: "Pass",
+  faqTitle: "Questions people ask",
+  closingTitle: "Have the receipt before you upload",
+  closingLead: "Download the checked sample, or bring your own picture to the tool above and get the same receipt for it.",
+  closingDownload: "Download the checked sample image",
+  menuClose: "Close menu",
+  skipToTool: "Skip to the tool",
+  guidesMenu: "Guides",
 
-export type EnlargerStrings = {
-  dropLabel: string;
-  dropHint: string;
-  chooseFile: string;
-  changeFile: string;
-  noFile: string;
-  scaleLabel: string;
-  widthLabel: string;
-  px: string;
-  formatLabel: string;
-  checkLabel: string;
-  notReadyNoFile: string;
-  workingLabel: string;
-  workingLine: string;
-  resultHeading: string;
-  errNoFile: string;
-  errRange: string;
-  errRead: string;
-  rowBefore: string;
-  rowSize: string;
-  rowAfter: string;
-  rowMethod: string;
-  methodSmooth: string;
-  methodExact: string;
-  pass: string;
-  download: string;
-  startOver: string;
-  privacyLine: string;
-  offerTitle: string;
-  offerBullets: string[];
-  offerButton: string;
-  offerTerms: string;
-};
+  // tool: input
+  toolChooseImage: "Choose image",
+  toolChooseImageHint: "PNG, JPEG or WebP, up to 50 MB. Your photo never leaves this page.",
+  toolDropHere: "Drop the image here, or",
+  toolFileSelected: "Selected",
+  toolReplaceImage: "Replace image",
+  toolSampleImage: "Try a sample image",
 
-export type ChromeStrings = {
-  skip: string;
-  openMenu: string;
-  closeMenu: string;
-  home: string;
-};
+  // tool: fields
+  fieldMinimum: "Minimum",
+  fieldTarget: "Target",
+  fieldMaximum: "Maximum",
+  fieldUnit: "Unit",
+  fieldWidth: "Width",
+  fieldHeight: "Height",
+  fieldKeepOriginal: "Keep original",
+  fieldFormat: "Format",
+  fieldOptional: "Optional — leave blank to skip",
+  fieldPixels: "px",
 
-export type ContactStrings = {
-  name: string;
-  namePlaceholder: string;
-  email: string;
-  message: string;
-  send: string;
-  sending: string;
-  sent: string;
-  failed: string;
-  errEmail: string;
-  errMessage: string;
-};
+  // format and unit option labels
+  formatOriginal: "Keep original",
+  formatPng: "PNG",
+  formatJpeg: "JPEG",
+  formatWebp: "WebP",
+  unitKb: "KB",
+  unitMb: "MB",
 
-export type EnglishUiStrings = {
-  chrome: ChromeStrings;
-  sizeTool: SizeToolStrings;
-  enlarger: EnlargerStrings;
-  contact: ContactStrings;
-};
+  // tool: primary button states
+  startNotReady: "Choose an image first",
+  startReady: "Increase image size",
+  startWorking: "Working…",
 
-export const englishStrings: EnglishUiStrings = {
-  chrome: {
-    skip: "Skip to content",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    home: "Increase Image Size home",
-  },
-  sizeTool: {
-    dropLabel: "Choose a picture",
-    dropHint: "JPEG, PNG or WebP · up to 30 MB",
-    chooseFile: "Choose a picture",
-    changeFile: "Change picture",
-    noFile: "No picture chosen yet",
-    minLabel: "Minimum",
-    targetLabel: "Target",
-    maxLabel: "Maximum",
-    unitLabel: "Unit",
-    kb: "KB",
-    mb: "MB",
-    widthLabel: "Width",
-    heightLabel: "Height",
-    px: "px",
-    formatLabel: "Output format",
-    keepOriginal: "Same as input",
-    jpeg: "JPEG",
-    png: "PNG",
-    webp: "WebP",
-    checkLabel: "Resize to fit and download",
-    notReadyNoFile: "Choose a picture first",
-    workingLabel: "Fitting…",
-    workingLine: "Re-encoding at different qualities to land inside your range…",
-    encodingAt: "Encoding at {quality}% quality…",
-    resultHeading: "Verification report",
-    errNoFile: "Choose a picture first, then run the check.",
-    errRange: "Minimum cannot exceed the target, and the target cannot exceed the maximum.",
-    errUnreachable:
-      "Minimum size of {minimum} cannot be reached: this picture at its largest settings still encodes far smaller. Remove or lower the minimum and try again.",
-    errRead: "This file could not be read as an image. Try a JPEG, PNG or WebP.",
-    rowFormat: "Format",
-    rowSize: "File size",
-    rowDimensions: "Dimensions",
-    rowQuality: "JPEG quality used",
-    pass: "Pass",
-    warnAboveMax: "Above maximum — no quality lands inside the range; this is the smallest result",
-    warnNearMin: "Just under the minimum — the format cannot reach it exactly",
-    sizeExplain: "Checked against your minimum, target and maximum",
-    download: "Download",
-    startOver: "Check another picture",
-    privacyLine: "Runs in your browser — never uploaded.",
-    offerTitle: "Doing this every week?",
-    offerBullets: [
-      "Save your minimum/target/maximum as reusable presets",
-      "Up to 200 size-verification reports a month",
-      "Batch-checked sizes with one report you can hand to a client",
-    ],
-    offerButton: "Go Pro — $9/month",
-    offerTerms: "Cancel anytime from your account.",
-  },
-  enlarger: {
-    dropLabel: "Choose a picture",
-    dropHint: "JPEG, PNG or WebP",
-    chooseFile: "Choose a picture",
-    changeFile: "Change picture",
-    noFile: "No picture chosen yet",
-    scaleLabel: "Enlarge by",
-    widthLabel: "Or set exact width",
-    px: "px",
-    formatLabel: "Output format",
-    checkLabel: "Enlarge and download",
-    notReadyNoFile: "Choose a picture first",
-    workingLabel: "Enlarging…",
-    workingLine: "Resampling pixels at the new size…",
-    resultHeading: "Enlargement report",
-    errNoFile: "Choose a picture first, then enlarge it.",
-    errRange: "Exact width must be between 16 and 20000 px.",
-    errRead: "This file could not be read as an image. Try a JPEG, PNG or WebP.",
-    rowBefore: "Original size",
-    rowSize: "File size",
-    rowAfter: "Enlarged size",
-    rowMethod: "Method",
-    methodSmooth: "Smooth resample",
-    methodExact: "Exact width",
-    pass: "Pass",
-    download: "Download",
-    startOver: "Enlarge another picture",
-    privacyLine: "Runs in your browser — never uploaded.",
-    offerTitle: "Enlarging client work?",
-    offerBullets: [
-      "Save scale and width as reusable presets",
-      "Up to 200 enlargement reports a month",
-      "One repeatable workflow you can hand to a teammate",
-    ],
-    offerButton: "Go Pro — $9/month",
-    offerTerms: "Cancel anytime from your account.",
-  },
-  contact: {
-    name: "Your name",
-    namePlaceholder: "Alex",
-    email: "Email for the reply",
-    message: "Message",
-    send: "Send message",
-    sending: "Sending…",
-    sent: "Thanks — your message is stored and we will reply by email.",
-    failed: "The message could not be stored. Please try again.",
-    errEmail: "Enter the email we should reply to.",
-    errMessage: "Write a short message first.",
-  },
-};
+  // tool: progress
+  progressReading: "Reading the image",
+  progressScaling: "Scaling to the target size",
+  progressEncoding: "Encoding the result",
+  progressVerifying: "Verifying against the limits",
 
-export function uiStringsFor(language: string): EnglishUiStrings {
-  // The site serves English only today; the shape keeps a second language a
-  // data change, not a code change.
-  return englishStrings;
+  // tool: result receipt
+  resultTitle: "Result",
+  resultActualSize: "Actual size",
+  resultDimensions: "Dimensions",
+  resultFormat: "Format",
+  resultPass: "Pass",
+  resultMiss: "Not met",
+  resultOverall: "Overall",
+  resultDownload: "Download image",
+  resultReset: "Start over",
+
+  // tool: errors
+  errorNotImage: "That file is not an image. Choose a PNG, JPEG or WebP file.",
+  errorTooLarge: "This file is over {limit}. Pick a smaller one.",
+  errorNoTarget: "Add a target size, or clear it to keep the original file size.",
+  errorMinMax: "Maximum must not be smaller than the minimum.",
+  errorFailed: "The image could not be processed. Try another file or reload the page.",
+
+  // contact form
+  contactIdle: "",
+  contactSending: "Sending your message…",
+  contactStored: "Thank you — your message is stored and we will reply by email.",
+  contactTooMany: "You have sent several messages in a row. Please wait a minute and try again.",
+  contactFailed: "The message could not be sent. Please try again in a moment.",
+  contactEmailLabel: "Your email (for the reply)",
+  contactMessageLabel: "Your message",
+  contactPlaceholder: "What were you resizing, and what went wrong?",
+  contactSend: "Send message",
 }
 
-export const englishUiStrings = englishStrings;
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+/** Each secondary language, keyed by its locale code. The site serves
+ * English only, so this stays empty until a second locale ships. */
+const translations: Record<string, Partial<UiStrings>> = {};
+
+/** The strings of one language, the primary text filling any key it lacks. */
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
+}
+
+/** Fill "{name}" slots: formatMessage(t.errorTooLarge, { limit: "50 MB" }). */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+}
+
+/** A number as this language writes it (1,234.5 or 1.234,5). */
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+}

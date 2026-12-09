@@ -1,47 +1,47 @@
 {
-  "title": "Contact Increase Image Size",
-  "description": "Write to the Increase Image Size team through the message form: a wrong result, a missing feature, a billing question or a privacy request.",
-  "h1": "Contact Increase Image Size",
-  "heroText": "This site is run by one person. The message form below goes straight to them, and messages are usually answered within a few days.",
+  "title": "Contact Us – Increase Image Size",
+  "description": "Write to Increase Image Size through the message form. Tell us what you were resizing and what went wrong, and the owner answers every message.",
+  "h1": "Contact Us",
+  "heroText": "The fastest way to reach Increase Image Size is the message form below. It is read by the person who builds and runs the site, and every message gets an answer.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "The form handles four kinds of message.",
+      "body": "Anything about the site or the tool. Most messages are one of these:",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the input you gave the tool and the result you expected, and attach or describe the image. That is what makes a wrong result possible to reproduce."
+          "body": "Tell us the size you asked for and the size you got, and attach or describe the image."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you were trying to do and what the tool would need to do for you."
+          "body": "Say what you tried to do and what you expected to happen."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Include the email address you paid with so the plan record can be found."
+          "title": "Billing or your Pro plan",
+          "body": "Include the date of the charge and the plan, monthly or yearly. Cancelling and refunds are covered on the [refund policy](/refund/) page."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you want removed and the email address it is tied to."
+          "body": "Say what data concerns you and we will handle it under the [privacy policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "not-covered",
-      "title": "What the site cannot help with",
-      "body": "Copyright disputes about images you process, and support for other sites or tools, are outside what this form can handle."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "So a message can be acted on, include what you were doing, the settings you chose, and the result you expected. For a wrong result, the input and the expected output are what we need. For billing, the date and the plan name."
     },
     {
-      "id": "form-note",
-      "title": "Include enough detail",
-      "body": "Say what you did, what you expected, and what happened. Messages written through the form are kept by the site so nothing is lost in transit."
+      "id": "not-handled",
+      "title": "What we cannot help with",
+      "body": "We cannot remove a watermark from an image you do not own, edit someone else's photo for you, or give advice on requirements set by another website or agency. We also cannot take requests by phone or post; the form is the one way in."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "ContactPage",
     "name": "Contact Increase Image Size",
     "url": "https://increase-image-size.com/contact/"
   }

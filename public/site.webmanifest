@@ -1,7 +1,7 @@
 {
   "name": "Increase Image Size",
   "short_name": "Increase Image Size",
-  "description": "Increase image file size in KB or image resolution in pixels, free in your browser. Set your target, verify the result and download — nothing is uploaded.",
+  "description": "Enlarge an image's file size in KB or its pixel dimensions right in your browser. See every value verified after processing — no sign-up, your photos never leave your device.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f2f3ee",

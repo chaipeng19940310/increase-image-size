@@ -1,30 +1,29 @@
 {
   "title": "About Increase Image Size",
-  "description": "Who runs Increase Image Size, how the browser-based image size tool works, what it does not do, and how to reach the site.",
+  "description": "Who runs Increase Image Size, how the tool reaches a target file size or pixel count, and what it deliberately leaves out.",
   "h1": "About Increase Image Size",
-  "heroText": "Increase Image Size is an independent site run by its owner. It exists for people who keep getting photos bounced by upload forms and need a file that passes, checked line by line.",
-  "ctas": [
-    {
-      "label": "Use the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "Increase Image Size is a small, independent site with one job: getting an image past a form that rejected it. It is built and run by its owner, who answers every message sent through the contact form.",
+  "ctas": [],
   "sections": [
     {
-      "id": "who-runs-it",
-      "title": "Who runs it",
-      "body": "The site is run by its owner as an independent project, with no company name behind it and no affiliation with any upload platform or photo tool it compares against. Questions, corrections and deletion requests go through the message form on [contact](/contact/)."
+      "id": "who-this-is-for",
+      "title": "Who this is for",
+      "body": "Anyone told a file was too small to upload: an application photo, a signature scan, a work submission. Some visitors need it once; others prepare images for other people every week, and those are the ones the [Pro plan](/pricing/) is priced for."
     },
     {
-      "id": "how-the-tool-works",
-      "title": "How the tool works",
-      "body": "The tool reads your file in the browser on your own device, processes it there, and re-reads the finished file to report its real file size, pixel dimensions and format against your targets. Nothing is uploaded or stored on a server, so no copy of your photo exists outside your device. That also sets the limits: a very old browser or a locked-down device may not process large files."
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "Your image is processed in your own browser. It is never uploaded to a server, which is why no account is needed and why the tool is fast even on a phone. The trade is that a very old browser or an unusually large file can take longer to process; if a job stalls, reloading the page and trying again keeps your file private either way."
     },
     {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
-      "body": "It does not add detail to a photo, run AI enhancement, or promise that any third-party form will accept a result. It reports what the finished file is; the form has the final say. If you need more pixels rather than more KB, the guide to [increase resolution of image](/increase-resolution-of-image/) covers that job. Details of the paid plan are on [pricing](/pricing/)."
+      "body": "The tool raises a file size or pixel count to a target and checks the result against your numbers. It does not sharpen, retouch or otherwise improve a picture, and it does not keep a database of each site's upload rules: you bring the target your form gave you, and [the guide to making images bigger](/how-to-make-images-bigger/) explains the pixel side in depth."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site, run by its owner with no company name behind it. Something looks wrong, a format is missing, or a billing question came up: write through the [contact form](/contact/) and say what you entered and what you expected."
     }
   ],
   "schema": {

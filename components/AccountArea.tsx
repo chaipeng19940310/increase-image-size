@@ -119,31 +119,12 @@ export type AccountAreaLabels = {
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
   plan: (planName: string) => string;
-  /** Shown when a visitor comes back without finishing Google sign-in (cancel, expired link, failure). */
-  signInNote: string;
 };
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
-  signInNote: "Sign-in didn't finish — no account needed. You can keep using the tool without signing in.",
 };
-
-const ATTEMPT_KEY = "shipsite-signin-attempt";
-
-function markSignInAttempt(): void {
-  try { sessionStorage.setItem(ATTEMPT_KEY, String(Date.now())); } catch { /* no storage */ }
-}
-
-/** True when this browser left for Google sign-in and came back without finishing it. */
-function cameBackFromSignIn(): boolean {
-  try {
-    const at = Number(sessionStorage.getItem(ATTEMPT_KEY) || 0);
-    if (!at) return false;
-    sessionStorage.removeItem(ATTEMPT_KEY);
-    return Date.now() - at < 600000;
-  } catch { return false; }
-}
 
 export type AccountAreaProps = {
   /** "menu" (the header: a button opening a small menu) or "list" (the phone menu: every item in a column). */
@@ -160,14 +141,12 @@ const look: Record<string, CSSProperties> = {
   area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
-  signInList: { justifyContent: "center", width: "100%", minHeight: "48px", padding: "12px 20px", fontSize: "1rem", lineHeight: "1.2" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
-  note: { margin: 0, padding: "8px 10px", fontSize: "0.875rem", lineHeight: 1.4, color: "var(--text-muted, inherit)" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
 };
 
@@ -196,24 +175,10 @@ export function AccountArea(props: AccountAreaProps) {
 export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
+  const [here, setHere] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  const [showSignInNote, setShowSignInNote] = useState(false);
-  useEffect(() => {
-    // A visitor who tapped Sign in and came back (cancel, expired link, a Google
-    // failure page) lands back here: tell them the tool works without an account.
-    const check = () => { if (cameBackFromSignIn()) setShowSignInNote(true); };
-    check();
-    window.addEventListener("pageshow", check);
-    return () => window.removeEventListener("pageshow", check);
-  }, []);
-  const startSignIn = useCallback((event: { preventDefault(): void }) => {
-    // Read the return path at tap time (not from a state set after hydration) so
-    // the first tap always navigates, even before any re-render.
-    event.preventDefault();
-    markSignInAttempt();
-    window.location.assign(`/api/auth/google/start?returnTo=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
-  }, []);
+  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -229,9 +194,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
-          ? <a href="/api/auth/google/start" data-shipsite-google-login="true" onClick={startSignIn} style={layout === "list" ? { ...look.signIn, ...look.signInList } : look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...(layout === "list" ? look.signInList : {}), ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
-        {showSignInNote ? <p role="status" style={look.note}>{words.signInNote}</p> : null}
+          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );
   }

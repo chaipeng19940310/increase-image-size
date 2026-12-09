@@ -1,17 +1,17 @@
 {
-  "title": "Increase Image Size – Free Online Image Size & KB Tool",
-  "description": "Increase image size in KB or pixels free in your browser. Upload one photo, set your target file size, dimensions and format, and check the result before you download.",
-  "h1": "Increase image size in KB or pixels",
-  "heroText": "Upload a photo, set the file size, dimensions and format you need, and download a result checked against them. Free, in your browser.",
+  "title": "Increase Image Size – Reach Any Upload Requirement Online",
+  "description": "Free browser tool that raises an image's file size or pixel dimensions to a target and checks every upload requirement before you download. No sign-up.",
+  "h1": "Increase Image Size to Meet Any Upload Requirement",
+  "heroText": "When a form rejects a picture, increasing its image size to the minimum is the fix, and this tool does it in one pass. Upload it here, set the target you were given, and the tool re-renders the image to that size and checks every requirement against the result before you download. It runs in your browser, no sign-up is needed, and your image never leaves your device.",
   "ctas": [
     {
       "label": "Resize my image now",
-      "href": "#tool",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See what Pro adds",
-      "href": "/pricing/",
+      "label": "Read the image resolution guide",
+      "href": "/increase-resolution-of-image/",
       "primary": false
     }
   ],
@@ -19,155 +19,127 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three steps, and the tool verifies the finished file, not just your settings. New to enlarging? The [how to make images bigger](/how-to-make-images-bigger/) guide walks through the whole job first.",
+      "body": "Three steps, one pass. The tool shows you the numbers, not a guess.",
       "steps": [
         {
-          "title": "Upload one image",
-          "body": "Pick a JPEG, PNG or WebP file from your device. The photo is read in your browser and is never uploaded to a server."
+          "title": "Add your image",
+          "body": "Drop in a JPEG, PNG or WebP straight from your phone or computer. The tool reads its current file size and pixel dimensions first, so you start from real numbers."
         },
         {
-          "title": "Set your targets",
-          "body": "Enter the file size in KB, the pixel width and height, and the output format the form asks for. Keep the aspect ratio locked, or change it if the form demands exact dimensions."
+          "title": "Set the target",
+          "body": "Enter the file size or dimensions the form asked for, in kilobytes or pixels. The tool re-renders the image to reach the target while keeping the aspect ratio."
         },
         {
           "title": "Check and download",
-          "body": "The tool re-reads the finished file and shows its actual file size, pixel dimensions and format beside each target, so you download only when every line passes."
+          "body": "The result page lists each requirement as met or not, with the measured file size and dimensions beside it. Download only when every line passes."
         }
       ]
     },
     {
       "id": "file-size-and-dimensions",
-      "title": "File size and dimensions are different",
-      "body": "Upload forms ask for either a maximum or minimum size in KB, or fixed pixel dimensions. They are not the same thing, and the tool checks both.",
+      "title": "File size and dimensions",
+      "body": "Upload forms give two different demands, and this tool answers both. One is about bytes: a minimum file size in KB. The other is about pixels: a minimum width or height. The home mode raises the file size to your target; the resolution mode changes pixel dimensions, explained in the [image resolution guide](/increase-resolution-of-image/). You can work in JPEG, PNG or WebP, and the output format is the one you choose, not one imposed on you.",
       "items": [
         {
-          "title": "Both lines matter",
-          "body": "A file can hit the KB target and still be rejected for the wrong pixel dimensions. A minimum size is met by raising quality or dimensions; a maximum trims quality."
+          "title": "Byte mode",
+          "body": "Raises the file size to a target in KB and shows the measured result, so a portal's minimum-size check reads the same numbers you do."
+        },
+        {
+          "title": "Dimension mode",
+          "body": "Scales pixel width and height to the maximum size or minimum a form sets, keeping the aspect ratio so the picture never stretches."
+        },
+        {
+          "title": "Format choice",
+          "body": "Deliver the result as JPEG, PNG or WebP and see how each format changes the file size before you commit to the download."
         }
-      ],
-      "table": {
-        "caption": "What the tool checks on the finished file",
-        "columns": [
-          "Check",
-          "What it means",
-          "Example requirement"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "File size",
-              "How many KB the finished file weighs",
-              "Under 200 KB, or at least 20 KB"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Pixel dimensions",
-              "Width and height in pixels",
-              "Exactly 600 x 600 pixels"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Output format",
-              "JPEG, PNG or WebP",
-              "JPEG only"
-            ],
-            "status": "working"
-          },
-          {
-            "cells": [
-              "Aspect ratio",
-              "Width divided by height",
-              "1:1 square"
-            ],
-            "status": "working"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "limitations",
-      "title": "What it will not do",
-      "body": "Honest limits, so you know before you start.",
+      "title": "What it does not do",
+      "body": "This tool is built to pass upload checks, and it says plainly where that ends.",
       "items": [
         {
-          "title": "No quality gain",
-          "body": "Making a photo bigger in KB or pixels does not add real detail. A small image enlarged stays soft; this tool meets upload rules, not retouching."
+          "title": "No picture enhancement",
+          "body": "It re-renders your image to a target; it does not sharpen, restore or add detail to a blurry photo. Those are different jobs for different tools."
         },
         {
-          "title": "One image at a time",
-          "body": "The free tool processes a single image per job. Saved presets and monthly verification reports are part of Pro, on the pricing page."
+          "title": "No universal guarantee",
+          "body": "It verifies the numbers against your target, but every site's checker is its own. Compare the result's numbers with the form's stated rules before you submit."
         },
         {
-          "title": "The form decides",
-          "body": "Many upload forms check the result themselves. The tool's verification tells you what the file actually is; a picky form can still apply its own rules."
-        },
-        {
-          "title": "Recent browser needed",
-          "body": "Processing happens in the browser, so a very old browser or a locked-down school device may not handle larger files."
+          "title": "Plain free tier",
+          "body": "Single-image jobs are free and need no account. If a failed sign-in ever interrupts you, the upload area stays right there and the free path still works. Heavy batch use is what the [Pro plan](/pricing/) adds; questions go through the [contact form](/contact/)."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Is my photo uploaded anywhere?",
-      "answer": "No. The file is read, resized and verified inside your own browser. Nothing is sent to a server, and the temporary copy is released when you close the page."
+      "question": "Is it really free without an account?",
+      "answer": "Yes. A single image, resized to your target and checked against it, costs nothing and needs no sign-in. An account is only for the paid plan's batch work, and even then the free path keeps working on the same page."
     },
     {
-      "question": "Why is it free?",
-      "answer": "A single image costs nothing to process, so the tool does not need an account for one job. The paid Pro plan exists for people who submit photos often and want saved presets and verification reports."
+      "question": "Which formats can I use?",
+      "answer": "JPEG, PNG and WebP. You pick the output format for the download, so a form that asks for one of them is covered without a second tool."
     },
     {
-      "question": "Can I increase image size in KB without losing the format?",
-      "answer": "Yes. You can keep JPEG or PNG and raise the file size by adjusting quality and dimensions. The output format is one of the checks the tool reports on the finished file."
+      "question": "Will the picture look worse after the file size goes up?",
+      "answer": "The tool reaches the target by re-encoding, not by stretching or distorting the picture. Pixel dimensions stay as chosen and the aspect ratio is kept, so what you submitted still looks like your photo."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. It runs in a mobile browser, and photos from a phone camera are a common input. Very old browsers may struggle with large files."
+      "question": "What if the result still fails the upload form?",
+      "answer": "The result page shows the measured file size and dimensions for every line, so you can see which number is off and by how much. If the numbers pass but the form still refuses, tell us through the contact form with your target and result."
     },
     {
-      "question": "Where do I get help if a result looks wrong?",
-      "answer": "Write through the form on [contact](/contact/) and include your target file size or dimensions plus the result you got, so the problem can be reproduced."
+      "question": "Can I make an image larger in pixels instead of bytes?",
+      "answer": "Yes, that is the dimension mode: it scales width and height up to the size you set. The guide on [making images bigger](/how-to-make-images-bigger/) walks through when that is the right move for photo quality."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebSite",
         "name": "Increase Image Size",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any (browser)",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        ],
         "url": "https://increase-image-size.com/"
       },
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@type": "SoftwareApplication",
+        "name": "Increase Image Size",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "url": "https://increase-image-size.com/",
+        "offers": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Increase Image Size",
-            "item": "https://increase-image-size.com/"
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "@id": "https://increase-image-size.com/#pro"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "50.00",
+            "priceCurrency": "USD"
           }
+        ],
+        "featureList": [
+          "Raise image file size to a target in KB",
+          "Scale pixel dimensions to a target",
+          "Keep the aspect ratio while resizing",
+          "JPEG, PNG and WebP output",
+          "Requirement check before download",
+          "Runs in the browser without uploading"
         ]
       }
     ]
-  },
-  "hero": {
-    "src": "/images/portrait-input.jpg",
-    "alt": "A portrait photo ready for upload to an online image size tool",
-    "credit": "Mahyaddin Jabbarli via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/portrait-of-a-smiling-woman-in-red-sweater-37932383/"
   }
 }

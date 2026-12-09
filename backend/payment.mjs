@@ -3,7 +3,7 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'pri
 const jump=location=>new Response(null,{status:303,headers:{Location:location,'Cache-Control':'no-store'}});
 const seconds=()=>Math.floor(Date.now()/1000);
 // One source of truth for both the public allowance response and enforcement.
-export const PLAN_LIMITS={free:{images_per_job:1,saved_presets:0,reports_per_month:0},pro:{images_per_job:1,saved_presets:20,reports_per_month:200},'pro-annual':{images_per_job:1,saved_presets:20,reports_per_month:200}};
+export const PLAN_LIMITS={free:{images_per_job:1,saved_presets:0,reports_per_month:0},pro: {images_per_job:30,saved_presets:10,reports_per_month:200},'pro-annual':{images_per_job:30,saved_presets:10,reports_per_month:200}};
 const planDetails=()=>Object.fromEntries(Object.entries(PLAN_LIMITS).map(([tier,limits])=>[tier,{limits}]));
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const hash=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
