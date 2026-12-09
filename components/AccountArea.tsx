@@ -228,9 +228,9 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {ready
+        {account.status === "loading" || ready
           ? <a href="/api/auth/google/start" data-shipsite-google-login="true" onClick={startSignIn} style={layout === "list" ? { ...look.signIn, ...look.signInList } : look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...(layout === "list" ? look.signInList : {}), ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...(layout === "list" ? look.signInList : {}), ...look.disabled }}>{words.comingSoon}</button>}
         {showSignInNote ? <p role="status" style={look.note}>{words.signInNote}</p> : null}
       </div>
     );

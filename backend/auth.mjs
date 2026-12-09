@@ -82,13 +82,16 @@ export async function auth(request,env){
  if(request.method!=='GET')return json({error:'method_not_allowed'},405);
  if(p==='/api/auth/google/start'){
   if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return fail(request,'google_auth_not_configured',503,'Google sign-in is not connected yet. Please try again later.');
-  const next=safeNext(u.searchParams.get('returnTo')||u.searchParams.get('next')||'/');const state=random(),nonce=random(),browser=random();
+  const next=safeNext(u.searchParams.get('returnTo')||u.searchParams.get('next')||'/');const nonce=random(),browser=random(),state=`${random()}.${browser}`;
+  // The browser id rides inside state as well: mobile browsers (Chrome/Safari on
+  // iOS) can drop the __Host-login cookie during the cross-site round trip back
+  // from Google, and the callback then still finds the intent by state's second part.
   await env.DB.prepare('INSERT INTO login_intents(state_hash,browser_hash,nonce,next,expires_at) VALUES(?,?,?,?,?)').bind(await hash(state),await hash(browser),nonce,next,now+600).run();
   const params=new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,redirect_uri:cb,response_type:'code',scope:'openid email profile',state,nonce});
   return redirect('https://accounts.google.com/o/oauth2/v2/auth?'+params,loginCookie('login',browser,600));
  }
  if(p==='/api/auth/google/callback'){
-  const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login');
+  const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login')||(state&&/^[a-z0-9-]{21,}\.[a-z0-9-]{21,}$/.test(state)?state.split('.')[1]:'');
   if(u.searchParams.get('error')==='access_denied')return fail(request,'login_denied',403,'You declined the Google sign-in request. To finish signing in, start again and choose Allow.');
   if(!state||!browser)return fail(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.');
   const intent=await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,next').bind(await hash(state),await hash(browser),now).first();
