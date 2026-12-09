@@ -89,10 +89,6 @@ export default function GuideBody({ slug, content }: { slug: string; content: Gu
             }
           />
         ) : null}
-
-        {content.schema ? (
-          <script type="application/ld+json">{JSON.stringify(content.schema)}</script>
-        ) : null}
       </main>
       <SiteFooter />
     </>

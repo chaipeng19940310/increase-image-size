@@ -275,7 +275,7 @@ export default function ImageSizeTool({ strings: t, sampleUrl }: { strings: UiSt
   const overall = outcome ? outcome.requirements.every((r) => r.pass) : false;
 
   return (
-    <section id="tool" className="tool" data-capability="verified-image-export" data-state={phase} aria-labelledby="tool-heading">
+    <section id="tool" className="tool" data-capability="verified-image-export" data-operation="encode-resize" data-state={phase} aria-labelledby="tool-heading">
       <h2 id="tool-heading" className="tool-title">{t.resultTitle === "" ? "Image size tool" : "Reach any upload limit"}</h2>
       <p className="tool-lede">{t.toolChooseImageHint}</p>
       <div className="tool-panel">
@@ -300,12 +300,12 @@ export default function ImageSizeTool({ strings: t, sampleUrl }: { strings: UiSt
             <span className="tool-field-caption">{t.fieldUnit}</span>
             <div className="tool-field-row">
               <label htmlFor="minimum" className="tool-field-label">{t.fieldMinimum}</label>
-              <input id="minimum" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
+              <input id="minimum" data-tool-input="minimum" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
               <label htmlFor="target" className="tool-field-label">{t.fieldTarget}</label>
-              <input id="target" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
+              <input id="target" data-tool-input="target" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
               <label htmlFor="maximum" className="tool-field-label">{t.fieldMaximum}</label>
-              <input id="maximum" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
-              <select id="unit" aria-label={t.fieldUnit} defaultValue="KB">
+              <input id="maximum" data-tool-input="maximum" type="number" min="0" step="1" inputMode="decimal" placeholder="—" />
+              <select id="unit" data-tool-input="unit" aria-label={t.fieldUnit} defaultValue="KB">
                 <option value="KB">{t.unitKb}</option>
                 <option value="MB">{t.unitMb}</option>
               </select>
@@ -315,11 +315,11 @@ export default function ImageSizeTool({ strings: t, sampleUrl }: { strings: UiSt
             <span className="tool-field-caption">{t.resultDimensions}</span>
             <div className="tool-field-row">
               <label htmlFor="width" className="tool-field-label">{t.fieldWidth}</label>
-              <input id="width" type="number" min="0" step="1" inputMode="numeric" placeholder="—" />
+              <input id="width" data-tool-input="width" type="number" min="0" step="1" inputMode="numeric" placeholder="—" />
               <label htmlFor="height" className="tool-field-label">{t.fieldHeight}</label>
-              <input id="height" type="number" min="0" step="1" inputMode="numeric" placeholder="—" />
+              <input id="height" data-tool-input="height" type="number" min="0" step="1" inputMode="numeric" placeholder="—" />
               <label htmlFor="format" className="tool-field-label">{t.fieldFormat}</label>
-              <select id="format" defaultValue="original">
+              <select id="format" data-tool-input="format" defaultValue="original">
                 <option value="original">{t.formatOriginal}</option>
                 <option value="png">{t.formatPng}</option>
                 <option value="jpeg">{t.formatJpeg}</option>
@@ -333,6 +333,7 @@ export default function ImageSizeTool({ strings: t, sampleUrl }: { strings: UiSt
         <button
           type="button"
           className={`tool-start${ready ? " is-ready" : ""}`}
+          data-tool-primary=""
           aria-disabled={file ? undefined : "true"}
           onClick={run}
         >

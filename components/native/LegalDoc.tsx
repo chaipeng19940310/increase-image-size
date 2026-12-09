@@ -29,9 +29,6 @@ export default function LegalDoc({ slug, content }: { slug: string; content: Leg
             </div>
           </section>
         ))}
-        {content.schema ? (
-          <script type="application/ld+json">{JSON.stringify(content.schema)}</script>
-        ) : null}
       </main>
       <SiteFooter />
     </>
