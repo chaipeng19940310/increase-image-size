@@ -63,8 +63,8 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-STRIPE_MONTHLY_PRICE = "price_1UjYlM7JY3eZ68Jhy474esia"
-STRIPE_ANNUAL_PRICE = "price_1UjYlO7JY3eZ68JhOzMr2Ntv"
+STRIPE_MONTHLY_PRICE = "price_1UkiW37JY3eZ68JhkHX2BvOv"
+STRIPE_ANNUAL_PRICE = "price_1UkiW47JY3eZ68JhYIbf8G5p"
 # The site's own domain is live and bound to this Worker (apex + www): canonical,
 # sitemap, robots and the production workers.dev redirect all take this.
 NEXT_PUBLIC_SITE_URL = "https://increase-image-size.com"
