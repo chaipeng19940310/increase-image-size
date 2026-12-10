@@ -68,7 +68,7 @@ export default function HomePage({ route, content, config }: { route: { path: st
               <div><dt>Input</dt><dd>JPEG, PNG or WebP from your device</dd></div>
               <div><dt>Privacy</dt><dd>Read and resized in your browser, never uploaded</dd></div>
               <div><dt>Cost</dt><dd>Free for a single image, no account</dd></div>
-              <div><dt>Formats kept</dt><dd>JPEG or PNG — the report reads the format from the file</dd></div>
+              <div><dt>Formats kept</dt><dd>JPEG or PNG, whichever you choose</dd></div>
             </dl>
           </aside>
         }

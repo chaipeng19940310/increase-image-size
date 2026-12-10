@@ -40,6 +40,21 @@
   --space-group: 20px;
   --space-section: 64px;
 
+  /* The site's container width, stated on the kit's own token so the named
+     lines (content, feature, full) all derive from it: every block then shares
+     one left edge and one reading measure. */
+  --ss-feature: 1160px;
+
+  /* One reading measure: the kit's ch-based 80ch resolves to a different pixel
+     width at each font size, so the site states one length here and both lines
+     (the prose and the headings above it) take it. */
+  --ss-measure: 800px;
+  --ss-lead: var(--ss-measure);
+
+  /* The room between sections, on the kit's token, so every pair of sections
+     is spaced from this one value. */
+  --ss-section: var(--space-section);
+
   --type-display: clamp(2.4rem, 5.2vw, 3.6rem);
   --type-title: 1.9rem;
   --type-heading: 1.35rem;
@@ -141,13 +156,9 @@ a:hover { color: var(--accent); }
 }
 .skip-link:focus-visible { top: 12px; }
 
-/* ---------- Container ---------- */
-.ss-container {
-  width: 100%;
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+/* ---------- Container ----------
+   The kit (app/frame.css) owns the container and the named lines; the site only
+   sets their width, through --ss-feature above. */
 
 /* ---------- Shared control family ---------- */
 .btn {
@@ -532,7 +543,7 @@ a:hover { color: var(--accent); }
 .tier__refunds,
 .tier__real-results {
   margin: 16px auto 0;
-  max-width: 80ch;
+  max-width: var(--ss-measure);
   font-size: 0.9375rem;
   color: var(--text-muted, inherit);
 }
@@ -588,9 +599,9 @@ a:hover { color: var(--accent); }
 .page-lede {
   font-size: var(--type-lead);
   color: var(--text-muted);
-  max-width: 68ch;
+  max-width: var(--ss-measure);
 }
-.ss-flow { max-width: 72ch; }
+.ss-flow { max-inline-size: var(--ss-measure); }
 .ss-head { margin-bottom: var(--space-group); }
 .ss-lead { margin-bottom: var(--space-related); }
 .ss-points {
@@ -666,7 +677,7 @@ a:hover { color: var(--accent); }
 .billing-note { font-size: 0.9rem; color: var(--text-muted); margin-top: var(--space-group); }
 
 /* FAQ */
-.faq-list { display: grid; gap: var(--space-group); max-width: 72ch; }
+.faq-list { display: grid; gap: var(--space-group); max-width: var(--ss-measure); }
 .faq-list details {
   background: var(--surface);
   border-radius: var(--radius);
@@ -730,11 +741,13 @@ a:hover { color: var(--accent); }
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-group);
   align-items: center;
-  padding-block: clamp(16px, 2.5vw, 32px);
+  /* No room of its own at the foot: the section after the hero is spaced by the
+     one section token, like every other pair of blocks on the page. */
+  padding-block: clamp(16px, 2.5vw, 32px) 0;
 }
 
 .page-hero__text > p {
-  max-width: 72ch;
+  max-width: var(--ss-measure);
 }
 
 .page-hero__ctas {
@@ -779,11 +792,11 @@ a:hover { color: var(--accent); }
 }
 
 .tool-wrap > h2 {
-  max-width: 880px;
+  max-width: var(--ss-lead);
 }
 
 .tool-wrap > p {
-  max-width: 72ch;
+  max-width: var(--ss-measure);
 }
 
 /* ---------- Data table ---------- */
