@@ -153,6 +153,39 @@ function cameBackFromSignIn(): boolean {
   } catch { return false; }
 }
 
+type SignInFailure = { show: boolean; note: string | null };
+
+const NO_FAILURE: SignInFailure = { show: false, note: null };
+
+/**
+ * The sign-in failure this page load already names in its URL, read synchronously
+ * so the first paint says why instead of the generic line. A failed callback
+ * redirects to ?signin=failed&stage=… ; STAGE_NOTES turns the stage into words.
+ */
+function readSignInFailure(): SignInFailure {
+  if (typeof window === "undefined") return { show: false, note: null };
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("signin") === "failed") {
+      const stage = q.get("stage");
+      return { show: true, note: stage && STAGE_NOTES[stage] ? STAGE_NOTES[stage] : null };
+    }
+  } catch { /* no location */ }
+  if (cameBackFromSignIn()) return { show: true, note: null };
+  return { show: false, note: null };
+}
+
+/** The client's read, cached: the store below asks repeatedly, and the read consumes a one-off marker. */
+let failureRead: SignInFailure | null = null;
+function clientSignInFailure(): SignInFailure {
+  if (typeof window === "undefined") return NO_FAILURE;
+  failureRead ??= readSignInFailure();
+  return failureRead;
+}
+/** The server's half of the note: no words, identical on both sides, so nothing mismatches. */
+const serverSignInFailure = (): SignInFailure => NO_FAILURE;
+const subscribeNothing = () => () => {};
+
 export type AccountAreaProps = {
   /** "menu" (the header: a button opening a small menu) or "list" (the phone menu: every item in a column). */
   layout?: "menu" | "list";
@@ -176,6 +209,8 @@ const look: Record<string, CSSProperties> = {
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   note: { margin: 0, padding: "8px 10px", fontSize: "0.875rem", lineHeight: 1.4, color: "var(--text-muted, inherit)" },
+  /** The same line with no words in it: the server's half of the sign-in note. */
+  noteBlank: { margin: 0, padding: 0, fontSize: "0.875rem", lineHeight: 1.4, color: "var(--text-muted, inherit)" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
 };
 
@@ -206,33 +241,42 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  const [showSignInNote, setShowSignInNote] = useState(false);
-  const [stageNote, setStageNote] = useState<string | null>(null);
+  // Read the failure the page load's URL already names during the render itself,
+  // not only in an effect, so the visitor never sees the generic line first when
+  // the callback told the page which stage failed. The store reads it in the
+  // hydration render and again straight after (the server's snapshot stays
+  // wordless, so nothing mismatches): the first paint carries the real reason.
+  const urlFailure = useSyncExternalStore(subscribeNothing, clientSignInFailure, serverSignInFailure);
+  const [restoredFailure, setRestoredFailure] = useState<SignInFailure | null>(null);
+  const failure = restoredFailure ?? urlFailure;
+  const showSignInNote = failure.show;
+  const stageNote = failure.note;
   useEffect(() => {
     // A visitor who tapped Sign in and came back without a session lands here:
     // say the sign-in did not complete and how to try again — never that no
-    // account was needed, which would read as if it succeeded.
-    // A failed callback adds ?signin=failed&stage=… so the page can say which
-    // stage failed in plain English; the marker is stripped once it is read.
-    const check = () => {
-      let stage: string | null = null;
+    // account was needed, which would read as if it succeeded. A failed callback
+    // adds ?signin=failed&stage=…: the words are already read above, so only the
+    // marker leaves the address bar here; a Back out of the bfcache reads afresh.
+    const strip = () => {
       try {
         const q = new URLSearchParams(window.location.search);
-        stage = q.get("stage");
         if (q.get("signin") === "failed") {
           q.delete("signin"); q.delete("stage");
           const rest = q.toString();
           history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
-          setStageNote(stage && STAGE_NOTES[stage] ? STAGE_NOTES[stage] : null);
-          setShowSignInNote(true);
-          return;
         }
       } catch { /* no location */ }
-      if (cameBackFromSignIn()) { setStageNote(null); setShowSignInNote(true); }
     };
-    check();
-    window.addEventListener("pageshow", check);
-    return () => window.removeEventListener("pageshow", check);
+    strip();
+    const restored = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      failureRead = null;
+      const next = clientSignInFailure();
+      setRestoredFailure(next.show ? next : null);
+      strip();
+    };
+    window.addEventListener("pageshow", restored);
+    return () => window.removeEventListener("pageshow", restored);
   }, []);
   const startSignIn = useCallback((event: { preventDefault(): void }) => {
     // Read the return path at tap time (not from a state set after hydration) so

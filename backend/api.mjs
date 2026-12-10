@@ -32,6 +32,9 @@ function ensureStore(env){
     env.DB.prepare('CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, created_at INTEGER NOT NULL, email TEXT, name TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, user_sub TEXT NOT NULL, user_email TEXT NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime(\'now\')))'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_shipsitesessions_sub ON shipsite_sessions(user_sub)'),
+    // The single-use record of a Google authorization code (migrations/0004_auth_code_uses.sql):
+    // the callback claims a code here so a replayed callback cannot mint a second session.
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS auth_code_uses (code_hash TEXT PRIMARY KEY, used_at INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS payment_events (event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, applied_at TEXT NOT NULL DEFAULT (datetime(\'now\')))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS login_intents (state_hash TEXT PRIMARY KEY, browser_hash TEXT NOT NULL, nonce TEXT NOT NULL, next TEXT NOT NULL, expires_at INTEGER NOT NULL)'),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), kind TEXT NOT NULL CHECK(kind IN ('session','buyer')), expires_at INTEGER NOT NULL)"),
