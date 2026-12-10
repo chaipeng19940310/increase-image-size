@@ -238,24 +238,20 @@
   ],
   "nav": [
     {
-      "label": "Increase Image Size",
-      "href": "/"
+      "href": "/increase-resolution-of-image/",
+      "label": "Increase resolution"
     },
     {
-      "label": "Pricing",
-      "href": "/pricing/"
+      "href": "/how-to-make-images-bigger/",
+      "label": "How to make images bigger"
     },
     {
-      "label": "Increase resolution",
-      "href": "/increase-resolution-of-image/"
+      "href": "/increase-image-size-in-kb/",
+      "label": "Increase image size in KB"
     },
     {
-      "label": "How to make images bigger",
-      "href": "/how-to-make-images-bigger/"
-    },
-    {
-      "label": "Increase image size in KB",
-      "href": "/increase-image-size-in-kb/"
+      "href": "/pricing/",
+      "label": "Pricing"
     }
   ],
   "navGroups": [],
