@@ -67,12 +67,24 @@ export default function FunnelReporter(): null {
     // visit: the first page view of the tab (static export = one page load
     // per tab), so the owner sees each visit in the D1 record.
     track("page_view", { entrance: true });
-    // checkout: pressed a checkout control (the paid funnel's key event).
+    // checkout_click: pressed a buy/checkout control (the paid funnel's key
+    // event, its own step so the conversion check can read it). The one
+    // [data-shipsite-checkout] delegate here is the only place a buy click is
+    // tracked, so one click is one event.
     const onCheckout = (event: MouseEvent): void => {
       const el = (event.target as Element | null)?.closest?.("[data-shipsite-checkout]");
       if (!el) return;
       const url = new URL(el.getAttribute("href") ?? "/api/pay/checkout", window.location.href);
-      track("checkout", { plan: url.searchParams.get("plan") ?? "pro" });
+      const plan = url.searchParams.get("plan") ?? "pro";
+      track("checkout_click", { plan });
+      // Abandoned-checkout recovery (orq_r1er3n5lyh): remember the plan the
+      // visitor started checkout with, so a later visit can offer it back —
+      // once, with a clear dismiss (RecoveryOffer). Local to this browser.
+      try {
+        window.localStorage.setItem("shipsite_checkout_left", JSON.stringify({ plan, at: Date.now() }));
+      } catch {
+        // storage unavailable (private mode): recovery simply never shows
+      }
     };
     document.addEventListener("click", onCheckout, true);
     return () => document.removeEventListener("click", onCheckout, true);

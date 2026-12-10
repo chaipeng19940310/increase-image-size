@@ -34,6 +34,7 @@ export type SizeToolStrings = {
   errRange: string;
   errUnreachable: string;
   errRead: string;
+  tryAgain: string;
   encodingAt: string;
   rowFormat: string;
   rowSize: string;
@@ -70,6 +71,7 @@ export type EnlargerStrings = {
   errNoFile: string;
   errRange: string;
   errRead: string;
+  tryAgain: string;
   rowBefore: string;
   rowSize: string;
   rowAfter: string;
@@ -151,6 +153,7 @@ export const englishStrings: EnglishUiStrings = {
     errUnreachable:
       "Minimum size of {minimum} cannot be reached: this picture at its largest settings still encodes far smaller. Remove or lower the minimum and try again.",
     errRead: "This file could not be read as an image. Try a JPEG, PNG or WebP.",
+    tryAgain: "Try again",
     rowFormat: "Format",
     rowSize: "File size",
     rowDimensions: "Dimensions",
@@ -189,6 +192,7 @@ export const englishStrings: EnglishUiStrings = {
     errNoFile: "Choose a picture first, then enlarge it.",
     errRange: "Exact width must be between 16 and 20000 px.",
     errRead: "This file could not be read as an image. Try a JPEG, PNG or WebP.",
+    tryAgain: "Try again",
     rowBefore: "Original size",
     rowSize: "File size",
     rowAfter: "Enlarged size",
