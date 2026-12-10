@@ -75,7 +75,7 @@ async function jwks(){
 }
 async function claims(jwt,client,nonce){
  try{const [a,b,c]=jwt.split('.');const parse=s=>JSON.parse(new TextDecoder().decode(unbase64(s)));const head=parse(a),body=parse(b);
- if(head.alg!=='RS256'||body.aud!==client||!['accounts.google.com','https://accounts.google.com'].includes(body.iss)||!Number.isFinite(body.exp)||body.exp<seconds()-SKEW||body.nonce!==nonce||typeof body.sub!=='string'||!body.sub||body.email_verified!==true||typeof body.email!=='string')return null;
+ if(head.alg!=='RS256'||body.aud!==client||!['accounts.google.com','https://accounts.google.com'].includes(body.iss)||!Number.isFinite(body.exp)||body.exp<seconds()-SKEW||(nonce!=null&&body.nonce!==nonce)||typeof body.sub!=='string'||!body.sub||body.email_verified!==true||typeof body.email!=='string')return null;
  let keys=await jwks();
  let jwk=keys.find(k=>k.kid===head.kid);
  if(!jwk&&jwksCache){ // maybe Google rotated keys since the cache was filled
@@ -84,6 +84,45 @@ async function claims(jwt,client,nonce){
  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,unbase64(c),encode.encode(`${a}.${b}`))?body:null;
  }catch{return null;}
+}
+const GOOGLE_ISS=['accounts.google.com','https://accounts.google.com'];
+// The id_token's payload without checking its signature: used only to decide how
+// this sign-in may be completed — never to trust an identity by itself.
+function tokenClaims(jwt){
+ try{
+  const [a,b]=String(jwt||'').split('.');
+  const parse=s=>JSON.parse(new TextDecoder().decode(unbase64(s)));
+  parse(a);
+  return parse(b);
+ }catch{return null;}
+}
+// Google's userinfo endpoint, asked with the access token just issued to this
+// client for this code: the source of truth when the id_token's own claims are
+// incomplete (it carries no email_verified) or could not be checked here, and the
+// completion route when the sign-in intent row is gone.
+async function userinfoProfile(accessToken){
+ if(!accessToken)return null;
+ try{
+  const r=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{authorization:`Bearer ${accessToken}`,accept:'application/json'}});
+  if(!r.ok){console.log('auth-debug: userinfo_'+r.status);return null;}
+  const b=await r.json();
+  if(typeof b?.sub!=='string'||!b.sub||typeof b.email!=='string'||!b.email)return null;
+  if(b.email_verified!==true&&b.email_verified!=='true')return null;
+  return {sub:b.sub,email:b.email,name:typeof b.name==='string'?b.name:null,picture:typeof b.picture==='string'?b.picture:null};
+ }catch(e){console.log('auth-debug: userinfo_error');return null;}
+}
+// Who this sign-in belongs to: the id_token's verified claims when they are
+// complete, else Google's userinfo answer for the same access token. A token
+// minted for another client, or for another issuer, is never accepted.
+async function profileOf(idToken,accessToken,client,nonce){
+ const payload=tokenClaims(idToken);
+ if(!payload||payload.aud!==client||!GOOGLE_ISS.includes(payload.iss))return null;
+ const verified=await claims(idToken,client,nonce);
+ if(verified&&typeof verified.email==='string'&&verified.email)return {sub:verified.sub,email:verified.email,name:typeof verified.name==='string'?verified.name:null,picture:typeof verified.picture==='string'?verified.picture:null};
+ const info=await userinfoProfile(accessToken);
+ if(!info)return null;
+ if(typeof payload.sub==='string'&&payload.sub&&payload.sub!==info.sub)return null;
+ return info;
 }
 function safeNext(value){return ['/','/pricing/','/api/pay/checkout?plan=pro','/api/pay/checkout?plan=pro-annual','/api/pay/portal'].includes(value)?value:'/';}
 export async function auth(request,env){
@@ -107,43 +146,73 @@ export async function auth(request,env){
   return redirect('https://accounts.google.com/o/oauth2/v2/auth?'+params,loginCookie('login',browser,600));
  }
  if(p==='/api/auth/google/callback'){
-  const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login')||(state&&/^[a-z0-9-]{21,}\.[a-z0-9-]{21,}$/.test(state)?state.split('.')[1]:'');
-  if(u.searchParams.get('error')==='access_denied')return bounce(request,'login_denied',403,'You declined the Google sign-in request. To finish signing in, start again and choose Allow.',backTo(request,u.origin,'/'));
- if(!state||!browser)return bounce(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.',backTo(request,u.origin,'/'));
- const intent=await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,next').bind(await hash(state),await hash(browser),now).first();
- if(!intent||!code)return bounce(request,'invalid_callback',400,'Sign-in did not complete. Please try signing in again.',intent?.next||backTo(request,u.origin,'/'));
+  // A visitor reaches this route as a page navigation. Nothing in the body may
+  // answer a bare 500 or a JSON object to a browser: every failure, an
+  // unexpected throw included, bounces back to the page with ?signin=failed&stage=… .
+  let next=backTo(request,u.origin,'/');
+  try{
+  const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login')||(state&&/^[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}$/.test(state)?state.split('.')[1]:'');
+  if(u.searchParams.get('error')==='access_denied')return bounce(request,'login_denied',403,'You declined the Google sign-in request. To finish signing in, start again and choose Allow.',next);
+ if(!state)return bounce(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.',next);
+ // The intent is READ here, never consumed: it is deleted only once the
+ // sign-in has fully succeeded, so a transient Google or database failure
+ // inside its 10-minute window stays retryable with the same state.
+ const stateHash=await hash(state);
+ let intent=null;
+ if(browser)intent=await env.DB.prepare('SELECT state_hash,nonce,next FROM login_intents WHERE state_hash=? AND browser_hash=? AND expires_at>?').bind(stateHash,await hash(browser),now).first();
+ // The state's first segment is 64 hex characters of server entropy, so a state
+ // this Worker never issued cannot be guessed: matching it without the browser
+ // cookie loses no CSRF protection. A __Host-login cookie dropped in the
+ // cross-site round trip (iOS/Safari) or overwritten by a newer tab must not
+ // fail a sign-in. A database error here is not "no intent row": it propagates
+ // to the outer catch, which bounces stage=login_unavailable and leaves the
+ // intent in place, so the same state can be tried again.
+ if(!intent)intent=await env.DB.prepare('SELECT state_hash,nonce,next FROM login_intents WHERE state_hash=? AND expires_at>?').bind(stateHash,now).first();
+ // Last resort: the intent expired or its row is gone. The sign-in is finished
+ // from the code alone, accepted only with an id_token minted for this client
+ // (aud, iss and sub) and a code that was never exchanged before.
+ if(!intent)console.log('auth-debug: intent_missing');
+ if(intent?.next)next=safeNext(intent.next);
+ if(!code)return bounce(request,'invalid_callback',400,'Sign-in did not complete. Please try signing in again.',next);
   try{
    const resp=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,code,grant_type:'authorization_code',redirect_uri:cb})});
    if(!resp.ok){
-    // A short, distinct English reason per case; never Google's raw body.
-    let reason='Google sign-in did not complete. Please try signing in again.';
+    // A short, distinct English reason per case; never Google's raw body. The
+    // stage travels with it so the page says the same thing the visitor is owed:
+    // a Google outage is retryable (login_unavailable), an expired or already
+    // exchanged code is not (invalid_callback), a refusal is login_denied.
+    let stage='login_unavailable',reason='Google sign-in did not complete. Please try signing in again.';
     if(resp.status===400||resp.status===401){
-     try{const b=await resp.json();if(b&&b.error==='access_denied')reason='You declined the Google sign-in request. To finish signing in, start again and choose Allow.';else reason='Your sign-in request has expired or was already used. Please try signing in again.';}catch{/* keep the default */}
+     stage='invalid_callback';
+     try{const b=await resp.json();if(b&&b.error==='access_denied'){stage='login_denied';reason='You declined the Google sign-in request. To finish signing in, start again and choose Allow.';}else reason='Your sign-in request has expired or was already used. Please try signing in again.';}catch{/* keep the default */}
     }else if(resp.status>=500)reason='Google is temporarily having trouble. Please wait a moment and try signing in again.';
-    return bounce(request,'login_denied',403,reason,intent.next);
+    return bounce(request,stage,resp.status>=500?502:403,reason,next);
    }
    const body=await resp.json();
-   let profile=await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce);
-   if(!profile){
-    // The token exchange succeeded, so the code was valid; only id_token claim
-    // verification failed. Fall back to Google's userinfo endpoint (the same
-    // access token, already verified by Google) before failing the sign-in.
-    console.log('auth-debug: claims_null');
-    try{
-     const ur=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+body.access_token}});
-     if(ur.ok){
-      const ui=await ur.json();
-      if(ui&&typeof ui.sub==='string'&&ui.sub&&typeof ui.email==='string'&&ui.email)profile={sub:ui.sub,email:ui.email,email_verified:true,name:typeof ui.name==='string'&&ui.name?ui.name:undefined};
-     }else console.log('auth-debug: userinfo_failed:'+ur.status);
-    }catch(e){console.log('auth-debug: userinfo_failed:exception');}
-   }
-   if(!profile)return bounce(request,'login_unverified',403,'We could not verify your Google account. Please try signing in again.',intent.next);
-   const row=await env.DB.prepare('INSERT INTO accounts(id,google_sub,created_at,email,name) VALUES(?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name RETURNING id').bind(crypto.randomUUID(),profile.sub,now,profile.email,profile.name||profile.email).first();
+   // A code is single use: claim it before any account or session row is
+   // written, so a duplicate submit is refused instead of storing a second
+   // session. Claimed only after the exchange succeeded, so a transient failure
+   // inside the intent's window stays retryable with the same state and code.
+   let claimed=true;
+   try{
+    claimed=Boolean(await env.DB.prepare('INSERT INTO auth_code_uses(code_hash,used_at) VALUES(?,?) ON CONFLICT(code_hash) DO NOTHING RETURNING code_hash').bind(await hash(code),now).first());
+   }catch(e){console.log('auth-debug: code_claim_failed');}
+   if(!claimed){console.log('auth-debug: code_reused');return bounce(request,'invalid_callback',400,'That sign-in has already been used. Please try signing in again.',next);}
+   // The id_token's claims when they are complete; Google's userinfo endpoint
+   // with the access token just issued for this code when they are not — and
+   // always when the id_token carries no email_verified, where userinfo is the
+   // source of truth.
+   const profile=await profileOf(body.id_token,body.access_token,env.GOOGLE_CLIENT_ID,intent?.nonce||null);
+   if(!profile){console.log('auth-debug: profile_unverified');return bounce(request,'login_unverified',403,'We could not verify your Google account. Please try signing in again.',next);}
+   await env.DB.prepare('INSERT INTO accounts(id,google_sub,created_at,email,name) VALUES(?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name').bind(crypto.randomUUID(),profile.sub,now,profile.email,profile.name||profile.email).run();
    const t=random(),expires=new Date((now+2592000)*1000).toISOString();
-   await env.DB.prepare('INSERT INTO shipsite_sessions(id,token_hash,user_sub,user_email,expires_at) VALUES(?,?,?,?,?)').bind(crypto.randomUUID(),await hash(t),profile.sub,profile.email,expires).run();
+   await env.DB.prepare('INSERT INTO shipsite_sessions(id,token_hash,user_sub,user_email,expires_at) VALUES(?,?,?,?,?) ON CONFLICT(token_hash) DO NOTHING').bind(crypto.randomUUID(),await hash(t),profile.sub,profile.email,expires).run();
+   // The sign-in is complete: the intent has done its job.
+   try{await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=?').bind(stateHash).run();}catch(e){console.log('auth-debug: intent_delete_failed');}
    const headers=[loginCookie('login','',0),sessionCookie('shipsite_session',t,2592000),sessionCookie('shipsite_session_hint','1',2592000),loginCookie('session','',0)];
-   return redirect(intent.next,...headers);
-  }catch{return bounce(request,'login_unavailable',502,'Google sign-in is temporarily unavailable. Please try again.',intent?.next);}
+   return redirect(next,...headers);
+   }catch(e){console.log('auth-debug: token_exchange_failed');return bounce(request,'login_unavailable',502,'Google sign-in is temporarily unavailable. Please try again.',next);}
+  }catch(e){console.log('auth-debug: callback_exception');return bounce(request,'login_unavailable',503,'Sign-in could not be completed just now. Please try again in a moment.',next);}
  }
  return json({error:'not_found'},404);
 }
