@@ -20,6 +20,7 @@ export function ContactForm({ strings }: Props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
           request_id: crypto.randomUUID(),

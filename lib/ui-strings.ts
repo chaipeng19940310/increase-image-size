@@ -198,7 +198,7 @@ export const englishStrings: EnglishUiStrings = {
     pass: "Pass",
     download: "Download",
     startOver: "Enlarge another picture",
-    privacyLine: "Runs in your browser — never uploaded.",
+    privacyLine: "Sharpness thins out past 4× — start from the largest original you have.",
     offerTitle: "Enlarging client work?",
     offerBullets: [
       "Save scale and width as reusable presets",

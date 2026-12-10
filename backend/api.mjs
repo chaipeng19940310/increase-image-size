@@ -38,7 +38,7 @@ function ensureStore(env){
     env.DB.prepare("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('checkout','event')), account_id TEXT REFERENCES accounts(id), tier TEXT, status TEXT NOT NULL, provider_session TEXT UNIQUE, provider_customer TEXT, provider_subscription TEXT, provider_event TEXT UNIQUE, created_at INTEGER NOT NULL, expires_at INTEGER)"),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS plans (account_id TEXT PRIMARY KEY REFERENCES accounts(id), tier TEXT NOT NULL, provider_customer TEXT NOT NULL UNIQUE, provider_subscription TEXT NOT NULL UNIQUE, status TEXT NOT NULL, anchor_at INTEGER NOT NULL, paid_until INTEGER NOT NULL, cancel_at_end INTEGER NOT NULL, version INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS report_claims (account_id TEXT NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL, window_start INTEGER NOT NULL, window_end INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(account_id,request_id))'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, request_id TEXT UNIQUE, email TEXT NOT NULL, message TEXT NOT NULL, created_at INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, request_id TEXT UNIQUE, path TEXT NOT NULL, payload TEXT NOT NULL, created_at INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS rate_windows (scope TEXT NOT NULL, key_hash TEXT NOT NULL, window_start INTEGER NOT NULL, hits INTEGER NOT NULL, expires_at INTEGER NOT NULL, PRIMARY KEY(scope,key_hash,window_start))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)')
@@ -58,13 +58,16 @@ export async function api(request,env){
  let d;try{d=JSON.parse(raw)}catch{return json({error:'invalid_json'},400)}
  if(!d || typeof d.email!=='string'||d.email.length>254||!/^\S+@\S+\.\S+$/.test(d.email))return json({error:'invalid_email'},400);
  if(typeof d.message!=='string'||!d.message.trim()||d.message.length>4000)return json({error:'invalid_message'},400);
+ if(d.name!=null&&(typeof d.name!=='string'||d.name.length>120))return json({error:'invalid_name'},400);
  if(!/^[0-9a-f-]{36}$/i.test(d.request_id??''))return json({error:'invalid_request_id'},400);
  await ensureStore(env);
  const now=Math.floor(Date.now()/1000),win=Math.floor(now/3600)*3600;
  const key=await ipKey(request);
- const existing=await env.DB.prepare('SELECT email,message FROM shipsite_contact_messages WHERE request_id=?').bind(d.request_id).first();if(existing)return existing.email===d.email&&existing.message===d.message.trim()?json({ok:true}):json({error:'request_conflict'},409);
+ const existing=await env.DB.prepare('SELECT payload FROM shipsite_contact_messages WHERE request_id=?').bind(d.request_id).first();
+ if(existing){let old={};try{old=JSON.parse(existing.payload)}catch{}return old.email===d.email&&old.message===d.message.trim()?json({ok:true}):json({error:'request_conflict'},409);}
  const count=await env.DB.prepare("INSERT INTO rate_windows(scope,key_hash,window_start,hits,expires_at) VALUES('contact',?,?,1,?) ON CONFLICT(scope,key_hash,window_start) DO UPDATE SET hits=hits+1 RETURNING hits").bind(key,win,win+3600).first();if(count.hits>8)return json({error:'rate_limited'},429);
- await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,request_id,email,message,created_at) VALUES(?,?,?,?,?) ON CONFLICT(request_id) DO NOTHING').bind(crypto.randomUUID(),d.request_id,d.email,d.message.trim(),now).run();return json({ok:true});
+ const bytes=new Uint8Array(8);crypto.getRandomValues(bytes);const id='msg_'+Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+ await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,request_id,path,payload,created_at) VALUES(?,?,?,?,?) ON CONFLICT(request_id) DO NOTHING').bind(id,d.request_id,'/contact/',JSON.stringify({name:typeof d.name==='string'?d.name.trim().slice(0,120):'',email:d.email,message:d.message.trim()}),now).run();return json({ok:true});
  }
  if(p==='/api/_site/events'){
   if(method!=='POST')return json({error:'method_not_allowed'},405);

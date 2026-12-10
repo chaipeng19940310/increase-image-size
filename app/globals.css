@@ -181,10 +181,14 @@ a:hover { color: var(--accent); }
 }
 .btn--secondary:hover { background: var(--secondary); color: var(--on-secondary); }
 .btn--secondary:active { background: var(--secondary-soft); color: var(--on-secondary); }
-.btn[aria-disabled="true"],
-.btn--primary:disabled {
-  background: #b9c4a6;
-  color: #f4f6ee;
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] {
+  /* The one primary action keeps its accent fill even before the visitor has
+     chosen a picture (only dimmed), so the main button is always the solid
+     accent control on every screen width. */
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 0.55;
   cursor: not-allowed;
 }
 .btn:focus-visible {
@@ -731,6 +735,25 @@ a:hover { color: var(--accent); }
 @media (max-width: 560px) {
   .page-hero__figure img {
     height: 160px;
+  }
+}
+
+/* ---------- Phone first screen: headline, then the tool ----------
+   On a phone the visitor comes to use the tool, so the hero picture and the
+   hero buttons step aside: the header stays one row, the lede sets smaller,
+   and the tool's first control lands inside the first screen. */
+@media (max-width: 700px) {
+  .page-hero {
+    padding-block: 6px;
+    gap: 10px;
+  }
+  .page-hero__figure { display: none; }
+  .page-hero__ctas { display: none; }
+  .page-hero__text h1 { margin-bottom: 0.3em; }
+  .page-hero__text > p {
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-bottom: 0;
   }
 }
 
