@@ -30,6 +30,7 @@ export default function GuidePage({ route, content, config }: { route: { path: s
             <dl className="facts-list">
               <div><dt>Free tool</dt><dd><a href="/">Resize or enlarge an image now</a></dd></div>
               <div><dt>Product page</dt><dd><a href="/increase-resolution-of-image/">Make image bigger</a></dd></div>
+              <div><dt>File size guide</dt><dd><a href="/increase-image-size-in-kb/">Increase image size in KB</a></dd></div>
               <div><dt>Pricing</dt><dd><a href="/pricing/">Pro plans</a></dd></div>
             </dl>
           </aside>

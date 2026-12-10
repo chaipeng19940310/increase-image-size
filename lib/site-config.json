@@ -223,6 +223,17 @@
       "navLabel": "How to make images bigger",
       "lastModified": "2026-12-08",
       "canonical": "/how-to-make-images-bigger/"
+    },
+    {
+      "path": "/increase-image-size-in-kb/",
+      "contentKey": "increase-image-size-in-kb",
+      "role": "guide",
+      "title": "How to Increase Image Size in KB for Upload Forms",
+      "description": "Raise an image's file size in KB to meet upload form minimums like 20, 50 or 100 KB without changing dimensions — step by step, with JPG vs PNG settings explained.",
+      "index": true,
+      "navLabel": "Increase image size in KB",
+      "lastModified": "2026-12-10",
+      "canonical": "/increase-image-size-in-kb/"
     }
   ],
   "nav": [
@@ -241,6 +252,10 @@
     {
       "label": "How to make images bigger",
       "href": "/how-to-make-images-bigger/"
+    },
+    {
+      "label": "Increase image size in KB",
+      "href": "/increase-image-size-in-kb/"
     }
   ],
   "navGroups": [],
@@ -1341,6 +1356,10 @@
         {
           "label": "How to make images bigger",
           "href": "/how-to-make-images-bigger/"
+        },
+        {
+          "label": "Increase image size in KB",
+          "href": "/increase-image-size-in-kb/"
         },
         {
           "label": "Pricing",

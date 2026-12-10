@@ -22,7 +22,7 @@
         },
         {
           "title": "Bigger file size in KB",
-          "body": "Some forms reject files under a minimum number of kilobytes. Pixel dimensions can be fine while the file is too light, because heavy compression stripped bytes away. Fixing this means changing the format or compression, not necessarily the pixels."
+          "body": "Some forms reject files under a minimum number of kilobytes. Pixel dimensions can be fine while the file is too light, because heavy compression stripped bytes away. Fixing this means changing the format or compression, not necessarily the pixels. Our [guide to increasing image size in KB](/increase-image-size-in-kb/) walks through it step by step."
         }
       ]
     },

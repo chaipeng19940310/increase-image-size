@@ -67,6 +67,7 @@ export default function ResolutionPage({ route, content, config }: { route: { pa
               <div><dt>Where it runs</dt><dd>In your browser, nothing uploaded</dd></div>
               <div><dt>Cost</dt><dd>Free for a single image, no account</dd></div>
               <div><dt>Output</dt><dd>JPEG or WebP, chosen in the tool</dd></div>
+              <div><dt>File size guide</dt><dd><a href="/increase-image-size-in-kb/">Increase image size in KB</a></dd></div>
             </dl>
           </aside>
         }

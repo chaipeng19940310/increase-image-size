@@ -80,7 +80,7 @@
     {
       "id": "pixels-vs-bytes",
       "title": "Pixel dimensions and file size are different things",
-      "body": "Pixels decide how large an image can be displayed or printed. Kilobytes decide how much storage and bandwidth it costs. Making an image bigger raises the pixel count, and the file in bytes usually grows with it, but the two are set separately.",
+      "body": "Pixels decide how large an image can be displayed or printed. Kilobytes decide how much storage and bandwidth it costs. Making an image bigger raises the pixel count, and the file in bytes usually grows with it, but the two are set separately. When a form asks for a minimum size in kilobytes, follow the [increase image size in KB guide](/increase-image-size-in-kb/).",
       "image": {
         "src": "/images/sample-ridge.jpg",
         "alt": "A sharp landscape photo used to compare pixel dimensions at different enlargement scales",
