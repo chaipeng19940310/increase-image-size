@@ -124,9 +124,25 @@ async function profileOf(idToken,accessToken,client,nonce){
  if(typeof payload.sub==='string'&&payload.sub&&payload.sub!==info.sub)return null;
  return info;
 }
+// The Google client registers one callback per origin — the site's own public
+// one. A visitor who arrives on the site's www host must still be able to sign
+// in, so in production the flow runs on the canonical origin (Google rejects an
+// unregistered redirect_uri with "redirect_uri_mismatch" before the visitor ever
+// gets back). The __Host-login cookie set on www is never sent to the apex, which
+// the state-only intent lookup already covers; the state rides back inside its
+// own second segment.
+function authOrigin(request,env){
+ const u=new URL(request.url);
+ if(env.SHIPSITE_ENVIRONMENT!=='production'||!env.NEXT_PUBLIC_SITE_URL)return u.origin;
+ let site=null;
+ try{site=new URL(env.NEXT_PUBLIC_SITE_URL);}catch{return u.origin;}
+ if(!site.host||site.host===u.host)return u.origin;
+ if(u.host===`www.${site.host}`||site.host===`www.${u.host}`)return site.origin;
+ return u.origin;
+}
 function safeNext(value){return ['/','/pricing/','/api/pay/checkout?plan=pro','/api/pay/checkout?plan=pro-annual','/api/pay/portal'].includes(value)?value:'/';}
 export async function auth(request,env){
- const u=new URL(request.url),p=u.pathname,now=seconds(),cb=u.origin+'/api/auth/google/callback';
+ const u=new URL(request.url),p=u.pathname,now=seconds(),cb=authOrigin(request,env)+'/api/auth/google/callback';
  if(p==='/api/auth/config'&&request.method==='GET')return json({sign_in_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET)});
  if(p==='/api/auth/me'&&request.method==='GET'){const a=await identity(request,env);if(!a)return json({signedIn:false});return json({signedIn:true,user:{name:a.name||a.email,email:a.email,picture:null}});}
  if(p==='/api/auth/logout'&&request.method==='POST'){
