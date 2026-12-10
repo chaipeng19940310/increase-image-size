@@ -290,6 +290,38 @@ a:hover { color: var(--accent); }
   padding: 10px 14px;
   margin: 0;
 }
+.tool__error-wrap {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.tool__retry {
+  font-size: 0.95rem;
+}
+.recovery {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 60;
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 16px 18px;
+  background: var(--surface, #fff);
+  color: var(--text, #111);
+  border: 1px solid var(--border, #ddd);
+  border-radius: var(--radius-control, 12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+.recovery__text {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.recovery__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .tool__working {
   color: var(--text-muted);
   background: var(--surface-alt);

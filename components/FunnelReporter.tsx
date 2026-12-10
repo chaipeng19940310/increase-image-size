@@ -75,7 +75,16 @@ export default function FunnelReporter(): null {
       const el = (event.target as Element | null)?.closest?.("[data-shipsite-checkout]");
       if (!el) return;
       const url = new URL(el.getAttribute("href") ?? "/api/pay/checkout", window.location.href);
-      track("checkout_click", { plan: url.searchParams.get("plan") ?? "pro" });
+      const plan = url.searchParams.get("plan") ?? "pro";
+      track("checkout_click", { plan });
+      // Abandoned-checkout recovery (orq_r1er3n5lyh): remember the plan the
+      // visitor started checkout with, so a later visit can offer it back —
+      // once, with a clear dismiss (RecoveryOffer). Local to this browser.
+      try {
+        window.localStorage.setItem("shipsite_checkout_left", JSON.stringify({ plan, at: Date.now() }));
+      } catch {
+        // storage unavailable (private mode): recovery simply never shows
+      }
     };
     document.addEventListener("click", onCheckout, true);
     return () => document.removeEventListener("click", onCheckout, true);

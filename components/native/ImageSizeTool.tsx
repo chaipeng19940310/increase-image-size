@@ -401,9 +401,14 @@ export function ImageSizeTool({ strings, offer }: { strings: SizeToolStrings; of
           </p>
         ) : null}
         {outcome.kind === "error" ? (
-          <p className="tool__error" role="alert">
-            {outcome.message}
-          </p>
+          <div className="tool__error-wrap">
+            <p className="tool__error" role="alert">
+              {outcome.message}
+            </p>
+            <button type="button" className="btn btn--secondary tool__retry" onClick={() => void run()}>
+              {strings.tryAgain}
+            </button>
+          </div>
         ) : null}
         {outcome.kind === "done" ? (
           <div className="result">

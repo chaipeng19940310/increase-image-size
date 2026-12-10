@@ -10,6 +10,22 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-
 // object in the browser).
 const htmlPage=(title,text,status)=>new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${title} | Increase Image Size</title></head><body><main><h1>${title}</h1><p>${text}</p><p><a href="/api/auth/google/start?returnTo=/">Try signing in again</a> · <a href="/">Return to the image tool</a> · <a href="/pricing/">View pricing</a></p></main></body></html>`,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
 const fail=(request,code,status,text)=>request.headers.get('accept')?.includes('text/html')?htmlPage('Sign-in',text,status):json({error:code},status);
+// A callback failure sends the visitor back to the page they started from with
+// a distinct ?signin=failed&stage=… marker, so the page itself can say which
+// stage failed (AccountArea reads it) instead of a bare error page only. API
+// callers still get the plain JSON error.
+const stageQuery=code=>`signin=failed&stage=${encodeURIComponent(code)}`;
+const bounce=(request,code,status,text,target)=>{
+ if(!(request.headers.get('accept')||'').includes('text/html'))return json({error:code},status);
+ return redirect(`${target||'/'}${(target||'/').includes('?')?'&':'?'}${stageQuery(code)}`);
+};
+// The page a failed callback should land on: the intent's own next step when we
+// have one, else the same-origin page the browser came from, else the home page.
+function backTo(request,origin,fallback){
+ const ref=request.headers.get('referer');
+ if(ref){try{const r=new URL(ref);if(r.origin===origin&&!r.pathname.startsWith('/api/'))return r.pathname+r.search||'/';}catch{/* ignore */}}
+ return fallback;
+}
 const sessionCookie=(name,val,age)=>`${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
 const loginCookie=(name,val,age)=>`__Host-${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
 function token(request,name){const prefix=name+'=';return request.headers.get('Cookie')?.split(';').map(c=>c.trim()).find(c=>c.startsWith(prefix))?.slice(prefix.length)||null;}
@@ -81,7 +97,7 @@ export async function auth(request,env){
  }
  if(request.method!=='GET')return json({error:'method_not_allowed'},405);
  if(p==='/api/auth/google/start'){
-  if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return fail(request,'google_auth_not_configured',503,'Google sign-in is not connected yet. Please try again later.');
+  if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return bounce(request,'login_unavailable',503,'Google sign-in is not connected yet. Please try again later.',backTo(request,u.origin,'/'));
   const next=safeNext(u.searchParams.get('returnTo')||u.searchParams.get('next')||'/');const nonce=random(),browser=random(),state=`${random()}.${browser}`;
   // The browser id rides inside state as well: mobile browsers (Chrome/Safari on
   // iOS) can drop the __Host-login cookie during the cross-site round trip back
@@ -92,10 +108,10 @@ export async function auth(request,env){
  }
  if(p==='/api/auth/google/callback'){
   const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login')||(state&&/^[a-z0-9-]{21,}\.[a-z0-9-]{21,}$/.test(state)?state.split('.')[1]:'');
-  if(u.searchParams.get('error')==='access_denied')return fail(request,'login_denied',403,'You declined the Google sign-in request. To finish signing in, start again and choose Allow.');
-  if(!state||!browser)return fail(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.');
-  const intent=await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,next').bind(await hash(state),await hash(browser),now).first();
-  if(!intent||!code)return fail(request,'invalid_callback',400,'Sign-in did not complete. Please try signing in again.');
+  if(u.searchParams.get('error')==='access_denied')return bounce(request,'login_denied',403,'You declined the Google sign-in request. To finish signing in, start again and choose Allow.',backTo(request,u.origin,'/'));
+ if(!state||!browser)return bounce(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.',backTo(request,u.origin,'/'));
+ const intent=await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=? AND browser_hash=? AND expires_at>? RETURNING nonce,next').bind(await hash(state),await hash(browser),now).first();
+ if(!intent||!code)return bounce(request,'invalid_callback',400,'Sign-in did not complete. Please try signing in again.',intent?.next||backTo(request,u.origin,'/'));
   try{
    const resp=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,code,grant_type:'authorization_code',redirect_uri:cb})});
    if(!resp.ok){
@@ -104,7 +120,7 @@ export async function auth(request,env){
     if(resp.status===400||resp.status===401){
      try{const b=await resp.json();if(b&&b.error==='access_denied')reason='You declined the Google sign-in request. To finish signing in, start again and choose Allow.';else reason='Your sign-in request has expired or was already used. Please try signing in again.';}catch{/* keep the default */}
     }else if(resp.status>=500)reason='Google is temporarily having trouble. Please wait a moment and try signing in again.';
-    return fail(request,'login_denied',403,reason);
+    return bounce(request,'login_denied',403,reason,intent.next);
    }
    const body=await resp.json();
    let profile=await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce);
@@ -121,13 +137,13 @@ export async function auth(request,env){
      }else console.log('auth-debug: userinfo_failed:'+ur.status);
     }catch(e){console.log('auth-debug: userinfo_failed:exception');}
    }
-   if(!profile)return fail(request,'login_denied',403,'We could not verify your Google account. Please try signing in again.');
+   if(!profile)return bounce(request,'login_unverified',403,'We could not verify your Google account. Please try signing in again.',intent.next);
    const row=await env.DB.prepare('INSERT INTO accounts(id,google_sub,created_at,email,name) VALUES(?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name RETURNING id').bind(crypto.randomUUID(),profile.sub,now,profile.email,profile.name||profile.email).first();
    const t=random(),expires=new Date((now+2592000)*1000).toISOString();
    await env.DB.prepare('INSERT INTO shipsite_sessions(id,token_hash,user_sub,user_email,expires_at) VALUES(?,?,?,?,?)').bind(crypto.randomUUID(),await hash(t),profile.sub,profile.email,expires).run();
    const headers=[loginCookie('login','',0),sessionCookie('shipsite_session',t,2592000),sessionCookie('shipsite_session_hint','1',2592000),loginCookie('session','',0)];
    return redirect(intent.next,...headers);
-  }catch{return fail(request,'login_unavailable',502,'Google sign-in is temporarily unavailable. Please try again.');}
+  }catch{return bounce(request,'login_unavailable',502,'Google sign-in is temporarily unavailable. Please try again.',intent?.next);}
  }
  return json({error:'not_found'},404);
 }

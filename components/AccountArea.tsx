@@ -63,7 +63,7 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+    .then((response) => response.ok ? response.json() : undefined).then((body) => body === undefined ? true : Boolean(body?.sign_in_ready)).catch(() => true);
   if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
@@ -126,7 +126,15 @@ export type AccountAreaLabels = {
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
-  signInNote: "Sign-in didn't finish — no account needed. You can keep using the tool without signing in.",
+  signInNote: "Sign-in did not complete. Please try signing in again.",
+};
+
+/** Plain-English note per failure stage the callback reports via ?signin=failed&stage=… . */
+const STAGE_NOTES: Record<string, string> = {
+  login_denied: "Google sign-in was declined or the request expired. Please tap Sign in again and choose Allow when Google asks.",
+  login_unverified: "We could not verify your Google account. Please try signing in again.",
+  login_unavailable: "Sign-in is temporarily unavailable. Please try again in a moment.",
+  invalid_callback: "Your sign-in link expired or was opened in another browser. Please tap Sign in again.",
 };
 
 const ATTEMPT_KEY = "shipsite-signin-attempt";
@@ -199,10 +207,29 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
   const [showSignInNote, setShowSignInNote] = useState(false);
+  const [stageNote, setStageNote] = useState<string | null>(null);
   useEffect(() => {
-    // A visitor who tapped Sign in and came back (cancel, expired link, a Google
-    // failure page) lands back here: tell them the tool works without an account.
-    const check = () => { if (cameBackFromSignIn()) setShowSignInNote(true); };
+    // A visitor who tapped Sign in and came back without a session lands here:
+    // say the sign-in did not complete and how to try again — never that no
+    // account was needed, which would read as if it succeeded.
+    // A failed callback adds ?signin=failed&stage=… so the page can say which
+    // stage failed in plain English; the marker is stripped once it is read.
+    const check = () => {
+      let stage: string | null = null;
+      try {
+        const q = new URLSearchParams(window.location.search);
+        stage = q.get("stage");
+        if (q.get("signin") === "failed") {
+          q.delete("signin"); q.delete("stage");
+          const rest = q.toString();
+          history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+          setStageNote(stage && STAGE_NOTES[stage] ? STAGE_NOTES[stage] : null);
+          setShowSignInNote(true);
+          return;
+        }
+      } catch { /* no location */ }
+      if (cameBackFromSignIn()) { setStageNote(null); setShowSignInNote(true); }
+    };
     check();
     window.addEventListener("pageshow", check);
     return () => window.removeEventListener("pageshow", check);
@@ -231,7 +258,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         {account.status === "loading" || ready
           ? <a href="/api/auth/google/start" data-shipsite-google-login="true" onClick={startSignIn} style={layout === "list" ? { ...look.signIn, ...look.signInList } : look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...(layout === "list" ? look.signInList : {}), ...look.disabled }}>{words.comingSoon}</button>}
-        {showSignInNote ? <p role="status" style={look.note}>{words.signInNote}</p> : null}
+        {showSignInNote ? <p role="status" style={look.note}>{stageNote ?? words.signInNote}</p> : null}
       </div>
     );
   }
