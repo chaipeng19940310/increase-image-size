@@ -11,7 +11,7 @@ const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control
 // secrets: the only identifier stored alongside an event is the anonymous
 // rate-limit key (a hash), and sid is stored only as the page sent it — this
 // site measures in "aggregate" mode and never sends one.
-const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use','checkout','price_view']);
+const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use','checkout','checkout_click','price_view']);
 // Only the Worker's own payment code writes these four, with evs_ ids (the
 // webhook and the checkout route): a payment the page reported is no payment,
 // so the endpoint refuses them with a 400 and stores nothing.
@@ -51,6 +51,16 @@ export async function api(request,env){
  if(p==='/api/auth/config' && method==='GET')return json({sign_in_ready:Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)});
  if(p==='/api/auth/me' && method==='GET' && !request.headers.get('cookie'))return json({signed_in:false,account_id:null});
  if(p.startsWith('/api/pay/')){await ensureStore(env);return payment(request,env);}
+ // Read-only trust figure for /pricing: the real number of successful result
+ // events in the last 7 days (the result / task_complete sink rows), straight
+ // from the events store — never padded or cached. The page hides the figure
+ // when this fails rather than guessing.
+ if(p==='/api/stats/results-week' && method==='GET'){
+  await ensureStore(env);
+  const since=new Date(Date.now()-7*86400000).toISOString();
+  const row=await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('result','task_complete') AND occurred_at>=?").bind(since).first();
+  return json({count:row?.n??0});
+ }
  if(p.startsWith('/api/auth/')){await ensureStore(env);return auth(request,env);}
  if(p==='/api/_site/contact' && method==='POST'){
  if(request.headers.get('origin') && request.headers.get('origin')!==u.origin)return json({error:'invalid_origin'},403);

@@ -497,6 +497,14 @@ a:hover { color: var(--accent); }
 }
 .site-phone-menu nav a:hover { background: var(--surface-alt); }
 .site-phone-menu nav a[aria-current="page"] { background: var(--surface-sunk); }
+.tier__refunds,
+.tier__real-results {
+  margin: 16px auto 0;
+  max-width: 80ch;
+  font-size: 0.9375rem;
+  color: var(--text-muted, inherit);
+}
+.tier__real-results strong { color: var(--text); font-variant-numeric: tabular-nums; }
 
 .site-footer {
   background: var(--secondary);

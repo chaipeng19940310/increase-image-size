@@ -87,9 +87,9 @@ export function SiteHeader({ config, chrome: labels, currentPath }: HeaderProps)
         </button>
       </div>
       {open ? (
-        <nav id="site-phone-menu" className="site-phone-menu" aria-label="Main menu">
+        <nav id="site-phone-menu" className="site-phone-menu site-phone-menu--open" aria-label="Main menu">
           {config.nav.map((link) => (
-            <a key={link.href} href={link.href} aria-current={ariaCurrent(link.href, current)}>
+            <a key={link.href} href={link.href} aria-current={ariaCurrent(link.href, current)} onClick={() => setOpen(false)}>
               {link.label}
             </a>
           ))}
