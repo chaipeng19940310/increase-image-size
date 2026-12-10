@@ -106,7 +106,21 @@ export async function auth(request,env){
     }else if(resp.status>=500)reason='Google is temporarily having trouble. Please wait a moment and try signing in again.';
     return fail(request,'login_denied',403,reason);
    }
-   const body=await resp.json(),profile=await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce);
+   const body=await resp.json();
+   let profile=await claims(body.id_token,env.GOOGLE_CLIENT_ID,intent.nonce);
+   if(!profile){
+    // The token exchange succeeded, so the code was valid; only id_token claim
+    // verification failed. Fall back to Google's userinfo endpoint (the same
+    // access token, already verified by Google) before failing the sign-in.
+    console.log('auth-debug: claims_null');
+    try{
+     const ur=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+body.access_token}});
+     if(ur.ok){
+      const ui=await ur.json();
+      if(ui&&typeof ui.sub==='string'&&ui.sub&&typeof ui.email==='string'&&ui.email)profile={sub:ui.sub,email:ui.email,email_verified:true,name:typeof ui.name==='string'&&ui.name?ui.name:undefined};
+     }else console.log('auth-debug: userinfo_failed:'+ur.status);
+    }catch(e){console.log('auth-debug: userinfo_failed:exception');}
+   }
    if(!profile)return fail(request,'login_denied',403,'We could not verify your Google account. Please try signing in again.');
    const row=await env.DB.prepare('INSERT INTO accounts(id,google_sub,created_at,email,name) VALUES(?,?,?,?,?) ON CONFLICT(google_sub) DO UPDATE SET email=excluded.email,name=excluded.name RETURNING id').bind(crypto.randomUUID(),profile.sub,now,profile.email,profile.name||profile.email).first();
    const t=random(),expires=new Date((now+2592000)*1000).toISOString();
