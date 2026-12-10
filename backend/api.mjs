@@ -11,7 +11,7 @@ const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control
 // secrets: the only identifier stored alongside an event is the anonymous
 // rate-limit key (a hash), and sid is stored only as the page sent it — this
 // site measures in "aggregate" mode and never sends one.
-const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use','checkout','price_view']);
+const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use','checkout','checkout_click','price_view']);
 // Only the Worker's own payment code writes these four, with evs_ ids (the
 // webhook and the checkout route): a payment the page reported is no payment,
 // so the endpoint refuses them with a 400 and stores nothing.
@@ -65,6 +65,16 @@ export async function api(request,env){
  const existing=await env.DB.prepare('SELECT email,message FROM shipsite_contact_messages WHERE request_id=?').bind(d.request_id).first();if(existing)return existing.email===d.email&&existing.message===d.message.trim()?json({ok:true}):json({error:'request_conflict'},409);
  const count=await env.DB.prepare("INSERT INTO rate_windows(scope,key_hash,window_start,hits,expires_at) VALUES('contact',?,?,1,?) ON CONFLICT(scope,key_hash,window_start) DO UPDATE SET hits=hits+1 RETURNING hits").bind(key,win,win+3600).first();if(count.hits>8)return json({error:'rate_limited'},429);
  await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,request_id,email,message,created_at) VALUES(?,?,?,?,?) ON CONFLICT(request_id) DO NOTHING').bind(crypto.randomUUID(),d.request_id,d.email,d.message.trim(),now).run();return json({ok:true});
+ }
+ if(p==='/api/_site/results/last7d' && method==='GET'){
+  // Read-only trust figure for /pricing: the honest count of successful
+  // result events (result / export / task_complete) in the last 7 days,
+  // production environment only (preview rows are QA tests, never a
+  // visitor's result). Returns {count} — 0 when nothing happened; no cache.
+  await ensureStore(env);
+  const since=new Date(Date.now()-7*86400000).toISOString();
+  const row=await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('result','export','task_complete') AND occurred_at>=? AND props LIKE '%\"environment\":\"production\"%'").bind(since).first();
+  return json({count:row?.n??0});
  }
  if(p==='/api/_site/events'){
   if(method!=='POST')return json({error:'method_not_allowed'},405);

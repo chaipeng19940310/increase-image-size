@@ -1,4 +1,5 @@
 import { Container, Section, Cards } from "@/components/Layout";
+import RecentResults from "@/components/RecentResults";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import {
@@ -49,6 +50,13 @@ function PlansSection({ section }: { section: Sec }) {
           ) : null,
         )}
       </Cards>
+      <RecentResults />
+      <p className="tier__refunds">
+        <strong>Refunds &amp; cancellation.</strong> Cancel anytime from your billing
+        portal — the renewal stops at once and your access stays until the end of
+        the paid period. A mistaken or duplicate charge within 14 days gets a
+        full refund on request — just contact us.
+      </p>
       <p className="tier__manage">
         Already subscribed?{" "}
         <a className="quiet-link" href="/api/pay/portal" data-shipsite-billing-portal>
