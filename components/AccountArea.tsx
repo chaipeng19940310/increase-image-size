@@ -153,6 +153,24 @@ function cameBackFromSignIn(): boolean {
   } catch { return false; }
 }
 
+/**
+ * The sign-in failure this page load already names in its URL, read synchronously
+ * so the first paint says why instead of the generic line. A failed callback
+ * redirects to ?signin=failed&stage=… ; STAGE_NOTES turns the stage into words.
+ */
+function readSignInFailure(): { show: boolean; note: string | null } {
+  if (typeof window === "undefined") return { show: false, note: null };
+  try {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("signin") === "failed") {
+      const stage = q.get("stage");
+      return { show: true, note: stage && STAGE_NOTES[stage] ? STAGE_NOTES[stage] : null };
+    }
+  } catch { /* no location */ }
+  if (cameBackFromSignIn()) return { show: true, note: null };
+  return { show: false, note: null };
+}
+
 export type AccountAreaProps = {
   /** "menu" (the header: a button opening a small menu) or "list" (the phone menu: every item in a column). */
   layout?: "menu" | "list";
@@ -206,8 +224,12 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  const [showSignInNote, setShowSignInNote] = useState(false);
-  const [stageNote, setStageNote] = useState<string | null>(null);
+  // Read the failure the URL names during the first render (not only in the
+  // effect below), so the visitor never sees the generic line first when the
+  // callback already told the page which stage failed.
+  const [initialNote] = useState(readSignInFailure);
+  const [showSignInNote, setShowSignInNote] = useState(initialNote.show);
+  const [stageNote, setStageNote] = useState<string | null>(initialNote.note);
   useEffect(() => {
     // A visitor who tapped Sign in and came back without a session lands here:
     // say the sign-in did not complete and how to try again — never that no
