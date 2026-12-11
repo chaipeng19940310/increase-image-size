@@ -1,199 +1,150 @@
 {
-  "title": "Increase Image Size pricing | Free single images, paid for repeat work",
-  "description": "Price the paid plans for batched images, saved presets and monthly size reports. One image at a time stays free, in your browser, with no sign-up.",
-  "h1": "Increase Image Size pricing",
-  "heroText": "Single images stay free, one file at a time. The paid plans are for people who ask the same question every week: a batch of photos that each need a minimum on a form, a folder going up in a shop, or a preset you want applied without re-entering the numbers.",
+  "title": "Pricing — Increase Image Size Pro: 1,000 Images a Month",
+  "description": "See what the free tool does and what Pro adds: 1,000 images a month, 25 per batch, 20 saved presets. $9 a month or $90 a year, paid at checkout.",
+  "h1": "Pricing for bulk increase image size",
+  "heroText": "These plans are for people who increase image size week after week: a shop with a folder of product shots that must hit a marketplace's file cap, a designer whose client sends 40 screenshots at a time, anyone facing a form that rejects a scan for being too small. Free covers single images one at a time; Pro covers the whole folder.",
   "ctas": [
     {
-      "label": "Start with a free image",
+      "label": "See what free does",
       "href": "/",
-      "primary": true
+      "primary": false
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Each plan buys a monthly amount of batched work. The annual price is for the same limits over twelve months.",
+      "title": "Choose your plan",
+      "body": "Free and Pro do the same job. The difference is the limits carried by your plan, and whether your settings wait for you next time.",
       "items": [
         {
           "title": "Free",
-          "body": "One image per task, enlarged in your browser until it meets the file-size or pixel target you type. No account, no card. [Try the browser image enlarger](/increase-resolution-of-image/)"
+          "body": "One image at a time, increased in your browser until it meets the file-size or pixel target you enter. Exact output bytes and dimensions shown, with a pass or fail against your target. No account needed. [Increase an image now](/)."
         },
         {
-          "title": "Pro · $9 a month",
-          "body": "30 images per batch task, 300 batch images per month, 10 saved presets and 300 size reports per month. Billed $9 monthly, cancel anytime."
-        },
-        {
-          "title": "Pro · $90 a year",
-          "body": "Same 30 per task, 300 a month, 10 presets, 300 size reports, billed $90 yearly."
-        },
-        {
-          "title": "Studio · $19 a month",
-          "body": "100 images per batch task, 1,000 batch images per month, 50 saved presets and 1,000 size reports per month. Billed $19 monthly, cancel anytime."
-        },
-        {
-          "title": "Studio · $190 a year",
-          "body": "Same 100 per task, 1,000 a month, 50 presets, 1,000 size reports, billed $190 yearly."
+          "title": "Pro",
+          "body": "The same job for a folder at once, with the limits the plan comparison lists below and presets you save once and reuse. Checkout opens the payment page directly."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per limit that changes between the tiers.",
+      "body": "Every row below is what a Pro plan buys. The card carries the price and period.",
       "table": {
-        "caption": "Plan limits, as sold",
+        "caption": "Free and Pro on the limits that differ",
         "columns": [
-          "Plan",
-          "Price",
-          "Images per task",
-          "Images per month",
-          "Saved presets",
-          "Size reports per month"
+          "Limit",
+          "Free",
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
-              "Free",
-              "$0",
+              "Images per month",
+              "One at a time, as many as you like",
+              "1000"
+            ]
+          },
+          {
+            "cells": [
+              "Images per batch",
               "1",
-              "-",
-              "-",
-              "-"
+              "25"
             ]
           },
           {
             "cells": [
-              "Pro (monthly)",
-              "$9 / month",
-              "30",
-              "300",
-              "10",
-              "300"
+              "Saved presets",
+              "0",
+              "20"
             ]
           },
           {
             "cells": [
-              "Pro (yearly)",
-              "$90 / year",
-              "30",
-              "300",
-              "10",
-              "300"
-            ]
-          },
-          {
-            "cells": [
-              "Studio (monthly)",
-              "$19 / month",
-              "100",
-              "1,000",
-              "50",
-              "1,000"
-            ]
-          },
-          {
-            "cells": [
-              "Studio (yearly)",
-              "$190 / year",
-              "100",
-              "1,000",
-              "50",
-              "1,000"
+              "Largest file per image",
+              "Whatever your browser can open",
+              "50 MB"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
+    },
+    {
+      "id": "refunds",
+      "title": "Cancelling and refunds",
+      "body": "Choose Manage or cancel your subscription on this page at any time. Pro runs to the end of the period you paid for. The full refund terms, including how to ask for one, are on the [refund and cancellation page](/refund/)."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on what a plan covers, how it ends, and where the free path continues when a monthly limit pauses. The steps for a batch live in [how to make images bigger](/how-to-make-images-bigger/), and the byte targets a plan's size reports check are in [the KB and MB guide](/increase-image-size-in-kb/)."
+      "body": "Short answers to what buyers ask before the first payment."
     }
   ],
   "faq": [
     {
-      "question": "What is free, exactly?",
-      "answer": "Enlarging one image is free and needs no account: drop a JPEG, PNG or WebP, set a file-size or pixel target, and download the result. The batch tools and saved presets are the paid plans."
-    },
-    {
-      "question": "Do the yearly plans renew?",
-      "answer": "Yes. Pro at $90 and Studio at $190 renew every twelve months at that price until you cancel, and the monthly plans renew every month at $9 or $19. Your subscription page, opened from the Manage or cancel your subscription link under the plans on this page, shows the next charge before it happens."
+      "question": "How am I charged for Pro?",
+      "answer": "$9 each month, or $90 once a year if you choose yearly. The payment page shows the amount and the period before you pay."
     },
     {
       "question": "How do I cancel?",
-      "answer": "Use the Manage or cancel your subscription link under the plans on this page. It opens your subscription page, where cancelling takes one step, and you keep the paid limits until the end of the period you already paid for. Nothing else is charged after that."
-    },
-    {
-      "question": "Can I get a refund?",
-      "answer": "Write through the form on the [contact page](/contact/) within 14 days of a charge and the payment is returned in full. A charge older than that can be refunded for the unused part of the period at our discretion."
-    },
-    {
-      "question": "What happens when I reach my monthly limit?",
-      "answer": "Batched work pauses until the limit resets at the next billing date, or you move up a plan. Single images keep working, and [making one image bigger](/increase-resolution-of-image/) stays free with no account."
+      "answer": "Choose [Manage or cancel your subscription](/pricing/#manage-subscription) on Pricing. Your paid period runs to its end. What happens to the money you already paid is set out on the [refund page](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Increase Image Size pricing",
-    "url": "https://increase-image-size.com/pricing/",
-    "description": "Paid plans for batched images, saved presets and monthly size reports; single images stay free.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Increase Image Size",
-          "item": "https://increase-image-size.com/"
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Increase Image Size Pro",
+        "description": "Batch increase image size with saved presets: 1000 images per month, 25 per batch, 20 presets, files up to 50 MB.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Increase Image Size"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Pricing",
-          "item": "https://increase-image-size.com/pricing/"
-        }
-      ]
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "mainEntity": {
-      "@type": "Product",
-      "name": "Increase Image Size plans",
-      "description": "Free single-image enlarging in the browser; paid Pro and Studio plans for batches, presets and size reports.",
-      "brand": {
-        "@type": "Brand",
-        "name": "Increase Image Size"
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://increase-image-size.com/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://increase-image-size.com/pricing/"
+          }
+        ]
       },
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Pro",
-          "price": "9",
-          "priceCurrency": "USD",
-          "description": "$9 a month, or $90 a year. 30 images per batch task, 300 batch images per month, 10 saved presets, 300 size reports per month.",
-          "url": "https://increase-image-size.com/pricing/"
-        },
-        {
-          "@type": "Offer",
-          "name": "Studio",
-          "price": "19",
-          "priceCurrency": "USD",
-          "description": "$19 a month, or $190 a year. 100 images per batch task, 1,000 batch images per month, 50 saved presets, 1,000 size reports per month.",
-          "url": "https://increase-image-size.com/pricing/"
-        }
-      ]
-    }
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Increase Image Size",
+            "item": "https://increase-image-size.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://increase-image-size.com/pricing/"
+          }
+        ]
+      }
+    ]
   }
 }

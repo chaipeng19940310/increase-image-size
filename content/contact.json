@@ -1,71 +1,99 @@
 {
   "title": "Contact Increase Image Size",
-  "description": "Write through the form on this page about a wrong result, a missing feature, a plan or billing question, or a privacy request.",
+  "description": "Write in about an image that did not reach its target, a feature you expected, a Pro payment or a deletion request. The message form goes straight to the owner.",
   "h1": "Contact Increase Image Size",
-  "heroText": "Send a message through the form on this page. It reaches the person who runs the site, and every message gets a reply.",
-  "ctas": [],
+  "heroText": "The form on this page reaches the person who runs the site. A message that names the problem and the numbers involved gets a useful reply, usually within two working days.",
+  "ctas": [
+    {
+      "label": "Fix an image instead",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the refund terms",
+      "href": "/refund/",
+      "primary": false
+    },
+    {
+      "label": "Write through the form",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "One kind of message per subject keeps a reply quick.",
+      "body": "The form on this page reaches the person who runs the site. A message that names the problem and the numbers involved gets a useful reply, usually within two working days.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Paste the pixel dimensions and file size you started with, the target you entered, and the figure you expected to see. That is usually enough to reproduce it."
+          "title": "An image that did not reach its target",
+          "body": "Say what you entered and what came back, for example: a 340 KB JPEG, a 500 KB target, output 498 KB, marked fail. Paste the bytes and dimensions the tool showed."
         },
         {
-          "title": "A feature you want",
-          "body": "Name the job: the format you upload, the target your form or platform asks for, and what you do with the file afterwards. If you are unsure whether your notice is about pixels or bytes, [how to make images bigger](/how-to-make-images-bigger/) settles it first."
+          "title": "A feature you expected",
+          "body": "Name the job: a format that would not open, a passport photo size needing different pixel dimensions, a folder you wanted run at once."
         },
         {
-          "title": "A plan or a charge",
-          "body": "Include the email the account uses and the date of the charge. Do not type a card number anywhere in a message."
+          "title": "A Pro payment or plan question",
+          "body": "Give the date and amount of the charge and the account you paid with. Never send card numbers through the form; billing is handled by the payment provider."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Ask for anything the site holds about you to be deleted and name the email or account it belongs to. The [privacy policy](/privacy/) lists what that is."
+          "title": "A privacy or deletion request",
+          "body": "Say which data you want removed. Images stay in your browser, so there is usually only an account address to delete; [the privacy policy](/privacy/) says what is kept."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "Increase Image Size only changes the size of an image you already have. It cannot recover detail that was never captured, edit a photo for you, or tell you what a specific platform will accept. For the rules of a form or marketplace, ask that platform."
+      "title": "What we cannot help with",
+      "body": "Two requests come in that this site has no way to answer.",
+      "items": [
+        {
+          "title": "Fixing the form that rejected your image",
+          "body": "The site that asked for a size, a passport photo rule or a marketplace upload limit has its own requirements. We can hit a number you tell us; we cannot change theirs."
+        },
+        {
+          "title": "Restoring a picture's detail",
+          "body": "An image that met the target but still looks soft needs a different job: [decide between resolution and file size](/increase-resolution-of-image/) rather than sending it through again."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Increase Image Size",
-    "url": "https://increase-image-size.com/contact/",
-    "description": "How to reach Increase Image Size and what to include in a message.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Increase Image Size",
-          "item": "https://increase-image-size.com/"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact Increase Image Size",
+        "description": "How to reach the owner of Increase Image Size and what to include in each kind of message.",
+        "author": {
+          "@type": "Organization",
+          "name": "Increase Image Size"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Contact",
-          "item": "https://increase-image-size.com/contact/"
-        }
-      ]
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    }
+        "publisher": {
+          "@type": "Organization",
+          "name": "Increase Image Size"
+        },
+        "mainEntityOfPage": "https://increase-image-size.com/contact/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Increase Image Size",
+            "item": "https://increase-image-size.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://increase-image-size.com/contact/"
+          }
+        ]
+      }
+    ]
   }
 }

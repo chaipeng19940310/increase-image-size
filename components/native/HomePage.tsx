@@ -1,38 +1,35 @@
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+// The home page: the tool is the first screen. first screen is the tool itself.
+import content from "../../content/home.json";
+import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import ImageSizeTool from "./ImageSizeTool";
-import { Faq, Sections, type FaqItem, type Section } from "./ContentBlocks";
-import { ToolClosing, splitLead } from "./PageParts";
-import type { NativeRouteProps } from "./registry";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
+import { ImageTargetTool } from "./ImageTargetTool";
+import { ClosingAction, Faq, PageCtas, SectionList, CopyInline } from "./PageParts";
 
-export function HomePage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language ?? "en");
-  const sections = (content.sections ?? []) as Section[];
-  const faq = (content.faq ?? []) as FaqItem[];
-  const [first, rest] = splitLead(content.heroText ?? "");
-  const cta = content.ctas?.[0];
+const page = content as unknown as PageContent;
 
+export default function HomePage() {
+  const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={siteConfig} current="/" />
       <main id="main">
-        <section className="ss-hero" id="tool" aria-labelledby="tool-title">
-          <div className="ss-hero-inner">
-            <div className="ss-hero-head">
-              <h1 id="tool-title">{content.h1}</h1>
-              <p className="ss-hero-lead">{first}</p>
+        <section className="iis-hero" id="tool">
+          <div className="iis-wrap iis-hero-in">
+            <h1 className="iis-h1">{page.h1}</h1>
+            <div className="iis-hero-tool">
+              <ImageTargetTool ui={ui} idPrefix="home" />
             </div>
-            <div className="tool-panel">
-              <ImageSizeTool strings={t} />
-            </div>
-            {rest ? <p className="hero-tail">{rest}</p> : null}
+            <p className="iis-lead iis-hero-lead"><CopyInline text={page.heroText} /></p>
+            <PageCtas content={page} />
           </div>
         </section>
-        <Sections sections={sections} />
-        <Faq items={faq} heading={t.faqHeading} />
-        <ToolClosing cta={cta} />
+        <SectionList content={page} />
+        <Faq content={page} heading={ui.faqHeading} />
+        <ClosingAction href="#tool" label={ui.backToTool} />
       </main>
-      <SiteFooter config={config} path={route.path} />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

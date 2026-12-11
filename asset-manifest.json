@@ -1,26 +1,19 @@
 {
   "available": [
     "/images/fine-leaf.jpg",
+    "/images/form-and-phone.png",
     "/images/portrait-input.jpg",
     "/images/sample-ridge.jpg",
     "/images/vision-manifest.json",
     "/images/written-stroke.jpg",
-    "/images/entities/minimum-1000-px-wide.svg",
-    "/images/entities/at-least-2-mb.svg",
-    "/images/entities/between-200-kb-and-2-mb.svg",
-    "/images/entities/2048-2048-or-larger.svg",
-    "/images/entities/under-5-mb.svg",
-    "/images/entities/jpeg-high-quality.svg",
-    "/images/entities/png-lossless.svg",
-    "/images/entities/webp-high-quality.svg",
-    "/images/entities/free.svg",
-    "/images/entities/pro-monthly.svg",
-    "/images/entities/pro-yearly.svg",
-    "/images/entities/studio-monthly.svg",
-    "/images/entities/studio-yearly.svg",
-    "/images/entities/increase-image-size-session.svg",
-    "/images/entities/your-last-target.svg",
-    "/images/entities/your-picked-file.svg"
+    "/images/entities/images-per-month.svg",
+    "/images/entities/images-per-batch.svg",
+    "/images/entities/saved-presets.svg",
+    "/images/entities/largest-file-per-image.svg",
+    "/images/entities/file-too-small-minimum-100-kb-must-be-at-least-50-kb.svg",
+    "/images/entities/image-too-small-minimum-600-800-print-will-be-blurry.svg",
+    "/images/entities/looks-tiny-on-my-page-or-slide.svg",
+    "/images/entities/needs-300-dpi-at-35-45-mm.svg"
   ],
   "missing": []
 }

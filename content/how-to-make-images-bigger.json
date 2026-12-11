@@ -1,156 +1,170 @@
 {
-  "title": "How to make images bigger: pixels vs file size",
-  "description": "Two different jobs hide behind \"make my image bigger\". Learn which one your form wants, then enlarge the image in your browser until it meets the target.",
-  "h1": "How to make images bigger",
-  "heroText": "Bigger can mean more pixels in the picture or more bytes in the file, and a form that asks for one often rejects the other. This page shows how to tell them apart and do each one.",
+  "title": "How to Make an Image Bigger: File Size or Pixels?",
+  "description": "Make an image bigger the way the form means it: more KB, more pixels or a wider display. Free, in your browser, no signup, target checked.",
+  "h1": "How to Make an Image Bigger: Pick the Right Meaning",
+  "heroText": "When you make an image bigger, you mean one of three things, and each needs a different fix. One raises the file weight so a form's minimum file size is met. One raises the pixel dimensions so the picture prints or displays larger. One only makes it look bigger on a screen. Decide which you mean, then follow that route below. The file-size route runs on Increase Image Size in your browser, with no signup.",
   "ctas": [
     {
-      "label": "Enlarge my image",
+      "label": "Make the file bigger now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Try the image enlarger",
+      "label": "Work out my pixel size",
       "href": "/increase-resolution-of-image/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "which-bigger",
-      "title": "First: which kind of bigger",
-      "body": "Read the requirement again and ask what it measures. A number with x or px is pixels; KB or MB is file size.",
+      "id": "three-meanings",
+      "title": "Three meanings of bigger",
+      "body": "Match the words on your form or in your problem to one of these before you start editing.",
+      "items": [
+        {
+          "title": "Bigger file",
+          "body": "The bytes are too few and a portal rejects the upload as below its minimum. The picture is unchanged; the file needs more weight."
+        },
+        {
+          "title": "Bigger pixels",
+          "body": "Width × height must rise for a print at 300 dpi or a large display, and that needs a source with more pixels than you have."
+        },
+        {
+          "title": "Bigger on screen",
+          "body": "The image is fine and the box holding it is small, so a display setting fixes it without touching the file."
+        }
+      ]
+    },
+    {
+      "id": "route-file",
+      "title": "Route 1: raise the file weight",
+      "body": "This is the common case for rejected uploads, and the only route that runs on this site.",
+      "steps": [
+        {
+          "title": "Open the tool with your file",
+          "body": "One JPEG, PNG or WebP, kept on your device while it works, which is also why no signup is asked for."
+        },
+        {
+          "title": "Type the minimum the form prints",
+          "body": "At least 100 KB goes in as a 100 KB target. The tool re-encodes and pads the file until the saved copy reaches that weight."
+        },
+        {
+          "title": "Download and check the pass",
+          "body": "Output bytes, pixel dimensions and format appear beside a pass or fail for the target, so you send a file that clears the check."
+        }
+      ]
+    },
+    {
+      "id": "route-pixels",
+      "title": "Route 2: raise the pixel dimensions",
+      "body": "A stretched photo gains pixels but not detail, so this route starts with the best source you have.",
+      "steps": [
+        {
+          "title": "Find the largest original",
+          "body": "The phone gallery, camera card or cloud backup usually holds more pixels than the copy that came through chat, where apps cut the resolution."
+        },
+        {
+          "title": "Frame it for the print or display",
+          "body": "A print at 300 dpi needs about 300 pixels per inch: 1500 × 2100 for 5 × 7 inches, 2400 × 3000 for 8 × 10."
+        },
+        {
+          "title": "Check at 100% after resizing",
+          "body": "If edges look mushy at full size, the source was too small; a higher-resolution original is the only real fix."
+        }
+      ]
+    },
+    {
+      "id": "bigger-on-screen",
+      "title": "Route 3: bigger on screen",
+      "body": "When the display looks small, change the box, not the file.",
+      "items": [
+        {
+          "title": "Set the display width",
+          "body": "In a page, give the image a width in CSS or in your site builder's image block. The browser scales it and the file is untouched."
+        },
+        {
+          "title": "Check the source is wide enough",
+          "body": "A soft enlarged box means the file holds fewer pixels than the box. Upload a version with more pixels, not a heavier one."
+        },
+        {
+          "title": "Slides and documents",
+          "body": "Drag a corner, not an edge, so the picture keeps its proportions and nothing is cut off."
+        }
+      ]
+    },
+    {
+      "id": "which-route",
+      "title": "Pick the route in ten seconds",
+      "body": "The message you got names the fix. Read its words rather than the size of the picture on your screen.",
       "table": {
-        "caption": "What the requirement asks for",
+        "caption": "Which meaning of bigger applies",
         "columns": [
-          "What the notice says",
-          "What it measures",
-          "Common case"
+          "The message or problem",
+          "What it is really asking for",
+          "Route"
         ],
         "rows": [
           {
             "cells": [
-              "\"Minimum 1000 px wide\"",
-              "Pixel dimensions",
-              "Marketplace listing photos, banners, profile pictures"
+              "File too small, minimum 100 KB, must be at least 50 KB",
+              "More bytes in the saved file",
+              "Route 1: set the exact KB or MB target on the free tool"
             ]
           },
           {
             "cells": [
-              "\"At least 2 MB\"",
-              "File size in bytes",
-              "Scan or document uploads where the platform stores the image at full size"
+              "Image too small, minimum 600 × 800, print will be blurry",
+              "More pixels in the picture",
+              "Route 2: find a larger original, then resize"
             ]
           },
           {
             "cells": [
-              "\"Between 200 KB and 2 MB\"",
-              "File size, with a ceiling",
-              "Passport, visa and application forms"
+              "Looks tiny on my page or slide",
+              "A larger display box; the file may be fine",
+              "Route 3: set the display width"
             ]
           },
           {
             "cells": [
-              "\"2048 × 2048 or larger\"",
-              "Pixel dimensions",
-              "Print-on-demand and stock-print services"
-            ]
-          },
-          {
-            "cells": [
-              "\"Under 5 MB\"",
-              "File size, a ceiling only",
-              "Email attachments and web uploads"
+              "Needs 300 dpi at 35 × 45 mm",
+              "A passport print standard that pairs paper size with print sharpness",
+              "Route 2, with the form's millimetre size times 300 dpi"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
-    },
-    {
-      "id": "bigger-in-pixels",
-      "title": "Making the picture bigger in pixels",
-      "body": "A form that asks for a pixel size wants the picture bigger, not the file heavier. Pixels are the width and height a photo is stored at, and this is the step where you move them.",
-      "steps": [
-        {
-          "title": "1. Find the current size",
-          "body": "Right-click the file and open its details, or drop it into the [image enlarger](/increase-resolution-of-image/), which lists the width and height in pixels."
-        },
-        {
-          "title": "2. Set the target",
-          "body": "Enter the width or the height the form names, in pixels. A square crop needs both sides set to the same number."
-        },
-        {
-          "title": "3. Choose the output format",
-          "body": "Keep PNG for screenshots and graphics, use JPEG for photographs, and pick WebP when a web page is the destination."
-        },
-        {
-          "title": "4. Check the numbers",
-          "body": "The result shows the new pixel dimensions and the byte count, so you know it clears the form before the upload starts."
-        }
-      ]
-    },
-    {
-      "id": "bigger-in-bytes",
-      "title": "Making the file bigger in bytes",
-      "body": "A photo that clears the pixel minimum can still be rejected for being too small in KB. Enlarging the pixels and re-encoding at a high quality setting raises the byte count too, and the tool reports both figures together. If the form wants bytes only, [the KB and MB guide](/increase-image-size-in-kb/) has the steps and the ceiling cases. Lossless PNG generally needs more bytes than a JPEG of the same photo, so a switch of format alone can clear a minimum."
-    },
-    {
-      "id": "how-far-to-go",
-      "title": "How far to go, and when to stop",
-      "body": "Past about twice the original pixel size, a photograph starts to look soft on any screen. Print is the exception: a 300 dpi print job wants real pixels at that density, so a bigger original beats an enlarged one.",
-      "items": [
-        {
-          "title": "Screens",
-          "body": "2x the original is usually plenty for a retina display at the same on-screen width."
-        },
-        {
-          "title": "Print",
-          "body": "Printed centimetres convert to inches at 2.54 cm each, and 300 dpi wants 300 pixels per inch: 10 × 15 cm is about 1,181 × 1,772 pixels."
-        },
-        {
-          "title": "Forms with a ceiling",
-          "body": "Enough pixels to sharpen the look, and no more bytes than the form allows; the tool shows both figures at once."
-        }
-      ]
-    },
-    {
-      "id": "checking-the-file",
-      "title": "Checking the file you downloaded",
-      "body": "A form can want a JPEG, and a PNG carrying a .jpg suffix is rejected before anyone opens it. Check the format the tool reports on the result, not the file suffix, and re-download in the right format if the two differ. Open the saved file once in your browser (or any photo viewer) to confirm it loads."
     }
   ],
   "faq": [
     {
-      "question": "Does making an image bigger improve its quality?",
-      "answer": "No. More pixels spread the same detail over a larger grid, so fine texture looks softer. Quality improves only when a larger or sharper original exists; the tool's job is to reach the size a form demands."
+      "question": "Does adding pixels stay lossless?",
+      "answer": "No. Every method that adds pixels must invent values between the ones it has, so some softness follows. A PNG saved with no compression loss is called lossless, but that describes storage, not added detail."
     },
     {
-      "question": "My image meets the pixel size but the upload still fails. Why?",
-      "answer": "Usually a byte limit. Many forms cap the file at a few MB, and an enlarged PNG can pass that quickly. Switch the output format to JPEG or submit the version whose reported byte count fits."
+      "question": "What does a print house mean by 300 dpi?",
+      "answer": "It means 300 printed dots per inch of paper. Multiply the print's inches by 300 to get the pixels needed: 300 dpi at 4 × 6 inches is 1200 × 1800 pixels. Dpi describes print output, not a property of the saved file."
     },
     {
-      "question": "Can I make the file bigger without changing the pixels?",
-      "answer": "A file's bytes can go up while its pixel dimensions stay the same, by saving at a higher quality, and down by compressing more. Read the notice: a minimum in KB with no pixel figure asks only for bytes."
+      "question": "What is the quickest fix for a rejected upload?",
+      "answer": "When the message names a KB or MB figure, set that figure as the target on [Increase Image Size](/) and download. It runs in the browser with no signup, and reports the exact output bytes and whether the target was met."
     },
     {
-      "question": "What is the best output format for a photo?",
-      "answer": "JPEG for photographs, because it stores them in a few hundred KB where PNG would need several MB. Keep PNG for screenshots, line art and images with transparency, and WebP for web pages that accept it."
+      "question": "Can I raise pixel dimensions in the browser here?",
+      "answer": "The file-size tool at [Increase Image Size](/) changes bytes, not dimensions. For the pixel route, use an editor with a resize step on your own machine, ideally starting from an original with more pixels than the target frame."
     },
     {
-      "question": "Does the aspect ratio change when I set one side?",
-      "answer": "Not while you set one side: that side becomes a floor and the other follows it, so the shape stays the picture's own. Type both sides and the tool fills that exact box, taking the middle of the photo and cropping what overflows, so nothing is stretched. For a square, set both fields to the same number and check the preview for what the crop cut off."
+      "question": "Does a heavier file help a passport photo?",
+      "answer": "It helps when the portal's rejection was about a minimum KB figure. Pixel and millimetre limits still apply on top, so check the form's printed sizes as well."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to make images bigger: pixels vs file size",
-    "url": "https://increase-image-size.com/how-to-make-images-bigger/",
-    "description": "Telling a pixel requirement from a file-size requirement, and the steps for each.",
-    "inLanguage": "en",
-    "isPartOf": {
-      "@type": "WebSite",
+    "headline": "How to Make an Image Bigger: Pick the Right Meaning",
+    "description": "Make an image bigger the way the form means it: more KB, more pixels or a wider display.",
+    "author": {
+      "@type": "Organization",
       "name": "Increase Image Size",
       "url": "https://increase-image-size.com/"
     },
@@ -159,13 +173,14 @@
       "name": "Increase Image Size",
       "url": "https://increase-image-size.com/"
     },
-    "author": {
-      "@type": "Organization",
+    "isPartOf": {
+      "@type": "WebSite",
       "name": "Increase Image Size",
       "url": "https://increase-image-size.com/"
     },
-    "mainEntityOfPage": "https://increase-image-size.com/how-to-make-images-bigger/",
-    "datePublished": "2026-12-05",
-    "dateModified": "2026-12-05"
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://increase-image-size.com/how-to-make-images-bigger/"
+    }
   }
 }

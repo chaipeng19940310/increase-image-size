@@ -1,144 +1,184 @@
 {
-  "title": "Increase Image Size to a KB or Pixel Minimum, Free",
-  "description": "Increase image size in your browser: raise a JPEG, PNG or WebP to the KB or pixel minimum a form asks for, and see the exact bytes, pixels and format. Free, no sign-up.",
-  "h1": "Increase Image Size to a KB or Pixel Minimum",
-  "heroText": "Some forms reject a photo for being too small, and they usually do not say whether they mean file size or pixel dimensions. This tool takes one JPEG, PNG or WebP, makes it reach the KB target and the pixel width and height you enter, and then shows the finished file's exact bytes, dimensions and output format with a pass or fail for each target. Everything runs in your browser, the image is never uploaded, and nobody has to sign in to finish one photo.",
+  "title": "Increase Image Size to an Exact KB or MB Target, Free",
+  "description": "Increase image size to the exact KB or MB a form asks for, free and without sign-up. Measure the bytes, keep the pixels, download the file in your browser.",
+  "h1": "Increase Image Size to the Exact KB or MB a Form Wants",
+  "heroText": "Some upload forms refuse a photo for being too small. Increase Image Size raises a JPEG, PNG or WebP file to the KB or MB number you type, measured byte for byte, with the pixel dimensions left as they were. Everything runs in your browser, so nothing is sent to a server, and the free tier takes no payment and no account.",
   "ctas": [
     {
-      "label": "Open the image enlarger",
-      "href": "/increase-resolution-of-image/",
+      "label": "Raise my image to the target",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See how to make images bigger",
-      "href": "/how-to-make-images-bigger/",
-      "primary": false
+      "label": "Get Pro — $9 a month",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
+      "id": "tool",
+      "title": "Drop a file in and set your target",
+      "body": "Add one JPEG, PNG or WebP photo and type the target the form states, in KB or MB. The result panel shows the file size before and after, the exact output bytes and the pixel dimensions, and marks each target as met or missed."
+    },
+    {
       "id": "how-it-works",
-      "title": "How the tool works",
-      "body": "Use it when a form or portal has just rejected your photo for being too small. The whole job happens in one card on this page: choose the file, type the numbers the form gave you, press one button, read the receipt, download.",
+      "title": "How it raises the file",
+      "body": "The size you asked for is the size you get because the tool checks the finished file, not because it turns a quality dial and hopes.",
       "steps": [
         {
-          "title": "1. Pick one image",
-          "body": "Drop a JPEG, PNG or WebP into the box or press Choose a file, up to 25 MB. The browser reads it on the spot and prints its name and weight under the box; the file is never uploaded."
+          "title": "Read the starting file",
+          "body": "The tool opens your image in the browser and records its weight in bytes, its dimensions and whether it is a JPEG, a PNG or a WebP."
         },
         {
-          "title": "2. Type the targets the form gave you",
-          "body": "The minimum file size in KB goes in the first field, the minimum width and height in pixels in the next two. A field the form does not mention can stay empty, and the receipt then marks only the targets you typed."
+          "title": "Search toward the target",
+          "body": "It re-saves the image and compares the result with your number, adjusting the encoding until the output lands on or just above the target, so a form that asks for a minimum will not reject it."
         },
         {
-          "title": "3. Press Process image",
-          "body": "The button reads Add an image first until a file is in, then turns solid. While it works it names the stage — reading the image, raising the file to your targets, writing the finished file — with a progress bar and a percentage beside it."
+          "title": "Pad the last bytes",
+          "body": "A JPEG or PNG cannot be re-saved to any size exactly, so the tool adds harmless byte padding until the file weighs the amount you asked for. Viewers ignore those extra bytes and draw the picture you approved."
         },
         {
-          "title": "4. Read the receipt",
-          "body": "The result prints the finished weight, the finished pixels and the output format, each with a PASS or FAIL against your number, so a shortfall shows up here instead of at the form."
-        },
-        {
-          "title": "5. Download and upload",
-          "body": "Press Download the image to save the file with its pixel size in its name, then send that file to the form. Start with another image clears the card for the next one."
+          "title": "Show you the proof",
+          "body": "You get the before and after size side by side, the output's pixel dimensions, and a clear pass or fail for each target you entered, including one the file already meets."
         }
       ]
     },
     {
-      "id": "file-size-and-dimensions",
-      "title": "File size in KB, or a bigger picture?",
-      "body": "One search phrase hides two jobs: the weight of the file and the size of the picture inside it. The three fields of the tool answer both in the same run, and the receipt says which one you got.",
+      "id": "when-forms-reject",
+      "title": "When a form says the file is too small",
+      "body": "Most upload errors are about the wrong number, not a broken image.",
       "items": [
         {
-          "title": "File size in KB or MB",
-          "body": "The weight of the file, which is what a portal measures when it refuses anything under 100 KB or 500 KB. Pressing the picture's detail up in JPEG comes first; when a smooth photo still lands under the weight, the tool carries the file to the minimum with a metadata segment instead of inflating pixels you did not ask for."
+          "title": "A minimum file size",
+          "body": "Exam, visa and job portals often set a floor such as 20 KB or 50 KB with a ceiling a few hundred KB above it, so a small screenshot can miss at both ends. The [KB number your form names](/increase-image-size-in-kb/) is the value to aim for."
         },
         {
-          "title": "Pixel dimensions",
-          "body": "The width and height in pixels, which decide how much space the photo fills in a print, a scan check or a display. One field typed is a floor and the picture keeps its shape as it grows; both fields typed is the exact box a form demands, and the photo is cropped to fill it rather than stretched."
+          "title": "A KB range, not a maximum",
+          "body": "A form asking for a 20 KB to 50 KB passport photo rejects anything under 20 KB. Enter the floor as your target and run the tool until the measured bytes sit inside the range."
         },
         {
-          "title": "A floor and a ceiling in one rule",
-          "body": "A portal can set both, such as at least 100 KB and no more than 2 MB. The fields take minima; the receipt prints the finished weight so you can read it against the ceiling. When the two cannot both be met at the pixels you asked for, lower the pixel minimum or pick JPEG in More options and run it again."
+          "title": "A pixel or DPI requirement",
+          "body": "Pixels decide how much detail a photo holds; DPI is a print instruction written into the file. Raising a file's weight changes neither, which answers a form that asks for KB and not one that asks for a picture width."
         },
         {
-          "title": "JPEG, PNG and WebP",
-          "body": "All three go in, and More options holds one output format setting that defaults to the file's own format. The receipt always names the format it produced, because a portal that refuses WebP will refuse a perfect WebP image."
+          "title": "A format the portal wants",
+          "body": "JPEG is accepted almost everywhere and a WebP is often refused. If you start from a WebP, download the JPEG output the tool offers instead."
         }
       ]
     },
     {
-      "id": "limitations",
-      "title": "What it cannot do",
-      "body": "Knowing the edges of the tool saves a second attempt on a deadline.",
+      "id": "limits-and-privacy",
+      "title": "What the free tier gives and keeps",
+      "body": "Free runs on your device with no sign-up, no watermark and no upload. It takes a single image per run, any KB or MB target, files up to 25 MB, and 300 images a month.",
       "items": [
         {
-          "title": "It is not a clarity booster",
-          "body": "More bytes add no sharpness and restore no detail, and the tool claims nothing else. A soft or badly compressed photo comes back soft at its new size; the useful step there is a better original."
+          "title": "Your file stays put",
+          "body": "The image is read and rewritten in your browser, so a passport photo or a signed page does not leave your phone."
         },
         {
-          "title": "One image at a time",
-          "body": "A run holds one image, free, with no sign-in and no watermark. A stack of passports, signatures or shop photos is what the paid plans carry: 30 images per task on Pro and 100 on Studio, with the monthly counts on the [pricing page](/pricing/)."
+          "title": "When you need a batch",
+          "body": "Doing this for several people in a day is what the [Pro plan](/pricing/) adds: 25 images per run with a zip download, saved presets, files up to 50 MB and 1,000 images a month."
+        }
+      ]
+    },
+    {
+      "id": "questions-people-ask",
+      "title": "Before you upload",
+      "body": "A few answers that decide whether this is the right step.",
+      "items": [
+        {
+          "title": "When pixel size is the wrong number",
+          "body": "Pixels decide detail and file size decides weight, and a poster or printer may ask for pixels. A form asking for a minimum KB needs bytes only; a gallery asking for 3000 px wide needs a different job than this one."
         },
         {
-          "title": "A current browser on a computer is steadiest",
-          "body": "It runs in current Chrome, Edge, Firefox and Safari on a computer, and in mobile browsers that re-encode images locally. An old or locked-down browser, or one that blocks local file access, may refuse a large photo, and a phone has less memory for a 4000-pixel original."
-        },
-        {
-          "title": "It measures what it produced, not the portal's rule",
-          "body": "A PASS compares the finished file with the number you typed. A portal with a rule you did not enter — an exact aspect ratio, a ceiling — judges the file by that rule, so put the number you were given in the field that matches it and read the finished figure before you upload."
+          "title": "Is the free tier really free?",
+          "body": "Yes. Single images cost nothing, ask for no account and carry no watermark. The paid plan sells volume and batches, not a better file."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How do I increase an image's file size to a minimum in KB?",
-      "answer": "Type the minimum in KB, press Process image, and the tool first raises the JPEG detail, then carries the file up to the weight when the picture itself cannot get there. The receipt prints the exact bytes and a PASS or FAIL against your number."
+      "question": "How do I increase image size in KB for a form?",
+      "answer": "Open the tool above, add one JPEG, PNG or WebP, type the KB number the form requires, and run it. The measured output size appears beside your target with a pass or fail, so you know the file is inside the limit before you download it. No account is needed. The [KB target page](/increase-image-size-in-kb/) covers the numbers forms repeat."
     },
     {
-      "question": "Does increasing the file size make a blurry photo sharper?",
-      "answer": "No. Adding bytes changes the weight of the file, not its focus, and this tool claims nothing else: a soft photo keeps its softness at the new size."
+      "question": "Will the photo look different after the file grows?",
+      "answer": "No visible change. The tool keeps the original pixel dimensions and adds bytes to the file, either by re-saving it at a higher quality or by padding it to the exact weight. The image on screen is the picture the file contains, not a sharper version of it."
     },
     {
-      "question": "Why did the picture stay the same size in pixels when I only asked for a KB minimum?",
-      "answer": "Because it did not have to grow. The tool enlarges the picture only when you type a pixel minimum; for a KB target it raises detail and, if that is not enough, adds a metadata segment, so a 600 x 600 photo can clear a 200 KB floor and stay 600 x 600."
+      "question": "Is my passport photo or ID upload safe here?",
+      "answer": "Your file never leaves the device. The tool reads and rewrites it inside the browser, and no copy is sent to a server. That matters for identity documents, signed pages and anything a client handed you. The [privacy policy](/privacy/) lists the only records this site keeps."
     },
     {
-      "question": "Can I set a ceiling as well as a minimum?",
-      "answer": "The three fields take minima. When the form also caps the file, read the finished weight in the receipt: if it lands above the cap, run it again with a lower pixel minimum, or set JPEG in More options, which usually writes the smaller file."
+      "question": "Can I do several photos at once?",
+      "answer": "Free takes one image per run. Pro raises that to 25 images per run, each with its own target, and hands back one zip download instead of 25 single files. The [pricing page](/pricing/) states every limit beside the plan."
     },
     {
-      "question": "Is my photo uploaded to a server?",
-      "answer": "No. The image is opened, redrawn and re-encoded in your browser, so it never leaves the device and nothing is kept on a server afterwards. The tab has to stay open while it works."
+      "question": "Which file types work?",
+      "answer": "JPEG, PNG and WebP in, with a JPEG, PNG or WebP file out. A HEIC photo from an iPhone camera is best converted once in the phone's own editor or shared as JPEG, because browsers cannot decode every HEIC variant."
     },
     {
-      "question": "Do I need an account to increase an image size?",
-      "answer": "No. One image at a time is free, without sign-in and without a watermark. An account exists only for the paid batch work, which the [pricing page](/pricing/) lists."
+      "question": "Do I need to sign up to get the file?",
+      "answer": "No. The download appears once the result is measured, with no sign-in step and no email asked for. An account only enters the picture if you choose Pro for batches, and the [pricing page](/pricing/) explains what that plan adds."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": "https://increase-image-size.com/#website",
-        "name": "Increase Image Size",
-        "url": "https://increase-image-size.com/"
-      },
-      {
         "@type": "SoftwareApplication",
-        "@id": "https://increase-image-size.com/#tool",
+        "@id": "https://increase-image-size.com/#app",
         "name": "Increase Image Size",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
         "url": "https://increase-image-size.com/",
-        "description": "Raise a JPEG, PNG or WebP to a minimum file size in KB and a minimum pixel width and height, then see the exact bytes, dimensions and format with a pass or fail for each target.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "isAccessibleForFree": true
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any browser",
+        "description": "Raise a JPEG, PNG or WebP file to an exact KB or MB target in the browser and see the measured output bytes, pixel dimensions and format.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "90",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "90",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "ANN"
+            }
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Increase Image Size",
+          "url": "https://increase-image-size.com/"
+        }
       },
       {
         "@type": "FAQPage",
@@ -146,18 +186,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I increase an image's size to a minimum KB?",
+            "name": "How do I increase image size in KB for a form?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Type the minimum in KB, and the tool grows the picture in pixels and keeps more of its detail until the file reaches that weight or you run out of room. The panel then shows the exact bytes so you know whether the form will accept it."
+              "text": "Open the tool above, add one JPEG, PNG or WebP, type the KB number the form requires, and run it. The measured output size appears beside your target with a pass or fail, so you know the file is inside the limit before you download it. No account is needed."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I set a ceiling as well as a minimum?",
+            "name": "Will the photo look different after the file grows?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tool raises a file to the minimum KB or MB you type and stops there; it has no maximum-size field. When a form also caps the size, read the size the result reports and, if it lands above the cap, lower the minimum or switch format."
+              "text": "No visible change. The tool keeps the original pixel dimensions and adds bytes to the file, either by re-saving it at a higher quality or by padding it to the exact weight. The image on screen is the picture the file contains, not a sharper version of it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my passport photo or ID upload safe here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your file never leaves the device. The tool reads and rewrites it inside the browser, and no copy is sent to a server. That matters for identity documents, signed pages and anything a client handed you. The privacy policy lists the only records this site keeps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I do several photos at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Free takes one image per run. Pro raises that to 25 images per run, each with its own target, and hands back one zip download instead of 25 single files. The pricing page states every limit beside the plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file types work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPEG, PNG and WebP in, with a JPEG, PNG or WebP file out. A HEIC photo from an iPhone camera is best converted once in the phone's own editor or shared as JPEG, because browsers cannot decode every HEIC variant."
             }
           }
         ]

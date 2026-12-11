@@ -1,35 +1,33 @@
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+// About: who runs the tool and where the work happens. The visitor's question
+// is whether this thing is safe and who is behind it, so the answer is the
+// first thing on the page, and the sections follow in the copy's order.
+import content from "../../content/about.json";
+import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { SectionProse, type Section } from "./ContentBlocks";
-import { ToolClosing, splitLead } from "./PageParts";
-import type { NativeRouteProps } from "./registry";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
+import { ClosingAction, Faq, PageCtas, SectionList, CopyInline } from "./PageParts";
 
-/** Who runs the site, why it exists, and what it does not do. */
-export function AboutPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language ?? "en");
-  const sections = (content.sections ?? []) as Section[];
-  const [first, rest] = splitLead(content.heroText ?? "");
-  const cta = content.ctas?.[0];
+const page = content as unknown as PageContent;
 
+export default function AboutPage() {
+  const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={siteConfig} current="/about/" />
       <main id="main">
-        <section className="page-hero">
-          <div className="wrap page-hero-inner">
-            <h1>{content.h1}</h1>
-            <p className="page-hero-lead">{first}</p>
-            {rest ? <p className="page-hero-lead">{rest}</p> : null}
+        <section className="iis-doc-head">
+          <div className="iis-wrap iis-about-head">
+            <h1 className="iis-h1">{page.h1}</h1>
+            <p className="iis-lead"><CopyInline text={page.heroText} /></p>
+            <PageCtas content={page} />
           </div>
         </section>
-        <div className="wrap about-body">
-          {sections.map((section) => (
-            <SectionProse key={section.id} section={section} />
-          ))}
-        </div>
-        <ToolClosing cta={cta} />
+        <SectionList content={page} />
+        <Faq content={page} heading={ui.faqHeading} />
+        <ClosingAction href="/#tool" label={ui.sizeAnImage} />
       </main>
-      <SiteFooter config={config} path={route.path} />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

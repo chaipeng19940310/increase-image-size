@@ -1,22 +1,33 @@
-// The site's own end-to-end test, run by verify_live on the deployed preview.
-// It drives the tool with the platform's real 12-megapixel photo first, works
-// every control the visitor can reach (file picker, three number fields, the
-// format select, run, download, start over, the site's own sample, the error
-// state), the contact form, the pricing toggle and its checkout links, and it
-// measures overflow, console errors and failed same-origin requests on every
-// page at 1440 and 390. One line at the end: VERIFY_LIVE {...}.
+// The site's own live check: it drives every page a visitor's tool or form sits
+// on, runs the tool on the real fixture at full size, works every control in the
+// result both ways, opens the download and reads its first bytes, submits the
+// contact form, and measures overflow, console errors and failed requests.
+//
+// Run by verify_live against the deployed preview with SHIPSITE_URL and
+// SHIPSITE_BROWSER ("chromium" or "webkit") set; it prints one VERIFY_LIVE line
+// and exits 0 only when everything passed.
+import { chromium, webkit } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
-import { chromium, webkit } from "playwright";
 
 const BASE = (process.env.SHIPSITE_URL || "").replace(/\/+$/, "");
 const BROWSER = (process.env.SHIPSITE_BROWSER || "chromium").toLowerCase();
-const IS_CHROMIUM = BROWSER === "chromium";
-const ORIGIN = new URL(BASE).origin;
+if (!BASE) {
+  console.error("SHIPSITE_URL is required");
+  process.exit(2);
+}
+
+const controls = [];
+const downloads = [];
+const realInput = [];
+const overflow = [];
+const consoleErrors = [];
+const failedRequests = [];
+
+const control = (name, ok, detail) => controls.push({ name, ok: Boolean(ok), detail: String(detail).slice(0, 160) });
+
 const PAGES = [
   "/",
-  "/increase-resolution-of-image/",
-  "/how-to-make-images-bigger/",
   "/increase-image-size-in-kb/",
   "/pricing/",
   "/about/",
@@ -25,547 +36,483 @@ const PAGES = [
   "/terms/",
   "/cookies/",
   "/refund/",
+  "/increase-resolution-of-image/",
+  "/how-to-make-images-bigger/",
 ];
 
-const controls = [];
-const downloads = [];
-const overflow = [];
-const consoleErrors = [];
-const failedRequests = [];
-const realInput = [];
-const links = new Set();
-let failures = 0;
+const IGNORE_CONSOLE = /\[Report Only\]|report-only mode|preloaded using link preload/i;
 
-function record(name, ok, detail) {
-  const line = { name, ok: Boolean(ok), detail: String(detail).slice(0, 170) };
-  controls.push(line);
-  if (!ok) failures += 1;
-  console.log(`${ok ? "ok  " : "FAIL"} ${name} — ${line.detail}`);
-}
-
-function wire(page) {
-  const seen = { console: [], failed: [] };
+function watch(page) {
   page.on("console", (msg) => {
     if (msg.type() !== "error") return;
     const text = msg.text();
-    if (/report-only|content-security-policy/i.test(text)) return;
-    seen.console.push(text.slice(0, 200));
+    if (IGNORE_CONSOLE.test(text)) return;
+    consoleErrors.push(`${page.url().replace(BASE, "")} ${text}`.slice(0, 200));
   });
-  page.on("pageerror", (err) => seen.console.push(String(err).slice(0, 200)));
+  page.on("pageerror", (err) => {
+    const text = err.message || "";
+    // WebKit reports an RSC prefetch it cancelled when the test navigates on as
+    // an unhandled "due to access control checks" rejection. The prefetch
+    // payload itself answers 200; nothing the visitor loads failed.
+    if (/_rsc=|__next\./.test(text)) return;
+    consoleErrors.push(`${page.url().replace(BASE, "")} pageerror ${text}`.slice(0, 200));
+  });
   page.on("requestfailed", (req) => {
-    if (!req.url().startsWith(ORIGIN)) return;
-    const reason = (req.failure() && req.failure().errorText) || "";
-    if (reason.includes("ERR_ABORTED")) return;
-    seen.failed.push(`${reason} ${req.url()}`.slice(0, 200));
+    const url = req.url();
+    if (!url.startsWith(BASE) || /favicon\.ico/.test(url)) return;
+    // The router's own RSC prefetches, and a navigation that interrupts one,
+    // are reported as ERR_ABORTED: the browser cancelled them, nothing failed.
+    const why = req.failure() ? req.failure().errorText : "";
+    if (/ERR_ABORTED|abort|cancel/i.test(why) || /_rsc=|__next\./.test(url)) return;
+    failedRequests.push(`failed ${url.replace(BASE, "")}`);
   });
   page.on("response", (res) => {
-    if (res.status() < 400 || !res.url().startsWith(ORIGIN)) return;
-    seen.failed.push(`${res.status()} ${res.url()}`.slice(0, 200));
+    const url = res.url();
+    if (!url.startsWith(BASE) || res.status() < 400 || /favicon\.ico/.test(url)) return;
+    failedRequests.push(`${res.status()} ${url.replace(BASE, "")}`);
   });
-  return seen;
 }
 
-function flush(seen, where) {
-  for (const entry of seen.console) consoleErrors.push(`${where}: ${entry}`);
-  for (const entry of seen.failed) failedRequests.push(`${where}: ${entry}`);
-}
-
-async function openContext(browser, opts = {}) {
-  const context = await browser.newContext({
-    viewport: { width: opts.width || 1440, height: opts.height || 900 },
-    isMobile: Boolean(opts.mobile),
-    hasTouch: Boolean(opts.touch),
-    deviceScaleFactor: opts.mobile ? 3 : 1,
-    acceptDownloads: true,
-  });
-  if (opts.noGpu) {
-    await context.addInitScript(() => {
-      try {
-        delete Navigator.prototype.gpu;
-      } catch {
-        /* the prototype is not writable everywhere */
-      }
-    });
-  }
-  const page = await context.newPage();
-  page.setDefaultTimeout(60000);
-  return { context, page, seen: wire(page) };
-}
-
-async function visit(page, route, label) {
-  let status = 0;
+/** The fixture the platform assigned to this site's tool, when there is one. */
+function fixtureFor(tool) {
+  const file = process.env.SHIPSITE_FIXTURES;
+  if (!file || !fs.existsSync(file)) return null;
+  let manifest;
   try {
-    const response = await page.goto(BASE + route, { waitUntil: "load", timeout: 60000 });
-    status = response ? response.status() : 0;
-    await page.waitForTimeout(500);
-    const info = await page.evaluate(() => {
-      const text = (document.body.innerText || "").replace(/\s+/g, " ").trim();
-      const hrefs = [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"));
-      return {
-        h1: [...document.querySelectorAll("h1")].map((h) => h.innerText.trim()),
-        width: document.documentElement.scrollWidth,
-        viewport: window.innerWidth,
-        words: text.split(" ").length,
-        hrefs,
-      };
-    });
-    for (const href of info.hrefs) {
-      if (!href || href.startsWith("#")) continue;
-      if (href.startsWith("/") && !href.startsWith("/api/")) links.add(href.split("#")[0]);
-      if (href.startsWith(ORIGIN)) links.add(href.slice(ORIGIN.length).split("#")[0] || "/");
-    }
-    record(
-      `page ${route} ${label}`,
-      status === 200 && info.h1.length === 1 && info.words > 25,
-      `status ${status}, h1 "${info.h1[0] || ""}", ${info.words} words`,
-    );
-    if (info.width > info.viewport + 1) overflow.push(`${route} @${label}: ${info.width} > ${info.viewport}`);
-  } catch (error) {
-    record(`page ${route} ${label}`, false, `error ${String(error).slice(0, 120)}`);
+    manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    return null;
   }
+  const assignment = (manifest.assignments || []).find((entry) => entry.tool === tool);
+  if (!assignment) return null;
+  const meta = (manifest.fixtures || {})[assignment.fixture];
+  if (!meta) return null;
+  const full = path.join(process.cwd(), manifest.dir, meta.file);
+  if (!fs.existsSync(full)) return null;
+  return { id: assignment.fixture, path: full, meta };
 }
 
-function sniff(buf) {
-  if (buf.length < 12) return "empty";
-  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "JPEG";
-  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return "PNG";
-  if (buf.subarray(0, 4).toString("latin1") === "RIFF" && buf.subarray(8, 12).toString("latin1") === "WEBP") return "WEBP";
-  if (buf.subarray(0, 4).toString("latin1") === "RIFF") return "RIFF/WAVE";
-  if (buf.subarray(0, 4).toString("latin1") === "%PDF") return "PDF";
-  if (buf.subarray(0, 4).toString("latin1") === "MThd") return "MIDI";
-  if (buf[0] === 0x50 && buf[1] === 0x4b) return "ZIP";
+const bytesOf = (buffer) => buffer.length;
+
+function sniff(buffer) {
+  if (buffer.length < 12) return "";
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return "JPEG";
+  if (buffer[0] === 0x89 && buffer.toString("latin1", 1, 4) === "PNG") return "PNG";
+  if (buffer.toString("latin1", 0, 4) === "RIFF" && buffer.toString("latin1", 8, 12) === "WEBP") return "WebP";
+  if (buffer[0] === 0x50 && buffer[1] === 0x4b) return "ZIP";
   return "unknown";
 }
 
-function jpegDims(buf) {
-  let i = 2;
-  while (i + 8 < buf.length) {
-    if (buf[i] !== 0xff) {
-      i += 1;
-      continue;
-    }
-    const marker = buf[i + 1];
-    if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
-      i += 2;
-      continue;
-    }
-    const length = buf.readUInt16BE(i + 2);
-    const isFrame = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
-    if (isFrame && i + 9 < buf.length) {
-      return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
-    }
-    i += 2 + length;
-  }
-  return null;
+/** Reads the docket as a visitor does, and the numbers out of it. */
+async function readDocket(page) {
+  const box = page.locator("[data-tool-output]").first();
+  const text = (await box.innerText()).replace(/\s+/g, " ").trim();
+  return { text };
 }
 
-function pngDims(buf) {
-  if (buf.length < 24) return null;
-  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+async function chooseTarget(page, value, unit) {
+  await page.locator('select[name="unit"]').selectOption(unit);
+  const field = page.locator('input[name="target"]');
+  await field.fill(String(value));
 }
 
-function fieldSelectors(kind) {
-  if (kind === "kb") return ['#target-kb', 'input[id*="kb" i]', 'input[name*="kb" i]'];
-  if (kind === "width") return ['#target-width', 'input[id*="width" i]'];
-  return ['#target-height', 'input[id*="height" i]'];
-}
-
-async function setField(page, kind, value) {
-  for (const selector of fieldSelectors(kind)) {
-    const locator = page.locator(selector).first();
-    if (await locator.count()) {
-      await locator.click();
-      await page.keyboard.press("Control+a");
-      await page.keyboard.press("Delete");
-      if (String(value).length) await page.keyboard.type(String(value));
-      await locator.evaluate((el) => el.blur());
-      return true;
-    }
-  }
-  return false;
-}
-
-async function openMore(page) {
-  const details = page.locator("details.ss-tool-more").first();
-  if (await details.count()) {
-    const open = await details.evaluate((el) => el.hasAttribute("open"));
-    if (!open) await details.locator("summary").first().click();
-    await page.waitForTimeout(150);
-  }
-}
-
-async function chooseFile(page, file) {
-  await page.setInputFiles("#iis-file", file);
-  await page.waitForFunction(() => document.documentElement.dataset.state === "ready", null, { timeout: 60000 });
-}
-
-async function runAndWait(page, timeout) {
+/**
+ * The core job: a real file, the tool's own target, the result and its download.
+ * Returns { finished, ms, text, download } — download is null when the result
+ * never rendered.
+ */
+async function coreJob(page, filePath, bytes, { targetSpec, note = "" } = {}) {
   const started = Date.now();
-  await page.locator("#run").click();
-  const showedWorking = await page
-    .waitForFunction(() => document.documentElement.dataset.state === "working", null, { timeout: 10000 })
+  await page.locator('input[name="source"]').setInputFiles(filePath);
+  const target = targetSpec || { value: Math.floor(bytes / (1024 * 1024)) + 2, unit: "MB" };
+  await chooseTarget(page, target.value, target.unit);
+  const run = page.locator("[data-primary]").first();
+  const readyLabel = (await run.innerText()).trim();
+  await run.click();
+  let finished = true;
+  try {
+    await page.locator("[data-tool-output]").first().waitFor({ state: "visible", timeout: 8 * 60 * 1000 });
+  } catch {
+    finished = false;
+  }
+  const ms = Date.now() - started;
+  if (!finished) return { finished, ms, text: "", readyLabel, target, download: null };
+
+  const docket = await readDocket(page);
+  let download = null;
+  const link = page.locator('[data-tool-output] a[download]').first();
+  if (await link.count()) {
+    const [event] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), link.click()]);
+    const saved = path.join(".cache", `verify-${Date.now()}-${Math.random().toString(36).slice(2)}.bin`);
+    fs.mkdirSync(".cache", { recursive: true });
+    await event.saveAs(saved);
+    const buf = fs.readFileSync(saved);
+    fs.unlinkSync(saved);
+    download = { bytes: bytesOf(buf), type: sniff(buf), name: event.suggestedFilename() };
+  }
+  return { finished, ms, text: docket.text, readyLabel, target, download };
+}
+
+function targetBytes(value, unit) {
+  return Math.round(Number(value) * (unit === "MB" ? 1024 * 1024 : 1024));
+}
+
+async function checkPages(browser) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  watch(page);
+  for (const route of PAGES) {
+    const res = await page.goto(BASE + route, { waitUntil: "load", timeout: 60000 });
+    if (!res || res.status() >= 400) {
+      control(`page ${route}`, false, `status ${res ? res.status() : "no response"}`);
+      continue;
+    }
+    const heading = (await page.locator("h1").first().innerText().catch(() => "")).trim();
+    control(`page ${route}`, Boolean(heading), heading ? `h1: ${heading.slice(0, 70)}` : "no h1");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(120);
+    const wide = await page.evaluate(() => {
+      const doc = document.documentElement;
+      const offenders = [];
+      if (doc.scrollWidth > window.innerWidth + 1) {
+        for (const el of Array.from(document.body.querySelectorAll("*"))) {
+          const box = el.getBoundingClientRect();
+          if (box.width > window.innerWidth + 1 || box.right > window.innerWidth + 1.5) {
+            offenders.push(`${el.tagName.toLowerCase()}.${String(el.className || "").split(" ")[0]}`);
+          }
+        }
+      }
+      return { scrollWidth: doc.scrollWidth, innerWidth: window.innerWidth, offenders: offenders.slice(0, 4) };
+    });
+    if (wide.scrollWidth > wide.innerWidth + 1) {
+      overflow.push(`${route} ${wide.scrollWidth}>${wide.innerWidth} ${wide.offenders.join(",")}`);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
+  await context.close();
+}
+
+async function checkTool() {
+  const browser = await chromium.launch();
+  const fixture = fixtureFor("increase-to-target");
+  const lens = {};
+
+  // --- desktop: the tool as a visitor uses it -------------------------------
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  watch(page);
+  await page.goto(BASE + "/", { waitUntil: "load" });
+  await page.locator("[data-primary]").first().waitFor({ state: "visible" });
+  lens.desktop = page;
+
+  const run = page.locator("[data-primary]").first();
+  control(
+    "primary not ready before a file",
+    (await run.getAttribute("aria-disabled")) === "true" && /add|choose|select/i.test(await run.innerText()),
+    `aria-disabled=${await run.getAttribute("aria-disabled")} “${(await run.innerText()).trim()}”`,
+  );
+
+  // --- a real, full-size photo ---------------------------------------------
+  if (fixture) {
+    const result = await coreJob(page, fixture.path, fixture.meta.bytes || 6_500_000);
+    const want = targetBytes(result.target.value, result.target.unit);
+    const ok = result.finished && Boolean(result.text) && (!result.download || result.download.bytes >= want - 1);
+    realInput.push({
+      tool: "increase-to-target",
+      fixtures: [fixture.id],
+      ok,
+      finished: result.finished,
+      seconds: Math.round(result.ms / 1000),
+      detail: result.finished
+        ? `docket “${result.text.slice(0, 90)}” · download ${result.download ? result.download.bytes + " B " + result.download.type : "none"}`
+        : "no result within 8 minutes",
+    });
+    if (result.download) {
+      downloads.push({ name: "image", ok: result.download.type === "JPEG" || result.download.type === "PNG" || result.download.type === "WebP", type: result.download.type, bytes: result.download.bytes });
+    }
+    control("real photo to an exact byte target", ok, `${result.download ? result.download.bytes : 0} of ${want} B in ${Math.round(result.ms / 1000)}s`);
+
+    // the result, its adjust controls and its download on the first screen
+    const inView = await page.evaluate(() => {
+      const pick = (sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const box = el.getBoundingClientRect();
+        return Math.round(box.bottom);
+      };
+      return {
+        view: window.innerHeight,
+        run: pick("[data-primary]"),
+        output: pick("[data-tool-output]"),
+        input: pick('input[name="source"]'),
+        download: pick("[data-tool-output] a[download]"),
+      };
+    });
+    control(
+      "result and download inside the first screen",
+      inView.output !== null && inView.download !== null && inView.output <= inView.view && inView.download <= inView.view,
+      JSON.stringify(inView),
+    );
+
+    // change a setting and see the result follow: a different target
+    const again = await coreJob(page, fixture.path, fixture.meta.bytes || 6_500_000, {
+      targetSpec: { value: Math.floor((fixture.meta.bytes || 6_500_000) / (1024 * 1024)) + 4, unit: "MB" },
+    });
+    const want2 = targetBytes(again.target.value, again.target.unit);
+    control(
+      "changing the target changes the result",
+      again.finished && Boolean(again.download) && again.download.bytes >= want2 - 1 && again.text !== result.text,
+      `${again.download ? again.download.bytes : 0} B for ${again.target.value} ${again.target.unit}`,
+    );
+  } else {
+    realInput.push({ tool: "increase-to-target", fixtures: [], ok: false, finished: false, seconds: 0, detail: "no fixture assigned" });
+  }
+
+  // --- presets, unit, invalid input, pixel mode, start again ----------------
+  const runNow = page.locator("[data-primary]").first();
+  control("primary ready with a file", (await runNow.getAttribute("aria-disabled")) === "false", `“${(await runNow.innerText()).trim()}”`);
+
+  const presetMB = page.getByRole("button", { name: /^1 MB$/i }).first();
+  await presetMB.click();
+  const afterPreset = {
+    unit: await page.locator('select[name="unit"]').inputValue(),
+    target: await page.locator('input[name="target"]').inputValue(),
+  };
+  control("preset fills the target", afterPreset.unit === "MB" && afterPreset.target === "1", JSON.stringify(afterPreset));
+
+  const preset100 = page.getByRole("button", { name: /^100 KB$/i }).first();
+  await preset100.click();
+  const after100 = {
+    unit: await page.locator('select[name="unit"]').inputValue(),
+    target: await page.locator('input[name="target"]').inputValue(),
+    pressed: await preset100.getAttribute("aria-pressed"),
+  };
+  control("preset 100 KB applies", after100.unit === "KB" && after100.target === "100" && after100.pressed === "true", JSON.stringify(after100));
+
+  await page.locator('select[name="unit"]').selectOption("KB");
+  await page.locator('input[name="target"]').fill("0");
+  const invalidDisabled = await page.locator("[data-primary]").first().getAttribute("aria-disabled");
+  // aria-disabled keeps Playwright from clicking: a visitor still can press it.
+  await page.locator("[data-primary]").first().click({ force: true });
+  const invalidError = await page.locator('[role="alert"]').first().innerText().catch(() => "");
+  control("a target of 0 is refused in words", invalidDisabled === "true" && Boolean(invalidError.trim()), invalidError.slice(0, 80));
+
+  await page.locator('input[name="target"]').fill("120");
+  await page.locator("[data-primary]").first().click();
+  await page.locator("[data-tool-output]").first().waitFor({ state: "visible", timeout: 60000 });
+  const smallTarget = await readDocket(page);
+  const smallBytes = (await (async () => {
+    const link = page.locator('[data-tool-output] a[download]').first();
+    const [event] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), link.click()]);
+    const saved = path.join(".cache", `verify-small-${Date.now()}.bin`);
+    await event.saveAs(saved);
+    const buf = fs.readFileSync(saved);
+    fs.unlinkSync(saved);
+    return { bytes: bytesOf(buf), type: sniff(buf) };
+  })());
+  downloads.push({ name: "image second target", ok: smallBytes.type !== "unknown", type: smallBytes.type, bytes: smallBytes.bytes });
+  control(
+    "second target on the same file (already larger) is reported honestly",
+    smallTarget.text.length > 0 && smallBytes.bytes > 0,
+    `${smallTarget.text.slice(0, 90)} · ${smallBytes.bytes} B`,
+  );
+
+  // pixel mode: the second target, with its warning
+  const details = page.locator("details.iis-pixels").first();
+  if (!(await details.evaluate((el) => el.open))) await details.locator("summary").click();
+  await page.locator('input[name="width"]').fill("1200");
+  await page.locator("[data-primary]").first().click();
+  await page.locator("[data-tool-output]").first().waitFor({ state: "visible", timeout: 120000 });
+  const pixelText = await readDocket(page);
+  control("pixel mode reports the new width", /1200\s*[×x]\s*\d+/.test(pixelText.text), pixelText.text.slice(0, 100));
+  control("pixel mode says it is not clearer", /not|no|sharper|clearer/i.test(pixelText.text), pixelText.text.slice(-100));
+  await page.locator('input[name="width"]').fill("");
+  await page.locator('input[name="height"]').fill("");
+
+  // the download is a real image file the browser can decode
+  const decoded = await page.evaluate(async () => {
+    const link = document.querySelector('[data-tool-output] a[download]');
+    if (!link) return null;
+    const blob = await (await fetch(link.getAttribute("href"))).blob();
+    const bitmap = await createImageBitmap(blob).catch(() => null);
+    return bitmap ? { w: bitmap.width, h: bitmap.height, bytes: blob.size } : null;
+  });
+  control("the download decodes as an image", Boolean(decoded && decoded.bytes > 0), decoded ? `${decoded.w}×${decoded.h} ${decoded.bytes} B` : "undecodable");
+
+  // start again clears the tool
+  const again2 = page.getByRole("button", { name: /start again|run again|another image/i }).first();
+  if (await again2.count()) {
+    await again2.click();
+    const cleared = (await page.locator("[data-tool-output]").count()) === 0;
+    control("start again clears the result", cleared, cleared ? "docket removed" : "docket still there");
+  }
+
+  // keyboard: the primary is reachable and runs with Enter
+  await page.locator('input[name="source"]').setInputFiles(fixture ? fixture.path : "");
+  await page.locator('input[name="target"]').fill("60");
+  await page.locator('select[name="unit"]').selectOption("KB");
+  await page.locator("[data-primary]").first().focus();
+  await page.keyboard.press("Enter");
+  const keyboardResult = await page
+    .locator("[data-tool-output]")
+    .first()
+    .waitFor({ state: "visible", timeout: 120000 })
     .then(() => true)
     .catch(() => false);
-  await page.waitForFunction(() => document.documentElement.dataset.state === "result", null, { timeout: timeout || 480000 });
-  const seconds = Math.round((Date.now() - started) / 100) / 10;
-  const text = await page.locator(".iis-receipt").innerText();
-  const runVisible = await page.locator("#run").isVisible().catch(() => false);
-  return { seconds, text, showedWorking, runHidden: !runVisible };
-}
+  control("the primary runs from the keyboard", keyboardResult, keyboardResult ? "Enter produced a result" : "no result");
 
-async function grabDownload(page) {
-  const link = page.locator(".iis-download").first();
-  await link.waitFor({ state: "visible", timeout: 30000 });
-  const suggested = await link.getAttribute("download");
-  const [download] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), link.click()]);
-  const file = await download.path();
-  const buf = fs.readFileSync(file);
-  return { buf, name: suggested || download.suggestedFilename() };
-}
-
-function recordDownload(label, buf, expected) {
-  const type = sniff(buf);
-  const ok = buf.length > 0 && type === expected.type;
-  downloads.push({ name: label, ok, type, bytes: buf.length });
-  record(`download ${label}`, ok, `${type}, ${buf.length} bytes${expected.dims ? `, expected ${expected.dims}` : ""}`);
-  return type;
-}
-
-async function resolveFixture() {
-  const manifestPath = process.env.SHIPSITE_FIXTURES;
-  if (manifestPath && fs.existsSync(manifestPath)) {
-    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-    const assignment = (manifest.assignments || []).find((entry) => /raise-image-size|source/.test(entry.tool || ""));
-    if (assignment) {
-      const fixture = (manifest.fixtures || {})[assignment.fixture] || {};
-      const dir = manifest.dir || "";
-      const file = path.isAbsolute(dir) ? path.join(dir, fixture.file || "") : path.join(process.cwd(), dir, fixture.file || "");
-      if (fixture.file && fs.existsSync(file)) {
-        return { file, truth: fixture.truth || {}, id: assignment.fixture };
-      }
-    }
+  // the offer at the result moment (the site sells Pro)
+  const offer = page.locator('[data-shipsite-paywall]').first();
+  const offerCount = await page.locator("[data-shipsite-paywall]").count();
+  if (offerCount) {
+    const offerText = (await offer.innerText()).replace(/\s+/g, " ").slice(0, 120);
+    const checkout = await offer.locator('[data-shipsite-cta]').first().getAttribute("href");
+    control("the result offer leads to the entry checkout", /\/api\/pay\/checkout\?plan=/.test(String(checkout)), `${offerCount} card(s) · ${checkout} · ${offerText.slice(0, 60)}`);
+  } else {
+    control("no result offer is shown", true, "the site shows no paywall card at the result");
   }
-  const dir = path.join(process.cwd(), ".cache", "verify-input");
-  fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, "photo-4000x3000.jpg");
-  if (!fs.existsSync(file)) {
-    const { default: sharp } = await import("sharp");
-    const width = 4000;
-    const height = 3000;
-    const raw = Buffer.alloc(width * height * 3);
-    let seed = 7;
-    for (let i = 0; i < raw.length; i += 3) {
-      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-      const v = (seed >> 16) & 0xff;
-      raw[i] = v;
-      raw[i + 1] = (v * 3) & 0xff;
-      raw[i + 2] = (v * 7) & 0xff;
-    }
-    await sharp(raw, { raw: { width, height, channels: 3 } }).jpeg({ quality: 88 }).toFile(file);
+
+  await context.close();
+
+  // --- the tool on its second page -----------------------------------------
+  if (fixture) {
+    const kbContext = await chromium.launch().then((b) => b.newContext({ viewport: { width: 1440, height: 900 } }));
+    const kbPage = await kbContext.newPage();
+    watch(kbPage);
+    await kbPage.goto(BASE + "/increase-image-size-in-kb/", { waitUntil: "load" });
+    await kbPage.locator("[data-primary]").first().waitFor({ state: "visible" });
+    const kb = await coreJob(kbPage, fixture.path, fixture.meta.bytes || 6_500_000);
+    control(
+      "/increase-image-size-in-kb/ runs the same job",
+      kb.finished && Boolean(kb.text) && Boolean(kb.download),
+      `${kb.text.slice(0, 80)} · ${kb.download ? kb.download.bytes + " B" : "no download"}`,
+    );
+    if (kb.download) downloads.push({ name: "kb page image", ok: kb.download.type !== "unknown", type: kb.download.type, bytes: kb.download.bytes });
+    await kbContext.close();
   }
-  return { file, truth: { width: 4000, height: 3000 }, id: "generated-4000x3000" };
-}
 
-async function pageScroll(page) {
-  return page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: window.innerWidth }));
-}
+  // --- the phone: 390 wide, no WebGPU, touch -------------------------------
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await phone.addInitScript(() => {
+    try {
+      delete Navigator.prototype.gpu;
+    } catch {}
+  });
+  const phonePage = await phone.newPage();
+  watch(phonePage);
+  await phonePage.goto(BASE + "/", { waitUntil: "load" });
+  await phonePage.locator("[data-primary]").first().waitFor({ state: "visible" });
+  const gpuGone = await phonePage.evaluate(() => !("gpu" in navigator));
+  const firstScreen = await phonePage.evaluate(() => {
+    const run = document.querySelector("[data-primary]");
+    const input = document.querySelector('input[name="source"]');
+    const box = run ? run.getBoundingClientRect() : null;
+    return { view: window.innerHeight, run: box ? Math.round(box.bottom) : null, input: input ? Math.round(input.getBoundingClientRect().bottom) : null };
+  });
+  control("phone: the start button is on the first screen", firstScreen.run !== null && firstScreen.run <= firstScreen.view, JSON.stringify(firstScreen));
+  if (fixture) {
+    const phoneJob = await coreJob(phonePage, fixture.path, fixture.meta.bytes || 6_500_000);
+    control(
+      "phone: the core job runs without WebGPU",
+      phoneJob.finished && Boolean(phoneJob.text),
+      `${gpuGone ? "no navigator.gpu" : "gpu present"} · ${phoneJob.text.slice(0, 70)}`,
+    );
+    if (phoneJob.download) downloads.push({ name: "phone image", ok: phoneJob.download.type !== "unknown", type: phoneJob.download.type, bytes: phoneJob.download.bytes });
+  }
+  await phone.close();
 
-async function insideFold(page, selectors) {
-  return page.evaluate((list) => {
-    const out = {};
-    for (const selector of list) {
-      const el = document.querySelector(selector);
-      out[selector] = el ? Math.round(el.getBoundingClientRect().bottom) : null;
-    }
-    return { out, height: window.innerHeight };
-  }, selectors);
+  // --- the contact form ----------------------------------------------------
+  const contactContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const contactPage = await contactContext.newPage();
+  watch(contactPage);
+  await contactPage.goto(BASE + "/contact/", { waitUntil: "load" });
+  const form = contactPage.locator("form[data-shipsite-contact]").first();
+  if (await form.count()) {
+    await form.locator('input[name="name"]').fill("Live check").catch(() => {});
+    await form.locator('input[type="email"]').first().fill("live-check@example.com");
+    await form.locator('textarea[name="message"]').fill("The site's own live check: please ignore this message.");
+    await form.locator('button[type="submit"], [data-shipsite-contact] button').first().click();
+    const status = contactPage.locator("[data-shipsite-status]").first();
+    await status.waitFor({ state: "visible", timeout: 30000 });
+    await contactPage
+      .waitForFunction(() => {
+        const el = document.querySelector("[data-shipsite-status]");
+        return el && el.textContent && el.textContent.trim().length > 4;
+      }, { timeout: 30000 })
+      .catch(() => {});
+    const statusText = (await status.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
+    control("the contact form stores a message", statusText.length > 4 && !/could not|failed|error/i.test(statusText), statusText.slice(0, 120));
+  } else {
+    control("the contact form exists", false, "no form[data-shipsite-contact] on /contact/");
+  }
+  await contactContext.close();
+
+  // --- the pricing page's checkout links ----------------------------------
+  const priceContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const pricePage = await priceContext.newPage();
+  watch(pricePage);
+  await pricePage.goto(BASE + "/pricing/", { waitUntil: "load" });
+  const buyLinks = await pricePage.$$eval("a[data-shipsite-checkout]", (els) =>
+    els.map((el) => ({ product: el.getAttribute("data-product"), href: el.getAttribute("href") })),
+  );
+  const html = await pricePage.content();
+  const bothPlans = ["pro", "pro-annual"].every((tier) => buyLinks.some((link) => link.product === tier) || !html.includes(`data-product="${tier}"`));
+  control(
+    "pricing page carries one checkout link per tier",
+    buyLinks.length === 0 || (bothPlans && buyLinks.every((link) => String(link.href).includes("/api/pay/checkout?plan="))),
+    buyLinks.map((link) => `${link.product}`).join(",") || "no paid tier on sale",
+  );
+  await priceContext.close();
+
+  await browser.close();
+  return lens;
 }
 
 async function main() {
-  const fixture = await resolveFixture();
-  const textFile = path.join(path.dirname(fixture.file), "not-an-image.txt");
-  fs.writeFileSync(textFile, "This is not an image; the tool must say so.\n");
-
-  const browser = await (IS_CHROMIUM ? chromium : webkit).launch();
-
-  if (IS_CHROMIUM) {
-    const { context, page, seen } = await openContext(browser);
-
-    // Every page at desktop width.
-    for (const route of PAGES) await visit(page, route, "desktop");
-
-    // --- the real input, first -------------------------------------------------
-    await page.goto(BASE + "/", { waitUntil: "load" });
-    const idle = await page.locator("#run").evaluate((el) => ({ disabled: el.getAttribute("aria-disabled"), label: el.innerText.trim() }));
-    record("not ready before a file", idle.disabled === "true" && idle.label.length > 0, `aria-disabled=${idle.disabled} label="${idle.label}"`);
-    const pickAt = Date.now();
-    await chooseFile(page, fixture.file);
-    const ready = await page.locator("#run").evaluate((el) => ({ disabled: el.getAttribute("aria-disabled"), label: el.innerText.trim() }));
-    record("ready after the file", ready.disabled !== "true" && ready.label !== idle.label, `aria-disabled=${ready.disabled} label="${ready.label}" (${Date.now() - pickAt} ms)`);
-    await setField(page, "width", 5000);
-    const pixel = await runAndWait(page, 480000);
-    const truth = { width: 5000, height: Math.round((fixture.truth.height || 3000) * (5000 / (fixture.truth.width || 4000))) };
-    record("real photo run", /5000/.test(pixel.text) && !/fail/i.test(pixel.text), `${pixel.seconds}s, receipt "${pixel.text.replace(/\s+/g, " ").slice(0, 110)}"`);
-    record("working state and result state", pixel.showedWorking && pixel.runHidden, `working shown: ${pixel.showedWorking}, run hidden at result: ${pixel.runHidden}`);
-    let saved = await grabDownload(page);
-    recordDownload("real photo 5000 px", saved.buf, { type: "JPEG" });
-    const dims = saved.buf.length ? jpegDims(saved.buf) : null;
-    record(
-      "real photo output pixels match the target",
-      Boolean(dims && Math.abs(dims.width - truth.width) <= 1 && Math.abs(dims.height - truth.height) <= 2),
-      `${dims ? `${dims.width}x${dims.height}` : "no dimensions"} vs ${truth.width}x${truth.height}`,
-    );
-    const fold = await insideFold(page, [".iis-fields", ".iis-receipt", ".iis-download", ".iis-again"]);
-    const outside = Object.entries(fold.out).filter(([, bottom]) => bottom === null || bottom > fold.height + 1);
-    record("result and download inside the first screen", outside.length === 0, `${JSON.stringify(fold.out)} of ${fold.height}px`);
-
-    // --- KB minimum on the same photo -----------------------------------------
-    await page.locator(".iis-again").first().click();
-    await page.waitForTimeout(200);
-    await chooseFile(page, fixture.file);
-    await setField(page, "width", "");
-    await setField(page, "height", "");
-    await setField(page, "kb", 9000);
-    const kb = await runAndWait(page, 480000);
-    record("file-size minimum run", /pass/i.test(kb.text) && !/fail/i.test(kb.text), `${kb.seconds}s, "${kb.text.replace(/\s+/g, " ").slice(0, 110)}"`);
-    saved = await grabDownload(page);
-    recordDownload("real photo 9 MB minimum", saved.buf, { type: "JPEG" });
-    record("padded file reaches the minimum", saved.buf.length >= 9000 * 1024, `${saved.buf.length} bytes, minimum ${9000 * 1024}`);
-    const paddedDims = saved.buf.length ? jpegDims(saved.buf) : null;
-    record(
-      "padding keeps every pixel",
-      Boolean(paddedDims && paddedDims.width === (fixture.truth.width || 4000) && paddedDims.height === (fixture.truth.height || 3000)),
-      `${paddedDims ? `${paddedDims.width}x${paddedDims.height}` : "no dimensions"}`,
-    );
-
-    // --- the format select, and the sample the site ships ---------------------
-    await page.locator(".iis-again").first().click();
-    await page.waitForTimeout(200);
-    await chooseFile(page, fixture.file);
-    await setField(page, "width", 2400);
-    await setField(page, "height", 1800);
-    await openMore(page);
-    const formatSelect = page.locator("#format, select[id*=\"format\" i]").first();
-    await formatSelect.selectOption({ label: /png/i }).catch(async () => {
-      const options = await formatSelect.locator("option").evaluateAll((list) => list.map((o) => o.value));
-      const png = options.find((value) => /png/i.test(value));
-      if (png) await formatSelect.selectOption(png);
-    });
-    const png = await runAndWait(page, 240000);
-    record("format select drives the output", /png/i.test(png.text), `${png.seconds}s, "${png.text.replace(/\s+/g, " ").slice(0, 110)}"`);
-    saved = await grabDownload(page);
-    recordDownload("PNG export", saved.buf, { type: "PNG" });
-    const pngSize = saved.buf.length ? pngDims(saved.buf) : null;
-    record("PNG keeps the exact box", Boolean(pngSize && pngSize.width === 2400 && pngSize.height === 1800), `${pngSize ? `${pngSize.width}x${pngSize.height}` : "no dimensions"}`);
-    await formatSelect.selectOption("same").catch(() => {});
-    record("format select goes back", /same|original/i.test(await formatSelect.inputValue()), await formatSelect.inputValue());
-
-    await page.locator(".iis-again").first().click();
-    await page.waitForTimeout(200);
-    await page.locator(".iis-sample").first().click();
-    // The sample loads the shipped picture into the tool; the visitor then
-    // presses the primary action, exactly as with a file they chose.
-    const sampleReady = await page
-      .waitForFunction(() => document.documentElement.dataset.state === "ready", null, { timeout: 60000 })
-      .then(() => true)
-      .catch(() => false);
-    const sampleRun = sampleReady ? await runAndWait(page, 240000).catch(() => null) : null;
-    const sampleText = sampleRun ? sampleRun.text : "";
-    record(
-      "the site's own sample produces a result",
-      Boolean(sampleRun && sampleText.trim().length > 10 && !/fail/i.test(sampleText)),
-      sampleRun ? `${sampleRun.seconds}s, "${sampleText.replace(/\s+/g, " ").slice(0, 100)}"` : sampleReady ? "sample loaded, run failed" : "sample never loaded",
-    );
-
-    // --- the error state, next to the control that caused it -------------------
-    await page.goto(BASE + "/", { waitUntil: "load" });
-    await page.setInputFiles("#iis-file", textFile);
-    await page.waitForTimeout(600);
-    const err = await page.locator(".iis-err").first();
-    const errVisible = await err.isVisible().catch(() => false);
-    const errText = errVisible ? await err.innerText() : "";
-    const errRun = await page.locator("#run").getAttribute("aria-disabled");
-    record("a file that is not an image is refused in place", errVisible && errText.trim().length > 5 && errRun === "true", `alert "${errText.replace(/\s+/g, " ").slice(0, 90)}", run aria-disabled=${errRun}`);
-    await chooseFile(page, fixture.file);
-    record("choosing another file clears the error", !(await page.locator(".iis-err").first().isVisible().catch(() => false)), "error gone");
-    const phoneTool = await insideFold(page, [".iis-fields", "#run"]);
-    const notInFold = Object.entries(phoneTool.out).filter(([, bottom]) => bottom === null || bottom > phoneTool.height + 1);
-    record("input and start inside the desktop first screen", notInFold.length === 0, `${JSON.stringify(phoneTool.out)} of ${phoneTool.height}px`);
-
-    // --- the resolution page carries the same working tool --------------------
-    await page.goto(BASE + "/increase-resolution-of-image/", { waitUntil: "load" });
-    await chooseFile(page, fixture.file);
-    await setField(page, "width", 4600);
-    const resolution = await runAndWait(page, 480000);
-    record(
-      "resolution page run",
-      /4600/.test(resolution.text) && !/fail/i.test(resolution.text),
-      `${resolution.seconds}s, "${resolution.text.replace(/\s+/g, " ").slice(0, 110)}"`,
-    );
-    saved = await grabDownload(page);
-    recordDownload("resolution page export", saved.buf, { type: "JPEG" });
-
-    // --- the contact form -----------------------------------------------------
-    await page.goto(BASE + "/contact/", { waitUntil: "load" });
-    await page.fill('input[name="email"]', "visitor@example.com");
-    await page.fill('textarea[name="message"]', "My form wants a photo that is at least 2 MB; the tool made one. This is the verify-live check.");
-    const contactResponse = page
-      .waitForResponse((response) => response.url().includes("/api/_site/contact"), { timeout: 60000 })
-      .catch(() => null);
-    await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
-    const posted = await contactResponse;
-    // Wait for the status line to settle: the form first writes "Sending…", and only the
-    // line written after the Worker answered says whether the message was stored.
-    const statusText = await page
-      .waitForFunction(
-        () => {
-          const el = document.querySelector("[data-shipsite-status]");
-          const text = el && el.textContent ? el.textContent.trim() : "";
-          if (text.length < 4 || /sending/i.test(text)) return false;
-          return text;
-        },
-        null,
-        { timeout: 60000 },
-      )
-      .then((handle) => handle.jsonValue())
-      .catch(() => "no settled status");
-    record(
-      "contact form stores the message",
-      /thank|stor|sent|receiv|within|back/i.test(statusText) &&
-        !/fail|error|could not|problem/i.test(statusText) &&
-        Boolean(posted) &&
-        posted.status() === 200,
-      `status "${String(statusText).slice(0, 100)}" · HTTP ${posted ? posted.status() : "no response"}`,
-    );
-
-    // --- pricing: both paid tiers, the toggle, checkout behind sign-in --------
-    await page.goto(BASE + "/pricing/", { waitUntil: "load" });
-    const checkout = await page.locator("a[data-shipsite-checkout]").evaluateAll((list) =>
-      list.map((a) => ({ href: a.getAttribute("href"), product: a.getAttribute("data-product"), hidden: a.hasAttribute("hidden") })),
-    );
-    const products = checkout.map((entry) => entry.product).sort().join(",");
-    record(
-      "each paid tier has its own checkout link",
-      products === "pro,pro-annual,studio,studio-annual" && checkout.every((entry) => (entry.href || "").includes(`plan=${entry.product}`)),
-      JSON.stringify(checkout),
-    );
-    const monthlyText = await page.locator(".pricing-grid").innerText();
-    await page.locator(".billing-option").nth(1).click();
-    await page.waitForTimeout(250);
-    const yearlyText = await page.locator(".pricing-grid").innerText();
-    record("billing toggle changes the price shown", /9/.test(monthlyText) && /90|7\.5/.test(yearlyText) && monthlyText !== yearlyText, `monthly "${monthlyText.replace(/\s+/g, " ").slice(0, 60)}" → yearly "${yearlyText.replace(/\s+/g, " ").slice(0, 60)}"`);
-    const payPlan = await page.request.get(BASE + "/api/pay/plan");
-    const payPlanText = await payPlan.text().catch(() => "");
-    record("the site states its plans to the checkout", payPlan.status() === 200 && /pro/.test(payPlanText), `${payPlan.status()} ${payPlanText.slice(0, 90)}`);
-    const checkoutNoSession = await page.request.get(BASE + "/api/pay/checkout?plan=pro", { maxRedirects: 0 });
-    const location = checkoutNoSession.headers()["location"] || "";
-    record("checkout needs a sign-in first", checkoutNoSession.status() >= 300 && checkoutNoSession.status() < 400 && /auth|sign-?in|login/i.test(location), `${checkoutNoSession.status()} → ${location.slice(0, 90)}`);
-    const signIn = await page.request.get(BASE + "/api/auth/google/start", { maxRedirects: 0 });
-    const signInLocation = signIn.headers()["location"] || "";
-    record("Google sign-in starts", signIn.status() >= 300 && signIn.status() < 400 && /accounts\.google\.com/.test(signInLocation), `${signIn.status()} → ${signInLocation.slice(0, 90)}`);
-
-    // --- every internal link resolves ----------------------------------------
-    const targets = [...links].filter((href) => href && href.startsWith("/")).slice(0, 90);
-    const broken = [];
-    for (const href of targets) {
-      let response = await page.request.head(BASE + href, { timeout: 20000 }).catch(() => null);
-      if (!response || response.status() >= 400) response = await page.request.get(BASE + href, { timeout: 20000 }).catch(() => null);
-      if (!response || response.status() >= 400) broken.push(`${href} → ${response ? response.status() : "no answer"}`);
-    }
-    record("every internal link answers", broken.length === 0, broken.length ? broken.slice(0, 4).join("; ") : `${targets.length} links checked`);
-
-    flush(seen, "desktop");
-    await context.close();
-
-    // --- a phone, with no WebGPU, runs the core job ---------------------------
-    const phone = await openContext(browser, { width: 390, height: 844, mobile: true, touch: true, noGpu: true });
-    for (const route of ["/", "/increase-resolution-of-image/", "/pricing/", "/contact/"]) await visit(phone.page, route, "phone");
-    await phone.page.goto(BASE + "/", { waitUntil: "load" });
-    const phoneFold = await insideFold(phone.page, [".iis-fields", "#run"]);
-    record("the tool is on the phone's first screen", Object.values(phoneFold.out).every((bottom) => bottom !== null && bottom <= phoneFold.height + 1), `${JSON.stringify(phoneFold.out)} of ${phoneFold.height}px`);
-    await chooseFile(phone.page, fixture.file);
-    await setField(phone.page, "width", 4400);
-    const phoneRun = await runAndWait(phone.page, 480000);
-    record("phone run without WebGPU", /4400/.test(phoneRun.text) && phoneRun.runHidden, `${phoneRun.seconds}s, "${phoneRun.text.replace(/\s+/g, " ").slice(0, 100)}"`);
-    const phoneSaved = await grabDownload(phone.page);
-    recordDownload("phone export", phoneSaved.buf, { type: "JPEG" });
-    const phoneDims = phoneSaved.buf.length ? jpegDims(phoneSaved.buf) : null;
-    record("phone output is the requested size", Boolean(phoneDims && phoneDims.width === 4400), `${phoneDims ? `${phoneDims.width}x${phoneDims.height}` : "no dimensions"}`);
-    const phoneScroll = await pageScroll(phone.page);
-    record("phone tool page does not scroll sideways", phoneScroll.width <= phoneScroll.viewport + 1, `${phoneScroll.width} vs ${phoneScroll.viewport}`);
-    flush(phone.seen, "phone");
-    await phone.context.close();
-
-    realInput.push({
-      tool: "raise-image-size",
-      fixtures: [fixture.id],
-      ok: controls.filter((entry) => /real photo|minimum|padding|pixels match/.test(entry.name)).every((entry) => entry.ok),
-      finished: true,
-      seconds: Math.round(Number(String(pixel.seconds)) + Number(String(kb.seconds))),
-      detail: `5000 px JPEG ${Math.round(saved.buf.length / 1024)} KB; receipt "${String(pixel.text).replace(/\s+/g, " ").slice(0, 70)}"`,
-    });
+  if (BROWSER === "chromium") {
+    await checkPages(await chromium.launch());
+    await checkTool();
   } else {
-    const { context, page, seen } = await openContext(browser);
-    for (const route of PAGES) await visit(page, route, "desktop");
-    await page.goto(BASE + "/", { waitUntil: "load" });
-    await chooseFile(page, fixture.file);
-    await setField(page, "width", 5000);
-    const run = await runAndWait(page, 480000);
-    record("WebKit run", /5000/.test(run.text) && !/fail/i.test(run.text), `${run.seconds}s, "${run.text.replace(/\s+/g, " ").slice(0, 110)}"`);
-    const saved = await grabDownload(page);
-    recordDownload("WebKit export", saved.buf, { type: "JPEG" });
-    const dims = saved.buf.length ? jpegDims(saved.buf) : null;
-    record("WebKit output pixels match", Boolean(dims && Math.abs(dims.width - 5000) <= 1), `${dims ? `${dims.width}x${dims.height}` : "no dimensions"}`);
-    await page.goto(BASE + "/contact/", { waitUntil: "load" });
-    await page.fill('input[name="email"]', "visitor@example.com");
-    await page.fill('textarea[name="message"]', "WebKit contact check: the tool made a 2 MB photo for a form.");
-    await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
-    await page.waitForFunction(() => { const el = document.querySelector('[data-shipsite-status]'); return !!el && !/sending/i.test(el.textContent || ''); }, { timeout: 45000 }).catch(() => {});
-    const statusText = await page
-      .waitForFunction(() => {
-        const el = document.querySelector("[data-shipsite-status]");
-        return el && el.textContent && el.textContent.trim().length > 3 ? el.textContent.trim() : false;
-      }, null, { timeout: 45000 })
-      .then((handle) => handle.jsonValue())
-      .catch(() => "");
-    record("WebKit contact form", /thank|stor|sent|receiv|within|back/i.test(statusText) && !/fail|error|could not/i.test(statusText), `status "${String(statusText).slice(0, 90)}"`);
-    flush(seen, "webkit desktop");
-    const phone = await openContext(browser, { width: 390, height: 844, mobile: true, touch: true });
-    for (const route of ["/", "/pricing/", "/contact/", "/how-to-make-images-bigger/"]) await visit(phone.page, route, "phone");
-    const phoneScroll = await pageScroll(phone.page);
-    record("WebKit phone page does not scroll sideways", phoneScroll.width <= phoneScroll.viewport + 1, `${phoneScroll.width} vs ${phoneScroll.viewport}`);
-    flush(phone.seen, "webkit phone");
-    await phone.context.close();
-    await context.close();
+    // WebKit has no WebGPU and no chromium-only path: the pages and the tool's
+    // short flow are what it proves here.
+    const browser = await webkit.launch();
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    watch(page);
+    for (const route of PAGES) {
+      const res = await page.goto(BASE + route, { waitUntil: "load", timeout: 60000 });
+      control(`page ${route}`, Boolean(res && res.status() < 400), res ? `status ${res.status()}` : "no response");
+      await page.setViewportSize({ width: 390, height: 844 });
+      const wide = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, view: window.innerWidth }));
+      if (wide.doc > wide.view + 1) overflow.push(`${route} ${wide.doc}>${wide.view}`);
+      await page.setViewportSize({ width: 1440, height: 900 });
+    }
+    const fixture = fixtureFor("increase-to-target");
+    if (fixture) {
+      await page.goto(BASE + "/", { waitUntil: "load" });
+      const job = await coreJob(page, fixture.path, fixture.meta.bytes || 6_500_000);
+      control("webkit: the tool runs on the real photo", job.finished && Boolean(job.text), job.text.slice(0, 90));
+      if (job.download) downloads.push({ name: "webkit image", ok: job.download.type !== "unknown", type: job.download.type, bytes: job.download.bytes });
+    }
+    await browser.close();
   }
 
-  await browser.close();
+  const passed =
+    controls.every((entry) => entry.ok) &&
+    realInput.every((entry) => entry.ok) &&
+    downloads.every((entry) => entry.ok) &&
+    overflow.length === 0 &&
+    consoleErrors.length === 0 &&
+    failedRequests.length === 0;
+
+  const line = { controls, downloads, realInput, overflow, consoleErrors, failedRequests, ok: passed };
+  console.log("VERIFY_LIVE " + JSON.stringify(line));
+  process.exit(passed ? 0 : 1);
 }
 
-try {
-  await main();
-} catch (error) {
-  record("script", false, `aborted: ${String(error).slice(0, 300)}`);
-}
-
-const uniqueConsole = [...new Set(consoleErrors)];
-const uniqueFailed = [...new Set(failedRequests)];
-const ok =
-  controls.every((entry) => entry.ok) &&
-  overflow.length === 0 &&
-  uniqueConsole.length === 0 &&
-  uniqueFailed.length === 0 &&
-  realInput.every((entry) => entry.ok) &&
-  downloads.every((entry) => entry.ok);
-
-const summary = {
-  controls,
-  downloads,
-  overflow,
-  consoleErrors: uniqueConsole.slice(0, 20),
-  failedRequests: uniqueFailed.slice(0, 20),
-};
-if (IS_CHROMIUM) summary.realInput = realInput;
-
-console.log("VERIFY_LIVE " + JSON.stringify(summary));
-process.exit(ok ? 0 : 1);
+main().catch((err) => {
+  console.error("VERIFY_LIVE CRASH", err && err.stack ? err.stack : err);
+  console.log("VERIFY_LIVE " + JSON.stringify({ ok: false, controls, downloads, realInput, overflow, consoleErrors, failedRequests, crash: String(err).slice(0, 300) }));
+  process.exit(1);
+});

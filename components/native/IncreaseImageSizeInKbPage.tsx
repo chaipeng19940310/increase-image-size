@@ -1,47 +1,35 @@
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+// The KB page: the same instrument, aimed at the number a form states in KB. first screen is the tool itself.
+import content from "../../content/increase-image-size-in-kb.json";
+import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { Faq, SectionProse, Toc, type FaqItem, type Section } from "./ContentBlocks";
-import { ToolClosing, ToolLink, splitLead } from "./PageParts";
-import type { NativeRouteProps } from "./registry";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
+import { ImageTargetTool } from "./ImageTargetTool";
+import { ClosingAction, Faq, PageCtas, SectionList, CopyInline } from "./PageParts";
 
-/**
- * The KB entrance: upload forms ask for a minimum file weight, so this page
- * leads with the targets and their table, then hands the visitor to the tool.
- */
-export function IncreaseImageSizeInKbPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language ?? "en");
-  const sections = (content.sections ?? []) as Section[];
-  const faq = (content.faq ?? []) as FaqItem[];
-  const [first, rest] = splitLead(content.heroText ?? "");
-  const cta = content.ctas?.[0];
-  const firstSection = sections[0];
+const page = content as unknown as PageContent;
 
+export default function IncreaseImageSizeInKbPage() {
+  const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={siteConfig} current="/increase-image-size-in-kb/" />
       <main id="main">
-        <section className="guide-hero kb-hero">
-          <div className="guide-hero-inner">
-            <h1>{content.h1}</h1>
-            <p>{first}</p>
-            {rest ? <p>{rest}</p> : null}
-            <ToolLink cta={cta} />
+        <section className="iis-hero" id="tool">
+          <div className="iis-wrap iis-hero-in">
+            <h1 className="iis-h1">{page.h1}</h1>
+            <div className="iis-hero-tool">
+              <ImageTargetTool ui={ui} idPrefix="kb" />
+            </div>
+            <p className="iis-lead iis-hero-lead"><CopyInline text={page.heroText} /></p>
+            <PageCtas content={page} />
           </div>
         </section>
-        <div className="wrap guide-layout guide-main">
-          <Toc sections={sections} heading={t.onThisPage} />
-          <div className="guide-body">
-            {firstSection ? <SectionProse key={firstSection.id} section={firstSection} /> : null}
-            {sections.slice(1).map((section) => (
-              <SectionProse key={section.id} section={section} />
-            ))}
-            <ToolLink cta={cta} />
-          </div>
-        </div>
-        <Faq items={faq} heading={t.faqHeading} />
-        <ToolClosing cta={cta} />
+        <SectionList content={page} />
+        <Faq content={page} heading={ui.faqHeading} />
+        <ClosingAction href="#tool" label={ui.backToTool} />
       </main>
-      <SiteFooter config={config} path={route.path} />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
