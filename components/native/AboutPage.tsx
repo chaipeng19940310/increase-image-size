@@ -5,6 +5,7 @@ import content from "../../content/about.json";
 import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { ClosingAction, Faq, PageCtas, SectionList, CopyInline } from "./PageParts";
 
 const page = content as unknown as PageContent;
@@ -13,7 +14,7 @@ export default function AboutPage() {
   const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader current="/about/" />
+      <SiteHeader config={siteConfig} current="/about/" />
       <main id="main">
         <section className="iis-doc-head">
           <div className="iis-wrap iis-about-head">
@@ -26,7 +27,7 @@ export default function AboutPage() {
         <Faq content={page} heading={ui.faqHeading} />
         <ClosingAction href="/#tool" label={ui.sizeAnImage} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

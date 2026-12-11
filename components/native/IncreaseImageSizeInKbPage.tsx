@@ -3,6 +3,7 @@ import content from "../../content/increase-image-size-in-kb.json";
 import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { ImageTargetTool } from "./ImageTargetTool";
 import { ClosingAction, Faq, PageCtas, SectionList, CopyInline } from "./PageParts";
 
@@ -12,7 +13,7 @@ export default function IncreaseImageSizeInKbPage() {
   const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader current="/increase-image-size-in-kb/" />
+      <SiteHeader config={siteConfig} current="/increase-image-size-in-kb/" />
       <main id="main">
         <section className="iis-hero" id="tool">
           <div className="iis-wrap iis-hero-in">
@@ -28,7 +29,7 @@ export default function IncreaseImageSizeInKbPage() {
         <Faq content={page} heading={ui.faqHeading} />
         <ClosingAction href="#tool" label={ui.backToTool} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

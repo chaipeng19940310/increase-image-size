@@ -5,6 +5,7 @@ import content from "../../content/contact.json";
 import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
 import { ClosingAction, Faq, SectionList, CopyInline } from "./PageParts";
 
@@ -14,7 +15,7 @@ export default function ContactPage() {
   const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader current="/contact/" />
+      <SiteHeader config={siteConfig} current="/contact/" />
       <main id="main">
         <section className="iis-doc-head" id="contact-form">
           <div className="iis-wrap iis-contact-grid">
@@ -29,7 +30,7 @@ export default function ContactPage() {
         <Faq content={page} heading={ui.faqHeading} />
         <ClosingAction href="/#tool" label={ui.sizeAnImage} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

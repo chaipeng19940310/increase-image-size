@@ -5,6 +5,7 @@ import content from "../../content/increase-resolution-of-image.json";
 import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { ClosingAction, Faq, SectionList, CopyInline } from "./PageParts";
 import { ToolLine } from "./DocPage";
 
@@ -15,7 +16,7 @@ export default function IncreaseResolutionOfImagePage() {
   const sections = page.sections ?? [];
   return (
     <>
-      <SiteHeader current="/increase-resolution-of-image/" />
+      <SiteHeader config={siteConfig} current="/increase-resolution-of-image/" />
       <main id="main">
         <section className="iis-doc-head">
           <div className="iis-wrap iis-guide-head">
@@ -44,7 +45,7 @@ export default function IncreaseResolutionOfImagePage() {
         </div>
         <ClosingAction href="/#tool" label={ui.sizeAnImage} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

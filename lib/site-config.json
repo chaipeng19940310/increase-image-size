@@ -328,12 +328,16 @@
   ],
   "nav": [
     {
-      "label": "Increase in KB",
-      "href": "/increase-image-size-in-kb/"
+      "label": "Increase resolution",
+      "href": "/increase-resolution-of-image/"
     },
     {
-      "label": "About",
-      "href": "/about/"
+      "label": "How to make images bigger",
+      "href": "/how-to-make-images-bigger/"
+    },
+    {
+      "label": "Increase image size in KB",
+      "href": "/increase-image-size-in-kb/"
     },
     {
       "label": "Pricing",

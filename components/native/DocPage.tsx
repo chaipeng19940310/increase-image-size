@@ -4,6 +4,7 @@
 import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { ClosingAction, CopyInline, Faq, RichText, SectionBody, type SectionShape } from "./PageParts";
 
 type Props = {
@@ -25,7 +26,7 @@ export function DocPage({ content, current, closingHref, closingLabel, indexLabe
   const date = updated;
   return (
     <>
-      <SiteHeader current={current} />
+      <SiteHeader config={siteConfig} current={current} />
       <main id="main">
         <section className="iis-doc-head">
           <div className="iis-wrap">
@@ -67,7 +68,7 @@ export function DocPage({ content, current, closingHref, closingLabel, indexLabe
         </div>
         <ClosingAction href={closingHref} label={closingLabel} />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

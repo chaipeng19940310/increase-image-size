@@ -3,6 +3,7 @@
 import content from "../../content/pricing.json";
 import type { PageContent } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { siteConfig } from "@/lib/site-config";
 import { Faq, SectionList, CopyInline } from "./PageParts";
 import { BillingToggle } from "./BillingToggle";
 import { ANNUAL, COMPARE_ROWS, PLANS, PRICING_COPY } from "@/lib/plans";
@@ -16,7 +17,7 @@ export default function PricingPage() {
   const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader current="/pricing/" />
+      <SiteHeader config={siteConfig} current="/pricing/" />
       <main id="main">
         <section className="iis-doc-head" id="pricing">
           <div className="iis-wrap">
@@ -92,7 +93,7 @@ export default function PricingPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
