@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
 import AnalyticsConsent from "@/components/site/AnalyticsConsent";
+import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -136,6 +137,7 @@ export function SiteHeader({ config, path, currentPath }: ChromeProps) {
 
   return (
     <header className="site-header" data-shipsite-header>
+      <SiteEvents />
       <AnalyticsTags config={config} />
       <a className="skip-link" href="#main">
         {t.skipToContent}
