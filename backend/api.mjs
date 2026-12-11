@@ -45,8 +45,34 @@ function ensureStore(env){
     env.DB.prepare('CREATE TABLE IF NOT EXISTS rate_windows (scope TEXT NOT NULL, key_hash TEXT NOT NULL, window_start INTEGER NOT NULL, hits INTEGER NOT NULL, expires_at INTEGER NOT NULL, PRIMARY KEY(scope,key_hash,window_start))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)')
-  ]).then(()=>true,(error)=>{storePromise=null;throw error});
+  ]).then(()=>repairContactTable(env)).then(()=>true,(error)=>{storePromise=null;throw error});
   return storePromise;
+}
+
+// An older runtime created shipsite_contact_messages with (path, payload)
+// instead of (email, message). CREATE TABLE IF NOT EXISTS cannot change an
+// existing shape, so on a database made back then every contact insert
+// answered D1 error 1101 and the form's status line said the message was not
+// stored. Rebuild the table in the current shape once per isolate, keeping
+// whatever the old rows still say (their payload was JSON with email/message).
+async function repairContactTable(env){
+  const info=await env.DB.prepare('PRAGMA table_info(shipsite_contact_messages)').all();
+  const cols=(info.results||[]).map(r=>r.name);
+  if(cols.includes('email')&&cols.includes('message'))return;
+  await env.DB.prepare('DROP TABLE IF EXISTS shipsite_contact_messages_legacy').run();
+  await env.DB.prepare('ALTER TABLE shipsite_contact_messages RENAME TO shipsite_contact_messages_legacy').run();
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, request_id TEXT UNIQUE, email TEXT NOT NULL, message TEXT NOT NULL, created_at INTEGER NOT NULL)').run();
+  try{
+    const old=await env.DB.prepare('SELECT * FROM shipsite_contact_messages_legacy').all();
+    for(const row of old.results||[]){
+      let payload={};try{payload=JSON.parse(row.payload||'{}')||{}}catch{}
+      const email=String(payload.email||'').trim().slice(0,254);
+      const message=String(payload.message||'').trim().slice(0,4000);
+      if(!email||!message)continue;
+      await env.DB.prepare('INSERT OR IGNORE INTO shipsite_contact_messages(id,request_id,email,message,created_at) VALUES(?,?,?,?,?)').bind(row.id||crypto.randomUUID(),row.request_id||crypto.randomUUID(),email,message,Number(row.created_at)||Date.now()).run();
+    }
+  }catch{}
+  await env.DB.prepare('DROP TABLE IF EXISTS shipsite_contact_messages_legacy').run();
 }
 const ipKey=async(request)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(request.headers.get('CF-Connecting-IP')||'local'))),x=>x.toString(16).padStart(2,'0')).join('');
 export async function api(request,env){

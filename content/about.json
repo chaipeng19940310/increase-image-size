@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "What it reads",
-          "body": "One JPEG, PNG or WebP and the targets you type: a minimum size in KB or MB, a maximum if the portal has one, and a minimum width and height in pixels."
+          "body": "One JPEG, PNG or WebP and the targets you type: a minimum size in KB or MB, and a minimum width and height in pixels when the form names them."
         },
         {
           "title": "Where it runs",

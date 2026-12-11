@@ -2,7 +2,7 @@
   "title": "Increase Image Size Cookies Policy",
   "description": "How Increase Image Size uses cookies and local storage, what the tool keeps on your device, and how to clear it from your browser.",
   "h1": "Cookies at Increase Image Size",
-  "heroText": "Increase Image Size loads no advertising or analytics scripts, so there is no consent banner and no tracking cookie to accept. What the site does keep is small and stays in your browser. This page lists it, says what each entry is for, and tells you how to clear it.",
+  "heroText": "The image tool itself needs no cookie: your file stays in the tab. Two things do leave a trace — keeping you signed in, and counting page views — and this page lists every entry the site can ask your browser to keep, what each one is for, and how to clear it. Analytics that store a cookie load only after you allow them in the cookie box at the foot of every page.",
   "ctas": [
     {
       "label": "Read the Privacy Policy",
@@ -19,7 +19,7 @@
     {
       "id": "what-we-set",
       "title": "What is stored on your device",
-      "body": "This list covers every entry the site asks your browser to keep. There is nothing hidden beside them.",
+      "body": "This list covers every entry the site asks your browser to keep. There is nothing hidden beside them, and none of them holds your image or its contents.",
       "table": {
         "caption": "Entries Increase Image Size stores in your browser",
         "columns": [
@@ -31,27 +31,54 @@
         "rows": [
           {
             "cells": [
-              "increase-image-size session",
+              "shipsite_session",
               "Cookie",
-              "Remembers your sign-in, so a paid plan's saved presets and size reports belong to you",
-              "Until you sign out or the browser session ends"
+              "Keeps you signed in after Google sign-in, so a paid plan and its remaining allowance belong to you",
+              "30 days, or until you sign out"
             ],
             "status": "working"
           },
           {
             "cells": [
-              "Your last target",
+              "shipsite_session_hint",
+              "Cookie",
+              "Lets the page show your plan name without waiting for a server request",
+              "30 days, or until you sign out"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "iis-analytics-consent",
               "Local storage",
-              "Remembers the pixel or file-size target you typed, so the next visit opens with it ready",
+              "Remembers your answer to the analytics question in the cookie box, so you are not asked on every page",
               "Until you clear site data"
             ],
             "status": "working"
           },
           {
             "cells": [
-              "Your picked file",
+              "_ga",
+              "Cookie",
+              "Google Analytics 4 counts page views in aggregate, so the site can see which pages are read",
+              "Up to 2 years, and only after you allow analytics"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "_clck and _clsk",
+              "Cookies",
+              "Microsoft Clarity groups one visit's page views together; the site reads only where people hesitate",
+              "Up to 1 year, and only after you allow analytics"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Your chosen image",
               "Your own memory",
-              "Holds the single image you picked while the tab is open; nothing is sent to a server",
+              "Holds the single image you picked while the tab is open; the file is never uploaded",
               "Until you close or reload the tab"
             ],
             "status": "working"
@@ -62,8 +89,12 @@
     {
       "id": "what-we-do-not-set",
       "title": "Nothing that follows you",
-      "body": "There is no advertising cookie, no cross-site tracking pixel and no third-party analytics tag on this site.",
+      "body": "There is no advertising cookie, no cross-site tracking pixel and no social plug-in on this site. Measurement is limited to the page-view counts named here, and it never reads your file.",
       "items": [
+        {
+          "title": "Page views, counted twice",
+          "body": "Plausible counts visits without a cookie at all, so it runs for everyone. Google Analytics 4 and Microsoft Clarity store the two entries above, so they wait for your answer in the cookie box."
+        },
         {
           "title": "No ad or social widgets",
           "body": "The site does not embed ad networks, social plug-ins or video players that set their own cookies."
@@ -81,8 +112,12 @@
     {
       "id": "manage-cookies",
       "title": "Clearing what is stored",
-      "body": "You can empty every entry on this page from your browser's own settings in a few seconds, without asking us.",
+      "body": "You can change your analytics answer from the cookie box at the foot of every page, and empty every entry on this page from your browser's own settings in a few seconds, without asking us.",
       "steps": [
+        {
+          "title": "Change your analytics answer",
+          "body": "The cookie box in the footer shows the answer you gave. Choosing the other option there sets or removes the Google Analytics and Clarity cookies from that moment on."
+        },
         {
           "title": "Clear this site's data",
           "body": "Open your browser's site settings for increase-image-size.com and choose the option to delete cookies and site data."

@@ -26,7 +26,7 @@
         },
         {
           "title": "Both",
-          "body": "\"Between 200 KB and 2 MB\", the usual wording on application forms. You need a file inside a band, and the tool's pass or fail line tells you which side you are on."
+          "body": "Between 200 KB and 2 MB, the usual wording on application forms. You need a file inside a band: type the floor in the tool's KB field, then read the finished weight on the result and compare it with the ceiling yourself, because a ceiling is not one of the fields."
         }
       ]
     },
@@ -44,12 +44,12 @@
           "body": "Drop the file in and read the pixel dimensions, the output format and the byte count the tool reports."
         },
         {
-          "title": "3. Raise the pixels first",
-          "body": "Larger pixel dimensions carry more bytes. Set the short side to at least the figure the form names, then look at the new byte count."
+          "title": "3. Raise the bytes at the pixels you already have",
+          "body": "Press Process image with only the KB field filled. The tool pushes the JPEG detail up, and when a smooth picture still falls short it carries the file to the minimum with a metadata segment, so the byte count clears the floor while every pixel stays where it was."
         },
         {
-          "title": "4. Move the output format",
-          "body": "The same picture costs far fewer bytes as JPEG than as PNG. If you are under a floor, save as PNG; if you are over a cap, save as JPEG."
+          "title": "4. Enlarge the picture only if the form names pixels",
+          "body": "A pixel floor is a separate number: put it in the width or height field and the picture grows, keeping its shape, which usually brings extra bytes with it. If the enlarged file then sits over a cap, lower that number rather than the detail."
         },
         {
           "title": "5. Confirm pass and download",
@@ -60,7 +60,7 @@
     {
       "id": "why-not-pad",
       "title": "Why a bigger file does not mean a better picture",
-      "body": "Bytes added to a file add no detail. At a bigger pixel count the picture is larger on a page but softer, and a file filled out with padding opens exactly as it did before. A minimum is a storage rule, so pick the smallest enlargement that clears it. Pixel floors are worked through in [how to make images bigger](/how-to-make-images-bigger/); the single-image tool reads the file in your [browser](/increase-resolution-of-image/) without an upload."
+      "body": "Bytes pumped into a file below the picture add no detail, and the tool never claims it did. What it does when the detail is already at full quality is add a metadata segment that every decoder skips: the file a form measures is bigger, the picture is the one you saw, and the receipt still reads PASS. What it will not do is make a soft photo sharp; that needs a larger original. Pixel floors are worked through in [how to make images bigger](/how-to-make-images-bigger/); the single-image tool reads the file in your [browser](/increase-resolution-of-image/) without an upload."
     },
     {
       "id": "byte-size-reality",

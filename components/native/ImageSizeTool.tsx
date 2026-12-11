@@ -139,11 +139,19 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   );
 
   const onInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    // The chosen file stays on the input (the file it holds is what the visitor
+    // picked); the value is cleared when the picker is opened again, so picking
+    // the same file a second time still fires a change.
     const file = event.target.files?.[0];
-    // Clear the picker's own value so the same file chosen again (after
-    // "Start with another image", or after an error) still fires a change.
-    event.target.value = "";
     if (file) readFile(file);
+  };
+
+  const openPicker = () => {
+    const input = fileInputRef.current;
+    if (!input) return;
+    input.value = "";
+    input.focus();
+    input.click();
   };
 
   const useSample = async () => {
@@ -340,14 +348,14 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   const onPrimary = () => {
     if (state === "working") return;
     if (state !== "ready") {
-      fileInputRef.current?.focus();
-      fileInputRef.current?.click();
+      openPicker();
       return;
     }
     void run();
   };
 
   const startOver = () => {
+    if (fileInputRef.current) fileInputRef.current.value = "";
     resetResult();
     setFileInfo(null);
     imageRef.current = null;
@@ -357,7 +365,13 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   };
 
   return (
-    <div className="ss-tool" id="tool">
+    <div
+      className="ss-tool"
+      id="image-size-tool"
+      data-capability="raise-image-size"
+      data-operation="raise-image-size"
+      data-state={fileError || runError ? "error" : state}
+    >
       <div
         className={`iis-drop ss-drop${dragOver ? " is-over" : ""}${fileError ? " is-error" : ""}`}
         onDragOver={(event) => {
@@ -377,6 +391,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           id="iis-file"
           name="source"
           type="file"
+          data-tool-input="source"
           accept="image/jpeg,image/png,image/webp"
           className="iis-input"
           onChange={onInputChange}
@@ -389,19 +404,17 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         </svg>
         <p className="iis-drop-title">{s.dropTitle}</p>
         <p className="iis-drop-hint">{s.dropHint}</p>
-        <label className="iis-choose" htmlFor="iis-file">
+        <label className="iis-choose" htmlFor="iis-file" onClick={() => { if (fileInputRef.current) fileInputRef.current.value = ""; }}>
           {s.chooseFile}
         </label>
         {fileError ? (
-          <p className="iis-err" role="alert">
-            <strong>{fileError.title}</strong>
-            {fileError.hint}
-            <span className="iis-err-action">
-              <label className="iis-choose iis-choose-quiet" htmlFor="iis-file">
-                {s.errChooseAnother}
-              </label>
-            </span>
-          </p>
+          <div className="iis-err" role="alert">
+            <p className="iis-err-line">
+              <strong>{fileError.title}</strong>
+              {fileError.hint}
+            </p>
+            <p className="iis-err-retry">{s.errRetry}</p>
+          </div>
         ) : null}
       </div>
 
@@ -410,7 +423,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         <span className="iis-file-meta">
           {fileInfo ? `${formatDims(fileInfo.width, fileInfo.height)} · ${formatSize(fileInfo.bytes)}` : ""}
         </span>
-        <label className="iis-change" htmlFor="iis-file">
+        <label className="iis-change" htmlFor="iis-file" onClick={() => { if (fileInputRef.current) fileInputRef.current.value = ""; }}>
           {s.changeFile}
         </label>
       </div>
@@ -421,6 +434,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           <input
             id="target-kb"
             name="target-kb"
+            data-tool-input="target-kb"
             className="iis-field-control"
             type="number"
             inputMode="numeric"
@@ -436,6 +450,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           <input
             id="target-width"
             name="target-width"
+            data-tool-input="target-width"
             className="iis-field-control"
             type="number"
             inputMode="numeric"
@@ -451,6 +466,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           <input
             id="target-height"
             name="target-height"
+            data-tool-input="target-height"
             className="iis-field-control"
             type="number"
             inputMode="numeric"
@@ -468,7 +484,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         <div className="iis-fields iis-more-body">
           <label className="iis-field">
             <span className="iis-field-label">{s.outputFormat}</span>
-            <select id="format" name="format" className="iis-field-control" value={format} onChange={(event) => setFormat(event.target.value)}>
+            <select id="format" name="format" data-tool-input="format" className="iis-field-control" value={format} onChange={(event) => setFormat(event.target.value)}>
               <option value="same">{s.formatSame}</option>
               <option value="jpeg">{s.formatJpeg}</option>
               <option value="png">{s.formatPng}</option>
@@ -481,10 +497,11 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
       <button
         id="run"
         type="button"
+        data-tool-primary="raise-image-size"
         className="ss-primary iis-run"
         aria-disabled={state === "ready" || state === "working" ? "false" : "true"}
         aria-busy={state === "working"}
-        aria-controls="tool"
+        aria-controls="image-size-tool"
         onClick={onPrimary}
       >
         <span className="iis-l-idle">{s.runIdle}</span>

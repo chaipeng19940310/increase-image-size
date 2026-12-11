@@ -37,6 +37,10 @@ export function ContactForm() {
       return;
     }
     setState({ kind: "sending", message: t.contactSending });
+    // A request that never settles would leave the visitor on "Sending…" for
+    // ever, so the form gives up on its own and says what to do next.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 25000);
     try {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
@@ -47,6 +51,7 @@ export function ContactForm() {
           message,
           page: window.location.pathname,
         }),
+        signal: controller.signal,
       });
       if (!response.ok) throw new Error(String(response.status));
       setState({ kind: "ok", message: t.contactStored });
@@ -54,6 +59,8 @@ export function ContactForm() {
       requestId.current = newRequestId();
     } catch {
       setState({ kind: "error", message: t.contactFailed });
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 

@@ -62,6 +62,7 @@ export const primary = {
   errUnreadable: "The browser could not read that image",
   errUnreadableHint: "The file may be damaged, or in a format this browser cannot decode.",
   errChooseAnother: "Choose another file",
+  errRetry: "Choose another file with the button above, or drop a new one here.",
   errProcess: "The image could not be written at that size",
   errProcessHint: "Try a smaller pixel target, or choose JPEG or WebP as the output format.",
 
@@ -85,6 +86,15 @@ export const primary = {
   contactStored: "Thank you. Your message reached us and we reply by email.",
   contactFailed: "The message could not be sent. Please try again in a moment.",
   contactMissing: "Write a message and your email address so we can reply.",
+
+  consentTitle: "Analytics cookies",
+  consentBody: "Page views are counted in aggregate. Google Analytics and Clarity store cookies only if you allow them here.",
+  consentAllow: "Allow analytics",
+  consentDeny: "Only what is needed",
+  consentGranted: "Analytics cookies are allowed in this browser.",
+  consentOffState: "Analytics cookies are off in this browser.",
+  consentOff: "Turn them off",
+  consentPolicy: "Cookies policy",
 } as const;
 
 export type UiStringKey = keyof typeof primary;

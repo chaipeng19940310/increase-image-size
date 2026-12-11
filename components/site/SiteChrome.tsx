@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
+import AnalyticsConsent from "@/components/site/AnalyticsConsent";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -35,6 +36,66 @@ function BrandMark() {
 }
 
 type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string };
+
+/**
+ * The owner's connected analytics, rendered by the site's own code from the
+ * public ids in lib/site-config.json (the Worker and the build never add a
+ * tag of their own). Kept in the header so every page carries it early.
+ */
+type AnalyticsConfig = {
+  ga4?: { id?: string };
+  gtm?: { id?: string };
+  plausible?: { domain?: string; src?: string };
+  cloudflare?: { token?: string };
+  clarity?: { id?: string };
+};
+
+/**
+ * The cookieless tags (Plausible, the Cloudflare beacon) store nothing, so they
+ * load for every visitor; Google Analytics and Clarity store cookies and load
+ * only after the visitor allows them in AnalyticsConsent. Every tag is created
+ * with the DOM API here, once per page.
+ */
+function AnalyticsTags({ config }: { config: SiteConfig }) {
+  const tags = (config as unknown as { analyticsTags?: AnalyticsConfig | null }).analyticsTags;
+
+  useEffect(() => {
+    if (!tags) return;
+    const add = (attrs: Record<string, string>) => {
+      const src = attrs.src;
+      if (src && document.head.querySelector(`script[src="${src}"]`)) return;
+      const script = document.createElement("script");
+      script.async = true;
+      for (const [key, value] of Object.entries(attrs)) {
+        if (key === "src") script.src = value;
+        else script.setAttribute(key, value);
+      }
+      document.head.appendChild(script);
+    };
+
+    const gtm = tags.gtm?.id?.trim();
+    if (gtm) {
+      const win = window as Window & { dataLayer?: unknown[] };
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      add({ src: `https://www.googletagmanager.com/gtm.js?id=${gtm}` });
+    }
+
+    const plausibleDomain = tags.plausible?.domain?.trim();
+    const plausibleSrc = tags.plausible?.src?.trim();
+    if (plausibleDomain && plausibleSrc) add({ src: plausibleSrc, "data-domain": plausibleDomain });
+
+    const beacon = tags.cloudflare?.token?.trim();
+    if (beacon) {
+      add({
+        src: "https://static.cloudflareinsights.com/beacon.min.js",
+        "data-cf-beacon": JSON.stringify({ token: beacon }),
+      });
+    }
+  }, [tags]);
+
+  return null;
+}
 
 function BrandLock({ config }: { config: SiteConfig }) {
   if (config.brandLogo) {
@@ -75,6 +136,7 @@ export function SiteHeader({ config, path, currentPath }: ChromeProps) {
 
   return (
     <header className="site-header" data-shipsite-header>
+      <AnalyticsTags config={config} />
       <a className="skip-link" href="#main">
         {t.skipToContent}
       </a>
@@ -157,6 +219,10 @@ export function SiteFooter({ config }: { config: SiteConfig; path?: string; curr
     .filter((route) => route.navLabel)
     .map((route) => ({ label: route.navLabel as string, href: route.path }));
 
+  const consentTags = (config as unknown as {
+    analyticsConsent?: { ga4?: string; clarity?: string } | null;
+  }).analyticsConsent;
+
   const year = new Date().getFullYear();
 
   return (
@@ -195,6 +261,21 @@ export function SiteFooter({ config }: { config: SiteConfig; path?: string; curr
             </div>
           ) : null}
         </div>
+        <AnalyticsConsent
+          ga4={consentTags?.ga4}
+          clarity={consentTags?.clarity}
+          policyHref="/cookies/"
+          strings={{
+            title: t.consentTitle,
+            body: t.consentBody,
+            allow: t.consentAllow,
+            deny: t.consentDeny,
+            granted: t.consentGranted,
+            off: t.consentOff,
+            offState: t.consentOffState,
+            policy: t.consentPolicy,
+          }}
+        />
         <p className="footer-note">
           © {year} {config.brandName}. {t.footerRights} {t.footerLine}
         </p>

@@ -139,7 +139,7 @@
     },
     {
       "question": "Does the aspect ratio change when I set one side?",
-      "answer": "Not if you keep the original shape: setting one side fixes the other. If a form demands a square, set both sides to the same number and check that the result is not cropped or squeezed."
+      "answer": "Not while you set one side: that side becomes a floor and the other follows it, so the shape stays the picture's own. Type both sides and the tool fills that exact box, taking the middle of the photo and cropping what overflows, so nothing is stretched. For a square, set both fields to the same number and check the preview for what the crop cut off."
     }
   ],
   "schema": {

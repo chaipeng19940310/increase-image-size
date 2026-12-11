@@ -409,19 +409,34 @@ async function main() {
     await page.goto(BASE + "/contact/", { waitUntil: "load" });
     await page.fill('input[name="email"]', "visitor@example.com");
     await page.fill('textarea[name="message"]', "My form wants a photo that is at least 2 MB; the tool made one. This is the verify-live check.");
+    const contactResponse = page
+      .waitForResponse((response) => response.url().includes("/api/_site/contact"), { timeout: 60000 })
+      .catch(() => null);
     await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
+    const posted = await contactResponse;
+    // Wait for the status line to settle: the form first writes "Sending…", and only the
+    // line written after the Worker answered says whether the message was stored.
     const statusText = await page
       .waitForFunction(
         () => {
           const el = document.querySelector("[data-shipsite-status]");
-          return el && el.textContent && el.textContent.trim().length > 3 ? el.textContent.trim() : false;
+          const text = el && el.textContent ? el.textContent.trim() : "";
+          if (text.length < 4 || /sending/i.test(text)) return false;
+          return text;
         },
         null,
-        { timeout: 45000 },
+        { timeout: 60000 },
       )
       .then((handle) => handle.jsonValue())
-      .catch(() => "");
-    record("contact form stores the message", /thank|stor|sent|receiv|within|back/i.test(statusText) && !/fail|error|could not|problem/i.test(statusText), `status "${String(statusText).slice(0, 100)}"`);
+      .catch(() => "no settled status");
+    record(
+      "contact form stores the message",
+      /thank|stor|sent|receiv|within|back/i.test(statusText) &&
+        !/fail|error|could not|problem/i.test(statusText) &&
+        Boolean(posted) &&
+        posted.status() === 200,
+      `status "${String(statusText).slice(0, 100)}" · HTTP ${posted ? posted.status() : "no response"}`,
+    );
 
     // --- pricing: both paid tiers, the toggle, checkout behind sign-in --------
     await page.goto(BASE + "/pricing/", { waitUntil: "load" });
@@ -431,7 +446,7 @@ async function main() {
     const products = checkout.map((entry) => entry.product).sort().join(",");
     record(
       "each paid tier has its own checkout link",
-      products === "pro,pro-annual" && checkout.every((entry) => (entry.href || "").includes(`plan=${entry.product}`)),
+      products === "pro,pro-annual,studio,studio-annual" && checkout.every((entry) => (entry.href || "").includes(`plan=${entry.product}`)),
       JSON.stringify(checkout),
     );
     const monthlyText = await page.locator(".pricing-grid").innerText();
@@ -505,6 +520,7 @@ async function main() {
     await page.fill('input[name="email"]', "visitor@example.com");
     await page.fill('textarea[name="message"]', "WebKit contact check: the tool made a 2 MB photo for a form.");
     await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
+    await page.waitForFunction(() => { const el = document.querySelector('[data-shipsite-status]'); return !!el && !/sending/i.test(el.textContent || ''); }, { timeout: 45000 }).catch(() => {});
     const statusText = await page
       .waitForFunction(() => {
         const el = document.querySelector("[data-shipsite-status]");

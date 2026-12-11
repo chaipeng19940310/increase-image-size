@@ -19,101 +19,101 @@
     {
       "id": "how-it-works",
       "title": "How the tool works",
-      "body": "Use it when a form or portal has just rejected your photo for being too small and the deadline is today. The full tool and a worked example sit on the [image enlarger page](/increase-resolution-of-image/); here is what it does.",
+      "body": "Use it when a form or portal has just rejected your photo for being too small. The whole job happens in one card on this page: choose the file, type the numbers the form gave you, press one button, read the receipt, download.",
       "steps": [
         {
-          "title": "Pick one image",
-          "body": "Choose a JPEG, PNG or WebP from your device, up to 25 MB. It is read in the browser rather than sent anywhere."
+          "title": "1. Pick one image",
+          "body": "Drop a JPEG, PNG or WebP into the box or press Choose a file, up to 25 MB. The browser reads it on the spot and prints its name and weight under the box; the file is never uploaded."
         },
         {
-          "title": "Type the targets the form gives you",
-          "body": "Enter the minimum file size in KB or MB, and the minimum width and height in pixels."
+          "title": "2. Type the targets the form gave you",
+          "body": "The minimum file size in KB goes in the first field, the minimum width and height in pixels in the next two. A field the form does not mention can stay empty, and the receipt then marks only the targets you typed."
         },
         {
-          "title": "Run it and watch it reach the target",
-          "body": "Before it can add weight, it must make the picture bigger in pixels; a photo that needs 200 KB, for example, goes from a 600 × 600 crop up to 1200 × 1200."
+          "title": "3. Press Process image",
+          "body": "The button reads Add an image first until a file is in, then turns solid. While it works it names the stage — reading the image, raising the file to your targets, writing the finished file — with a progress bar and a percentage beside it."
         },
         {
-          "title": "Check the pass or fail",
-          "body": "The panel reports the finished bytes, the finished dimensions and the output format, and marks each target you typed as passed or failed, so a shortfall shows up here and not at the form."
+          "title": "4. Read the receipt",
+          "body": "The result prints the finished weight, the finished pixels and the output format, each with a PASS or FAIL against your number, so a shortfall shows up here instead of at the form."
         },
         {
-          "title": "Download and upload",
-          "body": "Save the finished file and send it to the form. Nothing was stored on a server, so the copy on your device is the only copy."
+          "title": "5. Download and upload",
+          "body": "Press Download the image to save the file with its pixel size in its name, then send that file to the form. Start with another image clears the card for the next one."
         }
       ]
     },
     {
       "id": "file-size-and-dimensions",
-      "title": "File size and pixel dimensions",
-      "body": "The two requests sit behind one search phrase and lead to different jobs. Only one of them changes how big the picture looks.",
+      "title": "File size in KB, or a bigger picture?",
+      "body": "One search phrase hides two jobs: the weight of the file and the size of the picture inside it. The three fields of the tool answer both in the same run, and the receipt says which one you got.",
       "items": [
         {
           "title": "File size in KB or MB",
-          "body": "This is how heavy the file is, and forms test it because a portal refuses uploads under a minimum such as 100 KB or 500 KB. JPEG output usually gains weight by keeping detail a smaller setting threw away, and PNG output gains weight from lossless storage; the picture itself can look the same."
+          "body": "The weight of the file, which is what a portal measures when it refuses anything under 100 KB or 500 KB. Pressing the picture's detail up in JPEG comes first; when a smooth photo still lands under the weight, the tool carries the file to the minimum with a metadata segment instead of inflating pixels you did not ask for."
         },
         {
           "title": "Pixel dimensions",
-          "body": "This is the width and height in pixels, and it decides how much space the photo fills in a print, a scan check or a display. Raising it enlarges the picture itself, and an aspect ratio that was 3:2 stays 3:2 because both sides grow together."
+          "body": "The width and height in pixels, which decide how much space the photo fills in a print, a scan check or a display. One field typed is a floor and the picture keeps its shape as it grows; both fields typed is the exact box a form demands, and the photo is cropped to fill it rather than stretched."
         },
         {
-          "title": "Minimum and maximum together",
-          "body": "A portal can set a floor and a ceiling in the same rule, such as at least 100 KB and no more than 2 MB. Give the tool both when the form does, so the finished file lands between them instead of only above the floor."
+          "title": "A floor and a ceiling in one rule",
+          "body": "A portal can set both, such as at least 100 KB and no more than 2 MB. The fields take minima; the receipt prints the finished weight so you can read it against the ceiling. When the two cannot both be met at the pixels you asked for, lower the pixel minimum or pick JPEG in More options and run it again."
         },
         {
-          "title": "WebP, JPEG and PNG",
-          "body": "Almost every form accepts JPEG and PNG, and some also take WebP, which often carries the same picture in fewer bytes. The panel always names the format it produced, because a portal that refuses WebP will refuse a perfect WebP image."
+          "title": "JPEG, PNG and WebP",
+          "body": "All three go in, and More options holds one output format setting that defaults to the file's own format. The receipt always names the format it produced, because a portal that refuses WebP will refuse a perfect WebP image."
         }
       ]
     },
     {
       "id": "limitations",
-      "title": "What this tool does not do",
-      "body": "Knowing the edges saves a second attempt.",
+      "title": "What it cannot do",
+      "body": "Knowing the edges of the tool saves a second attempt on a deadline.",
       "items": [
         {
           "title": "It is not a clarity booster",
-          "body": "Increasing file size does not add sharpness or restore detail, and this tool makes no attempt to. If a photo is soft or badly compressed, the most useful step is a better original, and pressing hard on JPEG detail is what produces blocky patches."
+          "body": "More bytes add no sharpness and restore no detail, and the tool claims nothing else. A soft or badly compressed photo comes back soft at its new size; the useful step there is a better original."
         },
         {
           "title": "One image at a time",
-          "body": "A task holds one image. A stack of passports or signatures is a paid plan job handled on the [pricing page](/pricing/)."
+          "body": "A run holds one image, free, with no sign-in and no watermark. A stack of passports, signatures or shop photos is what the paid plans carry: 30 images per task on Pro and 100 on Studio, with the monthly counts on the [pricing page](/pricing/)."
         },
         {
-          "title": "A recent desktop browser gives the steadiest result",
-          "body": "It works in current Chrome, Edge, Firefox and Safari on a computer and in the mobile browsers that support canvas re-encoding. An old or restricted browser, or a work machine that blocks local file access, may refuse a large photo."
+          "title": "A current browser on a computer is steadiest",
+          "body": "It runs in current Chrome, Edge, Firefox and Safari on a computer, and in mobile browsers that re-encode images locally. An old or locked-down browser, or one that blocks local file access, may refuse a large photo, and a phone has less memory for a 4000-pixel original."
         },
         {
-          "title": "It checks only the numbers you give it",
-          "body": "It compares the finished file with the targets you type, not with a portal's own rule. On a form that says only at least 100 KB and nothing more, that is the one number to enter; the total-size rules many portals publish are collected in the [make images bigger guide](/how-to-make-images-bigger/), and one concrete form gets a full walkthrough in the [KB and MB guide](/increase-image-size-in-kb/)."
+          "title": "It measures what it produced, not the portal's rule",
+          "body": "A PASS compares the finished file with the number you typed. A portal with a rule you did not enter — an exact aspect ratio, a ceiling — judges the file by that rule, so put the number you were given in the field that matches it and read the finished figure before you upload."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How do I increase an image's size to a minimum KB?",
-      "answer": "Type the minimum in KB, and the tool grows the picture in pixels and keeps more of its detail until the file reaches that weight or you run out of room. The panel then shows the exact bytes so you know whether the form will accept it."
+      "question": "How do I increase an image's file size to a minimum in KB?",
+      "answer": "Type the minimum in KB, press Process image, and the tool first raises the JPEG detail, then carries the file up to the weight when the picture itself cannot get there. The receipt prints the exact bytes and a PASS or FAIL against your number."
     },
     {
-      "question": "Does increasing file size make a blurry photo sharper?",
-      "answer": "No. Adding bytes changes how large the file is, not how well it is focused, and this tool claims nothing more. A photo that was already soft will look the same size and the same softness after it passes."
+      "question": "Does increasing the file size make a blurry photo sharper?",
+      "answer": "No. Adding bytes changes the weight of the file, not its focus, and this tool claims nothing else: a soft photo keeps its softness at the new size."
     },
     {
-      "question": "Why does raising the KB sometimes make the picture bigger in pixels?",
-      "answer": "A small picture at high JPEG detail cannot reach a heavy file size, so the tool enlarges it first: a 600 × 600 photo may need to become 1200 × 1200 before the bytes fit. The dimensions you entered decide the target, and the panel shows both results."
+      "question": "Why did the picture stay the same size in pixels when I only asked for a KB minimum?",
+      "answer": "Because it did not have to grow. The tool enlarges the picture only when you type a pixel minimum; for a KB target it raises detail and, if that is not enough, adds a metadata segment, so a 600 x 600 photo can clear a 200 KB floor and stay 600 x 600."
     },
     {
-      "question": "Can I set a maximum size as well as a minimum?",
-      "answer": "Yes, within the same run: the maximum KB or MB acts as the ceiling and the tool keeps the file under it while still meeting the minimum. That is what you need when a portal rejects anything over 2 MB as well as anything under it."
+      "question": "Can I set a ceiling as well as a minimum?",
+      "answer": "The three fields take minima. When the form also caps the file, read the finished weight in the receipt: if it lands above the cap, run it again with a lower pixel minimum, or set JPEG in More options, which usually writes the smaller file."
     },
     {
       "question": "Is my photo uploaded to a server?",
-      "answer": "No. The image is opened and re-encoded in your browser, so it never leaves your device and nothing is left on a server afterwards. That is also why the tab has to stay open while it works."
+      "answer": "No. The image is opened, redrawn and re-encoded in your browser, so it never leaves the device and nothing is kept on a server afterwards. The tab has to stay open while it works."
     },
     {
-      "question": "Do I need an account to increase image size?",
-      "answer": "No. The single-image job finishes without sign-in and without a watermark. An account only exists for the paid batch work, under the plan details on [Pricing](/pricing/)."
+      "question": "Do I need an account to increase an image size?",
+      "answer": "No. One image at a time is free, without sign-in and without a watermark. An account exists only for the paid batch work, which the [pricing page](/pricing/) lists."
     }
   ],
   "schema": {
@@ -154,10 +154,10 @@
           },
           {
             "@type": "Question",
-            "name": "Can I set a maximum size as well as a minimum?",
+            "name": "Can I set a ceiling as well as a minimum?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, within the same run: the maximum KB or MB acts as the ceiling and the tool keeps the file under it while still meeting the minimum."
+              "text": "No. The tool raises a file to the minimum KB or MB you type and stops there; it has no maximum-size field. When a form also caps the size, read the size the result reports and, if it lands above the cap, lower the minimum or switch format."
             }
           }
         ]

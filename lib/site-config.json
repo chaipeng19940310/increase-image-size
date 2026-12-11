@@ -1611,5 +1611,18 @@
       ]
     }
   ],
-  "footerNote": "Increase Image Size is an independent site, not affiliated with any government portal, visa service or photo studio, and it cannot tell you the photo rules of the form you are filling in. Single images stay free; paid plans are for batched and repeated work, charged in US dollars, and can be cancelled at any time"
+  "footerNote": "Increase Image Size is an independent site, not affiliated with any government portal, visa service or photo studio, and it cannot tell you the photo rules of the form you are filling in. Single images stay free; paid plans are for batched and repeated work, charged in US dollars, and can be cancelled at any time",
+  "analyticsTags": {
+    "plausible": {
+      "domain": "increase-image-size.com",
+      "src": "https://plausible.shipsolo.io/js/script.js"
+    },
+    "cloudflare": {
+      "token": "09977e20ede44f63808ac5ef886a0f2b"
+    }
+  },
+  "analyticsConsent": {
+    "ga4": "G-3ERP71510N",
+    "clarity": "zommcabzsy"
+  }
 }
