@@ -64,14 +64,27 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : undefined).then((body) => body === undefined ? true : Boolean(body?.sign_in_ready)).catch(() => true);
-  if (hasSessionHint()) {
+  // The readable hint is the fast path of an ordinary load. A load that came back from
+  // a sign-in attempt is read even without it: the hint can be missing or unreadable
+  // while /api/auth/me is the one place that knows the session arrived.
+  if (hasSessionHint() || pageLoadAttempt().returned) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
-      const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
+      const body: unknown = response.ok ? await response.json().catch(() => null) : null;
+      const signedIn = accountOf(body);
+      if (signedIn) {
+        // The sign-in did complete: answer the attempt marker here, before any render
+        // can fall back to the "Sign-in did not complete" note, and show the account.
+        accountIsSignedIn();
+        publish({ status: "signed-in", ...signedIn });
+        return;
+      }
+      const denied = response.status === 401
+        || (body !== null && typeof body === "object" && (body as Record<string, unknown>).signedIn === false);
+      if (denied) clearSessionHint();
     } catch { /* read as signed out */ }
   }
+  clearSignInAttempt();
   publish({ status: "signed-out", signInReady: await readiness });
 }
 
@@ -143,14 +156,9 @@ function markSignInAttempt(): void {
   try { sessionStorage.setItem(ATTEMPT_KEY, String(Date.now())); } catch { /* no storage */ }
 }
 
-/** True when this browser left for Google sign-in and came back without finishing it. */
-function cameBackFromSignIn(): boolean {
-  try {
-    const at = Number(sessionStorage.getItem(ATTEMPT_KEY) || 0);
-    if (!at) return false;
-    sessionStorage.removeItem(ATTEMPT_KEY);
-    return Date.now() - at < 600000;
-  } catch { return false; }
+/** The attempt is answered (read as signed in, or read as signed out): no later read replays it. */
+function clearSignInAttempt(): void {
+  try { sessionStorage.removeItem(ATTEMPT_KEY); } catch { /* no storage */ }
 }
 
 type SignInFailure = { show: boolean; note: string | null };
@@ -158,29 +166,55 @@ type SignInFailure = { show: boolean; note: string | null };
 const NO_FAILURE: SignInFailure = { show: false, note: null };
 
 /**
- * The sign-in failure this page load already names in its URL, read synchronously
- * so the first paint says why instead of the generic line. A failed callback
- * redirects to ?signin=failed&stage=… ; STAGE_NOTES turns the stage into words.
+ * What this page load already knows about a sign-in attempt, read once: the marker
+ * the visitor's tap left in sessionStorage (present whether the sign-in finished or
+ * not), or the ?signin=failed&stage=… a failed callback put in the URL, whose stage
+ * STAGE_NOTES turns into words. A load that carries it is read against
+ * /api/auth/me even when the readable hint cookie is missing, because only that
+ * answer says whether the sign-in actually succeeded.
  */
-function readSignInFailure(): SignInFailure {
-  if (typeof window === "undefined") return { show: false, note: null };
+type PageLoadAttempt = { returned: boolean; failure: SignInFailure };
+
+let attemptRead: PageLoadAttempt | null = null;
+/** The account read of this page load came back signed in. */
+let signInSucceeded = false;
+
+function pageLoadAttempt(): PageLoadAttempt {
+  if (typeof window === "undefined") return { returned: false, failure: NO_FAILURE };
+  if (attemptRead) return attemptRead;
+  let returned = false;
+  let failure: SignInFailure = NO_FAILURE;
   try {
     const q = new URLSearchParams(window.location.search);
     if (q.get("signin") === "failed") {
+      returned = true;
       const stage = q.get("stage");
-      return { show: true, note: stage && STAGE_NOTES[stage] ? STAGE_NOTES[stage] : null };
+      failure = { show: true, note: stage && STAGE_NOTES[stage] ? STAGE_NOTES[stage] : null };
     }
   } catch { /* no location */ }
-  if (cameBackFromSignIn()) return { show: true, note: null };
-  return { show: false, note: null };
+  try {
+    const at = Number(sessionStorage.getItem(ATTEMPT_KEY) || 0);
+    if (at && Date.now() - at < 600000) {
+      returned = true;
+      if (!failure.show) failure = { show: true, note: null };
+    }
+  } catch { /* no storage */ }
+  attemptRead = { returned, failure };
+  return attemptRead;
 }
 
-/** The client's read, cached: the store below asks repeatedly, and the read consumes a one-off marker. */
-let failureRead: SignInFailure | null = null;
+/** The read came back signed in: consume the attempt, so no later render falls back to the failure note. */
+function accountIsSignedIn(): void {
+  signInSucceeded = true;
+  clearSignInAttempt();
+  if (attemptRead) attemptRead.failure = NO_FAILURE;
+}
+
+/** The client's read, cached: the store below asks repeatedly, and the marker is consumed once. */
 function clientSignInFailure(): SignInFailure {
   if (typeof window === "undefined") return NO_FAILURE;
-  failureRead ??= readSignInFailure();
-  return failureRead;
+  const attempt = pageLoadAttempt();
+  return signInSucceeded ? NO_FAILURE : attempt.failure;
 }
 /** The server's half of the note: no words, identical on both sides, so nothing mismatches. */
 const serverSignInFailure = (): SignInFailure => NO_FAILURE;
@@ -270,7 +304,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     strip();
     const restored = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
-      failureRead = null;
+      attemptRead = null;
       const next = clientSignInFailure();
       setRestoredFailure(next.show ? next : null);
       strip();
@@ -302,7 +336,9 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         {account.status === "loading" || ready
           ? <a href="/api/auth/google/start" data-shipsite-google-login="true" onClick={startSignIn} style={layout === "list" ? { ...look.signIn, ...look.signInList } : look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...(layout === "list" ? look.signInList : {}), ...look.disabled }}>{words.comingSoon}</button>}
-        {showSignInNote ? <p role="status" style={look.note}>{stageNote ?? words.signInNote}</p> : null}
+        {/* The note waits for the account read: a load that came back from a successful
+            sign-in is answered by /api/auth/me first, so this line never flashes. */}
+        {showSignInNote && account.status !== "loading" ? <p role="status" style={look.note}>{stageNote ?? words.signInNote}</p> : null}
       </div>
     );
   }
