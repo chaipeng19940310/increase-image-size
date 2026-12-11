@@ -1,94 +1,98 @@
 {
-  "title": "About Increase Image Size: the Tool, Where It Runs, Who Runs It",
-  "description": "Who is behind Increase Image Size, how the tool reads your file and what target it returns, the limits that follow from running in your browser, and what it leaves out on purpose.",
+  "title": "About Increase Image Size",
+  "description": "Who runs Increase Image Size, what its browser tool reads and returns, what it leaves out on purpose, and how to reach the person who maintains it.",
   "h1": "About Increase Image Size",
-  "heroText": "Increase Image Size is a small independent tool made for one recurring annoyance: a form, a portal or a marketplace that will not accept your image until its file size or its pixel dimensions land on a number it chose.",
+  "heroText": "Increase Image Size is a free browser tool for the specific moment when a form refuses a photo for being too small. It is an independent site run by its owner, with no company or team behind the name.",
   "ctas": [
     {
-      "label": "Increase an image now",
-      "href": "/",
+      "label": "Open the image enlarger",
+      "href": "/increase-resolution-of-image/",
       "primary": true
-    },
-    {
-      "label": "See the plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-a-result-is-made",
+      "id": "what-a-result-looks-like",
       "title": "How a result is made",
-      "body": "The tool reads the one image you pick and writes a new copy of it. Your file never leaves your device, which is why there is no upload bar and no queue.",
+      "body": "The tool reads three things from you and returns one verdict. It opens the file in the browser, reads the picture's current bytes, its width and height and its format, then produces a new file and reports all three again against the targets you typed. The limits follow from where the work happens: it needs a browser that can decode and re-encode JPEG, PNG and WebP on a canvas, and an old browser, a locked-down work machine or a photo above 25 MB will be turned away. A phone with a current browser often works, though a large photo and a heavy target run faster on a computer. Closing the tab ends the run.",
       "items": [
         {
           "title": "What it reads",
-          "body": "A single JPEG, PNG or WebP file, plus the number you type: a target size in KB or MB, or a pixel width or height."
+          "body": "One JPEG, PNG or WebP and the targets you type: a minimum size in KB or MB, and a minimum width and height in pixels when the form names them."
+        },
+        {
+          "title": "Where it runs",
+          "body": "In your own browser, on your device. Nothing is uploaded and no copy is left on a server, so the result you download is the only result that exists."
         },
         {
           "title": "What it returns",
-          "body": "A new file with its exact output bytes, its pixel dimensions and its format, and a clear pass or fail against each target you set."
-        },
-        {
-          "title": "What the browser needs",
-          "body": "A recent desktop browser such as Chrome, Edge or Firefox with free memory for your image. Very large files on an older phone may not finish."
+          "body": "The finished file with its exact byte count, its pixel dimensions and its format, plus a pass or fail for each target you entered."
         }
       ]
     },
     {
       "id": "what-it-leaves-out",
-      "title": "What it leaves out on purpose",
-      "body": "A few things the tool could do and does not, so it stays fast and honest.",
+      "title": "What it does not do",
+      "body": "A few things were left out on purpose, and none of them is coming in a later version. It does not sharpen, denoise, remove backgrounds or reconstruct detail that is missing. It does not keep a copy of your photo, so there is no library to return to.",
       "items": [
         {
-          "title": "No saving your settings for free",
-          "body": "Each visit starts from a blank target, because a number remembered from last week is usually wrong this week. Presets are part of the paid plan."
+          "title": "No enhancement or upscaling model",
+          "body": "The job here is to meet an upload rule, and a model that redraws detail answers a different question, so it is not built in."
         },
         {
-          "title": "No change to the picture's content",
-          "body": "It adjusts file size and pixel dimensions. It does not redraw faces, remove objects or invent detail that was never in the photo."
+          "title": "No storage of your images",
+          "body": "Because nothing is uploaded, there is no account gallery and no way to reuse yesterday's photo without choosing it again."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/sample-ridge.jpg",
+        "alt": "A clear-sky landscape over hills with broad, even detail",
+        "caption": "A picture like this is ordinary detail across the whole frame, which is why a photo with a lot of fine texture reaches a heavier file more easily than a flat crop.",
+        "credit": "Vazgen H via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/clear-sky-over-hills-15158458/"
+      }
     },
     {
       "id": "who-runs-it",
-      "title": "Who runs it",
-      "body": "Increase Image Size is an independent site run by its owner. If an image comes out wrong or you have a billing question, the [contact page](/contact/) reaches the person who built it."
+      "title": "Who runs it and how to reach them",
+      "body": "One person runs this site. It is independent: not affiliated with the portals and forms whose upload rules it helps you meet, and not with any brand or service it mentions on the tool pages. A wrong result, a format that failed, or a request to delete something you wrote in is best sent through the form on the [contact page](/contact/). For what the paid plan covers, the [pricing page](/pricing/) is the one place that lists it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
-        "headline": "About Increase Image Size",
-        "description": "Who is behind Increase Image Size, how the tool makes a result, where it runs and what it leaves out.",
-        "author": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
-        },
-        "mainEntityOfPage": "https://increase-image-size.com/about/"
-      },
-      {
         "@type": "BreadcrumbList",
+        "@id": "https://increase-image-size.com/about/#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Increase Image Size",
+            "name": "Home",
             "item": "https://increase-image-size.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "About",
+            "name": "About Increase Image Size",
             "item": "https://increase-image-size.com/about/"
           }
         ]
+      },
+      {
+        "@type": "AboutPage",
+        "@id": "https://increase-image-size.com/about/#page",
+        "url": "https://increase-image-size.com/about/",
+        "name": "About Increase Image Size",
+        "isPartOf": {
+          "@id": "https://increase-image-size.com/#website"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://increase-image-size.com/#org",
+        "name": "Increase Image Size",
+        "url": "https://increase-image-size.com/"
       }
     ]
   }

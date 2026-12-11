@@ -3,7 +3,7 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'pri
 const jump=location=>new Response(null,{status:303,headers:{Location:location,'Cache-Control':'no-store'}});
 const seconds=()=>Math.floor(Date.now()/1000);
 // One source of truth for both the public allowance response and enforcement.
-export const PLAN_LIMITS={free:{batch_images_per_task:1,batch_images_per_month:300,saved_presets:0,size_report_images_per_month:300,max_file_size_mb:25},pro:{batch_images_per_task:25,batch_images_per_month:1000,saved_presets:20,size_report_images_per_month:1000,max_file_size_mb:50},"pro-annual":{batch_images_per_task:25,batch_images_per_month:1000,saved_presets:20,size_report_images_per_month:1000,max_file_size_mb:50}};
+export const PLAN_LIMITS={free:{batch_images_per_task:1,saved_presets:0,size_report_images_per_month:0,max_file_size_mb:25},pro:{batch_images_per_task:30,batch_images_per_month:300,saved_presets:10,size_report_images_per_month:300,max_file_size_mb:100},'pro-annual':{batch_images_per_task:30,batch_images_per_month:300,saved_presets:10,size_report_images_per_month:300,max_file_size_mb:100},studio:{batch_images_per_task:100,batch_images_per_month:1000,saved_presets:50,size_report_images_per_month:1000,max_file_size_mb:200},'studio-annual':{batch_images_per_task:100,batch_images_per_month:1000,saved_presets:50,size_report_images_per_month:1000,max_file_size_mb:200}};
 const planDetails=()=>Object.fromEntries(Object.entries(PLAN_LIMITS).map(([tier,limits])=>[tier,{limits}]));
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const hash=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));

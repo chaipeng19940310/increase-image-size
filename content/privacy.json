@@ -1,50 +1,43 @@
 {
-  "title": "Privacy Policy — Increase Image Size",
-  "description": "What Increase Image Size keeps and what it never sees: your images stay in your browser, and the only data held is what an account or a payment creates.",
-  "h1": "Privacy Policy",
-  "heroText": "This policy explains what Increase Image Size collects, why, and how to have it removed. It applies to the free tool and to a Pro account.",
-  "ctas": [
-    {
-      "label": "Use the tool",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Ask about your data",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "title": "Privacy policy | Increase Image Size",
+  "description": "Your images are enlarged in your browser and never uploaded. What the site keeps, why, and how to have it deleted.",
+  "h1": "Privacy policy",
+  "heroText": "Images are opened, enlarged and downloaded inside your own browser. No image is sent to this site or to anyone else.",
+  "ctas": [],
   "sections": [
     {
       "id": "your-images",
       "title": "Your images",
-      "body": "The free tool works client-side: the image you pick is read and the new file written inside your browser tab. No copy of your image is uploaded, so there is nothing for us to store, share or delete."
+      "body": "The tool reads a file you choose, works on it in your browser tab and hands the result back as a download. No image data travels to a server, and nothing in it is copied to a database, a log or a backup."
     },
     {
-      "id": "what-is-kept",
-      "title": "What is kept",
-      "body": "Two things can be held, and only when you choose to create them.",
+      "id": "what-the-site-keeps",
+      "title": "What the site does keep",
+      "body": "Three things, and only when you use the parts that need them.",
       "items": [
         {
-          "title": "An account",
-          "body": "If you sign in, the provider gives us your email address and name to identify the account. Presets you save for Pro are tied to that account."
+          "title": "Messages you send",
+          "body": "The text of a message from the [contact page](/contact/), with the address you give for the reply, kept until the question is settled."
         },
         {
-          "title": "Payment records",
-          "body": "Pro payments are processed by the payment provider. We receive a record of the charge, its date and its status, not your card details."
+          "title": "Account and plan records",
+          "body": "If you buy a plan: the email, the plan name and the billing dates. Card details go to the payment provider and are never stored here."
+        },
+        {
+          "title": "Usage counts",
+          "body": "How many batch images and size reports a paid plan has used in the current period, so the limit works."
         }
       ]
     },
     {
-      "id": "cookies-and-logging",
-      "title": "Cookies and logging",
-      "body": "The site sets only cookies needed to keep you signed in and to process a payment. Which ones, and how to clear them, is on the [cookies page](/cookies/)."
+      "id": "measurement",
+      "title": "Measurement and cookies",
+      "body": "The tool needs no cookie to enlarge an image. If site measurement is switched on, it records page views in aggregate and never the contents of a file. A cookie banner appears before anything optional is stored."
     },
     {
       "id": "your-rights",
-      "title": "Your choices",
-      "body": "You can ask to see, correct or delete the account data held about you. Send the request through the [contact page](/contact/) and it is actioned from the address the account uses."
+      "title": "Asking for a copy or a deletion",
+      "body": "Write through the [contact form](/contact/) and say whether you want a copy of what is held or the whole thing removed. Deletion is done within 30 days, apart from billing records tax rules require to be kept."
     },
     {
       "id": "your-files",
@@ -54,21 +47,36 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Privacy Policy — Increase Image Size",
-        "description": "What Increase Image Size collects, why, and how to have it removed.",
-        "author": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
+    "@type": "WebPage",
+    "name": "Privacy policy",
+    "url": "https://increase-image-size.com/privacy/",
+    "description": "Images are processed in the browser; what the site stores and how to have it deleted.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Increase Image Size",
+          "item": "https://increase-image-size.com/"
         },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
-        },
-        "mainEntityOfPage": "https://increase-image-size.com/privacy/"
-      }
-    ]
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://increase-image-size.com/privacy/"
+        }
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    }
   }
 }

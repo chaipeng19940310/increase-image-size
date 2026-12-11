@@ -1,36 +1,47 @@
-// Contact: the form is the page. A visitor with a stuck file or a billing
-// question should meet the message box where the eye lands, with the answer
-// time and what to include beside it.
-import content from "../../content/contact.json";
-import type { PageContent } from "@/lib/content";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
+import { SectionProse, type Section } from "./ContentBlocks";
 import { ContactForm } from "./ContactForm";
-import { ClosingAction, Faq, SectionList, CopyInline } from "./PageParts";
+import { splitLead } from "./PageParts";
+import type { NativeRouteProps } from "./registry";
 
-const page = content as unknown as PageContent;
+/**
+ * Contact: the form is the page. What to send sits beside it, and the rest of
+ * the copy answers where the message goes.
+ */
+export function ContactPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language ?? "en");
+  const sections = (content.sections ?? []) as Section[];
+  const [first, rest] = splitLead(content.heroText ?? "");
+  const beside = sections[0];
+  const below = sections.slice(1);
 
-export default function ContactPage() {
-  const ui = uiStringsFor("en");
   return (
     <>
-      <SiteHeader config={siteConfig} current="/contact/" />
+      <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <section className="iis-doc-head" id="contact-form">
-          <div className="iis-wrap iis-contact-grid">
-            <div className="iis-contact-copy">
-              <h1 className="iis-h1">{page.h1}</h1>
-              <p className="iis-lead"><CopyInline text={page.heroText} /></p>
-            </div>
-            <ContactForm ui={ui} />
+        <section className="page-hero">
+          <div className="wrap page-hero-inner">
+            <h1>{content.h1}</h1>
+            <p className="page-hero-lead">{first}</p>
+            {rest ? <p className="page-hero-lead">{rest}</p> : null}
           </div>
         </section>
-        <SectionList content={page} />
-        <Faq content={page} heading={ui.faqHeading} />
-        <ClosingAction href="/#tool" label={ui.sizeAnImage} />
+        <div className="wrap contact-grid">
+          <div className="contact-side">
+            {beside ? <SectionProse section={beside} /> : null}
+          </div>
+          <ContactForm />
+        </div>
+        {below.length ? (
+          <div className="wrap contact-body">
+            {below.map((section) => (
+              <SectionProse key={section.id} section={section} />
+            ))}
+          </div>
+        ) : null}
       </main>
-      <SiteFooter config={siteConfig} />
+      <SiteFooter config={config} path={route.path} />
     </>
   );
 }

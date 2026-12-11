@@ -1,119 +1,287 @@
 "use client";
-// The site's header and footer: the brand and the short nav row, the Pro entry
-// at the right, one drawer on a phone, and footer columns that carry every page
-// the site publishes.
-//
-// The chrome is fed by lib/site-config.json, the site's single record of its
-// brand, nav and footer groups: the header paints config.nav as its visible
-// strip, config.brandLogo as the brand mark, and the footer paints
-// config.footerGroups. aria-current comes from the router (usePathname), so no
-// page has to hand the header its own path; a page that wants to force one
-// still may pass currentPath (or the older `current`).
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Footer, Header } from "@/components/Layout";
 import { AccountArea } from "@/components/AccountArea";
-import { siteConfig, type SiteConfig } from "@/lib/site-config";
+import AnalyticsConsent from "@/components/site/AnalyticsConsent";
+import { SiteEvents } from "@/components/SiteEvents";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-type NavLink = { label: string; href: string };
-type Group = { title: string; links: NavLink[] };
-
-/** "/pricing" and "/pricing/" are the same page: the site's routes carry a trailing slash, the router's path may not. */
-function normalizePath(path: string): string {
-  if (!path) return "/";
-  const bare = path.replace(/\/+$/, "");
-  return bare === "" ? "/" : bare;
+function normalize(path: string): string {
+  const trimmed = (path || "/").trim();
+  const withLeading = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  const withoutTrailing = withLeading.replace(/\/+$/, "");
+  return withoutTrailing || "/";
 }
 
-function isCurrent(here: string | null | undefined, href: string): boolean {
-  if (!here) return false;
-  return normalizePath(here) === normalizePath(href);
-}
-
-export function SiteHeader({
-  config = siteConfig,
-  currentPath,
-  current,
-}: {
-  config: SiteConfig;
-  currentPath?: string;
-  current?: string;
-}) {
-  const pathname = usePathname();
-  const here = pathname ?? currentPath ?? current ?? null;
-  const brandName = config.brandName || "Increase Image Size";
-  const logo = typeof config.brandLogo === "string" && config.brandLogo ? config.brandLogo : null;
-
-  const links = config.nav.map((link) => (
-    <Link key={link.href} href={link.href} prefetch={false} aria-current={isCurrent(here, link.href) ? "page" : undefined}>
-      {link.label}
-    </Link>
-  ));
-
+function BrandMark() {
   return (
-    <Header
-      brand={
-        <Link className="iis-brand" href="/" aria-label={brandName} prefetch={false}>
-          {logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className="brand-logo" src={logo} alt="" width={30} height={30} />
-          ) : null}
-          <span className="iis-brand-name">{brandName}</span>
-        </Link>
-      }
-      links={links}
-      actions={<><AccountArea className="iis-account" />
-        {/* A Worker route, not a page: a plain anchor so the router neither
-            normalizes it to a trailing slash (/api/pay/checkout/ answers 404)
-            nor prefetches it with a HEAD on every page load. */}
-        <a className="iis-header-pro" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro" data-shipsite-cta="checkout" data-shipsite-moment="header" data-shipsite-offer="pro">Pro — $9/mo</a></>}
-      menuLabel="Menu"
-    />
+    <svg
+      className="site-brand-mark"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="2.5" y="6.5" width="10" height="10" rx="1.6" />
+      <path d="M9 3.5h9.5A2 2 0 0 1 20.5 5.5V15" />
+      <path d="M13.5 12.5 18 17l4.5-4.5" transform="translate(-2 -3)" />
+    </svg>
   );
 }
 
-export function SiteFooter({ config = siteConfig }: { config: SiteConfig }) {
-  const brandName = config.brandName || "Increase Image Size";
+type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string };
 
-  const footerGroups: Group[] = config.footerGroups ?? [];
+/**
+ * The owner's connected analytics, rendered by the site's own code from the
+ * public ids in lib/site-config.json (the Worker and the build never add a
+ * tag of their own). Kept in the header so every page carries it early.
+ */
+type AnalyticsConfig = {
+  ga4?: { id?: string };
+  gtm?: { id?: string };
+  plausible?: { domain?: string; src?: string };
+  cloudflare?: { token?: string };
+  clarity?: { id?: string };
+};
 
-  // Nothing the site publishes may be reachable only by hand: a route the
-  // config nav and footer groups both leave out joins one last column.
-  const linked = new Set<string>(["/"]);
-  for (const group of footerGroups) for (const link of group.links) linked.add(link.href);
-  for (const link of config.nav ?? []) linked.add(link.href);
-  for (const group of config.navGroups ?? []) for (const item of group.items) linked.add(item.href);
+/**
+ * The cookieless tags (Plausible, the Cloudflare beacon) store nothing, so they
+ * load for every visitor; Google Analytics and Clarity store cookies and load
+ * only after the visitor allows them in AnalyticsConsent. Every tag is created
+ * with the DOM API here, once per page.
+ */
+function AnalyticsTags({ config }: { config: SiteConfig }) {
+  const tags = (config as unknown as { analyticsTags?: AnalyticsConfig | null }).analyticsTags;
 
-  const unlinked = (config.routes ?? [])
-    .filter((route) => !linked.has(route.path))
-    .map((route) => ({ href: route.path, label: route.navLabel || route.title || route.path }));
+  useEffect(() => {
+    if (!tags) return;
+    const add = (attrs: Record<string, string>) => {
+      const src = attrs.src;
+      if (src && document.head.querySelector(`script[src="${src}"]`)) return;
+      const script = document.createElement("script");
+      script.async = true;
+      for (const [key, value] of Object.entries(attrs)) {
+        if (key === "src") script.src = value;
+        else script.setAttribute(key, value);
+      }
+      document.head.appendChild(script);
+    };
 
-  const footerColumns: Group[] = [
-    ...footerGroups,
-    ...(unlinked.length ? [{ title: "All pages", links: unlinked }] : []),
-  ];
+    const gtm = tags.gtm?.id?.trim();
+    if (gtm) {
+      const win = window as Window & { dataLayer?: unknown[] };
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      add({ src: `https://www.googletagmanager.com/gtm.js?id=${gtm}` });
+    }
+
+    const plausibleDomain = tags.plausible?.domain?.trim();
+    const plausibleSrc = tags.plausible?.src?.trim();
+    if (plausibleDomain && plausibleSrc) add({ src: plausibleSrc, "data-domain": plausibleDomain });
+
+    const beacon = tags.cloudflare?.token?.trim();
+    if (beacon) {
+      add({
+        src: "https://static.cloudflareinsights.com/beacon.min.js",
+        "data-cf-beacon": JSON.stringify({ token: beacon }),
+      });
+    }
+  }, [tags]);
+
+  return null;
+}
+
+function BrandLock({ config }: { config: SiteConfig }) {
+  if (config.brandLogo) {
+    return (
+      <img
+        className="brand-logo"
+        src={config.brandLogo}
+        alt=""
+        width={30}
+        height={30}
+        aria-hidden="true"
+        data-shipsite-brand-logo
+      />
+    );
+  }
+  return <BrandMark />;
+}
+
+export function SiteHeader({ config, path, currentPath }: ChromeProps) {
+  const [open, setOpen] = useState(false);
+  const routerPath = usePathname();
+  const current = normalize(currentPath || path || routerPath || "/");
+  const t = uiStringsFor(config.language ?? "en");
+  const nav = config.nav ?? [];
+
+  useEffect(() => {
+    setOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <Footer
-      smallprint={
-        <>
-          <span>© {new Date().getFullYear()} {brandName}. Images are sized in your own browser.</span>
-          {config.footerNote ? <span>{config.footerNote}</span> : null}
-        </>
-      }
-    >
-      {footerColumns.map((group) => (
-        <div className="iis-footer-col" key={group.title}>
-          <h2>{group.title}</h2>
-          <ul>
-            {group.links.map((link) => (
-              <li key={group.title + "-" + link.href + "-" + link.label}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
+    <header className="site-header" data-shipsite-header>
+      <SiteEvents />
+      <AnalyticsTags config={config} />
+      <a className="skip-link" href="#main">
+        {t.skipToContent}
+      </a>
+      <div className="wrap site-header-inner">
+        <Link className="site-brand" href="/" aria-label={`${config.brandName} home`}>
+          <BrandLock config={config} />
+          <span>{config.brandName}</span>
+        </Link>
+        <nav className="site-nav" aria-label={t.mainNav}>
+          {nav.map((item) => {
+            const active = normalize(item.href) === current;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                data-shipsite-nav-link={item.href}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="site-account">
+          <AccountArea />
         </div>
-      ))}
-    </Footer>
+        <button
+          type="button"
+          className="site-menu-button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? t.closeMenu : t.openMenu}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            {open ? <path d="M4 4l10 10M14 4L4 14" /> : <path d="M2.5 5h13M2.5 9h13M2.5 13h13" />}
+          </svg>
+        </button>
+      </div>
+      {open ? (
+        <div className="site-drawer" id="site-menu">
+          <nav aria-label={t.mainMenu}>
+            {nav.map((item) => {
+              const active = normalize(item.href) === current;
+              return (
+                <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}>
+                  {item.label}
+                </Link>
+              );
+            })}
+            <AccountArea layout="list" />
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}
+
+export function SiteFooter({ config }: { config: SiteConfig; path?: string; currentPath?: string }) {
+  const groups = config.footerGroups ?? [];
+  const t = uiStringsFor(config.language ?? "en");
+  const linked = new Set<string>();
+  for (const item of config.nav ?? []) linked.add(normalize(item.href));
+  for (const group of groups) {
+    for (const link of group.links ?? []) linked.add(normalize(link.href));
+  }
+  const rest = (config.routes ?? [])
+    .filter((route) => route.index !== false)
+    .filter((route) => !linked.has(normalize(route.path)))
+    .filter((route) => route.navLabel)
+    .map((route) => ({ label: route.navLabel as string, href: route.path }));
+
+  const consentTags = (config as unknown as {
+    analyticsConsent?: { ga4?: string; clarity?: string } | null;
+  }).analyticsConsent;
+
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="site-footer" data-shipsite-footer>
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Link className="site-brand" href="/">
+              <BrandLock config={config} />
+              <span>{config.brandName}</span>
+            </Link>
+            <p>{config.footerNote}</p>
+          </div>
+          {groups.map((group) => (
+            <div className="footer-group" key={group.title}>
+              <h2>{group.title}</h2>
+              <ul>
+                {(group.links ?? []).map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {rest.length ? (
+            <div className="footer-group">
+              <h2>{t.morePages}</h2>
+              <ul>
+                {rest.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+        <AnalyticsConsent
+          ga4={consentTags?.ga4}
+          clarity={consentTags?.clarity}
+          policyHref="/cookies/"
+          strings={{
+            title: t.consentTitle,
+            body: t.consentBody,
+            allow: t.consentAllow,
+            deny: t.consentDeny,
+            granted: t.consentGranted,
+            off: t.consentOff,
+            offState: t.consentOffState,
+            policy: t.consentPolicy,
+          }}
+        />
+        <p className="footer-note">
+          © {year} {config.brandName}. {t.footerRights} {t.footerLine}
+        </p>
+      </div>
+    </footer>
   );
 }

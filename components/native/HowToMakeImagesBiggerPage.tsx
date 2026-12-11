@@ -1,51 +1,45 @@
-// The guide: a visitor who typed "make an image bigger" may mean kilobytes or
-// pixels. The page settles which, shows the two routes side by side, and hands
-// them to the tool at the end.
-import content from "../../content/how-to-make-images-bigger.json";
-import type { PageContent } from "@/lib/content";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { siteConfig } from "@/lib/site-config";
-import { ClosingAction, Faq, SectionList, CopyInline } from "./PageParts";
-import { ToolLine } from "./DocPage";
+import { Faq, SectionProse, Toc, type FaqItem, type Section } from "./ContentBlocks";
+import { ToolClosing, ToolLink, splitLead } from "./PageParts";
+import type { NativeRouteProps } from "./registry";
 
-const page = content as unknown as PageContent;
+/**
+ * A guide: the reader came to learn the difference between pixels and file
+ * size, so the page is a reading column with its own index on the left and one
+ * entrance to the tool, not a second copy of the tool.
+ */
+export function HowToMakeImagesBiggerPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language ?? "en");
+  const sections = (content.sections ?? []) as Section[];
+  const faq = (content.faq ?? []) as FaqItem[];
+  const [first, rest] = splitLead(content.heroText ?? "");
+  const cta = content.ctas?.[0];
 
-export default function HowToMakeImagesBiggerPage() {
-  const ui = uiStringsFor("en");
-  const sections = page.sections ?? [];
   return (
     <>
-      <SiteHeader config={siteConfig} current="/how-to-make-images-bigger/" />
+      <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <section className="iis-doc-head">
-          <div className="iis-wrap iis-guide-head">
-            <h1 className="iis-h1">{page.h1}</h1>
-            <p className="iis-lead"><CopyInline text={page.heroText} /></p>
-            <ToolLine href="/#tool" label={ui.openTheTool} />
+        <section className="guide-hero">
+          <div className="guide-hero-inner">
+            <h1>{content.h1}</h1>
+            <p>{first}</p>
+            {rest ? <p>{rest}</p> : null}
+            <ToolLink cta={cta} />
           </div>
         </section>
-        <div className="iis-doc">
-          <div className="iis-wrap iis-doc-grid">
-            <nav className="iis-doc-index" aria-label={ui.onThisPage}>
-              <ol>
-                {sections.map((section) => (
-                  <li key={section.id}>
-                    <a href={"#sec-" + section.id}>{section.title ?? section.id}</a>
-                  </li>
-                ))}
-                {page.faq?.length ? <li><a href="#sec-faq">Questions</a></li> : null}
-              </ol>
-            </nav>
-            <div className="iis-doc-body">
-              <SectionList content={page} />
-              <Faq content={page} heading={ui.faqHeading} />
-            </div>
+        <div className="wrap guide-layout guide-main">
+          <Toc sections={sections} heading={t.onThisPage} />
+          <div className="guide-body">
+            {sections.map((section) => (
+              <SectionProse key={section.id} section={section} />
+            ))}
           </div>
         </div>
-        <ClosingAction href="/#tool" label={ui.sizeAnImage} />
+        <Faq items={faq} heading={t.faqHeading} />
+        <ToolClosing cta={cta} />
       </main>
-      <SiteFooter config={siteConfig} />
+      <SiteFooter config={config} path={route.path} />
     </>
   );
 }

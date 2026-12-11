@@ -1,75 +1,91 @@
 "use client";
 
-// The contact form: two fields and a button that posts to the site's own
-// Worker, and says in the status line whether the message was stored.
-import { useRef, useState, type FormEvent } from "react";
-import type { UiStrings } from "@/lib/ui-strings";
+import { useRef, useState } from "react";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-export function ContactForm({ ui }: { ui: UiStrings }) {
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [message, setMessage] = useState("");
-  const requestId = useRef<string>("");
+type State = { kind: "idle" | "sending" | "ok" | "error"; message: string };
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+function newRequestId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  // Fallback: 36-char uuid v4 shape, which is what the Worker validates.
+  const hex = "0123456789abcdef";
+  let out = "";
+  for (let i = 0; i < 36; i += 1) {
+    if (i === 8 || i === 13 || i === 18 || i === 23) out += "-";
+    else if (i === 14) out += "4";
+    else out += hex[Math.floor(Math.random() * 16)];
+  }
+  return out;
+}
+
+/** The site's own contact form: posts to this site's Worker, which stores it. */
+export function ContactForm() {
+  const t = uiStringsFor("en");
+  const [state, setState] = useState<State>({ kind: "idle", message: "" });
+  // One id per message: a retry after a network error reuses it, so the Worker
+  // stores the message once instead of twice.
+  const requestId = useRef<string>(newRequestId());
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    // One UUID per message the visitor sends: a real retry keeps it, so a
-    // repeated submit stores one row and the visitor sees the message was kept.
-    if (!requestId.current) {
-      requestId.current =
-        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-          ? crypto.randomUUID()
-          : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-              const r = (Math.random() * 16) | 0;
-              return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-            });
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    if (!email || !message) {
+      setState({ kind: "error", message: t.contactMissing });
+      return;
     }
-    setState("sending");
-    setMessage(ui.contactSending);
+    setState({ kind: "sending", message: t.contactSending });
+    // A request that never settles would leave the visitor on "Sending…" for
+    // ever, so the form gives up on its own and says what to do next.
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 25000);
     try {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
-        headers: { "content-type": "application/json", "x-requested-with": "fetch" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: String(data.get("email") ?? ""),
-          message: String(data.get("message") ?? ""),
-          page: typeof window === "undefined" ? "" : window.location.pathname,
           request_id: requestId.current,
+          email,
+          message,
+          page: window.location.pathname,
         }),
+        signal: controller.signal,
       });
-      const body = await response.json().catch(() => null);
-      if (!response.ok || !body?.ok) throw new Error("refused");
-      setState("sent");
-      setMessage(ui.contactSent);
+      if (!response.ok) throw new Error(String(response.status));
+      setState({ kind: "ok", message: t.contactStored });
       form.reset();
+      requestId.current = newRequestId();
     } catch {
-      setState("error");
-      setMessage(ui.contactError);
+      setState({ kind: "error", message: t.contactFailed });
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 
   return (
-    <form className="iis-contact-form" data-shipsite-contact="" onSubmit={submit}>
-      <label className="iis-field">
-        <span>{ui.contactEmail}</span>
-        <input className="iis-input" type="email" name="email" required autoComplete="email" placeholder="you@example.com" />
+    <form className="contact-form" data-shipsite-contact onSubmit={onSubmit} noValidate>
+      <label>
+        {t.contactEmailLabel}
+        <input type="email" name="email" autoComplete="email" required />
+        <span className="field-hint">{t.contactEmailHint}</span>
       </label>
-      <label className="iis-field">
-        <span>{ui.contactMessage}</span>
-        <textarea
-          className="iis-input iis-textarea"
-          name="message"
-          rows={6}
-          required
-          placeholder={ui.contactMessageHint}
-        />
+      <label>
+        {t.contactMessageLabel}
+        <textarea name="message" required />
+        <span className="field-hint">{t.contactMessageHint}</span>
       </label>
-      <button className="iis-primary" type="submit" aria-busy={state === "sending"} disabled={state === "sending"}>
-        {state === "sending" ? ui.contactSendingButton : ui.contactSend}
+      <button className="ss-primary" type="submit" disabled={state.kind === "sending"}>
+        {state.kind === "sending" ? t.contactSending : t.contactSend}
       </button>
-      <p className="iis-form-status" data-shipsite-status="true" role="status" aria-live="polite">
-        {message}
+      <p
+        className={state.kind === "error" ? "contact-status is-error" : "contact-status"}
+        data-shipsite-status
+        role="status"
+        aria-live="polite"
+      >
+        {state.message}
       </p>
     </form>
   );

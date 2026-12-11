@@ -1,78 +1,116 @@
 {
-  "title": "Refund and Cancellation — Increase Image Size",
-  "description": "How to cancel Pro, what happens to the period you paid for, and when a refund is given in full. The terms in plain words.",
-  "h1": "Refund and cancellation",
-  "heroText": "You can stop Pro whenever you like. This page says what happens to the time you paid for and when money comes back.",
+  "title": "Increase Image Size Refund and Cancellation Policy",
+  "description": "How to cancel a Pro or Studio plan, request a refund for your latest payment, and what a refund covers on Increase Image Size.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "Plans on Increase Image Size renew until you cancel. You can cancel any time from your account, and if your latest payment was a mistake or the plan did not do what this page promised, write to us and we will look at a refund for that payment. This page states the terms.",
   "ctas": [
     {
-      "label": "Contact us about a charge",
+      "label": "Cancel or ask for a refund",
       "href": "/contact/",
       "primary": true
     },
     {
-      "label": "Back to pricing",
+      "label": "See the plans and prices",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "To cancel, choose [Manage or cancel your subscription](/pricing/#manage-subscription) on Pricing. Pro stays active to the end of the month or year you paid for, then stops, and the free tool remains available with no charge at all.",
+      "id": "cancel",
+      "title": "Cancelling a plan",
+      "body": "Cancelling takes one step in your account and stops the next charge. Until that date you keep what you paid for.",
       "items": [
         {
-          "title": "Monthly Pro",
-          "body": "Cancel before the next renewal date and there is no further charge. Nothing is taken after the cancel takes effect."
+          "title": "Cancel any time",
+          "body": "Pro and Studio are monthly or yearly plans. Cancel whenever you like and no future payment is taken."
         },
         {
-          "title": "Yearly Pro",
-          "body": "Cancel at any point in the year and the remaining days stay useable until the year ends."
+          "title": "What stays until the end",
+          "body": "You keep the batch limit, saved presets and size reports your plan gives until the end of the period you paid for."
+        },
+        {
+          "title": "Yearly plans",
+          "body": "A yearly plan is charged once for twelve months. It renews automatically unless you cancel before that date, and part of a year that went unused is not refunded."
         }
       ]
     },
     {
       "id": "refunds",
-      "title": "Refunds",
-      "body": "A refund in full is given if you ask within 14 days of the charge, or if you were charged after cancelling.",
+      "title": "When a payment is refunded",
+      "body": "The terms below are the whole policy; a refund is decided by these lines, not by a separate email.",
       "items": [
         {
-          "title": "A charge you did not make",
-          "body": "Report it through the [contact page](/contact/) with the date and amount and it is refunded in full once the payment is found."
+          "title": "Within 14 days of your first payment",
+          "body": "Write within 14 days of a first Pro or Studio payment, before you have downloaded more than a handful of results, and the payment is refunded in full. A first payment itself is never shortened or withdrawn after the refund window closes."
         },
         {
-          "title": "A renewal you did not want",
-          "body": "Tell us within 14 days of the renewal date and it is refunded, even though the plan had already begun."
+          "title": "A renewal you did not mean to keep",
+          "body": "If a renewal charged you and you cancel before using more than a handful of results in that period, write within 14 days and that payment is refunded."
         },
         {
-          "title": "After 14 days",
-          "body": "Later requests are looked at case by case, and a request for a charge you did not make is never refused."
+          "title": "A fault on our side",
+          "body": "If a paid feature does not work as this site describes it, write with the image and target that failed. The affected period is refunded whether or not the 14 days have passed."
+        },
+        {
+          "title": "Not covered: a wrong target",
+          "body": "A result that misses a portal's minimum because the target or the expected size was entered wrongly is not a fault on our side. The tool reports the bytes it made so you can see the gap before you pay again."
         }
       ]
     },
     {
       "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "One message through the [contact page](/contact/) with the payment date, the amount and the account address is enough. Refunds go back to the original payment method, usually within five to ten working days."
+      "title": "How to ask for a refund",
+      "body": "One message with the facts below is enough to start; nothing else is needed.",
+      "steps": [
+        {
+          "title": "Open the contact page and use the form",
+          "body": "Send your message through the form on the [contact page](/contact/). It reaches the owner's inbox and is where a refund request is handled."
+        },
+        {
+          "title": "Say which payment",
+          "body": "Include the plan name (Pro or Studio), whether it was monthly or yearly, and the date the payment was taken."
+        },
+        {
+          "title": "Say what went wrong",
+          "body": "For a fault, give the image's original dimensions and format, the target you typed, and the result you expected."
+        },
+        {
+          "title": "What happens next",
+          "body": "We reply to the message. An approved refund goes back to the card or payment method that paid, and your bank usually takes a few working days to show it."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not-refunded",
+      "title": "Charges that are not refunded",
+      "body": "Two cases fall outside the policy above, and both are named so no buyer is surprised.",
+      "items": [
+        {
+          "title": "Time already used",
+          "body": "A period whose limits were largely used is not refunded for the remainder of the month or year, because the allowance was drawn."
+        },
+        {
+          "title": "Tax and currency differences",
+          "body": "A refund returns the amount we charged. Tax collected by the payment provider and any currency or bank fee charged by your card issuer are outside our control."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Refund and cancellation — Increase Image Size",
-        "description": "How to cancel Pro and when a refund is given.",
-        "author": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
-        },
-        "mainEntityOfPage": "https://increase-image-size.com/refund/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy",
+    "url": "https://increase-image-size.com/refund/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    }
   }
 }

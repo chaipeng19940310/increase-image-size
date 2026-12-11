@@ -1,6 +1,6 @@
 {
-  "title": "Increase Image Size to an Exact KB or MB Target, Free Online",
-  "description": "Raise an image file's size to the exact KB or MB a form requires, in your browser: measured bytes and pixels shown before you download. No signup.",
+  "title": "Increase Image Size – Hit a KB or Pixel Minimum in Your Browser",
+  "description": "Make one image meet a form's minimum file size or pixel size, in your browser, and see the exact bytes, pixels and format before you download.",
   "brandName": "Increase Image Size",
   "domain": "increase-image-size.com",
   "language": "en",
@@ -9,11 +9,11 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Increase Image Size to an Exact KB or MB Target, Free",
-      "description": "Increase image size to the exact KB or MB a form asks for, free and without sign-up. Measure the bytes, keep the pixels, download the file in your browser.",
+      "title": "Increase Image Size to a KB or Pixel Minimum, Free",
+      "description": "Increase image size in your browser: raise a JPEG, PNG or WebP to the KB or pixel minimum a form asks for, and see the exact bytes, pixels and format. Free, no sign-up.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Increase Image Size",
+      "navLabel": "Image size tool",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -21,7 +21,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "1671c002fa2d54f26ea63df6f639892cef6b3c8d85f276f6b38bc580d57186f5",
+      "designIrHash": "7d80519bc753c57f777c670c106ec40b99818673e812be4a6203bca5dc392f8b",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -39,7 +39,91 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:6e034862ad622230af33bf4b8bb1d60692cf075152c15f13a60bff3a13b5dd85",
+      "copyContractRef": "copy:bc018ff8e1c5cad6b3ca62b25b08e9bdf2f02943b928908389de148bc67d7581",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/increase-resolution-of-image/",
+      "contentKey": "resolution",
+      "title": "Free online image enlarger: make a photo bigger in pixels",
+      "description": "Set a width and height and enlarge a JPEG, PNG or WebP in your browser. See the exact pixel dimensions, output format and file size before you download. Free.",
+      "index": true,
+      "canonical": "/increase-resolution-of-image/",
+      "navLabel": "Image enlarger",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-resolution-of-image/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0831073ad50f7a8e24e783beba8da51ea60218d0bb417e2aaf776e17e75683df",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3762a255e7b4cc5849e4f81e28fddf98c4d45322b6f5da2433f1f4fc5d0e9bae",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/how-to-make-images-bigger/",
+      "contentKey": "how-to-make-images-bigger",
+      "title": "How to make images bigger: pixels vs file size",
+      "description": "Two different jobs hide behind \"make my image bigger\". Learn which one your form wants, then enlarge the image in your browser until it meets the target.",
+      "index": true,
+      "canonical": "/how-to-make-images-bigger/",
+      "navLabel": "Make images bigger",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-to-make-images-bigger/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6800f5cab81ae26dfda48058d771c0517f64385c89a400e32a42ebdecce2e52a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:478f4f40d72f91ea4cf2fe2281307069729e41b6a06b92b74f4d5d5f6eccd1b1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/increase-image-size-in-kb/",
+      "contentKey": "increase-image-size-in-kb",
+      "title": "Increase image size in KB or MB to meet an upload minimum",
+      "description": "A form wants at least 200 KB and your photo is 40 KB. Learn how to raise a file's size until it passes, and when the notice really means pixels instead.",
+      "index": true,
+      "canonical": "/increase-image-size-in-kb/",
+      "navLabel": "KB and MB guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-in-kb/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b4340dd85a5301b5edf8617eaa8c34aabe1f7851b3820d6ffc3d57333b18d36b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:12ecdfb6874efdaad47b41ea91b753221e4d80abfdd4234e42966173062fa86d",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -47,8 +131,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing — Increase Image Size Pro: 1,000 Images a Month",
-      "description": "See what the free tool does and what Pro adds: 1,000 images a month, 25 per batch, 20 saved presets. $9 a month or $90 a year, paid at checkout.",
+      "title": "Increase Image Size pricing | Free single images, paid for repeat work",
+      "description": "Price the paid plans for batched images, saved presets and monthly size reports. One image at a time stays free, in your browser, with no sign-up.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -59,7 +143,7 @@
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "086cc155b424327c870e34db3376e91985e1f80503d592272148c2f6a5d8ef76",
+      "designIrHash": "8ce5473cb15a43ec6620269126a7918e05dd9a4eee2c1abff2213f0089370232",
       "requiredStates": [
         "plans_ready",
         "checkout_unavailable_or_removed"
@@ -68,35 +152,7 @@
         "inspect_plan_limits",
         "select_plan_or_contact"
       ],
-      "copyContractRef": "copy:ac9e84e58d8b95bec3253131e47a7d29e1156dd0fcf84dd6cd533f6adba72ec4",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/increase-image-size-in-kb/",
-      "contentKey": "increase-image-size-in-kb",
-      "title": "Increase Image Size in KB to an Exact Target, Free Online",
-      "description": "Increase image size in KB to 50, 100, 200 or any number a form states, free and without sign-up. Measure the bytes, keep the pixels, download in your browser.",
-      "index": true,
-      "canonical": "/increase-image-size-in-kb/",
-      "navLabel": "Increase in KB",
-      "role": "tool_variant",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/increase-image-size-in-kb/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "033aedf844b56a54fd41006043804d63e3c86d76ef0fe555ded167cece6eff39",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:96b8784e4591fb722e1780082e92ab340d21c67088c6e5cc60fdad66aa29e75c",
+      "copyContractRef": "copy:f081f7cc43ca16bf67dc9ec99689b3aedbda51e1e4ea238b08b4bcc5ebca6460",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -104,19 +160,19 @@
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About Increase Image Size: the Tool, Where It Runs, Who Runs It",
-      "description": "Who is behind Increase Image Size, how the tool reads your file and what target it returns, the limits that follow from running in your browser, and what it leaves out on purpose.",
-      "index": true,
+      "title": "About Increase Image Size",
+      "description": "Who runs Increase Image Size, what its browser tool reads and returns, what it leaves out on purpose, and how to reach the person who maintains it.",
+      "index": false,
       "canonical": "/about/",
       "navLabel": "About",
       "role": "about",
       "routeArchetype": "article_guide",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/about/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "62ed4e3fdb2f8e1a617bbf9a26c48992184fd2287e899e5fdacb9c9c37bf275c",
+      "designIrHash": "c352dfd5384f44bc698f290127eb527381df7d457546f2d2b92cd94dfc42ae91",
       "requiredStates": [
         "ready"
       ],
@@ -124,7 +180,7 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:31a6b8a954384b5275c5aeb094c35ab9922a1f45d3f9ef385e9193d1a273d7e9",
+      "copyContractRef": "copy:740fcb1c213d8eb95e6f0a44ad769c878b14e1f8f6aa6709ec87c885f5a63393",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -133,18 +189,18 @@
       "path": "/contact/",
       "contentKey": "contact",
       "title": "Contact Increase Image Size",
-      "description": "Write in about an image that did not reach its target, a feature you expected, a Pro payment or a deletion request. The message form goes straight to the owner.",
-      "index": true,
+      "description": "Write through the form on this page about a wrong result, a missing feature, a plan or billing question, or a privacy request.",
+      "index": false,
       "canonical": "/contact/",
       "navLabel": "Contact",
       "role": "contact",
       "routeArchetype": "article_guide",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "1b4aa3dc50c3408471edbe1d89f7d3ce2e917cfaa1e90de9bdc628c5f4c9bed1",
+      "designIrHash": "26771042acac2fe99e35e17f2887ce22849fc044ac81191b17e00d9612480210",
       "requiredStates": [
         "ready"
       ],
@@ -152,7 +208,7 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:32c7c5629c07a914a16dc2f1bdc9cea9c675607ade445fcfc02eb197c7fadccb",
+      "copyContractRef": "copy:f97fe8f6f0017a9dd69e955fbc452b9f355ef9564506aafce63d272f41cce624",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -160,19 +216,19 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy — Increase Image Size",
-      "description": "What Increase Image Size keeps and what it never sees: your images stay in your browser, and the only data held is what an account or a payment creates.",
-      "index": true,
+      "title": "Privacy policy | Increase Image Size",
+      "description": "Your images are enlarged in your browser and never uploaded. What the site keeps, why, and how to have it deleted.",
+      "index": false,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
       "role": "legal",
       "routeArchetype": "legal",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "68b6699ade97fd3cc6944781480914591ba6e20aab129d1132c1aa29f9cfea98",
+      "designIrHash": "bafe69acd752b71357284a0a06b5ffc35fb0d5034848e480555cf2d460b0633d",
       "requiredStates": [
         "ready"
       ],
@@ -180,7 +236,7 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:bb1eb8dcbccc315f1f4d4907bca7cbb233da11c273e2d6773658367fe96f271e",
+      "copyContractRef": "copy:25327a33396a11d9594c93da7e0cfb11822d64540b2b63859b56f2518bb5230d",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -188,19 +244,19 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Use — Increase Image Size",
-      "description": "The rules for using Increase Image Size: what the free tool and Pro cover, what you may upload, how payments and cancellation work, and where responsibility sits.",
-      "index": true,
+      "title": "Terms of use | Increase Image Size",
+      "description": "The rules for using Increase Image Size: your images stay yours, what the tool does and does not promise, and how paid plans work.",
+      "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
       "role": "legal",
       "routeArchetype": "legal",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/terms/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "a30f794fed119f5094ec7ddd9e07c9e8a0a4686925fe3d40164f35a054c0c427",
+      "designIrHash": "2530c42ecbcce38565d30b2d084ec05f547a5ff2116090668df7b6bd2e161fbe",
       "requiredStates": [
         "ready"
       ],
@@ -208,7 +264,7 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:1f7bef18c0ff9e2850c6a36f7c2e54dab1d42215d9bd862127d1b77cc48ab77d",
+      "copyContractRef": "copy:8c871b69db2ba9cc32d9e73a3db23c05299df6a6bed47da8b03966e9ed3b6d55",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -216,19 +272,18 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie Policy — Increase Image Size",
-      "description": "Cookie Policy for Increase Image Size: data practices, commitments, and how to reach the operator.",
-      "index": true,
+      "title": "Increase Image Size Cookies Policy",
+      "description": "How Increase Image Size uses cookies and local storage, what the tool keeps on your device, and how to clear it from your browser.",
+      "index": false,
       "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
+      "navLabel": "Increase Image Size Cookies Policy",
       "routeArchetype": "legal",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/cookies/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "b635e2ffaf0c7627761a59cf98419eee9f66d65525c2d005e540cf5b6b3f089f",
+      "designIrHash": "05bcd66f96c97794d71c3f84866e2063eac36a335f964bb8052d62fddf90cb2c",
       "requiredStates": [
         "ready"
       ],
@@ -236,7 +291,7 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:3f65bad20ddf9c156dec62d68c994151f3908cf768e1a21cdf09fdfc9119b10c",
+      "copyContractRef": "copy:341321d933b61a9bb95fea43a5b3f9adb60c238d6f6c6b9f9b0fb23ac5a0b427",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -244,19 +299,18 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund and Cancellation — Increase Image Size",
-      "description": "How to cancel Pro, what happens to the period you paid for, and when a refund is given in full. The terms in plain words.",
-      "index": true,
+      "title": "Increase Image Size Refund and Cancellation Policy",
+      "description": "How to cancel a Pro or Studio plan, request a refund for your latest payment, and what a refund covers on Increase Image Size.",
+      "index": false,
       "canonical": "/refund/",
-      "navLabel": "Refund and cancellation",
-      "role": "legal",
+      "navLabel": "Increase Image Size Refund and Cancellation Policy",
       "routeArchetype": "legal",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/refund/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "9da6e28aab566f7661f8433a42b0d54a6a7c1e23196dcbb7e052aa5e7f0c2e14",
+      "designIrHash": "8b21b55ddfa60c465b6a237c7967bff09fd37e701cf4abd22abcf8ac64c6f410",
       "requiredStates": [
         "ready"
       ],
@@ -264,63 +318,7 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:23f4da65c30298aa9111f03a2380dda2eb015d251ded5daef20d21b7a47e0882",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/increase-resolution-of-image/",
-      "contentKey": "increase-resolution-of-image",
-      "title": "Increase Image Resolution vs. File Size: What Changes",
-      "description": "Most \"increase image resolution\" searches are a minimum file size problem. See what Increase Image Size changes, what it cannot, and what to do about sharpness.",
-      "index": false,
-      "canonical": "/increase-resolution-of-image/",
-      "navLabel": "Resolution or file size",
-      "role": "article",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/increase-resolution-of-image/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "c4ac1a60d0b5375f5e4d62b3f41636c1f45ef92851e2e1b3b9245de254ae1901",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:925d93eff236aa598d2851174311bb39328d43c36c6bc6b1f36a77eb688eecaf",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/how-to-make-images-bigger/",
-      "contentKey": "how-to-make-images-bigger",
-      "title": "How to Make an Image Bigger: File Size or Pixels?",
-      "description": "Make an image bigger the way the form means it: more KB, more pixels or a wider display. Free, in your browser, no signup, target checked.",
-      "index": false,
-      "canonical": "/increase-image-size-in-kb/",
-      "navLabel": "Make an image bigger",
-      "role": "article",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/how-to-make-images-bigger/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "e83e8a59d603a6f702f12812a37d2af3bc54a66e2300ef51adc0781dca87d3fe",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:b8f47cbd1e315c0872f3d82ace235b966e5b19bfedc04d85bcddf06564711885",
+      "copyContractRef": "copy:56c76ab16991c1cacfc8a2dbd438b16538f4e483e4bdfeecc89003234fb8e64f",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
@@ -344,89 +342,106 @@
       "href": "/pricing/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Guides",
+          "href": "/how-to-make-images-bigger/"
+        },
+        {
+          "label": "Image enlarger",
+          "href": "/increase-resolution-of-image/"
+        },
+        {
+          "label": "KB and MB guide",
+          "href": "/increase-image-size-in-kb/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-    "background": "#07282c",
-    "surface": "#0e3a3e",
-    "text": "#f2ede0",
-    "accent": "#e7b44a",
+    "background": "#e6eae8",
+    "surface": "#fafbf9",
+    "text": "#12211b",
+    "accent": "#0a5a3b",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "A counter with two sides: the work on the left, the printed",
-    "navigationModel": "One row on a desktop: mark and wordmark, three links grouped",
-    "heroComposition": "Two-line headline at the left edge, one sentence under it, t",
-    "radiusFamily": "docket 3px (paper is cut square), tool frame 16px, controls",
-    "buttonGeometry": "The primary is one flat brass fill, 52px tall, 10px radius,",
-    "surfaceTreatment": "No borders and no shadows on frames or sections: the tool fr",
-    "backgroundTexture": "None. The only textured surface is the docket's paper tone.",
-    "dataDisplay": "The docket: label left in muted ink, figure right in tabular",
-    "iconLanguage": "No icon set: a 2px upload arrow in the drop zone, a 2px chev",
+    "layoutArchetype": "One workbench per page: a full-bleed ink-green field carryin",
+    "navigationModel": "One row on a desktop: the mark and wordmark at the left, fou",
+    "heroComposition": "The heading sits on two lines at the left of the ink-green f",
+    "radiusFamily": "8px on fields, buttons and chips; 12-16px on the tool card a",
+    "buttonGeometry": "44-52px tall, flat single fill, 8px radius, sentence case, o",
+    "surfaceTreatment": "Two surfaces only: the ink-green field and the slip-white ca",
+    "backgroundTexture": "None. The only drawn marks are the measurement rail and the",
+    "dataDisplay": "Tabular figures, right-aligned values, one PASS/FAIL chip pe",
+    "iconLanguage": "Drawn in code only: 2px corner brackets for a file, a notch",
     "sectionSequence": [
-      "tool",
-      "how-it-works",
-      "when-forms-reject",
-      "limits-and-privacy",
-      "questions-people-ask",
-      "closing"
+      "ink-green-field-h1-one-sentence-the-tool",
+      "how-it-works-in-three-steps",
+      "the-sample-portrait-and-what-the-two-numbers-mean",
+      "what-the-tool-will-not-do",
+      "questions",
+      "one-action-back-to-the-tool"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "the tool frame settles 6px upward once on load, 420ms",
-      "the docket's rows and stamp rise 6px and fade in as the meas",
-      "the stamp settles from 1.5 degrees to its resting 2.5 degree"
+      "the measurement rail's fill grows from the file's value towa",
+      "the receipt itself rises 10px and fades in as one sheet when",
+      "the drop slot's dashed edge turns solid and thickens while a"
     ],
-    "typeScale": 1.45,
-    "headingWeight": 700,
+    "typeScale": 1.35,
+    "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 60,
+    "contentMeasure": 68,
     "maxWidth": 1200,
     "colors": {
-      "background": "#07282c",
-      "surface": "#0e3a3e",
-      "text": "#f2ede0",
-      "accent": "#e7b44a",
-      "secondary": "#7ea39c",
+      "background": "#e6eae8",
+      "surface": "#fafbf9",
+      "text": "#12211b",
+      "accent": "#0a5a3b",
+      "secondary": "#a5342a",
       "gradient": {
         "angle": 165,
-        "from": "#223930",
-        "to": "#4a5235"
+        "from": "#ccd9d3",
+        "to": "#a4bfb4"
       },
-      "font": "'IBM Plex Sans','Helvetica Neue',Arial,sans-serif",
-      "headingFont": "'Chivo','Helvetica Neue',Arial,sans-serif"
+      "font": "'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif",
+      "headingFont": "'Instrument Sans','Public Sans',system-ui,sans-serif"
     },
     "variantDefaults": {
-      "hero": "Headline in two lines at most on a desktop and three at 390,",
-      "tool": "One frame one step lighter than the ground, split into the w",
-      "steps": "Four steps in reading order, each numbered by a small solid",
-      "cards": "Definition rows on the ground with no boxes and no icons: la",
-      "faq": "One disclosure style on the whole site: question in the head",
-      "table": "Rows grouped under small headings, the Pro column tinted wit",
-      "form": "Fields one step lighter than the ground with a 2px edge, lab",
-      "dropzone": "2px dashed #7EA39C on #144A4E with a 2px upload arrow and th"
+      "hero": "A full-bleed ink-green field; heading two lines at the left,",
+      "tool": "One slip-white card, single column: drop slot, three target",
+      "cards": "Flat tone-step panels on the sage paper, one line of heading",
+      "table": "Header row in the heading face at small size, figures tabula",
+      "steps": "A vertical rail in the accent with the number set at text si",
+      "faq": "A definition list at reading measure: question in the headin",
+      "media": "A print with a 6px slip-white edge and a 10px radius, captio"
     },
-    "aestheticDirection": "registry-counter measure: a petrol ink field, one printed we",
+    "aestheticDirection": "checkpoint ink: the cool mineral grey-green of an inspection",
     "customDialect": {
       "space": {
         "related": 0.9,
-        "group": 1.1,
-        "section": 1.25
+        "group": 1,
+        "section": 1.15
       },
       "headingTracking": "-0.02em",
-      "displayFloorBoost": 1.15,
+      "displayFloorBoost": 1.05,
       "textureOpacity": 0,
       "motion": {
         "duration": 0.9,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "A 50 KB form checks 51,200 bytes.",
-      "lede": "Raise a JPEG, PNG or WebP to the exact KB or MB a form states, then read the measured bytes before you download."
+      "headline": "Increase Image Size to a KB or Pixel Minimum",
+      "lede": "Some forms reject a photo for being too small, and they usually do not say whether they mean file size or pixel dimensions."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -436,67 +451,64 @@
       "type": "shell",
       "children": [
         {
-          "type": "nav"
+          "type": "nav",
+          "label": "Header: mark and wordmark left, four links grouped close beside them, on the pal"
         },
         {
           "type": "hero",
-          "variant": "headline in two lines at the left edge, one sentence under i",
+          "variant": "full-bleed ink-green field: the h1 on two lines at the left",
           "emphasis": "lead",
-          "motion": "the frame settles in 6px from below once on load, 420ms"
+          "motion": "the field's contents fade and rise once on load, 320ms; noth"
         },
         {
           "type": "tool",
-          "variant": "one frame, one step lighter than the ground: the working sid",
-          "source": "tool",
-          "capability": "increase-to-target",
-          "motion": "the docket's rows and stamp arrive 6px up and fade in as the"
-        },
-        {
-          "type": "steps",
-          "variant": "four steps in one row, each numbered by a small solid block",
-          "source": "how-it-works"
+          "variant": "one slip-white card in a single column: a wide drop slot, th",
+          "capability": "raise-image-size",
+          "motion": "the receipt's rows rise 8px and fade in, staggered 60ms; the"
         },
         {
           "type": "row",
           "children": [
             {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "four sub-headed items stacked, each one short paragraph, mea",
-                  "source": "when-forms-reject"
-                }
-              ]
+              "type": "steps",
+              "variant": "three steps on a vertical rail, the number in the accent at",
+              "source": "how-it-works",
+              "span": 7
             },
             {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "the photograph set flush to the column, cut square, one line",
-                  "source": "when-forms-reject"
-                }
-              ]
+              "type": "cards",
+              "variant": "two stacked panels: KB is weight, px is size, each with a sm",
+              "source": "file-size-and-dimensions",
+              "span": 5
             }
           ]
         },
         {
-          "type": "cards",
-          "variant": "two facts as plain definition rows on the ground, no boxes,",
-          "source": "limits-and-privacy"
+          "type": "row",
+          "children": [
+            {
+              "type": "media",
+              "variant": "a 4:5 print set on the sage ground with a thin pine edge, a",
+              "source": "file-size-and-dimensions",
+              "label": "the sample portrait figure with its measured receipt beside it",
+              "span": 5
+            },
+            {
+              "type": "prose",
+              "variant": "the edges as a two-column list, each a short heading and one",
+              "source": "limitations",
+              "span": 7
+            }
+          ]
         },
         {
           "type": "faq",
-          "variant": "one disclosure style only: question in the heading face, ans",
-          "source": "questions-people-ask"
+          "variant": "questions as a definition list at reading measure, question"
         },
         {
           "type": "actions",
-          "variant": "one underlined text link back to the tool on this page, no f",
-          "label": "Raise my image to the target"
+          "variant": "one solid primary that says the tool's own verb and links to",
+          "label": "closing action back to the tool"
         },
         {
           "type": "footer"
@@ -505,222 +517,6 @@
     }
   },
   "routeCompositions": {
-    "/increase-image-size-in-kb/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "same headline treatment as the home, one sentence, the tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "the same frame with the unit preset to KB and the target pre",
-            "source": "tool",
-            "capability": "increase-to-target"
-          },
-          {
-            "type": "cards",
-            "variant": "the four common form values as four plain rows: value left,",
-            "source": "kb-presets"
-          },
-          {
-            "type": "prose",
-            "variant": "reading column at 60 characters with one sub-heading",
-            "source": "lossless-padding"
-          },
-          {
-            "type": "cards",
-            "variant": "two facts as definition rows, no boxes",
-            "source": "limits-and-privacy"
-          },
-          {
-            "type": "actions",
-            "variant": "one underlined link back to the tool on this page",
-            "label": "Increase my image to 50 KB"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one short headline and one sentence, no picture",
-            "emphasis": "lead"
-          },
-          {
-            "type": "actions",
-            "variant": "a two-state control, Monthly and Yearly, Monthly selected on",
-            "label": "Billing period"
-          },
-          {
-            "type": "cards",
-            "variant": "two plan cards side by side at equal height: Free quiet with",
-            "source": "plans"
-          },
-          {
-            "type": "table",
-            "variant": "one comparison table with grouped rows and the Pro column ti",
-            "source": "comparison"
-          },
-          {
-            "type": "prose",
-            "variant": "three short paragraphs at reading measure with the refund te",
-            "source": "refunds"
-          },
-          {
-            "type": "faq",
-            "variant": "collapsed questions, one disclosure style",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/about/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "the page's h1 and one sentence, nothing decorative",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "reading column, one sub-heading per step of how the measurem",
-                    "source": "how-a-result-is-made"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "a short list of things the tool deliberately does not do, on",
-                    "source": "what-it-leaves-out"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "short paragraphs with the contact link inside the sentence,",
-            "source": "who-runs-it"
-          },
-          {
-            "type": "actions",
-            "variant": "one underlined link to the tool on the home page",
-            "label": "Increase an image now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "the page's h1, one sentence, the form in sight of it",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "reading column listing what to include and when a reply come",
-                    "source": "what-to-write-about"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "form",
-                    "variant": "three fields and a send button in one panel one step lighter",
-                    "label": "Message the owner",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "name",
-                        "required": true,
-                        "inputType": "text"
-                      },
-                      {
-                        "type": "input",
-                        "label": "Your email",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "What happened",
-                        "name": "message",
-                        "placeholder": "Which form, what target it asked for, and what the file did.",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "one short paragraph at reading measure",
-            "source": "what-we-cannot-help-with"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/increase-resolution-of-image/": {
       "root": {
         "type": "shell",
@@ -730,33 +526,57 @@
           },
           {
             "type": "hero",
-            "variant": "an article opening: the h1 and one sentence, no tool",
-            "emphasis": "lead"
+            "variant": "same ink-green field, but the h1 names pixels and the tool o",
+            "emphasis": "lead",
+            "motion": "one fade and rise on load"
+          },
+          {
+            "type": "tool",
+            "variant": "the same single-column card preset for pixels: width and hei",
+            "capability": "raise-image-size"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "running text at reading measure with the three outputs set a",
+                "source": "what-it-returns",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "a tone-step panel that holds the privacy statement beside wh",
+                "source": "why-in-the-browser",
+                "span": 6
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "a short list of what is not gained, each line answered by th",
+                "source": "what-enlarging-pixels-does-not-do",
+                "span": 7
+              },
+              {
+                "type": "cards",
+                "variant": "the worked example as a small receipt card: 720 x 1080 in, 1",
+                "source": "worked-example",
+                "span": 5
+              }
+            ]
           },
           {
             "type": "prose",
-            "variant": "reading column at 60 characters, one sub-heading per idea",
-            "source": "two-different-numbers"
-          },
-          {
-            "type": "prose",
-            "variant": "reading column with a short list of what the tool does and d",
-            "source": "what-the-tool-changes"
-          },
-          {
-            "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "when-higher-resolution-is-the-real-fix"
-          },
-          {
-            "type": "prose",
-            "variant": "reading column closing on what the tool will not do",
-            "source": "what-not-to-expect"
+            "variant": "one paragraph naming the paid path once, no price repeated",
+            "source": "when-to-batch"
           },
           {
             "type": "actions",
-            "variant": "one underlined link to the tool on the home page",
-            "label": "Increase the file size instead"
+            "variant": "one solid primary, the tool's own verb, linking to #tool"
           },
           {
             "type": "footer"
@@ -773,38 +593,196 @@
           },
           {
             "type": "hero",
-            "variant": "an article opening: the h1 and one sentence naming the three",
+            "variant": "the same field but shallower: the guide's h1 and one sentenc",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "variant": "three short definitions, each its own sub-heading",
-            "source": "three-meanings"
+            "variant": "the opening distinction set as two labelled paragraphs with",
+            "source": "which-bigger"
           },
           {
             "type": "prose",
-            "variant": "reading column for the file-size route, ending on the tool b",
-            "source": "route-file"
+            "variant": "running text with the size arithmetic set as tabular lines",
+            "source": "bigger-in-pixels"
           },
           {
             "type": "prose",
-            "variant": "reading column for the pixel route, saying plainly what it c",
-            "source": "route-pixels"
+            "variant": "running text, its three methods as a numbered list at readin",
+            "source": "bigger-in-bytes"
           },
           {
             "type": "prose",
-            "variant": "reading column for the display route",
-            "source": "bigger-on-screen"
+            "variant": "a tone-step panel holding the practical ceiling, no slogan",
+            "source": "how-far-to-go"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "the closing checklist, one line per check",
+                "source": "checking-the-file",
+                "span": 7
+              },
+              {
+                "type": "actions",
+                "variant": "one solid primary into the tool by name, plus one quiet seco",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/increase-image-size-in-kb/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "the same field, shallower: the KB guide's h1 and one sentenc",
+            "emphasis": "lead"
           },
           {
             "type": "prose",
-            "variant": "a short closing checklist of which route to take",
-            "source": "which-route"
+            "variant": "the two opposite failures set side by side as two labelled p",
+            "source": "minimum-versus-ceiling"
+          },
+          {
+            "type": "steps",
+            "variant": "the worked method as five numbered steps on the vertical rai",
+            "source": "steps"
+          },
+          {
+            "type": "prose",
+            "variant": "the reason padding fails, set at reading measure with the fi",
+            "source": "why-not-pad"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "what changes bytes: format, quality, pixels, as a plain list",
+                "source": "byte-size-reality",
+                "span": 6
+              },
+              {
+                "type": "prose",
+                "variant": "the honest edge, in a tone-step panel",
+                "source": "when-a-tool-is-not-enough",
+                "span": 6
+              }
+            ]
           },
           {
             "type": "actions",
-            "variant": "one underlined link to the tool on the home page",
-            "label": "Make the file bigger"
+            "variant": "one solid primary naming the tool's verb, linking to /#tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "a short ink-green band: one-line h1, the billing toggle with",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan columns side by side; the recommended one carries",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "grouped rows under small headings, the recommended column ti",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed questions, one answer each",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "the trust line and one quiet link to the refund policy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "the ink-green field at half depth: the page's h1 and one sen",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "the method described as what the receipt contains, with a sm",
+            "source": "what-a-result-looks-like"
+          },
+          {
+            "type": "cards",
+            "variant": "the deliberate omissions as plain panels, one line each",
+            "source": "what-it-leaves-out"
+          },
+          {
+            "type": "prose",
+            "variant": "the plain statement of who runs the site with the contact pa",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "a short field: the h1 and one sentence, with the message for",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "what to include, as a short list beside the form's expectati",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "variant": "the honest limits, one line each",
+            "source": "what-we-cannot-help-with"
           },
           {
             "type": "footer"
@@ -821,27 +799,27 @@
           },
           {
             "type": "hero",
-            "variant": "document opening: the h1 and one sentence",
-            "emphasis": "lead"
+            "variant": "a shallow field with the document's h1 only",
+            "emphasis": "quiet"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
+            "variant": "running text at reading measure",
             "source": "your-images"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "what-is-kept"
+            "variant": "running text at reading measure",
+            "source": "what-the-site-keeps"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "cookies-and-logging"
+            "variant": "running text at reading measure",
+            "source": "measurement"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
+            "variant": "running text at reading measure",
             "source": "your-rights"
           },
           {
@@ -859,33 +837,33 @@
           },
           {
             "type": "hero",
-            "variant": "document opening: the h1 and one sentence",
-            "emphasis": "lead"
+            "variant": "a shallow field with the document's h1 only",
+            "emphasis": "quiet"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "the-service"
+            "variant": "running text at reading measure",
+            "source": "your-images-stay-yours"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "your-content"
+            "variant": "running text at reading measure",
+            "source": "what-the-tool-promises"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
+            "variant": "running text at reading measure",
             "source": "paid-plans"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "limits-of-liability"
+            "variant": "running text at reading measure",
+            "source": "independence"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "independence"
+            "variant": "running text at reading measure",
+            "source": "changes"
           },
           {
             "type": "footer"
@@ -902,23 +880,23 @@
           },
           {
             "type": "hero",
-            "variant": "document opening: the h1 and one sentence",
-            "emphasis": "lead"
+            "variant": "a shallow field with the document's h1 only",
+            "emphasis": "quiet"
           },
           {
             "type": "prose",
-            "variant": "reading column with the cookies as a short labelled list",
+            "variant": "running text at reading measure",
             "source": "what-we-set"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "what-we-do-not-do"
+            "variant": "running text at reading measure",
+            "source": "what-we-do-not-set"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "managing-cookies"
+            "variant": "running text at reading measure",
+            "source": "manage-cookies"
           },
           {
             "type": "footer"
@@ -935,23 +913,28 @@
           },
           {
             "type": "hero",
-            "variant": "document opening: the h1 and one sentence",
-            "emphasis": "lead"
+            "variant": "a shallow field with the document's h1 only",
+            "emphasis": "quiet"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed",
-            "source": "cancelling"
+            "variant": "running text at reading measure",
+            "source": "cancel"
           },
           {
             "type": "prose",
-            "variant": "reading column, sub-headed, the refund terms in plain senten",
+            "variant": "running text at reading measure",
             "source": "refunds"
           },
           {
             "type": "prose",
-            "variant": "reading column with the steps to ask, ending on the contact",
+            "variant": "running text at reading measure with the contact link in the",
             "source": "how-to-ask"
+          },
+          {
+            "type": "prose",
+            "variant": "running text at reading measure",
+            "source": "what-is-not-refunded"
           },
           {
             "type": "footer"
@@ -964,67 +947,64 @@
         "type": "shell",
         "children": [
           {
-            "type": "nav"
+            "type": "nav",
+            "label": "Header: mark and wordmark left, four links grouped close beside them, on the pal"
           },
           {
             "type": "hero",
-            "variant": "headline in two lines at the left edge, one sentence under i",
+            "variant": "full-bleed ink-green field: the h1 on two lines at the left",
             "emphasis": "lead",
-            "motion": "the frame settles in 6px from below once on load, 420ms"
+            "motion": "the field's contents fade and rise once on load, 320ms; noth"
           },
           {
             "type": "tool",
-            "variant": "one frame, one step lighter than the ground: the working sid",
-            "source": "tool",
-            "capability": "increase-to-target",
-            "motion": "the docket's rows and stamp arrive 6px up and fade in as the"
-          },
-          {
-            "type": "steps",
-            "variant": "four steps in one row, each numbered by a small solid block",
-            "source": "how-it-works"
+            "variant": "one slip-white card in a single column: a wide drop slot, th",
+            "capability": "raise-image-size",
+            "motion": "the receipt's rows rise 8px and fade in, staggered 60ms; the"
           },
           {
             "type": "row",
             "children": [
               {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "four sub-headed items stacked, each one short paragraph, mea",
-                    "source": "when-forms-reject"
-                  }
-                ]
+                "type": "steps",
+                "variant": "three steps on a vertical rail, the number in the accent at",
+                "source": "how-it-works",
+                "span": 7
               },
               {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "the photograph set flush to the column, cut square, one line",
-                    "source": "when-forms-reject"
-                  }
-                ]
+                "type": "cards",
+                "variant": "two stacked panels: KB is weight, px is size, each with a sm",
+                "source": "file-size-and-dimensions",
+                "span": 5
               }
             ]
           },
           {
-            "type": "cards",
-            "variant": "two facts as plain definition rows on the ground, no boxes,",
-            "source": "limits-and-privacy"
+            "type": "row",
+            "children": [
+              {
+                "type": "media",
+                "variant": "a 4:5 print set on the sage ground with a thin pine edge, a",
+                "source": "file-size-and-dimensions",
+                "label": "the sample portrait figure with its measured receipt beside it",
+                "span": 5
+              },
+              {
+                "type": "prose",
+                "variant": "the edges as a two-column list, each a short heading and one",
+                "source": "limitations",
+                "span": 7
+              }
+            ]
           },
           {
             "type": "faq",
-            "variant": "one disclosure style only: question in the heading face, ans",
-            "source": "questions-people-ask"
+            "variant": "questions as a definition list at reading measure, question"
           },
           {
             "type": "actions",
-            "variant": "one underlined text link back to the tool on this page, no f",
-            "label": "Raise my image to the target"
+            "variant": "one solid primary that says the tool's own verb and links to",
+            "label": "closing action back to the tool"
           },
           {
             "type": "footer"
@@ -1033,259 +1013,180 @@
       }
     }
   },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Message the owner",
-      "summary": "Checks the visitor's message in the browser — trims it, collapses whitespace, counts characters — before the site's own contact form sends it.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ]
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message goes to the owner's contact endpoint; the image itself is never attached and never leaves the visitor's browser.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "What happened",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "The message, ready to send"
-        }
-      ],
-      "states": {
-        "idle": "Three empty fields and one Send button",
-        "working": "Send shows 'Sending…' and the status line says the message is on its way",
-        "success": "The status line says the message reached the owner, with the reply time",
-        "error": "The status line says it did not send and offers to try again",
-        "empty": "Send stays not ready until a message and an email are typed"
-      },
-      "validation": [
-        {
-          "id": "message-required",
-          "rule": "message has at least 10 characters",
-          "message": "Add a sentence or two about the image or the payment."
-        },
-        {
-          "id": "email-shape",
-          "rule": "email contains an @ and a dot",
-          "message": "Check the email address — that is where the reply goes."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 8000,
-        "notes": "Long messages are accepted; the form trims and counts them before sending."
-      },
-      "telemetry": [
-        "contact-submit",
-        "contact-error"
-      ]
-    }
-  ],
+  "capabilities": [],
   "toolSpecs": [
     {
-      "id": "increase-to-target",
-      "title": "Increase an image to an exact KB, MB or pixel target",
+      "id": "raise-image-size",
+      "title": "Increase image size to a KB or pixel minimum",
       "jtbd": "Enlarge a single JPEG, PNG or WebP image in the browser until it meets the file-size or pixel target the visitor enters, and show the exact output bytes, dimensions and format with a clear pass or fail for each target.",
       "inputs": [
         {
           "id": "source",
           "kind": "file",
-          "label": "Your image (JPEG, PNG or WebP)",
+          "label": "Your image",
           "required": true,
           "typical": {
             "kind": "photo",
-            "profile": "a 12 MP phone JPEG, 3-6 MB"
+            "profile": "a phone or scanner photo, 1-6 MB, JPEG, around 3000 x 4000 px"
           }
         },
         {
-          "id": "target",
+          "id": "target-kb",
           "kind": "number",
-          "label": "Target file size",
-          "placeholder": "50",
-          "required": true
+          "label": "Minimum file size (KB)",
+          "placeholder": "200"
         },
         {
-          "id": "unit",
+          "id": "target-width",
+          "kind": "number",
+          "label": "Minimum width (px)",
+          "placeholder": "600"
+        },
+        {
+          "id": "target-height",
+          "kind": "number",
+          "label": "Minimum height (px)",
+          "placeholder": "600"
+        },
+        {
+          "id": "format",
           "kind": "select",
-          "label": "Unit",
-          "required": true,
+          "label": "Output format",
           "options": [
             {
-              "value": "KB",
-              "label": "KB"
+              "value": "same",
+              "label": "Same as input"
             },
             {
-              "value": "MB",
-              "label": "MB"
+              "value": "jpeg",
+              "label": "JPEG"
+            },
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
             }
           ]
-        },
-        {
-          "id": "width",
-          "kind": "number",
-          "label": "Target width in pixels",
-          "placeholder": "leave blank to keep the pixels"
-        },
-        {
-          "id": "height",
-          "kind": "number",
-          "label": "Target height in pixels",
-          "placeholder": "optional"
         }
       ],
       "output": {
-        "label": "Measured result",
-        "description": "A printed docket: the starting bytes and dimensions, the output bytes and dimensions with the format, and a verdict for each target typed as the words 'Target met' or 'Target missed'; a download of th"
+        "label": "The finished image and its verdict receipt",
+        "description": "A receipt printed under the action: the output file's bytes in KB, its width x height in px written as '1200 x 1800 px', its output format, and one row per target the visitor typed, each reading PASS"
       },
       "acceptance": [
         {
-          "id": "raise-to-40kb",
+          "id": "pixel-target-met",
           "given": {
-            "target": "40",
-            "unit": "KB"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "image-png"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 1200
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "64 × 48"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "PNG"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Target met"
-            }
-          ]
-        },
-        {
-          "id": "raise-to-1mb-keeps-pixels",
-          "given": {
-            "target": "1",
-            "unit": "MB"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "image-png"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 2500
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "64 × 48"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Target met"
-            }
-          ]
-        },
-        {
-          "id": "pixel-target-changes-dimensions",
-          "given": {
-            "target": "40",
-            "unit": "KB",
-            "width": "128",
-            "height": "96"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "image-png"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 1500
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "128 × 96"
-            }
-          ]
-        },
-        {
-          "id": "unreadable-file-names-the-format",
-          "given": {
-            "target": "40",
-            "unit": "KB"
+            "target-width": "128",
+            "target-height": "96"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "That file is not a JPEG, PNG or WebP image."
+              "value": "128 x 96 px"
+            },
+            {
+              "kind": "contains",
+              "value": "PASS"
+            },
+            {
+              "kind": "not-contains",
+              "value": "FAIL"
             }
           ],
           "actions": [
             {
               "do": "upload",
-              "target": "source",
-              "fixture": "text-csv"
+              "target": "#iis-file",
+              "fixture": "image-png"
             },
             {
               "do": "click",
-              "target": "@primary"
+              "target": "#run"
+            }
+          ],
+          "steps": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "id": "kb-target-met",
+          "given": {
+            "target-kb": "60",
+            "format": "png"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "60 KB"
             },
             {
-              "do": "wait",
-              "ms": 600
+              "kind": "contains",
+              "value": "PASS"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "#iis-file",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "#run"
+            }
+          ]
+        },
+        {
+          "id": "format-converted",
+          "given": {
+            "target-width": "100",
+            "format": "jpeg"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "JPEG"
+            },
+            {
+              "kind": "contains",
+              "value": "PASS"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "#iis-file",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "#run"
+            }
+          ]
+        },
+        {
+          "id": "not-an-image",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not an image"
+            },
+            {
+              "kind": "contains",
+              "value": "Choose another file"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "#iis-file",
+              "fixture": "text-csv"
             }
           ],
           "expectedState": "error"
@@ -1293,7 +1194,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The image is read with the browser's own decoders and never leaves the device: there is no upload step, no server and no copy kept anywhere."
+      "privacyNote": "The image is decoded, resized and re-encoded by the page itself with canvas and createImageBitmap; nothing is uploaded, nothing is stored, and closing the tab discards the file."
     }
   ],
   "runtimeRequirements": {
@@ -1310,34 +1211,34 @@
     "analytics": "aggregate",
     "requiresConsent": false
   },
-  "demandSelectionHash": "e846fd7aac8bb6dae0f6c26222cbfe25cee43e7864dc5542ab417ce1c0e999d6",
+  "demandSelectionHash": "c1df354f9e9e5e87ffa90b180f1b128715e308092a94fa006608bb06eef98a8b",
   "assetPlan": [
     {
-      "path": "/images/form-and-phone.png",
-      "subject": "A printed application form on a desk with a phone held over it, its screen showing the photo about to be uploaded",
+      "path": "/images/portrait-input.jpg",
+      "subject": "The sample portrait the tool loads and measures: a phone-sized portrait of a person, the kind of photo a form asks for.",
       "purpose": "",
-      "alt": "A printed application form lying on a desk beside a hand holding a phone over it",
-      "source": "https://images.pexels.com/photos/8441786/pexels-photo-8441786.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-paper-8441786/",
+      "alt": "A portrait photograph of a smiling woman in a red sweater against a plain grey studio background.",
+      "source": "https://images.pexels.com/photos/37932383/pexels-photo-37932383.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-smiling-woman-in-red-sweater-37932383/",
       "license": "pexels-license",
-      "attribution": "Kampus Production via Pexels",
+      "attribution": "Mahyaddin Jabbarli via Pexels",
       "kind": "decorative",
       "role": "section-media",
       "route": "/",
-      "sectionId": "when-forms-reject",
+      "sectionId": "file-size-and-dimensions",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Set flush to the right-hand column and cut square, so it reads as an inset sheet filed beside the prose rather than a framed picture; one line of caption in the",
-      "shape": "square-cut plate, no rounding, no frame",
-      "caption": "The form states its minimum in KB and checks it the moment you press upload — which is why the bytes, not the picture, are what gets rejected."
+      "treatment": "Set as a print, not a hero: a 4:5 crop with a 6px slip-white edge and a 10px radius, sitting on the sage paper beside the section's text with the measured recei",
+      "shape": "4:5 print with a slip-white edge; square 44px thumbnail inside the tool",
+      "caption": "The sample portrait: a 720 x 1080 phone photo at 412 KB, under the 500 KB minimum this page's example types in."
     },
     {
-      "path": "/images/entities/images-per-month.svg",
-      "subject": "Images per month",
+      "path": "/images/entities/minimum-1000-px-wide.svg",
+      "subject": "\"Minimum 1000 px wide\"",
       "purpose": "",
-      "alt": "Images per month",
+      "alt": "\"Minimum 1000 px wide\"",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1346,16 +1247,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Images per month",
+      "recordKey": "\"Minimum 1000 px wide\"",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/images-per-batch.svg",
-      "subject": "Images per batch",
+      "path": "/images/entities/at-least-2-mb.svg",
+      "subject": "\"At least 2 MB\"",
       "purpose": "",
-      "alt": "Images per batch",
+      "alt": "\"At least 2 MB\"",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1364,16 +1265,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Images per batch",
+      "recordKey": "\"At least 2 MB\"",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/saved-presets.svg",
-      "subject": "Saved presets",
+      "path": "/images/entities/between-200-kb-and-2-mb.svg",
+      "subject": "\"Between 200 KB and 2 MB\"",
       "purpose": "",
-      "alt": "Saved presets",
+      "alt": "\"Between 200 KB and 2 MB\"",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1382,16 +1283,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Saved presets",
+      "recordKey": "\"Between 200 KB and 2 MB\"",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/largest-file-per-image.svg",
-      "subject": "Largest file per image",
+      "path": "/images/entities/2048-2048-or-larger.svg",
+      "subject": "\"2048 × 2048 or larger\"",
       "purpose": "",
-      "alt": "Largest file per image",
+      "alt": "\"2048 × 2048 or larger\"",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1400,16 +1301,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Largest file per image",
+      "recordKey": "\"2048 × 2048 or larger\"",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/file-too-small-minimum-100-kb-must-be-at-least-50-kb.svg",
-      "subject": "File too small, minimum 100 KB, must be at least 50 KB",
+      "path": "/images/entities/under-5-mb.svg",
+      "subject": "\"Under 5 MB\"",
       "purpose": "",
-      "alt": "File too small, minimum 100 KB, must be at least 50 KB",
+      "alt": "\"Under 5 MB\"",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1418,16 +1319,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "File too small, minimum 100 KB, must be at least 50 KB",
+      "recordKey": "\"Under 5 MB\"",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/image-too-small-minimum-600-800-print-will-be-blurry.svg",
-      "subject": "Image too small, minimum 600 × 800, print will be blurry",
+      "path": "/images/entities/jpeg-high-quality.svg",
+      "subject": "JPEG, high quality",
       "purpose": "",
-      "alt": "Image too small, minimum 600 × 800, print will be blurry",
+      "alt": "JPEG, high quality",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1436,16 +1337,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Image too small, minimum 600 × 800, print will be blurry",
+      "recordKey": "JPEG, high quality",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/looks-tiny-on-my-page-or-slide.svg",
-      "subject": "Looks tiny on my page or slide",
+      "path": "/images/entities/png-lossless.svg",
+      "subject": "PNG, lossless",
       "purpose": "",
-      "alt": "Looks tiny on my page or slide",
+      "alt": "PNG, lossless",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1454,16 +1355,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Looks tiny on my page or slide",
+      "recordKey": "PNG, lossless",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/needs-300-dpi-at-35-45-mm.svg",
-      "subject": "Needs 300 dpi at 35 × 45 mm",
+      "path": "/images/entities/webp-high-quality.svg",
+      "subject": "WebP, high quality",
       "purpose": "",
-      "alt": "Needs 300 dpi at 35 × 45 mm",
+      "alt": "WebP, high quality",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1472,44 +1373,183 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "Needs 300 dpi at 35 × 45 mm",
+      "recordKey": "WebP, high quality",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-monthly.svg",
+      "subject": "Pro (monthly)",
+      "purpose": "",
+      "alt": "Pro (monthly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro (monthly)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pro-yearly.svg",
+      "subject": "Pro (yearly)",
+      "purpose": "",
+      "alt": "Pro (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pro (yearly)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/studio-monthly.svg",
+      "subject": "Studio (monthly)",
+      "purpose": "",
+      "alt": "Studio (monthly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Studio (monthly)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/studio-yearly.svg",
+      "subject": "Studio (yearly)",
+      "purpose": "",
+      "alt": "Studio (yearly)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Studio (yearly)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/increase-image-size-session.svg",
+      "subject": "increase-image-size session",
+      "purpose": "",
+      "alt": "increase-image-size session",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "increase-image-size session",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/your-last-target.svg",
+      "subject": "Your last target",
+      "purpose": "",
+      "alt": "Your last target",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Your last target",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/your-picked-file.svg",
+      "subject": "Your picked file",
+      "purpose": "",
+      "alt": "Your picked file",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Your picked file",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#07282C;--surface:#0E3A3E;--surface-alt:#144A4E;--text:#F2EDE0;--muted:#9FBDB6;--accent:#E7B44A;--on-accent:#10241F;--line:#7EA39C;--paper:#F5EFDF;--paper-ink:#14282A;--paper-muted:#5A6B62;--pass:#1F5A46;--fail:#7E2C2C;--radius:10px;--font-heading:'Chivo','Helvetica Neue',Arial,sans-serif;--font-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif}\nhtml,body{background:var(--background);color:var(--text)}\nbody{font-family:var(--font-body);overflow-wrap:break-word}\nh1,h2,h3,h4,.ss-brand,.docket-figure,.stamp{font-family:var(--font-heading);font-weight:700;letter-spacing:-0.015em}\n.ss-header{background:var(--background)}\n.ss-header-row{gap:16px;flex-wrap:nowrap}\n.ss-nav-toggle{display:none;background:var(--surface-alt);color:var(--text);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}\n.ss-nav-toggle:hover{border-color:var(--accent);color:var(--accent)}\n.ss-nav-toggle:active{background:#0B3134;border-color:var(--accent)}\n.ss-nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.ss-nav a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:3px;transition:color 120ms ease,border-color 120ms ease}\n.ss-nav a:hover{color:var(--text);border-bottom-color:var(--accent)}\n.ss-nav a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}\n.ss-brand{color:var(--text);text-decoration:none}\n.ss-header-cta{color:var(--text);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}\n.ss-header-cta:hover{color:var(--accent)}\n.ss-header-cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}\n.ss-tool{background:var(--surface);border-radius:16px}\n.tool-input-side,.tool-result-side{min-width:0}\n.ss-drop{display:block;width:100%;border:2px dashed var(--line);border-radius:14px;background:var(--surface-alt);color:var(--text);text-align:center;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease}\n.ss-drop:hover{border-color:var(--accent);background:#175055}\n.ss-drop:active{background:#0B3134;border-color:var(--accent)}\n.ss-drop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.ss-drop[data-drag='true']{border-style:solid;border-color:var(--accent);background:#175055}\n.ss-choose{background:transparent;border:2px solid var(--accent);color:var(--accent);border-radius:10px;min-height:44px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}\n.ss-choose:hover{background:var(--accent);color:var(--on-accent)}\n.ss-choose:active{background:#C9952F;border-color:#C9952F;color:var(--on-accent)}\n.ss-choose:focus-visible{outline:3px solid var(--text);outline-offset:3px}\n.ss-field-control input,.ss-field-control select{background:var(--surface-alt);color:var(--text);border:2px solid var(--line);border-radius:10px;min-height:48px;padding:10px 14px;font:inherit;font-variant-numeric:tabular-nums;width:100%}\n.ss-field-control input:hover,.ss-field-control select:hover{border-color:var(--text)}\n.ss-field-control input:focus-visible,.ss-field-control select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}\n.ss-field-control input:disabled,.ss-field-control select:disabled{background:var(--surface);color:var(--muted);border-color:var(--surface-alt);cursor:not-allowed}\n.ss-field-control select{appearance:none;padding-right:40px}\n.ss-select-wrap{position:relative;display:inline-flex;width:100%}\n.ss-select-wrap svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--accent)}\n.ss-field-label{color:var(--text);font-weight:600}\n.ss-field-hint{color:var(--muted)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:10px;min-height:52px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease}\n.ss-primary:hover{background:#F0C464;border-color:#F0C464}\n.ss-primary:active{background:#C9952F;border-color:#C9952F}\n.ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:3px}\n.ss-primary[aria-disabled='true'],.ss-primary:disabled{background:#6E5A2C;border-color:#6E5A2C;color:#EFE6CF;cursor:not-allowed}\n.ss-tool-more summary{color:var(--muted);cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}\n.ss-tool-more summary:hover{color:var(--text)}\n.ss-tool-more summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.docket{background:var(--paper);color:var(--paper-ink);border-radius:3px}\n.docket-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}\n.docket-target{font-family:var(--font-heading);font-weight:700;font-variant-numeric:tabular-nums}\n.docket-label,.docket-note{color:var(--paper-muted)}\n.docket-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}\n.docket-row dt{color:var(--paper-muted)}\n.docket-row dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}\n.docket-row dd span{display:block;font-weight:400;color:var(--paper-muted);font-variant-numeric:tabular-nums}\n.stamp{display:inline-block;border:2px solid var(--pass);color:var(--pass);border-radius:2px;padding:3px 10px;font-weight:700;transform:rotate(-2.5deg)}\n.stamp[data-verdict='missed']{border-color:var(--fail);color:var(--fail)}\n.slip-error{color:var(--fail);font-weight:600}\n.file-strip{display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--surface-alt);border:2px solid transparent;border-radius:10px;color:var(--text);padding:10px 14px;min-width:0}\n.file-strip[data-invalid='true']{border-color:var(--fail)}\n.file-strip .name{min-width:0;overflow-wrap:anywhere}\n.download{display:inline-flex;align-items:center;min-height:46px;background:var(--paper-ink);color:var(--paper);border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none;transition:background-color 120ms ease,box-shadow 120ms ease}\n.download:hover{background:#0B1C1D;box-shadow:inset 0 0 0 2px var(--paper-ink)}\n.download:active{background:#08222A;box-shadow:inset 0 0 0 2px var(--paper-ink)}\n.download:focus-visible{outline:3px solid var(--paper-ink);outline-offset:3px}\n.progress{height:8px;border-radius:999px;background:rgba(20,40,42,0.16);overflow:hidden}\n.progress > span{display:block;height:100%;border-radius:999px;background:var(--pass);transition:width 320ms cubic-bezier(0.3,0,0.2,1)}\n.ss-quiet{color:var(--muted);background:none;border:0;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}\n.ss-quiet:hover{color:var(--accent)}\n.ss-quiet:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n@keyframes docket-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}\nhtml[data-state='done'] .docket,html[data-state='error'] .docket{animation:docket-in 420ms cubic-bezier(0.3,0,0.2,1)}\n.st{display:none}\nhtml:not([data-state]) .st-idle,html[data-state='idle'] .st-idle,html[data-state='ready'] .st-ready,html[data-state='working'] .st-working,html[data-state='done'] .st-done,html[data-state='error'] .st-error{display:block}\nhtml[data-state='ready'] .st-idle,html[data-state='working'] .st-idle,html[data-state='done'] .st-idle,html[data-state='error'] .st-idle{display:none}\n.lbl-ready{display:none}\nhtml[data-state='ready'] .lbl-idle,html[data-state='working'] .lbl-idle,html[data-state='done'] .lbl-idle,html[data-state='error'] .lbl-idle{display:none}\nhtml[data-state='ready'] .lbl-ready,html[data-state='working'] .lbl-ready,html[data-state='done'] .lbl-ready,html[data-state='error'] .lbl-ready{display:inline}\n@media (max-width:719px){\n.ss-header .ss-nav,.ss-header .ss-header-cta{display:none}\n.ss-nav-toggle{display:inline-flex;align-items:center}\n.ss-header.is-open .ss-header-row{flex-wrap:wrap}\n.ss-header.is-open .ss-nav{display:flex;flex-direction:column;flex-basis:100%;gap:4px;padding-top:10px}\n.ss-header.is-open .ss-nav a{display:flex;align-items:center;min-height:44px}\nhtml[data-state='working'] .tool-input-side,html[data-state='done'] .tool-input-side,html[data-state='error'] .tool-input-side{display:none}\nhtml[data-state='working'] .file-strip,html[data-state='done'] .file-strip,html[data-state='error'] .file-strip{display:flex}\n}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}",
+  "recipeCss": ":root{--background:#E6EAE8;--surface:#FAFBF9;--surface-alt:#E7EDE9;--text:#12211B;--muted:#4C6156;--accent:#0A5A3B;--accent-hover:#0C6A45;--accent-press:#06301F;--on-accent:#F3F7F1;--on-accent-soft:#C8DBC9;--fail:#A5342A;--fail-soft:#F3DCD6;--line:#C3D0BF;--line-strong:#7E9885;--radius:16px;--radius-ctl:8px;--font-heading:'Instrument Sans','Public Sans',system-ui,sans-serif;--font-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif}\nhtml{background:var(--background)}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);font-variant-numeric:tabular-nums;text-wrap:pretty}\nh1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.02em;text-wrap:balance}\nh1{letter-spacing:-0.03em}\na{color:var(--accent)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}\n.ss-header{background:var(--background);border-bottom:0}\n.ss-nav a{color:var(--text);text-decoration:none;font-weight:500}\n.ss-nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}\n.ss-nav a[aria-current='page']{color:var(--accent)}\n.ss-hero{background:var(--accent);color:var(--on-accent)}\n.ss-hero h1{color:#F6FAF2}\n.ss-hero-lead{color:var(--on-accent-soft)}\n.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:22px;box-shadow:none}\n.ss-drop{border:2px dashed var(--line-strong);border-radius:var(--radius-ctl);background:#EEF2EE;color:var(--text);padding:26px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color 140ms ease,background 140ms ease,border-width 140ms ease}\n.ss-drop:hover{border-color:var(--accent);background:#E3EBE2}\n.ss-drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}\n.ss-drop.is-over{border-style:solid;border-width:3px;border-color:var(--accent);background:#DDEBDB}\n.ss-drop.is-error{border-color:var(--fail);background:#F7E7E2}\n.iis-drop-icon{color:var(--accent)}\n.iis-drop-title{font-family:var(--font-heading);font-weight:600;font-size:1.0625rem;margin:0}\n.iis-drop-hint{color:var(--muted);font-size:.875rem;margin:0}\n.iis-err{display:none;color:#7C231A;font-size:.875rem;margin:0;max-width:38ch}\n.iis-err strong{display:block;font-family:var(--font-heading);font-size:.9375rem;color:#7C231A}\n.ss-drop.is-error .iis-err{display:block}\n.iis-choose{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-ctl);font-family:var(--font-heading);font-weight:600;font-size:.9375rem;padding:9px 18px;cursor:pointer;transition:background 140ms ease,color 140ms ease,box-shadow 140ms ease}\n.iis-choose:hover{background:var(--accent);color:var(--on-accent)}\n.iis-choose:active{background:var(--accent-press);color:var(--on-accent);box-shadow:inset 0 0 0 2px #F3F7F1}\n.iis-choose:focus-visible{outline:3px solid var(--text);outline-offset:3px}\n.iis-sample{color:var(--accent);font-size:.875rem;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;display:inline-block}\n.iis-sample:hover{color:var(--accent-press)}\n.iis-file{display:none;align-items:center;gap:12px;background:#EEF2EE;border-radius:var(--radius-ctl);padding:10px 12px;color:var(--text)}\n.iis-file img{border-radius:6px;object-fit:cover;display:block}\n.iis-file-name{font-family:var(--font-heading);font-weight:600;font-size:.9375rem;overflow-wrap:anywhere}\n.iis-file-meta{color:var(--muted);font-size:.875rem}\n.iis-change{color:var(--accent);font-size:.875rem;text-decoration:underline;text-underline-offset:3px;margin-left:auto;padding:6px 4px;white-space:normal}\n.iis-change:hover{color:var(--accent-press)}\n.ss-field-label{font-size:.875rem;font-weight:600;color:var(--text);font-family:var(--font-heading)}\n.ss-field-control{background:#FFFFFF;border:2px solid var(--line-strong);border-radius:var(--radius-ctl);color:var(--text);padding:10px 12px;font:inherit;font-variant-numeric:tabular-nums;transition:border-color 140ms ease,box-shadow 140ms ease}\n.ss-field-control:hover{border-color:var(--accent)}\n.ss-field-control:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(10,90,59,.22)}\n.ss-field-control:disabled{background:#EBEFEC;color:var(--muted);border-color:var(--line)}\n.ss-field-value{color:var(--muted);font-size:.8125rem}\n.iis-more summary{font-family:var(--font-heading);font-weight:600;color:var(--accent);cursor:pointer;padding:6px 0}\n.iis-more summary:hover{color:var(--accent-press);text-decoration:underline;text-underline-offset:4px}\n.iis-more summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-ctl);font-family:var(--font-heading);font-weight:600;font-size:1.0625rem;padding:14px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background 140ms ease,box-shadow 140ms ease}\n.ss-primary:hover{background:var(--accent-hover)}\n.ss-primary:active{background:var(--accent-press);box-shadow:inset 0 0 0 2px #F3F7F1}\n.ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:3px}\n.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}\n.ss-primary[aria-disabled='true']:hover{background:var(--accent);box-shadow:none}\n.iis-run{width:100%;margin-top:14px}\n.iis-work{display:none;background:#EEF2EE;border-radius:var(--radius-ctl);padding:14px 16px;margin-top:14px}\n.iis-work-title{font-family:var(--font-heading);font-weight:600;margin:0 0 8px}\n.iis-bar{height:10px;border-radius:99px;background:#CBD8C6;overflow:hidden}\n.iis-bar-fill{height:100%;width:62%;background:var(--accent);border-radius:99px;transition:width 240ms ease}\n.iis-work-note{color:var(--muted);font-size:.875rem;margin:8px 0 0}\n.iis-receipt{display:none;background:var(--surface-alt);border-radius:12px;padding:18px;margin-top:14px}\n.iis-receipt-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}\n.iis-figure-big{font-family:var(--font-heading);font-weight:600;font-size:2.5rem;line-height:1.05;margin:6px 0 2px;letter-spacing:-0.03em}\n.iis-figure-sub{color:var(--muted);font-size:.9375rem;margin:0}\n.iis-rail{position:relative;height:10px;background:#CFDCC7;border-radius:99px;margin:16px 0 6px}\n.iis-rail-tick{position:absolute;top:-5px;width:4px;height:20px;background:#4C6156;border-radius:2px;left:58%}\n.iis-rail-fill{position:absolute;top:0;left:0;height:100%;width:78%;background:var(--accent);border-radius:99px}\n.iis-rail-legend{display:flex;justify-content:space-between;color:var(--muted);font-size:.8125rem}\n.iis-rows{margin:14px 0 0;padding:0;list-style:none}\n.iis-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #D3DECB}\n.iis-row:first-child{border-top:0}\n.iis-row-label{font-family:var(--font-heading);font-weight:600;font-size:.9375rem}\n.iis-row-value{color:var(--muted);font-size:.9375rem;margin-left:auto}\n.iis-verdict{font-family:var(--font-heading);font-weight:700;font-size:.8125rem;letter-spacing:.02em;padding:3px 9px;border-radius:5px;background:#D3E6D2;color:#0A4A31}\n.iis-verdict.is-fail{background:var(--fail-soft);color:#7C231A}\n.iis-download{width:100%;margin-top:16px}\n.iis-again{display:inline-block;margin-top:10px;color:var(--accent);font-size:.875rem;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}\n.iis-figure{margin:0}\n.iis-figure img{width:100%;height:auto;display:block;border-radius:10px;border:6px solid var(--surface);background:var(--surface)}\n.iis-figure figcaption{color:var(--muted);font-size:.875rem;margin-top:10px;max-width:42ch}\n.iis-panel{background:var(--surface-alt);border-radius:12px;padding:18px}\n.iis-step-num{font-family:var(--font-heading);font-weight:600;color:var(--accent)}\n.iis-section h2{font-size:1.5rem}\n.iis-footer{background:#E1E7E3}\nhtml[data-state='ready'] .ss-drop,html[data-state='working'] .ss-drop,html[data-state='result'] .ss-drop{display:none}\nhtml[data-state='ready'] .iis-file,html[data-state='working'] .iis-file,html[data-state='result'] .iis-file{display:flex}\nhtml[data-state='idle'] .iis-work,html[data-state='idle'] .iis-receipt,html[data-state='ready'] .iis-work,html[data-state='ready'] .iis-receipt,html[data-state='working'] .iis-receipt{display:none}\nhtml[data-state='working'] .iis-work{display:block}\nhtml[data-state='result'] .iis-work{display:none}\nhtml[data-state='result'] .iis-run,html[data-state='result'] .iis-more{display:none}\nhtml[data-state='result'] .iis-receipt{display:block}\n.iis-l-ready,.iis-l-work{display:none}\nhtml[data-state='ready'] .iis-l-idle,html[data-state='working'] .iis-l-idle{display:none}\nhtml[data-state='ready'] .iis-l-ready{display:inline}\nhtml[data-state='working'] .iis-l-work{display:inline}\n.iis-receipt .iis-row{animation:iisPrint 320ms cubic-bezier(.2,0,0,1) both}\n.iis-receipt .iis-row:nth-child(2){animation-delay:60ms}\n.iis-receipt .iis-row:nth-child(3){animation-delay:120ms}\n@keyframes iisPrint{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "contact-message",
-      "increase-to-target"
+      "raise-image-size"
     ],
     "authE2E": true,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"
   ],
-  "ogImage": "/images/form-and-phone.png",
+  "ogImage": "/images/portrait-input.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "The tool",
+      "title": "Tool",
       "links": [
         {
-          "label": "Increase Image Size",
+          "label": "Image size tool",
           "href": "/"
         },
         {
-          "label": "Increase in KB",
-          "href": "/increase-image-size-in-kb/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
+          "label": "Image enlarger",
+          "href": "/increase-resolution-of-image/"
         }
       ]
     },
@@ -1517,17 +1557,30 @@
       "title": "Guides",
       "links": [
         {
-          "label": "Resolution or file size",
-          "href": "/increase-resolution-of-image/"
+          "label": "Make images bigger",
+          "href": "/how-to-make-images-bigger/"
         },
         {
-          "label": "Make an image bigger",
-          "href": "/how-to-make-images-bigger/"
+          "label": "KB and MB guide",
+          "href": "/increase-image-size-in-kb/"
         }
       ]
     },
     {
-      "title": "About the site",
+      "title": "Plans",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Refund and cancellation",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "About",
       "links": [
         {
           "label": "About",
@@ -1540,28 +1593,28 @@
       ]
     },
     {
-      "title": "Terms",
+      "title": "Legal",
       "links": [
         {
-          "label": "Privacy",
+          "label": "Privacy Policy",
           "href": "/privacy/"
         },
         {
-          "label": "Terms",
+          "label": "Terms of Service",
           "href": "/terms/"
         },
         {
-          "label": "Cookies",
+          "label": "Cookie Policy",
           "href": "/cookies/"
-        },
-        {
-          "label": "Refund and cancellation",
-          "href": "/refund/"
         }
       ]
     }
   ],
-  "footerNote": "Increase Image Size is an independent site, not affiliated with any exam board, passport office, employer or marketplace whose form you upload to. It raises a file's size and leaves the picture as it is.",
+  "footerNote": "Increase Image Size is an independent site, not affiliated with any government portal, visa service or photo studio, and it cannot tell you the photo rules of the form you are filling in. Single images stay free; paid plans are for batched and repeated work, charged in US dollars, and can be cancelled at any time",
+  "analyticsConsent": {
+    "ga4": "G-3ERP71510N",
+    "clarity": "zommcabzsy"
+  },
   "analyticsTags": {
     "ga4": "G-3ERP71510N",
     "clarity": "zommcabzsy",
