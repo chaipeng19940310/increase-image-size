@@ -1,0 +1,143 @@
+{
+  "title": "Increase Image Resolution vs. File Size: What Changes",
+  "description": "Most \"increase image resolution\" searches are a minimum file size problem. See what Increase Image Size changes, what it cannot, and what to do about sharpness.",
+  "h1": "Increase Image Resolution: What This Tool Does Not Do",
+  "heroText": "When a form rejects your photo for being too small, many people search for a way to increase image resolution. Often the upload is a file-size problem instead: the form wants a heavier file and the picture is fine. Increase Image Size raises an image to your exact KB or MB target in your browser. It does not add detail to a photo, so this page explains the difference before you spend time on the wrong fix.",
+  "ctas": [
+    {
+      "label": "Set my file-size target now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Set an exact KB target",
+      "href": "/increase-image-size-in-kb/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-different-numbers",
+      "title": "Resolution vs. file size",
+      "body": "One number counts the pixels in the picture; the other counts the bytes the file takes. A portal that prints a KB figure is checking the second, and a heavier file is all it wants.",
+      "items": [
+        {
+          "title": "Pixel dimensions",
+          "body": "Width × height, such as 1200 × 800. More pixels give a sharper print and more room for detail."
+        },
+        {
+          "title": "File size",
+          "body": "How much the saved file weighs, in KB or MB. Compression and byte padding change the size without changing the picture."
+        }
+      ]
+    },
+    {
+      "id": "what-the-tool-changes",
+      "title": "What Increase Image Size changes",
+      "body": "It raises the file to the target you type and reports the pixel dimensions it kept.",
+      "steps": [
+        {
+          "title": "Give it one JPEG, PNG or WebP",
+          "body": "The image stays on your device while the tool works; nothing is uploaded to a server."
+        },
+        {
+          "title": "Type the target the form asks for",
+          "body": "A KB number from a portal, or an MB number for a print order. The tool re-encodes and pads until the saved file reaches it."
+        },
+        {
+          "title": "Read the result",
+          "body": "Output bytes, pixel dimensions and format appear beside a pass or fail for each target, so you know before you submit."
+        }
+      ]
+    },
+    {
+      "id": "when-higher-resolution-is-the-real-fix",
+      "title": "When you need real detail",
+      "body": "If the photo looks soft at the size it is shown or printed, more bytes will not sharpen it. Bytes make a heavier file; detail has to come from somewhere.",
+      "items": [
+        {
+          "title": "Go back to the original",
+          "body": "A phone camera archive, cloud backup or the photographer's file usually holds far more pixels than the copy that was sent to you."
+        },
+        {
+          "title": "Match the print size",
+          "body": "Prints need about 300 dpi at their final dimensions: a 6 × 4 inch print wants roughly 1800 × 1200 pixels, and a 1200 × 800 file stretched to that frame looks soft however heavy it is."
+        },
+        {
+          "title": "Re-shoot what you can",
+          "body": "For a passport photo or an ID scan, new light and a steady phone camera beat any edit of a soft copy."
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-expect",
+      "title": "What a bigger file will not give you",
+      "body": "Adding bytes does not restore focus, fix motion blur or invent detail in a face. Other tools advertise that kind of sharpening for blurry photos; this one does not do it.",
+      "items": [
+        {
+          "title": "No sharpening",
+          "body": "The tool has no sharpening step. Edges stay exactly as the source has them."
+        },
+        {
+          "title": "No upscaling in this page's tool",
+          "body": "Pixel dimensions are reported, not enlarged. For the pixel route, read the guide on [how to make an image bigger](/how-to-make-images-bigger/)."
+        },
+        {
+          "title": "No quality claim",
+          "body": "A bigger file clears a size check; check the preview before you send it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a larger file size make a photo sharper?",
+      "answer": "No. Sharpness comes from pixels and lens focus. Adding bytes raises the file weight so a form accepts it, while the visible picture stays as sharp as the original. If the photo looks soft, re-shoot or find a higher-resolution original rather than resaving a bigger copy."
+    },
+    {
+      "question": "A portal says my photo is below minimum resolution but also gives a KB figure. Which does it mean?",
+      "answer": "Mostly the KB figure. Portals that list a minimum file size are checking bytes, and a file under it is rejected however many pixels it holds. Set the KB target first on the [free tool](/), then check the pixel dimensions the form also names, such as 200 × 230 for a passport photo."
+    },
+    {
+      "question": "Can I raise the pixel dimensions here?",
+      "answer": "This tool keeps the pixel dimensions and changes the file size. Enlarging dimensions is a different job, covered in the [make an image bigger guide](/how-to-make-images-bigger/), which explains why a stretched image looks soft and when it is still acceptable."
+    },
+    {
+      "question": "Is this page part of Increase Image Size or a separate upscaler?",
+      "answer": "It is a guide inside Increase Image Size, an independent site that raises file sizes in your browser. It exists so people who searched for more resolution land on an honest answer instead of a tool that changes nothing visible and charges for it."
+    },
+    {
+      "question": "Does it work without an account?",
+      "answer": "Yes. No signup, no email and no watermark: drop an image, type the target and download the result. Because the work happens in the browser, the file is not stored anywhere. Read what the full tool leaves out on the [about page](/about/) first if you want the detail."
+    },
+    {
+      "question": "What formats can I hand it?",
+      "answer": "One JPEG, PNG or WebP file, which covers what most upload forms accept. Set the target with the same unit the form prints: KB for a portal, MB for a print order."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Increase Image Resolution vs. File Size: What Changes",
+    "description": "Most searches for more resolution are a minimum file size problem. What Increase Image Size changes and what it cannot.",
+    "author": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://increase-image-size.com/increase-resolution-of-image/"
+    }
+  }
+}

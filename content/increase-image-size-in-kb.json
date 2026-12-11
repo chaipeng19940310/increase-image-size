@@ -1,160 +1,195 @@
 {
-  "title": "Increase image size in KB or MB to meet an upload minimum",
-  "description": "A form wants at least 200 KB and your photo is 40 KB. Learn how to raise a file's size until it passes, and when the notice really means pixels instead.",
-  "h1": "Increase image size in KB or MB",
-  "heroText": "Some forms reject a file for being too small, which is a byte count rather than a picture size. Here is how to raise the file size until it clears the minimum without going over any ceiling.",
+  "title": "Increase Image Size in KB to an Exact Target, Free Online",
+  "description": "Increase image size in KB to 50, 100, 200 or any number a form states, free and without sign-up. Measure the bytes, keep the pixels, download in your browser.",
+  "h1": "Increase Image Size in KB to the Number Your Form States",
+  "heroText": "When a form says 50 KB minimum, typing 50 KB is the whole job. Increase Image Size in KB takes one JPEG, PNG or WebP, grows its file until the measured bytes reach your KB number, and shows the exact byte count, the pixel dimensions and the format before you download. Free to use without an account.",
   "ctas": [
     {
-      "label": "Increase my image now",
-      "href": "/",
+      "label": "Reach my KB target",
+      "href": "/increase-image-size-in-kb/",
       "primary": true
+    },
+    {
+      "label": "See the Pro plan",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "minimum-versus-ceiling",
-      "title": "A minimum is not a ceiling",
-      "body": "Two kinds of byte limit show up on forms, and only one of them rejects a small file.",
+      "id": "tool",
+      "title": "Set the KB number and run it",
+      "body": "Add your image and type the KB figure from the upload form. The result panel compares your target with the exact bytes of the output and marks each target as met or missed, so a 20 KB to 50 KB window shows you where the file landed."
+    },
+    {
+      "id": "kb-presets",
+      "title": "Common KB targets and what they fit",
+      "body": "Forms repeat a handful of numbers, and knowing which one applies saves a rejected upload.",
       "items": [
         {
-          "title": "A floor",
-          "body": "\"At least 100 KB\", \"minimum 2 MB\". The platform wants a file with enough data to keep, often because it stores the image at full size or prints it. A small file fails."
+          "title": "20 KB",
+          "body": "A typical floor for small passport and signature images, often paired with a 50 KB ceiling, so a screenshot or a scanned signature has to grow to clear it."
         },
         {
-          "title": "A cap",
-          "body": "\"Under 5 MB\", \"no larger than 200 KB\". The platform wants less data. Here a bigger file is the problem, and the fix is compression, not enlargement."
+          "title": "50 KB",
+          "body": "The usual minimum for exam and job portal photos, including a 20 KB to 50 KB window that rejects anything lighter. Type 50 and check the ceiling separately."
         },
         {
-          "title": "Both",
-          "body": "Between 200 KB and 2 MB, the usual wording on application forms. You need a file inside a band: type the floor in the tool's KB field, then read the finished weight on the result and compare it with the ceiling yourself, because a ceiling is not one of the fields."
+          "title": "100 KB",
+          "body": "Frequent for application photos and scholarship forms, where the portal wants a visibly detailed picture but still keeps uploads small enough for its own storage."
+        },
+        {
+          "title": "200 KB",
+          "body": "Common on visas, passport renewals and government portals. A phone photo taken at full size may already clear this floor, which the tool reports instead of growing the file."
+        },
+        {
+          "title": "500 KB and 1 MB",
+          "body": "Rare on identity forms, frequent on document portals and publishers that will not take a small file. Type either as your target and the tool measures the result."
         }
       ]
     },
     {
-      "id": "steps",
-      "title": "Raising a file until it passes",
-      "body": "The bytes come from pixel dimensions and the output format, so the steps change one, then the other, and read the figure after each change.",
-      "steps": [
+      "id": "lossless-padding",
+      "title": "Why the picture stays the same",
+      "body": "Byte padding changes the weight of the file, not a single pixel in it.",
+      "items": [
         {
-          "title": "1. Read the notice exactly",
-          "body": "Write down the number, its unit and whether it is a minimum or a maximum. A requirement in pixels is a different job: [make the picture bigger](/how-to-make-images-bigger/)."
+          "title": "Padding, not stretching",
+          "body": "The tool first re-saves the image, then appends bytes that no viewer draws. The pixel dimensions you started with are the ones you download."
         },
         {
-          "title": "2. Note where you start",
-          "body": "Drop the file in and read the pixel dimensions, the output format and the byte count the tool reports."
+          "title": "Why a JPEG cannot be saved to just any size",
+          "body": "A JPEG's size follows its quality setting and each step jumps by whole kilobytes. The tool lands close with quality, then pads the last bytes to match your target exactly."
         },
         {
-          "title": "3. Raise the bytes at the pixels you already have",
-          "body": "Press Process image with only the KB field filled. The tool pushes the JPEG detail up, and when a smooth picture still falls short it carries the file to the minimum with a metadata segment, so the byte count clears the floor while every pixel stays where it was."
+          "title": "What a padded file loses",
+          "body": "Nothing on screen, and no print quality either, because only the file's weight changed. The picture is the picture."
         },
         {
-          "title": "4. Enlarge the picture only if the form names pixels",
-          "body": "A pixel floor is a separate number: put it in the width or height field and the picture grows, keeping its shape, which usually brings extra bytes with it. If the enlarged file then sits over a cap, lower that number rather than the detail."
-        },
-        {
-          "title": "5. Confirm pass and download",
-          "body": "The result shows the exact byte count beside the target, marked pass or fail. Download only when it reads pass, then upload."
+          "title": "When exact size is not the answer",
+          "body": "If the portal measures the photo's detail rather than its bytes, the file needs more pixels and no amount of padding will satisfy it. This tool does one job: it raises file size and leaves the pixels alone. [The size targets explained](/how-to-make-images-bigger/) walks through which number a form is asking for."
         }
       ]
     },
     {
-      "id": "why-not-pad",
-      "title": "Why a bigger file does not mean a better picture",
-      "body": "Bytes pumped into a file below the picture add no detail, and the tool never claims it did. What it does when the detail is already at full quality is add a metadata segment that every decoder skips: the file a form measures is bigger, the picture is the one you saw, and the receipt still reads PASS. What it will not do is make a soft photo sharp; that needs a larger original. Pixel floors are worked through in [how to make images bigger](/how-to-make-images-bigger/); the single-image tool reads the file in your [browser](/increase-resolution-of-image/) without an upload."
-    },
-    {
-      "id": "byte-size-reality",
-      "title": "What the numbers look like",
-      "body": "The same 1,200 × 1,600 photograph lands in very different byte ranges depending on the format and quality setting.",
-      "table": {
-        "caption": "One photograph, three ways out",
-        "columns": [
-          "Output format",
-          "Typical byte range",
-          "Clears a 100 KB floor?",
-          "Clears a 2 MB ceiling?"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "JPEG, high quality",
-              "300 KB – 900 KB",
-              "Yes",
-              "Yes"
-            ]
-          },
-          {
-            "cells": [
-              "PNG, lossless",
-              "2 MB – 5 MB",
-              "Yes",
-              "Usually not"
-            ]
-          },
-          {
-            "cells": [
-              "WebP, high quality",
-              "150 KB – 500 KB",
-              "Usually yes",
-              "Yes"
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-05"
-      }
-    },
-    {
-      "id": "when-a-tool-is-not-enough",
-      "title": "When the file still will not fit",
-      "body": "If a form caps the file low and the picture must stay sharp, lower the pixel dimensions rather than the quality; a 2,000-pixel photo saved as a heavily compressed JPEG looks worse than a 1,200-pixel photo saved well. If a minimum cannot be met with the pixels you have, the original is too small for that platform and a larger one is needed."
+      "id": "limits-and-privacy",
+      "title": "What you can and cannot do here",
+      "body": "One image per run, any KB target, no account, nothing uploaded. The ceiling on the free tier is 25 MB per file and 300 images a month.",
+      "items": [
+        {
+          "title": "Your file stays on your device",
+          "body": "The image is read and rewritten in the browser, so a signature or an ID never crosses the network on the way to its KB target."
+        },
+        {
+          "title": "When a batch is what you need",
+          "body": "Several applicants in one day is a job for [Pro](/pricing/): 25 files per run with a zip download, saved presets and inputs up to 50 MB, for 1,000 images a month."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Why does a form demand a minimum file size at all?",
-      "answer": "Often to make sure the picture is real and detailed enough for printing or archiving, or to stop tiny placeholder files. The rule measures the file's bytes, so a clear, well-compressed photo can still fail it."
+      "question": "How do I increase image size in KB without losing quality?",
+      "answer": "Use the tool above with a KB target close to your current file size. It re-saves the picture at matching quality first and pads only the last few bytes, so the visible image is the one you started with. No quality is gained, and none is lost."
     },
     {
-      "question": "Can I reach a minimum in MB with a JPEG?",
-      "answer": "Usually yes, by enlarging the pixel dimensions and saving at a high quality setting. A JPEG's bytes rise with both, and the tool reports the figure after each change so you can stop just above the minimum."
+      "question": "My form says 20 KB to 50 KB. What number do I enter?",
+      "answer": "Enter 20 as the minimum target so the file clears the floor, then check the measured bytes against the 50 KB ceiling the tool shows beside it. If the result overshoots 50 KB, re-saving the original at a lower target usually lands inside the window."
     },
     {
-      "question": "Does changing the format change the byte count?",
-      "answer": "A lot. The same photograph as lossless PNG often needs several times the bytes of a high-quality JPEG, while WebP usually needs fewer than JPEG. Format is the fastest lever on a file that must sit inside a band."
+      "question": "Does the KB number change the pixel size?",
+      "answer": "No. The output keeps the width and height of your original, and the result panel shows both so you can confirm it. If a portal rejects the photo for its dimensions rather than its weight, adding kilobytes will not help."
     },
     {
-      "question": "What if the form does not say KB or MB?",
-      "answer": "Treat a bare number with no unit as pixels when it appears in a width, height or dimension field, and as bytes when the label says file size. When it is unclear, upload the file and read the error message, which normally names the unit."
+      "question": "Can I use this for passport and visa photos?",
+      "answer": "Yes for the file-size step, which is where most passport and visa uploads fail. Crop the photo to the dimensions the authority states first, then raise the file to the KB floor they publish, and the picture stays within the rules for the size part."
     },
     {
-      "question": "Will the enlarged file still open in my other apps?",
-      "answer": "Yes, as long as you download and keep the format the platform accepts. The downloaded file is a normal JPEG, PNG or WebP and opens in any photo viewer, editor or browser."
+      "question": "Why is the downloaded file slightly over my target?",
+      "answer": "A minimum is a floor, so landing on or just above your number is what a form accepts. The tool aims for exactly the target where the format allows it and never goes below it, and the result panel reports the real byte count instead of a rounded one."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Increase image size in KB or MB",
-    "url": "https://increase-image-size.com/increase-image-size-in-kb/",
-    "description": "Raising a file's byte count to clear an upload minimum, and telling a minimum from a ceiling.",
-    "inLanguage": "en",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "author": {
-      "@type": "Organization",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "mainEntityOfPage": "https://increase-image-size.com/increase-image-size-in-kb/",
-    "datePublished": "2026-12-05",
-    "dateModified": "2026-12-05"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://increase-image-size.com/increase-image-size-in-kb/#app",
+        "name": "Increase Image Size in KB",
+        "url": "https://increase-image-size.com/increase-image-size-in-kb/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any browser",
+        "description": "Grow a JPEG, PNG or WebP file to an exact KB target in the browser, with the measured bytes, pixel dimensions and format shown before download.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Increase Image Size",
+          "url": "https://increase-image-size.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://increase-image-size.com/increase-image-size-in-kb/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Increase Image Size",
+            "item": "https://increase-image-size.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Increase image size in KB",
+            "item": "https://increase-image-size.com/increase-image-size-in-kb/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://increase-image-size.com/increase-image-size-in-kb/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I increase image size in KB without losing quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the tool above with a KB target close to your current file size. It re-saves the picture at matching quality first and pads only the last few bytes, so the visible image is the one you started with. No quality is gained, and none is lost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My form says 20 KB to 50 KB. What number do I enter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter 20 as the minimum target so the file clears the floor, then check the measured bytes against the 50 KB ceiling the tool shows beside it. If the result overshoots 50 KB, re-saving the original at a lower target usually lands inside the window."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the KB number change the pixel size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The output keeps the width and height of your original, and the result panel shows both so you can confirm it. If a portal rejects the photo for its dimensions rather than its weight, adding kilobytes will not help."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the downloaded file slightly over my target?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A minimum is a floor, so landing on or just above your number is what a form accepts. The tool aims for exactly the target where the format allows it and never goes below it, and the result panel reports the real byte count instead of a rounded one."
+            }
+          }
+        ]
+      }
+    ]
   }
 }
