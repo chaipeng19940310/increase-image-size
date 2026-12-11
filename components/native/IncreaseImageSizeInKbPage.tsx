@@ -1,7 +1,8 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Faq, SectionProse, Toc, type FaqItem, type Section } from "./ContentBlocks";
-import { ToolClosing, ToolLink, splitLead } from "./PageParts";
+import ImageSizeTool from "./ImageSizeTool";
+import { ToolClosing, splitLead } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
 /**
@@ -20,12 +21,12 @@ export function IncreaseImageSizeInKbPage({ route, content, config }: NativeRout
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <section className="guide-hero kb-hero">
+        <section className="guide-hero kb-hero" id="tool">
           <div className="guide-hero-inner">
             <h1>{content.h1}</h1>
             <p>{first}</p>
             {rest ? <p>{rest}</p> : null}
-            <ToolLink cta={cta} />
+            <ImageSizeTool strings={t} />
           </div>
         </section>
         <div className="wrap guide-layout guide-main">
@@ -35,7 +36,6 @@ export function IncreaseImageSizeInKbPage({ route, content, config }: NativeRout
             {sections.slice(1).map((section) => (
               <SectionProse key={section.id} section={section} />
             ))}
-            <ToolLink cta={cta} />
           </div>
         </div>
         <Faq items={faq} heading={t.faqHeading} />

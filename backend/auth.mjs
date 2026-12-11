@@ -144,7 +144,14 @@ function authOrigin(request,env){
  if(u.host===`www.${site.host}`||site.host===`www.${u.host}`)return site.origin;
  return u.origin;
 }
-function safeNext(value){return ['/','/pricing/','/api/pay/checkout?plan=pro','/api/pay/checkout?plan=pro-annual','/api/pay/portal'].includes(value)?value:'/';}
+function safeNext(value){
+ if (['/','/pricing/','/api/pay/portal'].includes(value)) return value;
+ if (!value?.startsWith('/api/pay/checkout?')) return '/';
+ const params=new URLSearchParams(value.slice('/api/pay/checkout?'.length));
+ if (!['pro','pro-annual','studio','studio-annual'].includes(params.get('plan'))) return '/';
+ if ([...params].some(([key,val])=>!['plan','sfr','offer','variant','moment'].includes(key)||!/^[a-z0-9_:.,-]{1,120}$/i.test(val))) return '/';
+ return '/api/pay/checkout?'+params.toString();
+}
 export async function auth(request,env){
  const u=new URL(request.url),p=u.pathname,now=seconds(),cb=authOrigin(request,env)+'/api/auth/google/callback';
  if(p==='/api/auth/config'&&request.method==='GET')return json({sign_in_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET)});

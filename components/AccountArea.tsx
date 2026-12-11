@@ -122,7 +122,7 @@ export type AccountAreaLabels = {
 };
 
 const ENGLISH: AccountAreaLabels = {
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Get Pro — $9/month",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 

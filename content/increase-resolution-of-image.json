@@ -1,0 +1,135 @@
+{
+  "title": "Increase Resolution of Image: Enlarge Width and Height",
+  "description": "Increase the resolution of an image by setting a larger width and height in pixels. Follow a measured photo example, keep its proportions, and verify the output dimensions.",
+  "h1": "Increase Resolution of an Image",
+  "heroText": "To increase the resolution of an image, make it wider and taller in pixels. Set proportional dimensions in the homepage tool, then check the downloaded width and height. Adding KB alone does not enlarge the picture.",
+  "ctas": [
+    {
+      "label": "Enlarge an image in pixels",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-different-numbers",
+      "title": "Increase pixel size of an image without stretching it",
+      "body": "Multiply both original dimensions by the same factor to keep their proportions. If you know the target width, divide it by the starting width to find the factor. Multiply the starting height by that factor and round to the nearest pixel."
+    },
+    {
+      "id": "what-the-tool-changes",
+      "title": "Measured image resolution increase: 320 × 480 to 640 × 960 px",
+      "body": "The [portrait photo](/images/portrait-worked-example.jpg) measured 320 × 480 px. Doubling both dimensions gives 320 × 2 = 640 px wide and 480 × 2 = 960 px high, keeping the 2:3 aspect ratio. The downloaded JPEG measured 640 × 960 px.",
+      "steps": [
+        {
+          "title": "Open the homepage tool",
+          "body": "[Go to the image tool](/#tool) and choose the photo."
+        },
+        {
+          "title": "Enter both dimensions",
+          "body": "Open Pixel size (optional). Enter 640 for width and 960 for height, then run the tool."
+        },
+        {
+          "title": "Verify and download",
+          "body": "Check that the result lists 640 × 960 px, then download the file. If a form also specifies format or file size, verify those separately."
+        }
+      ],
+      "image": {
+        "src": "/images/portrait-worked-example.jpg",
+        "alt": "Portrait photograph used for the worked examples",
+        "width": 320,
+        "height": 480,
+        "caption": "Source JPEG: 14,756 bytes · 320 × 480 px."
+      }
+    },
+    {
+      "id": "when-higher-resolution-is-the-real-fix",
+      "title": "When you need real detail",
+      "body": "The tool uses interpolation: it estimates new pixels from neighboring pixels. This makes the image larger but cannot recover missing detail. If the photo looks soft at the size it is shown or printed, more bytes will not sharpen it. Detail has to come from somewhere.",
+      "items": [
+        {
+          "title": "Go back to the original",
+          "body": "A phone camera archive, cloud backup or the photographer's file usually holds far more pixels than the copy that was sent to you."
+        },
+        {
+          "title": "Match the print size",
+          "body": "Prints need about 300 dpi at their final dimensions: a 6 × 4 inch print wants roughly 1800 × 1200 pixels, and a 1200 × 800 file stretched to that frame looks soft however heavy it is."
+        },
+        {
+          "title": "Re-shoot what you can",
+          "body": "For a passport photo or an ID scan, new light and a steady phone camera beat any edit of a soft copy."
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-expect",
+      "title": "What a bigger file will not give you",
+      "body": "Adding bytes does not restore focus, fix motion blur or invent detail in a face. Other tools advertise that kind of sharpening for blurry photos; this one does not do it.",
+      "items": [
+        {
+          "title": "No sharpening",
+          "body": "The tool does not have a sharpening step. Enlarging a picture can meet a pixel requirement, but does not fix blurry edges."
+        },
+        {
+          "title": "If the form asks for KB or MB only",
+          "body": "Follow the [KB file-size guide](/increase-image-size-in-kb/) for byte limits. For an MB minimum, select MB in the [homepage tool](/#tool) and leave the optional pixel fields blank."
+        },
+        {
+          "title": "No quality claim",
+          "body": "A bigger file can clear a size check without improving the picture. Verify the requested pixels or bytes, and check the preview before you send it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a larger file size make a photo sharper?",
+      "answer": "No. Adding bytes without changing the dimensions does not sharpen the picture. Pixel enlargement also cannot restore missing detail."
+    },
+    {
+      "question": "What if an upload form lists both pixels and KB?",
+      "answer": "Treat them as separate requirements. Verify the downloaded width and height against the pixel rule and its actual byte count against the file-size rule."
+    },
+    {
+      "question": "Can I enlarge a photo without changing its proportions?",
+      "answer": "Yes. Multiply both dimensions by the same factor and enter them in the optional pixel fields. For more context, see the [guide to making images bigger](/how-to-make-images-bigger/)."
+    },
+    {
+      "question": "Where does the resizing happen?",
+      "answer": "This is a guide to the homepage tool, which resizes the file in your browser."
+    },
+    {
+      "question": "Does it work without an account?",
+      "answer": "Yes. No signup, no email and no watermark: drop an image, type the target and download the result. Because the work happens in the browser, the file is not stored anywhere. Read what the full tool leaves out on the [about page](/about/) first if you want the detail."
+    },
+    {
+      "question": "What formats can I hand it?",
+      "answer": "Choose one JPEG, PNG or WebP file. Check the output format if the upload form requires a particular one."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Increase Resolution of Image: Enlarge Width and Height",
+    "description": "Increase the resolution of an image by setting a larger width and height in pixels. Follow a measured photo example, keep its proportions, and verify the output dimensions.",
+    "author": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://increase-image-size.com/increase-resolution-of-image/"
+    }
+  }
+}

@@ -58,9 +58,54 @@
       ]
     },
     {
-      "id": "why-not-pad",
-      "title": "Why a bigger file does not mean a better picture",
-      "body": "Bytes pumped into a file below the picture add no detail, and the tool never claims it did. What it does when the detail is already at full quality is add a metadata segment that every decoder skips: the file a form measures is bigger, the picture is the one you saw, and the receipt still reads PASS. What it will not do is make a soft photo sharp; that needs a larger original. Pixel floors are worked through in [how to make images bigger](/how-to-make-images-bigger/); the single-image tool reads the file in your [browser](/increase-resolution-of-image/) without an upload."
+      "id": "kb-presets",
+      "title": "Common KB targets and what they fit",
+      "body": "Forms repeat a handful of numbers, and knowing which one applies saves a rejected upload.",
+      "items": [
+        {
+          "title": "20 KB",
+          "body": "In a 20–50 KB window, 20 KB is the floor and 50 KB is the ceiling. If a scan or signature is below the floor, enter 20 KB and check the actual output against both limits."
+        },
+        {
+          "title": "50 KB",
+          "body": "If an exam or job portal says at least 50 KB, enter 50 KB only if your photo is smaller. This is a minimum, not an instruction to shrink a larger photo."
+        },
+        {
+          "title": "100 KB",
+          "body": "If an application or scholarship form asks for at least 100 KB, check its separate requirements for dimensions, format and image detail. The number of bytes alone cannot establish whether the photo is suitable."
+        },
+        {
+          "title": "200 KB",
+          "body": "Common on visas, passport renewals and government portals. A phone photo taken at full size may already clear this floor, which the tool reports instead of growing the file."
+        },
+        {
+          "title": "500 KB and 1 MB",
+          "body": "Rare on identity forms, frequent on document portals and publishers that will not take a small file. Type either as your target and the tool measures the result."
+        }
+      ]
+    },
+    {
+      "id": "lossless-padding",
+      "title": "Why the picture stays the same",
+      "body": "Byte padding changes the weight of the file, not a single pixel in it.",
+      "items": [
+        {
+          "title": "Padding, not stretching",
+          "body": "The tool first re-saves the image, then appends bytes that no viewer draws. The pixel dimensions you started with are the ones you download."
+        },
+        {
+          "title": "Why a JPEG cannot be saved to just any size",
+          "body": "A JPEG's size follows its quality setting and each step jumps by whole kilobytes. The tool lands close with quality, then pads the last bytes to match your target exactly."
+        },
+        {
+          "title": "What a padded file loses",
+          "body": "Padding itself does not change the displayed picture or print quality. If the browser re-encodes your image first, check the output format and appearance before uploading."
+        },
+        {
+          "title": "When exact size is not the answer",
+          "body": "If the portal measures the photo's detail rather than its bytes, the file needs more pixels and no amount of padding will satisfy it. This tool does one job: it raises file size and leaves the pixels alone. [The size targets explained](/how-to-make-images-bigger/) walks through which number a form is asking for."
+        }
+      ]
     },
     {
       "id": "byte-size-reality",
@@ -111,24 +156,24 @@
   ],
   "faq": [
     {
-      "question": "Why does a form demand a minimum file size at all?",
-      "answer": "Often to make sure the picture is real and detailed enough for printing or archiving, or to stop tiny placeholder files. The rule measures the file's bytes, so a clear, well-compressed photo can still fail it."
+      "question": "How do I increase image size in KB without losing quality?",
+      "answer": "Padding itself adds bytes without changing the pixel dimensions. The tool may re-encode the image first, so check the result’s format and preview. If the original already meets the requirements, use it as is."
     },
     {
-      "question": "Can I reach a minimum in MB with a JPEG?",
-      "answer": "Usually yes, by enlarging the pixel dimensions and saving at a high quality setting. A JPEG's bytes rise with both, and the tool reports the figure after each change so you can stop just above the minimum."
+      "question": "My form says 20 KB to 50 KB. What number do I enter?",
+      "answer": "Enter 20 KB only if the original is below 20 KB. Check that the actual result is at least 20,480 bytes and no more than 51,200 bytes using this tool’s KB convention. Keep an eligible original; if the file is above the ceiling, use compression."
     },
     {
-      "question": "Does changing the format change the byte count?",
-      "answer": "A lot. The same photograph as lossless PNG often needs several times the bytes of a high-quality JPEG, while WebP usually needs fewer than JPEG. Format is the fastest lever on a file that must sit inside a band."
+      "question": "Does the KB number change the pixel size?",
+      "answer": "No. The output keeps the width and height of your original, and the result panel shows both so you can confirm it. If a portal rejects the photo for its dimensions rather than its weight, adding kilobytes will not help."
     },
     {
-      "question": "What if the form does not say KB or MB?",
-      "answer": "Treat a bare number with no unit as pixels when it appears in a width, height or dimension field, and as bytes when the label says file size. When it is unclear, upload the file and read the error message, which normally names the unit."
+      "question": "Can I use this for passport and visa photos?",
+      "answer": "Yes, for the file-size step. Follow the authority’s rules for cropping, pixel dimensions and format first. Then check the actual bytes against the published minimum and maximum before you upload."
     },
     {
-      "question": "Will the enlarged file still open in my other apps?",
-      "answer": "Yes, as long as you download and keep the format the platform accepts. The downloaded file is a normal JPEG, PNG or WebP and opens in any photo viewer, editor or browser."
+      "question": "Why is the downloaded file slightly over my target?",
+      "answer": "A minimum is a floor, so landing on or just above it meets that requirement. The result panel reports the actual bytes rather than relying on the target you typed. If the form also has a maximum, compare the result against it separately."
     }
   ],
   "schema": {

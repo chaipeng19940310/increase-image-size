@@ -39,11 +39,6 @@ export async function payment(request,env){const u=new URL(request.url),now=seco
  if(p==='/api/pay/checkout'){
   const tier=u.searchParams.get('plan')||u.searchParams.get('tier');if(!['pro','pro-annual','studio','studio-annual'].includes(tier))return fail('invalid_tier',400,'That plan is not available. Choose a plan on the pricing page.');
   if(request.headers.get('Sec-Fetch-Site')==='cross-site'&&request.headers.get('Sec-Fetch-Mode')!=='navigate')return json({error:'invalid_origin'},403);
-  const id=await account(request,env);if(!id){if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return fail('google_not_connected',503,'Google sign-in is unavailable. Please try again later.');return jump('/api/auth/google/start?next='+encodeURIComponent('/api/pay/checkout?plan='+tier));}
-  if(!stripeKey(env)||!priceFor(env,tier))return fail('payment_not_connected',503,'Checkout is unavailable. Please try again later.');
-  const plan=await planFor(env,id,now);if(plan)return fail('already_subscribed',409,'Your subscription is already active.');
-  try{const old=await env.DB.prepare("SELECT * FROM orders WHERE account_id=? AND kind='checkout' AND expires_at>? AND status='open' ORDER BY created_at DESC LIMIT 1").bind(id,now).first();if(old?.provider_session){const s=await stripe(env,'checkout/sessions/'+old.provider_session);if(s.status==='open'&&old.tier===tier)return jump(s.url);if(s.status==='open')await stripe(env,'checkout/sessions/'+s.id+'/expire',{});await env.DB.prepare('UPDATE orders SET status=? WHERE id=?').bind(s.status==='open'?'expired':s.status,old.id).run();}
-  const order=crypto.randomUUID();await env.DB.prepare("INSERT INTO orders(id,kind,account_id,tier,status,created_at,expires_at) VALUES(?,'checkout',?,?,'pending',?,?)").bind(order,id,tier,now,now+86400).run();const existing=await env.DB.prepare('SELECT provider_customer FROM plans WHERE account_id=?').bind(id).first();
   // Funnel landing params (measurement contract, owner-accounts.md): each
   // kept only when short and plain, attached to the order and the checkout
   // session so the purchase webhook can carry them through.
@@ -52,12 +47,35 @@ export async function payment(request,env){const u=new URL(request.url),now=seco
   const offer=q('offer'),variant=/^(?:[a-z0-9][a-z0-9_.-]{0,39}|[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7}(?:,[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7})*)$/i.test(u.searchParams.get('variant')||'')?u.searchParams.get('variant'):null;
   const momentRaw=u.searchParams.get('moment');const moment=['wait','limit','result','export','return','page'].includes(momentRaw||'')?momentRaw:null;
   const landing={...(sfr?{shipsite_ref:sfr}:{}),...(offer?{shipsite_offer:offer}:{}),...(variant?{shipsite_variant:variant}:{}),...(moment?{shipsite_moment:moment}:{})};
+  const event=async (name,extra={})=>{
+    try{await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)").bind('evs_'+hex(crypto.getRandomValues(new Uint8Array(8))),name,'/api/pay/checkout',JSON.stringify({plan_id:tier,offer_id:offer,variant,moment,ref:sfr,environment:env.SHIPSITE_ENVIRONMENT,...extra}),new Date().toISOString()).run();}catch{console.error('checkout_event_write_failed:'+name);}
+  };
+  const failure=async (code,status,message)=>{await event('checkout_failed',{reason:code});return fail(code,status,message);};
+  const handoff=async url=>{
+    // The destination comes only from the authenticated Stripe API (including
+    // for reused sessions), not from query parameters or an incoming header.
+    const destination=typeof url==='string'?new URL(url):null;
+    if(!destination||destination.protocol!=='https:'||destination.username||destination.password)throw Error('Invalid hosted checkout URL');
+    // A redirect is observable here; rendering Stripe's cross-origin page is not.
+    await event('checkout_redirected');
+    return jump(url);
+  };
+  try{
+  const id=await account(request,env);if(!id){
+    await event('checkout_sign_in_required');
+    if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return failure('google_not_connected',503,'Google sign-in is unavailable. Please try again later.');
+    const resume=new URLSearchParams({plan:tier,...(sfr?{sfr}:{}),...(offer?{offer}:{}),...(variant?{variant}:{}),...(moment?{moment}:{})});
+    return jump('/api/auth/google/start?next='+encodeURIComponent('/api/pay/checkout?'+resume));
+  }
+  if(!stripeKey(env)||!priceFor(env,tier))return failure('payment_not_connected',503,'Checkout is unavailable. Please try again later.');
+  const plan=await planFor(env,id,now);if(plan)return failure('already_subscribed',409,'Your subscription is already active.');
+  const old=await env.DB.prepare("SELECT * FROM orders WHERE account_id=? AND kind='checkout' AND expires_at>? AND status='open' ORDER BY created_at DESC LIMIT 1").bind(id,now).first();if(old?.provider_session){const s=await stripe(env,'checkout/sessions/'+old.provider_session);if(s.status==='open'&&old.tier===tier)return await handoff(s.url);if(s.status==='open')await stripe(env,'checkout/sessions/'+s.id+'/expire',{});await env.DB.prepare('UPDATE orders SET status=? WHERE id=?').bind(s.status==='open'?'expired':s.status,old.id).run();}
+  const order=crypto.randomUUID();await env.DB.prepare("INSERT INTO orders(id,kind,account_id,tier,status,created_at,expires_at) VALUES(?,'checkout',?,?,'pending',?,?)").bind(order,id,tier,now,now+86400).run();const existing=await env.DB.prepare('SELECT provider_customer FROM plans WHERE account_id=?').bind(id).first();
   const s=await stripe(env,'checkout/sessions',{mode:'subscription','managed_payments[enabled]':'false','line_items[0][price]':priceFor(env,tier),'line_items[0][quantity]':'1',client_reference_id:order,'metadata[order_id]':order,...Object.fromEntries(Object.entries(landing).map(([k,v])=>['metadata['+k+']',v])),'subscription_data[metadata][order_id]':order,...Object.fromEntries(Object.entries(landing).map(([k,v])=>['subscription_data[metadata]['+k+']',v])),...(existing?.provider_customer?{customer:existing.provider_customer}:{}),success_url:u.origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',cancel_url:u.origin+'/pricing/'},order);await env.DB.prepare("UPDATE orders SET status='open',provider_session=?,expires_at=? WHERE id=?").bind(s.id,s.expires_at,order).run();
-  // checkout_started: written by this route itself, in RESERVED
-  // (backend/api.mjs refuses browser posts for these), with an evs_ id like
-  // the other payment-code events. Never breaks checkout.
-  try{const bytes=crypto.getRandomValues(new Uint8Array(8));const eid='evs_'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)").bind(eid,'checkout_started','/api/pay/checkout',JSON.stringify({plan_id:tier,offer_id:offer||null,variant:variant||null,moment:moment||null,ref:sfr||null,environment:env.SHIPSITE_ENVIRONMENT}),new Date(now*1000).toISOString()).run();}catch(e){console.error('checkout_started_failed:'+(e&&e.message||e));}
-  return jump(s.url);}catch(e){console.error('checkout_failed:'+tier+':'+(e&&e.message||e));return fail('payment_unavailable',502,'Stripe could not open checkout. Please try again.');}}
+  await event('checkout_started');
+  return await handoff(s.url);
+  }catch{return failure('payment_unavailable',502,'Stripe could not open checkout. Please try again.');}}
+
  if(p==='/api/pay/return'){const sid=u.searchParams.get('session_id');if(!sid)return request.headers.get('accept')?.includes('text/html')?page('Checkout status','We could not identify that checkout. Sign in to view your plan.'):json({status:'unknown'});const id=await account(request,env);let order=await env.DB.prepare('SELECT * FROM orders WHERE provider_session=?').bind(sid).first();if(!order||order.account_id!==id)return request.headers.get('accept')?.includes('text/html')?page('Checkout status','Sign in with the account used for checkout to view your plan.'):json({status:'unknown'});const plan=await planFor(env,id,now);const r=request.headers.get('accept')?.includes('text/html')?page(plan?'Pro is active':'Checkout received',plan?'Your Pro plan is active. Return to the tool to save settings and create reports.':'Your payment is being confirmed. Return to the tool and refresh your plan shortly.'):json({status:plan?'active':'pending'});if(plan){const t=hex(crypto.getRandomValues(new Uint8Array(32)));await env.DB.prepare("INSERT INTO sessions(token_hash,account_id,kind,expires_at) VALUES(?,?,'buyer',?)").bind(await hash(t),id,now+2592000).run();r.headers.append('Set-Cookie',cookie('buyer',t,2592000));}return r;}
  if(p==='/api/pay/portal'){if(request.headers.get('Sec-Fetch-Site')==='cross-site'&&request.headers.get('Sec-Fetch-Mode')!=='navigate')return json({error:'invalid_origin'},403);let id=await account(request,env);if(!id){if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return fail('google_not_connected',503,'Google sign-in is unavailable. Please try again later.');return jump('/api/auth/google/start?next='+encodeURIComponent('/api/pay/portal'));}const row=await env.DB.prepare('SELECT provider_customer FROM plans WHERE account_id=?').bind(id).first();if(!row)return fail('buyer_not_found',404,'No subscription was found for this account.');if(!stripeKey(env))return fail('payment_not_connected',503,'Subscription management is unavailable.');try{const s=await stripe(env,'billing_portal/sessions',{customer:row.provider_customer,return_url:u.origin+'/pricing/'});return jump(s.url);}catch(e){console.error('portal_failed:'+(e&&e.message||e));return fail('payment_unavailable',502,'Stripe could not open subscription management.');}}
  return json({error:'not_found'},404);

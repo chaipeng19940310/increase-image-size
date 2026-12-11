@@ -1,4 +1,40 @@
 {
+  "/images/example/monet-water-lily-pond.jpg": {
+    "width": 1920,
+    "height": 1863,
+    "variants": [
+      {
+        "src": "/images/derived/example/monet-water-lily-pond.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/example/monet-water-lily-pond.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/example/monet-water-lily-pond.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/example/monet-water-lily-pond.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/example/monet-water-lily-pond.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/example/monet-water-lily-pond.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/fine-leaf.jpg": {
     "width": 1489,
     "height": 1300,
@@ -35,6 +71,42 @@
       }
     ]
   },
+  "/images/form-and-phone.png": {
+    "width": 1880,
+    "height": 1255,
+    "variants": [
+      {
+        "src": "/images/derived/form-and-phone.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/form-and-phone.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/form-and-phone.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/form-and-phone.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/form-and-phone.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/form-and-phone.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/portrait-input.jpg": {
     "width": 867,
     "height": 1300,
@@ -47,6 +119,22 @@
       {
         "src": "/images/derived/portrait-input.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/portrait-worked-example.jpg": {
+    "width": 320,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/images/derived/portrait-worked-example.w320.avif",
+        "width": 320,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/portrait-worked-example.w320.webp",
+        "width": 320,
         "format": "webp"
       }
     ]
