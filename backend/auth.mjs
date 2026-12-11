@@ -27,10 +27,14 @@ function backTo(request,origin,fallback){
  return fallback;
 }
 const sessionCookie=(name,val,age)=>`${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
+// The readable hint: the header asks /api/auth/me only while this cookie is present,
+// so document.cookie has to be able to read it — never HttpOnly. It carries no secret
+// (the session token itself stays in the HttpOnly shipsite_session cookie).
+const hintCookie=(name,val,age)=>`${name}=${val}; Path=/; Secure; SameSite=Lax; Max-Age=${age}`;
 const loginCookie=(name,val,age)=>`__Host-${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
 function token(request,name){const prefix=name+'=';return request.headers.get('Cookie')?.split(';').map(c=>c.trim()).find(c=>c.startsWith(prefix))?.slice(prefix.length)||null;}
 function redirect(to,...cookies){const headers=new Headers({Location:to,'Cache-Control':'no-store'});for(const c of cookies)headers.append('Set-Cookie',c);return new Response(null,{status:302,headers});}
-function clearSessionCookies(){return [sessionCookie('shipsite_session','',0),sessionCookie('shipsite_session_hint','',0),loginCookie('session','',0)];}
+function clearSessionCookies(){return [sessionCookie('shipsite_session','',0),hintCookie('shipsite_session_hint','',0),loginCookie('session','',0)];}
 function expiry(value){if(typeof value==='number')return value<1e12?value*1000:value;const n=Number(value);if(Number.isFinite(n)&&n>0)return n<1e12?n*1000:n;return Date.parse(value);}
 export async function account(request,env){return (await identity(request,env))?.id||null;}
 export async function identity(request,env){
@@ -225,7 +229,7 @@ export async function auth(request,env){
    await env.DB.prepare('INSERT INTO shipsite_sessions(id,token_hash,user_sub,user_email,expires_at) VALUES(?,?,?,?,?) ON CONFLICT(token_hash) DO NOTHING').bind(crypto.randomUUID(),await hash(t),profile.sub,profile.email,expires).run();
    // The sign-in is complete: the intent has done its job.
    try{await env.DB.prepare('DELETE FROM login_intents WHERE state_hash=?').bind(stateHash).run();}catch(e){console.log('auth-debug: intent_delete_failed');}
-   const headers=[loginCookie('login','',0),sessionCookie('shipsite_session',t,2592000),sessionCookie('shipsite_session_hint','1',2592000),loginCookie('session','',0)];
+   const headers=[loginCookie('login','',0),sessionCookie('shipsite_session',t,2592000),hintCookie('shipsite_session_hint','1',2592000),loginCookie('session','',0)];
    return redirect(next,...headers);
    }catch(e){console.log('auth-debug: token_exchange_failed');return bounce(request,'login_unavailable',502,'Google sign-in is temporarily unavailable. Please try again.',next);}
   }catch(e){console.log('auth-debug: callback_exception');return bounce(request,'login_unavailable',503,'Sign-in could not be completed just now. Please try again in a moment.',next);}
