@@ -1,14 +1,6 @@
-import {PageShell, PageHero, ContentSections } from "./PageShell";
-import type { PageContent } from "@/lib/content";
-import type { SiteConfig } from "@/lib/site-config";
+import { LegalPage } from "./LegalPage";
+import type { NativeRouteProps } from "./registry";
 
-export default function TermsPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
-  return (
-    <PageShell config={config} current={route.path}>
-      <PageHero doc={content} />
-      <div className="legal">
-        <ContentSections sections={content.sections} />
-      </div>
-    </PageShell>
-  );
+export function TermsPage(props: NativeRouteProps) {
+  return <LegalPage {...props} />;
 }

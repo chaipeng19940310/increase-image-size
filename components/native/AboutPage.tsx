@@ -1,13 +1,35 @@
-import {PageShell, PageHero, ContentSections, Faq } from "./PageShell";
-import type { PageContent } from "@/lib/content";
-import type { SiteConfig } from "@/lib/site-config";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SectionProse, type Section } from "./ContentBlocks";
+import { ToolClosing, splitLead } from "./PageParts";
+import type { NativeRouteProps } from "./registry";
 
-export default function AboutPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
+/** Who runs the site, why it exists, and what it does not do. */
+export function AboutPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language ?? "en");
+  const sections = (content.sections ?? []) as Section[];
+  const [first, rest] = splitLead(content.heroText ?? "");
+  const cta = content.ctas?.[0];
+
   return (
-    <PageShell config={config} current={route.path}>
-      <PageHero doc={content} />
-      <ContentSections sections={content.sections} />
-      <Faq faq={content.faq} />
-    </PageShell>
+    <>
+      <SiteHeader config={config} path={route.path} />
+      <main id="main">
+        <section className="page-hero">
+          <div className="wrap page-hero-inner">
+            <h1>{content.h1}</h1>
+            <p className="page-hero-lead">{first}</p>
+            {rest ? <p className="page-hero-lead">{rest}</p> : null}
+          </div>
+        </section>
+        <div className="wrap about-body">
+          {sections.map((section) => (
+            <SectionProse key={section.id} section={section} />
+          ))}
+        </div>
+        <ToolClosing cta={cta} />
+      </main>
+      <SiteFooter config={config} path={route.path} />
+    </>
   );
 }

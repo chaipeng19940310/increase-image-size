@@ -1,9 +1,8 @@
 "use client";
 
 // The page's "On this page" index (Shipsite's starter, with components/Layout.tsx; the site's engineer owns the file once
-// it is in the tree). Owner, 2026-12-07, on mashup-maker.com at 1440 ("the layout still fills only half the screen";
-// then "the text here is a bit too cramped, there is no gap" on a hand-made index): a long guide or legal page sets
-// its prose at 80ch on the container's left and
+// it is in the tree). Owner, 2026-12-07, on mashup-maker.com at 1440 ("排版依旧存在只排半边的问题"; then "这里的排版有点太
+// 贴近了，没有间距" on a hand-made index): a long guide or legal page sets its prose at 80ch on the container's left and
 // this index in the width beside it, so no half of the screen is empty. Nobody writes it: Section renders it on a
 // reading section, and the first one on a page whose sections make it a long read (Layout.tsx INDEXED_PAGE: three or
 // more titled reading sections, no aside, no tool) lists the page's section headings, sticky beside the prose from the
@@ -13,8 +12,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-/** The index's label: this site serves English, so the label is English and no other language is printed. */
-const LABEL = "On this page";
+/** "On this page" in the languages a site may serve; another language shows the list without the word. */
+const LABELS: Record<string, string> = {
+  en: "On this page", zh: "本页内容", ja: "このページの内容", ko: "이 페이지의 내용", es: "En esta página", pt: "Nesta página",
+  fr: "Sur cette page", de: "Auf dieser Seite", it: "In questa pagina", nl: "Op deze pagina", ru: "На этой странице",
+  pl: "Na tej stronie", tr: "Bu sayfada", id: "Di halaman ini", vi: "Trên trang này", th: "ในหน้านี้", ar: "في هذه الصفحة", hi: "इस पृष्ठ पर",
+};
 
 type Entry = { id: string; title: string };
 type Index = { entries: Entry[]; sections: HTMLElement[]; label: string | null };
@@ -34,7 +37,8 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
     if (siblings.find((el) => el.matches(".ss-section[data-reading][aria-labelledby]")) !== section) return;
     const sections = siblings.slice(siblings.indexOf(section)).filter((el) => el.matches(".ss-section[aria-labelledby]:not(.ss-closing)") && el.id);
     const entries = sections.map((el) => ({ id: el.id, title: (document.getElementById(el.getAttribute("aria-labelledby") ?? "")?.textContent ?? "").trim() }));
-    setIndex({ entries, sections, label: LABEL });
+    const lang = (document.documentElement.lang || "en").toLowerCase().split("-")[0] ?? "en";
+    setIndex({ entries, sections, label: LABELS[lang] ?? null });
   }, [indexedPage]);
 
   // Sticky beside the prose from the first indexed heading to the end of the last indexed section.
@@ -86,7 +90,7 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       {index ? createPortal(
         <div className="ss-index">
           <div className="ss-container">
-            <nav ref={nav} className="ss-index-nav" aria-label={index.label ?? LABEL}>
+            <nav ref={nav} className="ss-index-nav" aria-label={index.label ?? LABELS.en}>
               {index.label ? <p className="ss-index-label">{index.label}</p> : null}
               <ol className="ss-index-list">
                 {index.entries.map((entry, i) => (

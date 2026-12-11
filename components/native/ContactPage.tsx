@@ -1,26 +1,47 @@
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { SiteConfig } from "@/lib/site-config";
-import { Container, Section } from "@/components/Layout";
-import {PageShell, PageHero, ContentSections, renderCopy } from "./PageShell";
-import type { PageContent } from "@/lib/content";
+import { SectionProse, type Section } from "./ContentBlocks";
 import { ContactForm } from "./ContactForm";
+import { splitLead } from "./PageParts";
+import type { NativeRouteProps } from "./registry";
 
-export default function ContactPage({ route, content, config }: { route: { path: string }; content: PageContent; config: SiteConfig }) {
-  const strings = uiStringsFor(config.language);
+/**
+ * Contact: the form is the page. What to send sits beside it, and the rest of
+ * the copy answers where the message goes.
+ */
+export function ContactPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language ?? "en");
+  const sections = (content.sections ?? []) as Section[];
+  const [first, rest] = splitLead(content.heroText ?? "");
+  const beside = sections[0];
+  const below = sections.slice(1);
+
   return (
-    <PageShell config={config} current={route.path}>
-      <PageHero doc={content} />
-      <ContentSections sections={content.sections} skipIds={["form-note"]} />
-      <Container>
-        <Section id="form" title="Write to us">
-          <ContactForm strings={strings.contact} />
-          {content.sections
-            .filter((section) => section.id === "form-note")
-            .map((section) => (
-              <p key={section.id}>{renderCopy(section.body ?? "")}</p>
+    <>
+      <SiteHeader config={config} path={route.path} />
+      <main id="main">
+        <section className="page-hero">
+          <div className="wrap page-hero-inner">
+            <h1>{content.h1}</h1>
+            <p className="page-hero-lead">{first}</p>
+            {rest ? <p className="page-hero-lead">{rest}</p> : null}
+          </div>
+        </section>
+        <div className="wrap contact-grid">
+          <div className="contact-side">
+            {beside ? <SectionProse section={beside} /> : null}
+          </div>
+          <ContactForm />
+        </div>
+        {below.length ? (
+          <div className="wrap contact-body">
+            {below.map((section) => (
+              <SectionProse key={section.id} section={section} />
             ))}
-        </Section>
-      </Container>
-    </PageShell>
+          </div>
+        ) : null}
+      </main>
+      <SiteFooter config={config} path={route.path} />
+    </>
   );
 }

@@ -1,35 +1,68 @@
 {
-  "title": "Terms of Use – Increase Image Size",
-  "description": "The terms for using Increase Image Size: free browser tools offered as-is, your responsibility for the images you process, and the paid plan terms.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover the free tools and the paid Pro plan on Increase Image Size. By using the site you accept them.",
+  "title": "Terms of use | Increase Image Size",
+  "description": "The rules for using Increase Image Size: your images stay yours, what the tool does and does not promise, and how paid plans work.",
+  "h1": "Terms of use",
+  "heroText": "By using Increase Image Size you accept these terms. They are short because the product is small: a browser tool that changes an image's dimensions or file size.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "Increase Image Size is an independent site run by its owner. Its browser tools resize and convert images on your device and are offered free for a single image per job. The paid Pro plan adds saved presets and size reports for $9 a month or $90 a year."
+      "id": "your-images-stay-yours",
+      "title": "Your images stay yours",
+      "body": "You keep every right you had in a file you enlarge here. You need the right to use that image, and you are responsible for where the result is uploaded."
     },
     {
-      "id": "your-images",
-      "title": "Your images and responsibility",
-      "body": "You confirm you have the right to process any image you add. The site is not affiliated with any platform whose size requirements you match, and is independent of the brands named on its pages."
+      "id": "what-the-tool-promises",
+      "title": "What the tool promises",
+      "body": "It will report the output's exact byte count, pixel dimensions and format, and say whether each target you set was met. It does not promise that enlarging pixels adds detail, or that a third-party form or marketplace will accept the file. [How the two kinds of enlargement differ](/how-to-make-images-bigger/), and use the [contact page](/contact/) if a result looks wrong."
     },
     {
-      "id": "availability",
-      "title": "Availability and liability",
-      "body": "The tools are provided as-is, without a warranty of any particular result. The site is not liable for losses arising from use of the output."
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Prices and limits are on the [pricing page](/pricing/) and are the ones in force when you buy. A plan renews until you cancel it. You cancel or change it yourself on your subscription page, opened from the Manage or cancel your subscription link under the plans on the [pricing page](/pricing/), and a refund is available within 14 days of a charge."
     },
     {
-      "id": "billing",
-      "title": "Billing and cancellation",
-      "body": "Pro bills through Stripe, monthly or yearly as chosen, and renews until cancelled. Cancelling stops the next renewal; the paid period already purchased runs to its end."
+      "id": "independence",
+      "title": "Who runs this",
+      "body": "Increase Image Size is an independent site, run by its owner, with no company or team behind the name. It is not affiliated with, endorsed by or sponsored by any image editor, platform or brand it mentions, and brand names appear only to say what a file is for."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and liability",
+      "body": "The tool is offered as it stands, without a warranty that a result suits a particular purpose. The site's total liability for any claim is limited to what you paid it in the previous twelve months. These terms can change; the date of the current version sits below."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://increase-image-size.com/terms/"
+    "name": "Terms of use",
+    "url": "https://increase-image-size.com/terms/",
+    "description": "Rules for using Increase Image Size, the limits of the tool, paid plans and independence.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Increase Image Size",
+          "item": "https://increase-image-size.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terms",
+          "item": "https://increase-image-size.com/terms/"
+        }
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    }
   }
 }

@@ -1,134 +1,171 @@
 {
-  "title": "How to Make Images Bigger (Without Losing Quality)",
-  "description": "A step-by-step guide to making photos and pictures bigger in your browser — enlarge pixel dimensions or file size and check every result against your requirements, free.",
-  "h1": "How to Make Images Bigger (Without Losing Quality)",
-  "heroText": "An upload or print wants a bigger image than you have. This guide shows you how to make one in your browser — and how to know, before you download, that the result will actually pass.",
+  "title": "How to make images bigger: pixels vs file size",
+  "description": "Two different jobs hide behind \"make my image bigger\". Learn which one your form wants, then enlarge the image in your browser until it meets the target.",
+  "h1": "How to make images bigger",
+  "heroText": "Bigger can mean more pixels in the picture or more bytes in the file, and a form that asks for one often rejects the other. This page shows how to tell them apart and do each one.",
   "ctas": [
     {
-      "label": "Try it with your image",
-      "href": "/increase-resolution-of-image/",
+      "label": "Enlarge my image",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Try the image enlarger",
+      "href": "/increase-resolution-of-image/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-bigger-means",
-      "title": "First, work out which kind of \"bigger\" you need",
-      "body": "Almost every rejected upload is one of two problems, and they are fixed in different places.",
-      "items": [
+      "id": "which-bigger",
+      "title": "First: which kind of bigger",
+      "body": "Read the requirement again and ask what it measures. A number with x or px is pixels; KB or MB is file size.",
+      "table": {
+        "caption": "What the requirement asks for",
+        "columns": [
+          "What the notice says",
+          "What it measures",
+          "Common case"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "\"Minimum 1000 px wide\"",
+              "Pixel dimensions",
+              "Marketplace listing photos, banners, profile pictures"
+            ]
+          },
+          {
+            "cells": [
+              "\"At least 2 MB\"",
+              "File size in bytes",
+              "Scan or document uploads where the platform stores the image at full size"
+            ]
+          },
+          {
+            "cells": [
+              "\"Between 200 KB and 2 MB\"",
+              "File size, with a ceiling",
+              "Passport, visa and application forms"
+            ]
+          },
+          {
+            "cells": [
+              "\"2048 × 2048 or larger\"",
+              "Pixel dimensions",
+              "Print-on-demand and stock-print services"
+            ]
+          },
+          {
+            "cells": [
+              "\"Under 5 MB\"",
+              "File size, a ceiling only",
+              "Email attachments and web uploads"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "bigger-in-pixels",
+      "title": "Making the picture bigger in pixels",
+      "body": "A form that asks for a pixel size wants the picture bigger, not the file heavier. Pixels are the width and height a photo is stored at, and this is the step where you move them.",
+      "steps": [
         {
-          "title": "Bigger pixel dimensions",
-          "body": "The form or print shop wants a minimum resolution — say 1000 pixels wide. Your image is measured in pixels; making it bigger means resampling it to more of them. This is what \"enlarging\" usually means."
+          "title": "1. Find the current size",
+          "body": "Right-click the file and open its details, or drop it into the [image enlarger](/increase-resolution-of-image/), which lists the width and height in pixels."
         },
         {
-          "title": "Bigger file size in KB",
-          "body": "Some forms reject files under a minimum number of kilobytes. Pixel dimensions can be fine while the file is too light, because heavy compression stripped bytes away. Fixing this means changing the format or compression, not necessarily the pixels. Our [guide to increasing image size in KB](/increase-image-size-in-kb/) walks through it step by step."
+          "title": "2. Set the target",
+          "body": "Enter the width or the height the form names, in pixels. A square crop needs both sides set to the same number."
+        },
+        {
+          "title": "3. Choose the output format",
+          "body": "Keep PNG for screenshots and graphics, use JPEG for photographs, and pick WebP when a web page is the destination."
+        },
+        {
+          "title": "4. Check the numbers",
+          "body": "The result shows the new pixel dimensions and the byte count, so you know it clears the form before the upload starts."
         }
       ]
     },
     {
-      "id": "the-honest-rule",
-      "title": "The honest rule about quality",
-      "body": "Enlarging is resampling: the software estimates new pixels between the ones your file already has. It adds pixels or bytes, but never new detail. So \"without losing quality\" does not mean AI enhancement or miracles — it means choosing the right method, output format and settings so the file the website receives looks as good as the source allows. Any tool or service promising to invent detail is selling something this task does not need."
+      "id": "bigger-in-bytes",
+      "title": "Making the file bigger in bytes",
+      "body": "A photo that clears the pixel minimum can still be rejected for being too small in KB. Enlarging the pixels and re-encoding at a high quality setting raises the byte count too, and the tool reports both figures together. If the form wants bytes only, [the KB and MB guide](/increase-image-size-in-kb/) has the steps and the ceiling cases. Lossless PNG generally needs more bytes than a JPEG of the same photo, so a switch of format alone can clear a minimum."
     },
     {
-      "id": "step-by-step",
-      "title": "Make the image bigger, step by step",
-      "body": "The whole job happens in the free browser tool — nothing uploads to a server, and no sign-in is needed.",
+      "id": "how-far-to-go",
+      "title": "How far to go, and when to stop",
+      "body": "Past about twice the original pixel size, a photograph starts to look soft on any screen. Print is the exception: a 300 dpi print job wants real pixels at that density, so a bigger original beats an enlarged one.",
       "items": [
         {
-          "title": "1. Choose your image",
-          "body": "Pick the JPEG, PNG or WebP file from your device. Prefer the largest original you have; a photo straight from the camera enlarges better than a screenshot or a heavily compressed copy."
+          "title": "Screens",
+          "body": "2x the original is usually plenty for a retina display at the same on-screen width."
         },
         {
-          "title": "2. Decide your target",
-          "body": "Write down what the receiving site actually asks for: pixel dimensions, a minimum or maximum file size in KB, and the format it accepts. If the form only says \"clear photo, at least 50 KB\", that is a file-size target."
+          "title": "Print",
+          "body": "Printed centimetres convert to inches at 2.54 cm each, and 300 dpi wants 300 pixels per inch: 10 × 15 cm is about 1,181 × 1,772 pixels."
         },
         {
-          "title": "3. Set it in the tool",
-          "body": "Open the tool, add the image, and enter your target — dimensions, size limits and output format. Everything runs locally on your own device."
-        },
-        {
-          "title": "4. Read the result and download",
-          "body": "The tool processes the image and checks it against each requirement you entered. If every check passes, download the file and submit it."
+          "title": "Forms with a ceiling",
+          "body": "Enough pixels to sharpen the look, and no more bytes than the form allows; the tool shows both figures at once."
         }
       ]
     },
     {
-      "id": "reading-the-result",
-      "title": "How to read the result",
-      "body": "A processed file is only useful if it matches the requirement. The tool does not show you estimates of what the image might be: it re-decodes the actual exported file and checks each requirement against the real bytes. You see the true dimensions, the true file size and the true format, alongside the limits you set — and if anything falls short, it shows the actual value and how far off it is. That means you know whether the upload will pass before you download, not after a rejection email.",
-      "items": [
-        {
-          "title": "Passed checks",
-          "body": "Each requirement that the real exported file meets is marked as met, with the actual value shown beside it."
-        },
-        {
-          "title": "Shortfalls",
-          "body": "Anything missed shows the real measured value next to the limit, so you know exactly which setting to adjust."
-        }
-      ]
-    },
-    {
-      "id": "quality-choices",
-      "title": "The choices that affect quality",
-      "body": "Three settings decide whether your bigger image looks right and passes.",
-      "items": [
-        {
-          "title": "Output format",
-          "body": "JPEG suits photographs and gives small files; PNG keeps hard edges and text crisp but makes larger files. WebP sits in between — usually a smaller file than JPEG at similar visual quality. If the form dictates a format, match it; if not, JPEG for photos and PNG for screenshots and signatures is a safe default."
-        },
-        {
-          "title": "Keep the aspect ratio locked",
-          "body": "Changing width without height stretches or squashes the picture. Letting the other side follow the aspect ratio keeps the image looking natural; only unlock it if the form demands exact, differently-shaped dimensions."
-        },
-        {
-          "title": "Don't overshoot maximums",
-          "body": "Minimums reject too-small files, but maximums are just as real. A file above a stated KB limit or a stated resolution gets rejected exactly like a small one — set ceilings as deliberately as floors."
-        }
-      ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "If something still isn't right",
-      "body": "Each common failure has a specific fix.",
-      "items": [
-        {
-          "title": "File is still too small in KB",
-          "body": "Switch the output format — JPEG to PNG typically adds bytes because there is less compression — or reduce compression on the JPEG. Raising the pixel dimensions also grows the file, but format and compression are the direct levers."
-        },
-        {
-          "title": "Dimensions were rejected",
-          "body": "Check you entered the requirement exactly as the form states it — width and height, not just one side — and that the aspect ratio stayed locked unless exact dimensions were demanded. Re-enter the target and process again."
-        },
-        {
-          "title": "Format not accepted",
-          "body": "Look for what the receiving site allows rather than what you prefer, and pick that as the output format. A PNG exported where only JPEG is allowed will bounce, however good the image looks."
-        }
-      ]
-    },
-    {
-      "id": "the-limit",
-      "title": "The one thing no tool can promise",
-      "body": "Whether the final file is accepted is always the receiving website's decision — its checker, its rules, its quirks. What this workflow promises is narrower and more useful: the file you download genuinely has the dimensions, size and format you set, verified against the real export, so the only thing left to decide is the website's. Try it with your own image in the free tool — it runs in your browser, nothing uploads, and no sign-in is needed."
+      "id": "checking-the-file",
+      "title": "Checking the file you downloaded",
+      "body": "A form can want a JPEG, and a PNG carrying a .jpg suffix is rejected before anyone opens it. Check the format the tool reports on the result, not the file suffix, and re-download in the right format if the two differ. Open the saved file once in your browser (or any photo viewer) to confirm it loads."
     }
   ],
   "faq": [
     {
-      "question": "Can enlarging an image really be done without losing quality?",
-      "answer": "It cannot add detail — enlarging estimates new pixels between existing ones. \"Without losing quality\" here means choosing the right method, format and settings so the exported file looks as good as the source allows and passes the checks it must pass."
+      "question": "Does making an image bigger improve its quality?",
+      "answer": "No. More pixels spread the same detail over a larger grid, so fine texture looks softer. Quality improves only when a larger or sharper original exists; the tool's job is to reach the size a form demands."
     },
     {
-      "question": "How do I make a picture's file size bigger in KB without changing how it looks?",
-      "answer": "Change the compression or the output format: exporting a photo as PNG instead of a heavily compressed JPEG typically produces a larger file with the same pixels. Set a minimum KB limit in the tool and it checks the real exported file against it before you download."
+      "question": "My image meets the pixel size but the upload still fails. Why?",
+      "answer": "Usually a byte limit. Many forms cap the file at a few MB, and an enlarged PNG can pass that quickly. Switch the output format to JPEG or submit the version whose reported byte count fits."
     },
     {
-      "question": "Does my photo get uploaded to a server?",
-      "answer": "No. The processing and the checks run in your browser on your own device, and no account is required."
+      "question": "Can I make the file bigger without changing the pixels?",
+      "answer": "A file's bytes can go up while its pixel dimensions stay the same, by saving at a higher quality, and down by compressing more. Read the notice: a minimum in KB with no pixel figure asks only for bytes."
     },
     {
-      "question": "What if the website still rejects my enlarged image?",
-      "answer": "The final acceptance is always the receiving website's decision. Re-read its stated requirements, correct your targets in the tool, and re-export — the checks will show you exactly which value is off."
+      "question": "What is the best output format for a photo?",
+      "answer": "JPEG for photographs, because it stores them in a few hundred KB where PNG would need several MB. Keep PNG for screenshots, line art and images with transparency, and WebP for web pages that accept it."
+    },
+    {
+      "question": "Does the aspect ratio change when I set one side?",
+      "answer": "Not while you set one side: that side becomes a floor and the other follows it, so the shape stays the picture's own. Type both sides and the tool fills that exact box, taking the middle of the photo and cropping what overflows, so nothing is stretched. For a square, set both fields to the same number and check the preview for what the crop cut off."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to make images bigger: pixels vs file size",
+    "url": "https://increase-image-size.com/how-to-make-images-bigger/",
+    "description": "Telling a pixel requirement from a file-size requirement, and the steps for each.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "mainEntityOfPage": "https://increase-image-size.com/how-to-make-images-bigger/",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05"
+  }
 }

@@ -63,28 +63,15 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : undefined).then((body) => body === undefined ? true : Boolean(body?.sign_in_ready)).catch(() => true);
-  // The readable hint is the fast path of an ordinary load. A load that came back from
-  // a sign-in attempt is read even without it: the hint can be missing or unreadable
-  // while /api/auth/me is the one place that knows the session arrived.
-  if (hasSessionHint() || pageLoadAttempt().returned) {
+    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+  if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
-      const body: unknown = response.ok ? await response.json().catch(() => null) : null;
-      const signedIn = accountOf(body);
-      if (signedIn) {
-        // The sign-in did complete: answer the attempt marker here, before any render
-        // can fall back to the "Sign-in did not complete" note, and show the account.
-        accountIsSignedIn();
-        publish({ status: "signed-in", ...signedIn });
-        return;
-      }
-      const denied = response.status === 401
-        || (body !== null && typeof body === "object" && (body as Record<string, unknown>).signedIn === false);
-      if (denied) clearSessionHint();
+      const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
+      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+      if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
   }
-  clearSignInAttempt();
   publish({ status: "signed-out", signInReady: await readiness });
 }
 
@@ -132,93 +119,12 @@ export type AccountAreaLabels = {
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
   plan: (planName: string) => string;
-  /** Shown when a visitor comes back without finishing Google sign-in (cancel, expired link, failure). */
-  signInNote: string;
 };
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
-  signInNote: "Sign-in did not complete. Please try signing in again.",
 };
-
-/** Plain-English note per failure stage the callback reports via ?signin=failed&stage=… . */
-const STAGE_NOTES: Record<string, string> = {
-  login_denied: "Google sign-in was declined or the request expired. Please tap Sign in again and choose Allow when Google asks.",
-  login_unverified: "We could not verify your Google account. Please try signing in again.",
-  login_unavailable: "Sign-in is temporarily unavailable. Please try again in a moment.",
-  invalid_callback: "Your sign-in link expired or was opened in another browser. Please tap Sign in again.",
-};
-
-const ATTEMPT_KEY = "shipsite-signin-attempt";
-
-function markSignInAttempt(): void {
-  try { sessionStorage.setItem(ATTEMPT_KEY, String(Date.now())); } catch { /* no storage */ }
-}
-
-/** The attempt is answered (read as signed in, or read as signed out): no later read replays it. */
-function clearSignInAttempt(): void {
-  try { sessionStorage.removeItem(ATTEMPT_KEY); } catch { /* no storage */ }
-}
-
-type SignInFailure = { show: boolean; note: string | null };
-
-const NO_FAILURE: SignInFailure = { show: false, note: null };
-
-/**
- * What this page load already knows about a sign-in attempt, read once: the marker
- * the visitor's tap left in sessionStorage (present whether the sign-in finished or
- * not), or the ?signin=failed&stage=… a failed callback put in the URL, whose stage
- * STAGE_NOTES turns into words. A load that carries it is read against
- * /api/auth/me even when the readable hint cookie is missing, because only that
- * answer says whether the sign-in actually succeeded.
- */
-type PageLoadAttempt = { returned: boolean; failure: SignInFailure };
-
-let attemptRead: PageLoadAttempt | null = null;
-/** The account read of this page load came back signed in. */
-let signInSucceeded = false;
-
-function pageLoadAttempt(): PageLoadAttempt {
-  if (typeof window === "undefined") return { returned: false, failure: NO_FAILURE };
-  if (attemptRead) return attemptRead;
-  let returned = false;
-  let failure: SignInFailure = NO_FAILURE;
-  try {
-    const q = new URLSearchParams(window.location.search);
-    if (q.get("signin") === "failed") {
-      returned = true;
-      const stage = q.get("stage");
-      failure = { show: true, note: stage && STAGE_NOTES[stage] ? STAGE_NOTES[stage] : null };
-    }
-  } catch { /* no location */ }
-  try {
-    const at = Number(sessionStorage.getItem(ATTEMPT_KEY) || 0);
-    if (at && Date.now() - at < 600000) {
-      returned = true;
-      if (!failure.show) failure = { show: true, note: null };
-    }
-  } catch { /* no storage */ }
-  attemptRead = { returned, failure };
-  return attemptRead;
-}
-
-/** The read came back signed in: consume the attempt, so no later render falls back to the failure note. */
-function accountIsSignedIn(): void {
-  signInSucceeded = true;
-  clearSignInAttempt();
-  if (attemptRead) attemptRead.failure = NO_FAILURE;
-}
-
-/** The client's read, cached: the store below asks repeatedly, and the marker is consumed once. */
-function clientSignInFailure(): SignInFailure {
-  if (typeof window === "undefined") return NO_FAILURE;
-  const attempt = pageLoadAttempt();
-  return signInSucceeded ? NO_FAILURE : attempt.failure;
-}
-/** The server's half of the note: no words, identical on both sides, so nothing mismatches. */
-const serverSignInFailure = (): SignInFailure => NO_FAILURE;
-const subscribeNothing = () => () => {};
 
 export type AccountAreaProps = {
   /** "menu" (the header: a button opening a small menu) or "list" (the phone menu: every item in a column). */
@@ -235,16 +141,12 @@ const look: Record<string, CSSProperties> = {
   area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
   list: { display: "grid", gap: "8px", width: "100%" },
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
-  signInList: { justifyContent: "center", width: "100%", minHeight: "48px", padding: "12px 20px", fontSize: "1rem", lineHeight: "1.2" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
-  note: { margin: 0, padding: "8px 10px", fontSize: "0.875rem", lineHeight: 1.4, color: "var(--text-muted, inherit)" },
-  /** The same line with no words in it: the server's half of the sign-in note. */
-  noteBlank: { margin: 0, padding: 0, fontSize: "0.875rem", lineHeight: 1.4, color: "var(--text-muted, inherit)" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
 };
 
@@ -273,52 +175,10 @@ export function AccountArea(props: AccountAreaProps) {
 export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
+  const [here, setHere] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  // Read the failure the page load's URL already names during the render itself,
-  // not only in an effect, so the visitor never sees the generic line first when
-  // the callback told the page which stage failed. The store reads it in the
-  // hydration render and again straight after (the server's snapshot stays
-  // wordless, so nothing mismatches): the first paint carries the real reason.
-  const urlFailure = useSyncExternalStore(subscribeNothing, clientSignInFailure, serverSignInFailure);
-  const [restoredFailure, setRestoredFailure] = useState<SignInFailure | null>(null);
-  const failure = restoredFailure ?? urlFailure;
-  const showSignInNote = failure.show;
-  const stageNote = failure.note;
-  useEffect(() => {
-    // A visitor who tapped Sign in and came back without a session lands here:
-    // say the sign-in did not complete and how to try again — never that no
-    // account was needed, which would read as if it succeeded. A failed callback
-    // adds ?signin=failed&stage=…: the words are already read above, so only the
-    // marker leaves the address bar here; a Back out of the bfcache reads afresh.
-    const strip = () => {
-      try {
-        const q = new URLSearchParams(window.location.search);
-        if (q.get("signin") === "failed") {
-          q.delete("signin"); q.delete("stage");
-          const rest = q.toString();
-          history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
-        }
-      } catch { /* no location */ }
-    };
-    strip();
-    const restored = (event: PageTransitionEvent) => {
-      if (!event.persisted) return;
-      attemptRead = null;
-      const next = clientSignInFailure();
-      setRestoredFailure(next.show ? next : null);
-      strip();
-    };
-    window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
-  }, []);
-  const startSignIn = useCallback((event: { preventDefault(): void }) => {
-    // Read the return path at tap time (not from a state set after hydration) so
-    // the first tap always navigates, even before any re-render.
-    event.preventDefault();
-    markSignInAttempt();
-    window.location.assign(`/api/auth/google/start?returnTo=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`);
-  }, []);
+  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -333,12 +193,9 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {account.status === "loading" || ready
-          ? <a href="/api/auth/google/start" data-shipsite-google-login="true" onClick={startSignIn} style={layout === "list" ? { ...look.signIn, ...look.signInList } : look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...(layout === "list" ? look.signInList : {}), ...look.disabled }}>{words.comingSoon}</button>}
-        {/* The note waits for the account read: a load that came back from a successful
-            sign-in is answered by /api/auth/me first, so this line never flashes. */}
-        {showSignInNote && account.status !== "loading" ? <p role="status" style={look.note}>{stageNote ?? words.signInNote}</p> : null}
+        {ready
+          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
+          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );
   }
