@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -33,11 +34,29 @@ function BrandMark() {
   );
 }
 
-type ChromeProps = { config: SiteConfig; path: string };
+type ChromeProps = { config: SiteConfig; path?: string; currentPath?: string };
 
-export function SiteHeader({ config, path }: ChromeProps) {
+function BrandLock({ config }: { config: SiteConfig }) {
+  if (config.brandLogo) {
+    return (
+      <img
+        className="brand-logo"
+        src={config.brandLogo}
+        alt=""
+        width={30}
+        height={30}
+        aria-hidden="true"
+        data-shipsite-brand-logo
+      />
+    );
+  }
+  return <BrandMark />;
+}
+
+export function SiteHeader({ config, path, currentPath }: ChromeProps) {
   const [open, setOpen] = useState(false);
-  const current = normalize(path);
+  const routerPath = usePathname();
+  const current = normalize(currentPath || path || routerPath || "/");
   const t = uiStringsFor(config.language ?? "en");
   const nav = config.nav ?? [];
 
@@ -61,7 +80,7 @@ export function SiteHeader({ config, path }: ChromeProps) {
       </a>
       <div className="wrap site-header-inner">
         <Link className="site-brand" href="/" aria-label={`${config.brandName} home`}>
-          <BrandMark />
+          <BrandLock config={config} />
           <span>{config.brandName}</span>
         </Link>
         <nav className="site-nav" aria-label={t.mainNav}>
@@ -124,7 +143,7 @@ export function SiteHeader({ config, path }: ChromeProps) {
   );
 }
 
-export function SiteFooter({ config }: ChromeProps) {
+export function SiteFooter({ config }: { config: SiteConfig; path?: string; currentPath?: string }) {
   const groups = config.footerGroups ?? [];
   const t = uiStringsFor(config.language ?? "en");
   const linked = new Set<string>();
@@ -146,7 +165,7 @@ export function SiteFooter({ config }: ChromeProps) {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="site-brand" href="/">
-              <BrandMark />
+              <BrandLock config={config} />
               <span>{config.brandName}</span>
             </Link>
             <p>{config.footerNote}</p>
