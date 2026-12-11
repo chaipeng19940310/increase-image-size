@@ -1,54 +1,120 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word the site's own code writes for a visitor lives here, by key.
+// Pages pass uiStringsFor(language) to the client tools as a prop; a client
+// component never imports lib/site-config. Copy from content/*.json is
+// approved and rendered from there, not from this file.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export const primary = {
+  skipToContent: "Skip to content",
+  menu: "Menu",
+  closeMenu: "Close menu",
+  openMenu: "Open menu",
+  mainNav: "Main",
+  mainMenu: "Main menu",
+  morePages: "More pages",
+  onThisPage: "On this page",
+  faqHeading: "Questions people ask before they start",
+  footerRights: "All rights reserved.",
+  footerLine: "Images are processed in the browser and are not uploaded.",
+
+  closingTitle: "Increase an image size now",
+  closingBody: "Free for one image at a time, and the file never leaves this device.",
+  closingCta: "Increase an image",
+
+  chooseFile: "Choose a file",
+  changeFile: "Change file",
+  dropTitle: "Drop your image here",
+  dropHint: "JPEG, PNG or WebP, up to 25 MB. It is read on this device.",
+  samplePortrait: "Use the sample portrait",
+  samplePortraitHint: "A 4000 x 3000 photo, the same file a phone camera makes.",
+
+  outputFormat: "Output format",
+  moreOptions: "More options",
+  formatSame: "Same as the file",
+  formatJpeg: "JPEG",
+  formatPng: "PNG",
+  formatWebp: "WebP",
+  minKb: "Minimum file size (KB)",
+  minWidth: "Minimum width (px)",
+  minHeight: "Minimum height (px)",
+  optional: "optional",
+
+  runIdle: "Add an image first",
+  runReady: "Process image",
+  runWorking: "Processing image",
+
+  stageReading: "Reading the image",
+  stageRaising: "Raising the file to your targets",
+  stageWriting: "Writing the finished file",
+
+  weight: "Weight",
+  pixels: "Pixels",
+  format: "Format",
+  pass: "PASS",
+  fail: "FAIL",
+
+  download: "Download the image",
+  again: "Start with another image",
+
+  errNotImage: "That file is not an image",
+  errNotImageHint: "Use a JPEG, PNG or WebP. A PDF, a CSV or an iPhone HEIC file cannot be read here.",
+  errTooLarge: "That image is over 25 MB",
+  errTooLargeHint: "Use a smaller copy of the photo and try again.",
+  errUnreadable: "The browser could not read that image",
+  errUnreadableHint: "The file may be damaged, or in a format this browser cannot decode.",
+  errChooseAnother: "Choose another file",
+  errProcess: "The image could not be written at that size",
+  errProcessHint: "Try a smaller pixel target, or choose JPEG or WebP as the output format.",
+
+  monthly: "Monthly",
+  yearly: "Yearly",
+  perMonth: "/month",
+  billedYearly: "billed yearly",
+  choosePlan: "Choose",
+  useFree: "Use the free tool",
+  planFreePeriod: "free to use",
+  planFreeCta: "Start with a free image",
+  planCta: "Choose this plan",
+  recommended: "Recommended",
+
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "What went wrong, or what you need",
+  contactEmailHint: "So we can reply to you.",
+  contactMessageHint: "A wrong result, a plan or billing question, or a privacy request.",
+  contactSending: "Sending…",
+  contactSend: "Send the message",
+  contactStored: "Thank you. Your message reached us and we reply by email.",
+  contactFailed: "The message could not be sent. Please try again in a moment.",
+  contactMissing: "Write a message and your email address so we can reply.",
+} as const;
 
 export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+export type UiStrings = { [K in UiStringKey]: string };
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const dictionaries: Record<string, Partial<UiStrings>> = {};
 
-/** The strings of one language, the primary text filling any key it lacks. */
+/** The strings for a page in this site's language. */
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  const code = (language || "en").toLowerCase().split("-")[0];
+  return { ...primary, ...(dictionaries[code] ?? {}) };
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  try {
+    return new Intl.NumberFormat(language || "en", {
+      style: "currency",
+      currency: currency || "USD",
+      minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return `$${amount}`;
+  }
+}
+
+export function formatCount(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  try {
+    return new Intl.NumberFormat(language || "en", options).format(value);
+  } catch {
+    return String(value);
+  }
 }

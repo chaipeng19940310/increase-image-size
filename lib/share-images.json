@@ -1,1 +1,8 @@
-{}
+{
+  "/images/portrait-input.jpg": {
+    "src": "/images/derived/share/portrait-input.94179e51.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "94179e513c4cd6bc4c6094a98c3bac83a9c69e0bc23b4f4e545ac627fa404413"
+  }
+}

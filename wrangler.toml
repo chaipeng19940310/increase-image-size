@@ -40,8 +40,10 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-STRIPE_MONTHLY_PRICE = "price_1UjYlK7JY3eZ68JhWEIPwtve"
-STRIPE_ANNUAL_PRICE = "price_1UjYlL7JY3eZ68Jh7tB6WoKQ"
+STRIPE_MONTHLY_PRICE = "price_1UlMeg7JY3eZ68JhBU6iHH0X"
+STRIPE_STUDIO_MONTHLY_PRICE = "price_1UlMeh7JY3eZ68JheoHadMAI"
+STRIPE_ANNUAL_PRICE = "price_1UlMeh7JY3eZ68JhPrI2ol2j"
+STRIPE_STUDIO_ANNUAL_PRICE = "price_1UlMei7JY3eZ68JhWYOPEcsC"
 NEXT_PUBLIC_SITE_URL = "https://prj-9d0ff591-356-increase-image.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_9d0ff591-356"
@@ -64,7 +66,9 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 STRIPE_MONTHLY_PRICE = "price_1UkiW37JY3eZ68JhkHX2BvOv"
+STRIPE_STUDIO_MONTHLY_PRICE = "price_1UlMej7JY3eZ68JhZ7pQ1Hl4"
 STRIPE_ANNUAL_PRICE = "price_1UkiW47JY3eZ68JhYIbf8G5p"
+STRIPE_STUDIO_ANNUAL_PRICE = "price_1UlMek7JY3eZ68JhRhjbNdaO"
 # The site's own domain is live and bound to this Worker (apex + www): canonical,
 # sitemap, robots and the production workers.dev redirect all take this.
 NEXT_PUBLIC_SITE_URL = "https://increase-image-size.com"
