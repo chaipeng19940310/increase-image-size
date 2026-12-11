@@ -1,0 +1,121 @@
+{
+  "title": "Free online image enlarger: make a photo bigger in pixels",
+  "description": "Set a width and height and enlarge a JPEG, PNG or WebP in your browser. See the exact pixel dimensions, output format and file size before you download. Free.",
+  "h1": "Free online image enlarger",
+  "heroText": "Type the width and height you need, drop in a JPEG, PNG or WebP, and the tool returns the bigger image with its exact pixel dimensions, output format and byte count printed beside it.",
+  "ctas": [
+    {
+      "label": "Enlarge my image",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-returns",
+      "title": "What you get back",
+      "body": "A bigger image, and the three numbers that decide whether it passes where you are uploading it.",
+      "items": [
+        {
+          "title": "Pixel dimensions",
+          "body": "The width and height of the result, in pixels, so you can match a form's minimum, a profile picture's square, or a print size you were given."
+        },
+        {
+          "title": "Output format",
+          "body": "Save as JPEG for photographs, PNG for screenshots, flat graphics and anything with transparency, or WebP for the web."
+        },
+        {
+          "title": "File size in bytes",
+          "body": "The exact figure of the downloaded file, next to your target, marked pass or fail. A photo can grow in pixels and shrink in bytes, or the other way round."
+        }
+      ]
+    },
+    {
+      "id": "why-in-the-browser",
+      "title": "Why it runs in your browser",
+      "body": "Your image is read and re-encoded on your own device, so nothing is uploaded and nothing waits in a queue. Browsers encode JPEG, PNG and WebP files locally before a page downloads them (the [HTML canvas toBlob documentation](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob) describes that step), so a browser tool needs no server to do it. That is also why a very large photo or a slow machine takes longer, and why the tab has to stay open until the download starts."
+    },
+    {
+      "id": "what-enlarging-pixels-does-not-do",
+      "title": "What a bigger pixel count does not do",
+      "body": "Scaling up interpolates: the software averages neighbouring pixels to fill the new ones. A 400 × 400 crop of a shirt becomes 1,200 × 1,200 and stays soft at the edges, because the detail was never captured. If a marketplace or a print service needs more real detail, reshoot or start from a larger original, then use this tool for the size the form demands."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "A screenshot of a receipt is 720 × 1,280 and a support form asks for at least 1,000 pixels on the short side.",
+      "steps": [
+        {
+          "title": "1. Note the current size",
+          "body": "The tool lists the file as 720 × 1,280, PNG, 96 KB, before you change anything."
+        },
+        {
+          "title": "2. Set the short side",
+          "body": "Enter 1,000 in the width field. When the result keeps the original shape the height comes out at about 1,778; when it does not, the height stays as it was."
+        },
+        {
+          "title": "3. Read the result",
+          "body": "1,000 × 1,778 pixels, PNG, a new byte count, and a pass on the 1,000-pixel minimum."
+        },
+        {
+          "title": "4. Download and check",
+          "body": "Open the file, confirm the dimensions the form wants, then upload it."
+        }
+      ]
+    },
+    {
+      "id": "when-to-batch",
+      "title": "When one image becomes a folder",
+      "body": "Single images are free. Repeat work such as a shop's whole catalogue is what the paid plans carry; the [pricing page](/pricing/) lists the per-task and monthly limits."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does enlarging an image reduce its quality?",
+      "answer": "It cannot add detail, so a soft edge stays soft. A JPEG re-encoded at a high quality setting keeps its look, and a PNG stays lossless; what changes is sharpness of fine texture, not the colours."
+    },
+    {
+      "question": "Which formats can I put in and get back?",
+      "answer": "JPEG, PNG and WebP in, one at a time, and you pick the output format from the same three. PNG is the safe choice for screenshots and transparency; JPEG makes a smaller file for a photograph."
+    },
+    {
+      "question": "Is there a file-size limit?",
+      "answer": "There is no account limit on a free single image. What slows a very large file down is your browser and the memory it has free, so a phone handles less than a desktop."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes, in a current mobile browser. For a very large photo the device may need more memory than a phone has, and the enlargement is then best done on a desktop."
+    },
+    {
+      "question": "Why does my image look blurry after enlarging?",
+      "answer": "Scaling up repeats the pixels that already exist and averages between them. Chromium-based browsers can be set to smooth this more; a sharper result needs more original detail, not a bigger pixel count."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Increase Image Size",
+    "url": "https://increase-image-size.com/increase-resolution-of-image/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any browser",
+    "description": "Enlarges a JPEG, PNG or WebP image in the browser until it meets a file-size or pixel target, and reports the exact output bytes, dimensions and format.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free for single images in the browser."
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "mainEntityOfPage": "https://increase-image-size.com/increase-resolution-of-image/",
+    "isAccessibleForFree": true
+  }
+}

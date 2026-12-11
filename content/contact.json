@@ -1,48 +1,71 @@
 {
   "title": "Contact Increase Image Size",
-  "description": "Write to the Increase Image Size team through the message form: a wrong result, a missing feature, a billing question or a privacy request.",
+  "description": "Write through the form on this page about a wrong result, a missing feature, a plan or billing question, or a privacy request.",
   "h1": "Contact Increase Image Size",
-  "heroText": "This site is run by one person. The message form below goes straight to them, and messages are usually answered within a few days.",
+  "heroText": "Send a message through the form on this page. It reaches the person who runs the site, and every message gets a reply.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "The form handles four kinds of message.",
+      "body": "One kind of message per subject keeps a reply quick.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the input you gave the tool and the result you expected, and attach or describe the image. That is what makes a wrong result possible to reproduce."
+          "body": "Paste the pixel dimensions and file size you started with, the target you entered, and the figure you expected to see. That is usually enough to reproduce it."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you were trying to do and what the tool would need to do for you."
+          "title": "A feature you want",
+          "body": "Name the job: the format you upload, the target your form or platform asks for, and what you do with the file afterwards. If you are unsure whether your notice is about pixels or bytes, [how to make images bigger](/how-to-make-images-bigger/) settles it first."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Include the email address you paid with so the plan record can be found."
+          "title": "A plan or a charge",
+          "body": "Include the email the account uses and the date of the charge. Do not type a card number anywhere in a message."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want removed and the email address it is tied to."
+          "title": "Privacy and deletion",
+          "body": "Ask for anything the site holds about you to be deleted and name the email or account it belongs to. The [privacy policy](/privacy/) lists what that is."
         }
       ]
     },
     {
-      "id": "not-covered",
-      "title": "What the site cannot help with",
-      "body": "Copyright disputes about images you process, and support for other sites or tools, are outside what this form can handle."
-    },
-    {
-      "id": "form-note",
-      "title": "Include enough detail",
-      "body": "Say what you did, what you expected, and what happened. Messages written through the form are kept by the site so nothing is lost in transit."
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Increase Image Size only changes the size of an image you already have. It cannot recover detail that was never captured, edit a photo for you, or tell you what a specific platform will accept. For the rules of a form or marketplace, ask that platform."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "ContactPage",
     "name": "Contact Increase Image Size",
-    "url": "https://increase-image-size.com/contact/"
+    "url": "https://increase-image-size.com/contact/",
+    "description": "How to reach Increase Image Size and what to include in a message.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Increase Image Size",
+          "item": "https://increase-image-size.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": "https://increase-image-size.com/contact/"
+        }
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    }
   }
 }

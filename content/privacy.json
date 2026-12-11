@@ -1,35 +1,77 @@
 {
-  "title": "Privacy Policy — Increase Image Size",
-  "description": "Privacy Policy for Increase Image Size: data practices, commitments, and how to reach the operator.",
-  "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Increase Image Size. Practices change only after this page is updated.",
+  "title": "Privacy policy | Increase Image Size",
+  "description": "Your images are enlarged in your browser and never uploaded. What the site keeps, why, and how to have it deleted.",
+  "h1": "Privacy policy",
+  "heroText": "Images are opened, enlarged and downloaded inside your own browser. No image is sent to this site or to anyone else.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site does not actively collect personal data; browsing requires no account and no identifying information."
+      "id": "your-images",
+      "title": "Your images",
+      "body": "The tool reads a file you choose, works on it in your browser tab and hands the result back as a download. No image data travels to a server, and nothing in it is copied to a database, a log or a backup."
     },
     {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "id": "what-the-site-keeps",
+      "title": "What the site does keep",
+      "body": "Three things, and only when you use the parts that need them.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "The text of a message from the [contact page](/contact/), with the address you give for the reply, kept until the question is settled."
+        },
+        {
+          "title": "Account and plan records",
+          "body": "If you buy a plan: the email, the plan name and the billing dates. Card details go to the payment provider and are never stored here."
+        },
+        {
+          "title": "Usage counts",
+          "body": "How many batch images and size reports a paid plan has used in the current period, so the limit works."
+        }
+      ]
     },
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "measurement",
+      "title": "Measurement and cookies",
+      "body": "The tool needs no cookie to enlarge an image. If site measurement is switched on, it records page views in aggregate and never the contents of a file. A cookie banner appears before anything optional is stored."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "your-rights",
+      "title": "Asking for a copy or a deletion",
+      "body": "Write through the [contact form](/contact/) and say whether you want a copy of what is held or the whole thing removed. Deletion is done within 30 days, apart from billing records tax rules require to be kept."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-07"
+    "name": "Privacy policy",
+    "url": "https://increase-image-size.com/privacy/",
+    "description": "Images are processed in the browser; what the site stores and how to have it deleted.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Increase Image Size",
+          "item": "https://increase-image-size.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://increase-image-size.com/privacy/"
+        }
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    }
   }
 }

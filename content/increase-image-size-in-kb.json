@@ -1,104 +1,160 @@
 {
-  "title": "How to Increase Image Size in KB for Upload Forms",
-  "description": "Raise an image's file size in KB to meet upload form minimums like 20, 50 or 100 KB without changing dimensions — step by step, with JPG vs PNG settings explained.",
-  "h1": "How to Increase Image Size in KB for Upload Forms",
-  "heroText": "A form rejects your photo because the file is under a minimum — 20 KB, 50 KB, 100 KB. Your image looks fine; it just weighs too little. This guide shows how to add the missing kilobytes without changing how the picture looks, and how to know before you download that the new file passes.",
+  "title": "Increase image size in KB or MB to meet an upload minimum",
+  "description": "A form wants at least 200 KB and your photo is 40 KB. Learn how to raise a file's size until it passes, and when the notice really means pixels instead.",
+  "h1": "Increase image size in KB or MB",
+  "heroText": "Some forms reject a file for being too small, which is a byte count rather than a picture size. Here is how to raise the file size until it clears the minimum without going over any ceiling.",
   "ctas": [
     {
-      "label": "Raise your file size now",
-      "href": "/increase-resolution-of-image/",
+      "label": "Increase my image now",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "why-minimums",
-      "title": "Why upload forms demand a minimum KB size",
-      "body": "Minimum file sizes exist to push people toward real photographs. A form asking for \"at least 50 KB\" is filtering out thumbnails, icons and heavily compressed scraps that would print or identify badly. The check reads only the file's byte count — it knows nothing about how sharp your photo actually is. That means a light, perfectly good image gets rejected for being efficient, and the fix is not to find a better photo. It is to produce a file that carries more bytes while keeping the same pixels. Adding bytes this way is safe: you are reversing over-compression or choosing a heavier format, not fabricating detail. The picture decodes identically or better; it simply satisfies the counter."
-    },
-    {
-      "id": "step-by-step",
-      "title": "Increase image size in KB, step by step",
-      "body": "The whole job happens in the free browser tool — nothing uploads to a server, and no sign-in is needed.",
+      "id": "minimum-versus-ceiling",
+      "title": "A minimum is not a ceiling",
+      "body": "Two kinds of byte limit show up on forms, and only one of them rejects a small file.",
       "items": [
         {
-          "title": "1. Read the form's exact requirement",
-          "body": "Note the minimum KB, any maximum KB, the accepted formats, and any pixel dimensions it also states. \"Between 20 KB and 200 KB, JPG\" is four facts; set all four as targets so one export satisfies them together."
+          "title": "A floor",
+          "body": "\"At least 100 KB\", \"minimum 2 MB\". The platform wants a file with enough data to keep, often because it stores the image at full size or prints it. A small file fails."
         },
         {
-          "title": "2. Add your image",
-          "body": "Pick the original file from your device. Keep the pixel dimensions you already have — the KB minimum is a weight requirement, not a resolution one, so there is usually no reason to resize."
+          "title": "A cap",
+          "body": "\"Under 5 MB\", \"no larger than 200 KB\". The platform wants less data. Here a bigger file is the problem, and the fix is compression, not enlargement."
         },
         {
-          "title": "3. Set the target and let the tool work",
-          "body": "Enter the minimum (and maximum, if there is one), then adjust the settings that add bytes — output format, quality level, or a small dimension increase if the form allows it. Everything runs locally on your device."
-        },
-        {
-          "title": "4. Check the result and download",
-          "body": "The tool re-decodes the actual exported file and checks it against every requirement you entered, showing the real byte count beside your limit. If every check passes, download and submit."
+          "title": "Both",
+          "body": "\"Between 200 KB and 2 MB\", the usual wording on application forms. You need a file inside a band, and the tool's pass or fail line tells you which side you are on."
         }
       ]
     },
     {
-      "id": "jpg-vs-png",
-      "title": "JPG, PNG and quality: which lever moves KB most",
-      "body": "File size and pixel dimensions are different measurements, and confusing them is the most common mistake. Pixels describe how many dots the image has; kilobytes describe how many bytes the file weighs. A 300 × 400 photo can weigh 15 KB or 500 KB depending on how it was saved — same picture, different weight. So raising KB never requires changing how the image looks, only how it is stored. Three settings do the work:",
-      "items": [
+      "id": "steps",
+      "title": "Raising a file until it passes",
+      "body": "The bytes come from pixel dimensions and the output format, so the steps change one, then the other, and read the figure after each change.",
+      "steps": [
         {
-          "title": "Output format",
-          "body": "The strongest lever. Exporting the same pixels as PNG instead of JPEG usually multiplies the file size, because PNG stores images with little or no lossy compression. If the form accepts PNG, this alone often clears a 50 KB or 100 KB minimum."
+          "title": "1. Read the notice exactly",
+          "body": "Write down the number, its unit and whether it is a minimum or a maximum. A requirement in pixels is a different job: [make the picture bigger](/how-to-make-images-bigger/)."
         },
         {
-          "title": "JPEG quality level",
-          "body": "If the form demands JPG, raise the quality setting: higher quality means less compression and more bytes, with the image looking the same or better at anything above the level that produced your original. This is the precise dial when format is fixed."
+          "title": "2. Note where you start",
+          "body": "Drop the file in and read the pixel dimensions, the output format and the byte count the tool reports."
         },
         {
-          "title": "Pixel dimensions",
-          "body": "A last resort when the form pins both format and a low quality ceiling: more pixels mean more bytes. Only use it if the form's dimension rules allow, and see our guide if you also need to make images bigger in resolution."
+          "title": "3. Raise the pixels first",
+          "body": "Larger pixel dimensions carry more bytes. Set the short side to at least the figure the form names, then look at the new byte count."
+        },
+        {
+          "title": "4. Move the output format",
+          "body": "The same picture costs far fewer bytes as JPEG than as PNG. If you are under a floor, save as PNG; if you are over a cap, save as JPEG."
+        },
+        {
+          "title": "5. Confirm pass and download",
+          "body": "The result shows the exact byte count beside the target, marked pass or fail. Download only when it reads pass, then upload."
         }
       ]
     },
     {
-      "id": "common-cases",
-      "title": "Where strict KB minimums show up",
-      "body": "The same three settings solve every case; only the targets change.",
-      "items": [
-        {
-          "title": "Government portals",
-          "body": "Identity documents, certificates and pension forms often state a narrow window — a minimum to block thumbnails and a maximum to block originals. Set both ends in the tool so one export fits inside the band."
-        },
-        {
-          "title": "Exam registrations",
-          "body": "Admit-card and application photos frequently require a specific format plus a KB floor, and reject anything else outright. Match the stated format exactly, then use the quality dial to reach the minimum."
-        },
-        {
-          "title": "Job applications",
-          "body": "Recruitment sites commonly ask for a passport-style photo and a signature image, each with its own size rule. Process each file against its own target — a signature needs different settings from a photo."
-        }
-      ]
+      "id": "why-not-pad",
+      "title": "Why a bigger file does not mean a better picture",
+      "body": "Bytes added to a file add no detail. At a bigger pixel count the picture is larger on a page but softer, and a file filled out with padding opens exactly as it did before. A minimum is a storage rule, so pick the smallest enlargement that clears it. Pixel floors are worked through in [how to make images bigger](/how-to-make-images-bigger/); the single-image tool reads the file in your [browser](/increase-resolution-of-image/) without an upload."
     },
     {
-      "id": "the-limit",
-      "title": "Before you submit",
-      "body": "The final acceptance is always the receiving website's decision. What this workflow promises is narrower: the file you download genuinely has the byte count, dimensions and format you set, verified against the real export — so the only thing left to judge is the website's. Try it with your own image in the free tool; it runs in your browser, nothing uploads, and no sign-in is needed."
+      "id": "byte-size-reality",
+      "title": "What the numbers look like",
+      "body": "The same 1,200 × 1,600 photograph lands in very different byte ranges depending on the format and quality setting.",
+      "table": {
+        "caption": "One photograph, three ways out",
+        "columns": [
+          "Output format",
+          "Typical byte range",
+          "Clears a 100 KB floor?",
+          "Clears a 2 MB ceiling?"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "JPEG, high quality",
+              "300 KB – 900 KB",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "PNG, lossless",
+              "2 MB – 5 MB",
+              "Yes",
+              "Usually not"
+            ]
+          },
+          {
+            "cells": [
+              "WebP, high quality",
+              "150 KB – 500 KB",
+              "Usually yes",
+              "Yes"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "when-a-tool-is-not-enough",
+      "title": "When the file still will not fit",
+      "body": "If a form caps the file low and the picture must stay sharp, lower the pixel dimensions rather than the quality; a 2,000-pixel photo saved as a heavily compressed JPEG looks worse than a 1,200-pixel photo saved well. If a minimum cannot be met with the pixels you have, the original is too small for that platform and a larger one is needed."
     }
   ],
   "faq": [
     {
-      "question": "How do I increase image size in KB online?",
-      "answer": "Open the free tool in your browser, add the image, enter the minimum KB the form demands, and adjust format or quality until the check passes. Processing and verification run locally on your device — the file never leaves it."
+      "question": "Why does a form demand a minimum file size at all?",
+      "answer": "Often to make sure the picture is real and detailed enough for printing or archiving, or to stop tiny placeholder files. The rule measures the file's bytes, so a clear, well-compressed photo can still fail it."
     },
     {
-      "question": "Can I increase the KB size without losing quality?",
-      "answer": "Yes. Raising JPEG quality or switching to PNG adds bytes while keeping the same pixels — the picture looks the same or better. What no method can do is add detail that was never in the file; enlarging resolution is a separate task."
+      "question": "Can I reach a minimum in MB with a JPEG?",
+      "answer": "Usually yes, by enlarging the pixel dimensions and saving at a high quality setting. A JPEG's bytes rise with both, and the tool reports the figure after each change so you can stop just above the minimum."
     },
     {
-      "question": "How do I do this on a phone?",
-      "answer": "The same way — the tool works in the phone's browser, so you can pick the file from your gallery, set the KB target, check the result and download it, with no app to install."
+      "question": "Does changing the format change the byte count?",
+      "answer": "A lot. The same photograph as lossless PNG often needs several times the bytes of a high-quality JPEG, while WebP usually needs fewer than JPEG. Format is the fastest lever on a file that must sit inside a band."
     },
     {
-      "question": "What if the form has a maximum KB as well as a minimum?",
-      "answer": "Enter both limits. The tool checks the real exported file against each one, so you can tune the settings until the file sits inside the window rather than bouncing off either end."
+      "question": "What if the form does not say KB or MB?",
+      "answer": "Treat a bare number with no unit as pixels when it appears in a width, height or dimension field, and as bytes when the label says file size. When it is unclear, upload the file and read the error message, which normally names the unit."
+    },
+    {
+      "question": "Will the enlarged file still open in my other apps?",
+      "answer": "Yes, as long as you download and keep the format the platform accepts. The downloaded file is a normal JPEG, PNG or WebP and opens in any photo viewer, editor or browser."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Increase image size in KB or MB",
+    "url": "https://increase-image-size.com/increase-image-size-in-kb/",
+    "description": "Raising a file's byte count to clear an upload minimum, and telling a minimum from a ceiling.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "mainEntityOfPage": "https://increase-image-size.com/increase-image-size-in-kb/",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05"
+  }
 }

@@ -1,0 +1,117 @@
+{
+  "title": "Increase Image Size Cookies Policy",
+  "description": "How Increase Image Size uses cookies and local storage, what the tool keeps on your device, and how to clear it from your browser.",
+  "h1": "Cookies at Increase Image Size",
+  "heroText": "Increase Image Size loads no advertising or analytics scripts, so there is no consent banner and no tracking cookie to accept. What the site does keep is small and stays in your browser. This page lists it, says what each entry is for, and tells you how to clear it.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    },
+    {
+      "label": "Back to the image tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What is stored on your device",
+      "body": "This list covers every entry the site asks your browser to keep. There is nothing hidden beside them.",
+      "table": {
+        "caption": "Entries Increase Image Size stores in your browser",
+        "columns": [
+          "Entry",
+          "Type",
+          "What it is for",
+          "Lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "increase-image-size session",
+              "Cookie",
+              "Remembers your sign-in, so a paid plan's saved presets and size reports belong to you",
+              "Until you sign out or the browser session ends"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Your last target",
+              "Local storage",
+              "Remembers the pixel or file-size target you typed, so the next visit opens with it ready",
+              "Until you clear site data"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Your picked file",
+              "Your own memory",
+              "Holds the single image you picked while the tab is open; nothing is sent to a server",
+              "Until you close or reload the tab"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-we-do-not-set",
+      "title": "Nothing that follows you",
+      "body": "There is no advertising cookie, no cross-site tracking pixel and no third-party analytics tag on this site.",
+      "items": [
+        {
+          "title": "No ad or social widgets",
+          "body": "The site does not embed ad networks, social plug-ins or video players that set their own cookies."
+        },
+        {
+          "title": "Payment pages only when you buy",
+          "body": "If you start a checkout, the payment provider's own page sets what it needs to take the payment. Those cookies are the provider's, and they are set only after you choose a paid plan."
+        },
+        {
+          "title": "No partner tracking",
+          "body": "Increase Image Size is an independent site run by its owner, with no company or team behind the name, and no affiliate code is added to your visit."
+        }
+      ]
+    },
+    {
+      "id": "manage-cookies",
+      "title": "Clearing what is stored",
+      "body": "You can empty every entry on this page from your browser's own settings in a few seconds, without asking us.",
+      "steps": [
+        {
+          "title": "Clear this site's data",
+          "body": "Open your browser's site settings for increase-image-size.com and choose the option to delete cookies and site data."
+        },
+        {
+          "title": "Or use a private window",
+          "body": "A private or incognito window starts clean and throws the entries away when you close it, which suits one image on someone else's computer."
+        },
+        {
+          "title": "Sign out first if you have a plan",
+          "body": "Signing out ends the session cookie properly. Clearing it without signing out ends it the same way, and neither affects your plan."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies at Increase Image Size",
+    "url": "https://increase-image-size.com/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Increase Image Size",
+      "url": "https://increase-image-size.com/"
+    }
+  }
+}
