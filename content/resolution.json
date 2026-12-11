@@ -38,7 +38,7 @@
     {
       "id": "what-enlarging-pixels-does-not-do",
       "title": "What a bigger pixel count does not do",
-      "body": "Scaling up interpolates: the browser averages neighbouring pixels to fill the new ones, which is why the tool turns high-quality smoothing on rather than nearest-neighbour copying. A 400 x 400 crop of a shirt becomes 1200 x 1200 and stays soft at the edges, because the detail was never captured. If a marketplace or a print service needs more real detail, reshoot or start from a larger original, then use this tool for the size the form demands."
+      "body": "Scaling up interpolates: the browser averages neighbouring pixels to fill the new ones, which is why the tool turns high-quality smoothing on rather than nearest-neighbour copying (the [image smoothing quality setting](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingQuality) is the canvas switch that picks how it is done). A 400 x 400 crop of a shirt becomes 1200 x 1200 and stays soft at the edges, because the detail was never captured. If a marketplace or a print service needs more real detail, reshoot or start from a larger original, then use this tool for the size the form demands."
     },
     {
       "id": "worked-example",

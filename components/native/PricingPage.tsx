@@ -222,6 +222,13 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                 );
               })}
             </div>
+            <p className="lede pricing-manage">
+              Already subscribed?{" "}
+              <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+                Manage or cancel your subscription
+              </a>
+              .
+            </p>
           </div>
         </section>
 

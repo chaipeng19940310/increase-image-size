@@ -407,7 +407,7 @@ html[data-state="result"] .ss-tool > .iis-receipt {
   background: none;
   border: 0;
   padding: 6px 0;
-  min-height: 32px;
+  min-height: 44px;
   color: var(--accent);
   font: inherit;
   font-size: 0.875rem;
@@ -1213,6 +1213,7 @@ html[data-state="working"] .iis-sample-line {
 .billing-option:focus-visible{outline:2px solid var(--accent,#0e7c86);outline-offset:2px}
 .pricing-hero + .band{padding-top:40px}
 .pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;align-items:start}
+.pricing-manage{margin:24px 0 0;font-size:1rem}
 .plan-card{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:20px;background:var(--surface-2,#eef2f4)}
 .plan-card[data-featured="true"]{background:var(--ink,#0b1f2a);color:var(--paper,#fff)}
 .plan-card-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
@@ -1340,7 +1341,18 @@ select.iis-field-control {
 }
 
 @media (max-width: 900px) {
+  /* The sign-in control stays on the page at every width: only the wordmark
+     gives way, so the account and the menu button still fit 390px. */
   .site-account {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .site-menu-button {
+    margin-left: 4px;
+  }
+
+  .site-brand span {
     display: none;
   }
 }
