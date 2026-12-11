@@ -31,11 +31,12 @@ function isActive(variant: Variant, billing: "monthly" | "annual"): boolean {
   return billing === "annual" ? /-annual$/.test(variant.id) : !/-annual$/.test(variant.id);
 }
 
-function ComparisonTable({ table }: { table: SectionTable }) {
+function ComparisonTable({ table, billing }: { table: SectionTable; billing: "monthly" | "annual" }) {
   const head = table.columns ?? table.head ?? [];
   const rows = (table.rows ?? [])
     .map((row) => (Array.isArray(row) ? row : row.cells ?? []))
-    .filter((row) => /^(Free|Pro|Studio)\b/.test(row[0] ?? ""));
+    .filter((row) => /^(Free|Pro|Studio)\b/.test(row[0] ?? ""))
+    .filter((row) => /^Free\b/.test(row[0] ?? "") || (billing === "annual" ? /year/i : /month/i).test(row[1] ?? ""));
   if (!rows.length) return null;
   const checked = table.lastCheckedAt;
   return (
@@ -151,7 +152,6 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                 const perMonth = amount(monthly?.price ?? "");
                 const perYear = amount(annual?.price ?? "");
                 const saving = perMonth && perYear ? Math.round(perMonth * 12 - perYear) : null;
-                const monthlyEquivalent = perYear ? Math.round((perYear / 12) * 100) / 100 : null;
                 return (
                   <div className="plan-card" key={card.name} data-featured={card.name === "Pro"}>
                     <div className="plan-card-head">
@@ -163,7 +163,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                     {card.variants.map((variant) => {
                       const active = isActive(variant, billing);
                       const isAnnual = Boolean(variant.id && /year/i.test(variant.price));
-                      const big = isAnnual ? monthlyEquivalent : amount(variant.price);
+                      const big = amount(variant.price);
                       return (
                         <div key={variant.id ?? "free"} className={`plan-variant${active ? "" : " is-off"}`} hidden={!active}>
                           <p className="plan-price">
@@ -171,7 +171,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                             <span className="plan-price-period">
                               {variant.id
                                 ? isAnnual
-                                  ? `${word("perMonth", "a month")}, billed $${perYear} ${word("perYear", "a year")}`
+                                  ? `${word("perYear", "a year")}, billed yearly`
                                   : `${word("perMonth", "a month")}, ${word("cancelAnytime", "cancel anytime")}`
                                 : word("planFreePeriod", "free to use")}
                             </span>
@@ -211,9 +211,10 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                             href={`/api/pay/checkout?plan=${variant.id}`}
                             data-shipsite-checkout
                             data-product={variant.id}
+                            rel="nofollow"
                             hidden={!active}
                           >
-                            {word("planCta", `Choose ${card.name}`)}
+                            {`Get ${card.name} — $${amount(variant.price)}/${variant.id.endsWith("-annual") ? "year" : "month"}`}
                           </a>
                         );
                       })}
@@ -241,7 +242,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                   <RichText text={comparison.body} />
                 </p>
               ) : null}
-              {comparison.table ? <ComparisonTable table={comparison.table} /> : null}
+              {comparison.table ? <ComparisonTable table={comparison.table} billing={billing} /> : null}
             </div>
           </section>
         ) : null}

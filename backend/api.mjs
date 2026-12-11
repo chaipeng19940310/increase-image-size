@@ -15,7 +15,7 @@ const EVENTS=new Set(['page_view','tool_start','result','task_start','task_compl
 // Only the Worker's own payment code writes these four, with evs_ ids (the
 // webhook and the checkout route): a payment the page reported is no payment,
 // so the endpoint refuses them with a 400 and stores nothing.
-const RESERVED=new Set(['purchase','refund','checkout_started','checkout_completed']);
+const RESERVED=new Set(['purchase','refund','checkout_started','checkout_completed','checkout_redirected','checkout_sign_in_required','checkout_failed']);
 const EVENT_NAME=/^[a-z][a-z0-9_]{1,39}$/;
 const PROP_KEY=/^[A-Za-z][A-Za-z0-9_]{0,39}$/;
 const EVENTS_RATE_LIMIT=240;

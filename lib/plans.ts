@@ -72,7 +72,7 @@ export const PRICING_COPY = {
   recommended: "Recommended",
   freeCta: "Start with the free tool",
   freeNote: "No account needed.",
-  proCtaMonthly: "Get Pro — $9 a month",
+  proCtaMonthly: "Get Pro — $9/month",
   proCtaAnnual: "Get Pro — $90 a year",
   proTerms: "Renews monthly at $9 until you cancel.",
   proTermsAnnual: "Renews yearly at $90 until you cancel.",
@@ -93,7 +93,7 @@ export const COMPARE_ROWS: { label: string; free: string; pro: string }[] = [
 export const ENTRY_OFFER = {
   id: "pro-monthly",
   tierId: "pro",
-  button: "Get Pro — $9 a month",
+  button: "Get Pro — $9/month",
   terms: "$9 a month, renews monthly until you cancel.",
   href: "/api/pay/checkout?plan=pro",
 };
