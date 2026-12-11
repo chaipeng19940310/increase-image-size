@@ -1,64 +1,25 @@
 {
-  "title": "Cookies — Increase Image Size",
-  "description": "The short list of cookies Increase Image Size uses: keeping you signed in and handling a Pro payment. Nothing here tracks you across other sites.",
-  "h1": "Cookies",
-  "heroText": "Increase Image Size uses as few cookies as the job allows. This page lists what they are and how to get rid of them.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    },
-    {
-      "label": "Use the tool",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "title": "Cookie Policy — Increase Image Size",
+  "description": "Cookie Policy for Increase Image Size: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Increase Image Size. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "Two kinds, both first-party, and neither used to build a profile of you.",
-      "items": [
-        {
-          "title": "Sign-in cookie",
-          "body": "Set only when you sign in, so the site knows the account making a request. It lasts until you sign out or it expires."
-        },
-        {
-          "title": "Checkout cookie",
-          "body": "Set during a Pro payment so the provider can return you to the right page after the charge completes."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-we-do-not-do",
-      "title": "What we do not do",
-      "body": "There is no advertising network or audience-measurement script on this site, so no cookie here follows you to other websites. Increasing an image never sets one."
-    },
-    {
-      "id": "managing-cookies",
-      "title": "Managing cookies",
-      "body": "Every browser lets you block or clear cookies in its settings. Blocking the sign-in and checkout cookies means a Pro account cannot stay signed in or complete a payment, while the free tool keeps working."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Cookies — Increase Image Size",
-        "description": "The cookies Increase Image Size uses and how to manage them.",
-        "author": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Increase Image Size"
-        },
-        "mainEntityOfPage": "https://increase-image-size.com/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
   }
 }

@@ -44,3 +44,51 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Header: on a phone the Pro shortcut folds away; Pricing lives in the menu drawer, the account stays on the row. */
+@media (max-width:700px){
+  .iis-header-pro{ display:none; }
+  .iis-header-row{ gap:10px; }
+  .ss-header-actions{ gap:8px; }
+}
+
+/* The phone header must fit one row at 390 (it measured 577px before): the kit's
+   menu button gets a 44px control's look, the Pro link folds into the drawer's
+   nav, and the account control shrinks to a phone's step. */
+.ss-header-menu > summary{
+  inline-size:44px; block-size:44px; justify-content:center;
+  border:2px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text);
+}
+.ss-header-menu > summary:hover{ background:var(--surface-alt); }
+.ss-header-menu > summary:active{ background:var(--surface-alt); border-color:var(--line-strong); }
+.ss-header-menu > summary:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+.ss-header-menu[open] > summary{ border-color:var(--accent); }
+.ss-header-menu > summary svg{ inline-size:22px; block-size:22px; }
+.ss-header-drawer > *{ min-block-size:44px; display:flex; align-items:center; }
+
+@media (max-width:700px){
+  .ss-header .iis-header-pro{ display:none !important; }
+  .ss-header-row{ gap:10px; }
+  .ss-header-actions{ gap:8px; min-inline-size:0; }
+  .iis-brand{ min-inline-size:0; }
+  .iis-brand-name{ font-size:15px; max-inline-size:118px; overflow:hidden; text-overflow:ellipsis; }
+  .iis-account > a, .iis-account > button{
+    font-size:15px !important; padding:0 12px !important; min-block-size:40px !important;
+  }
+}
+@media (max-width:400px){
+  .iis-brand-name{ max-inline-size:96px; }
+}
+
+/* The example the visitor can try without a file of their own: a quiet underlined
+   text action, and its credit line once it is loaded. */
+.iis-example-row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; margin-top:var(--space-2); }
+.iis-example{
+  min-block-size:24px; padding:2px 0; border:0; background:none; color:var(--accent);
+  font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+.iis-example:hover{ color:var(--text); }
+.iis-example:active{ color:var(--text); text-decoration-thickness:2px; }
+.iis-example:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
+.iis-example-credit{ margin:0; font-size:var(--step-small); color:var(--text-muted); }
+.iis-example-credit a{ color:var(--text-muted); text-underline-offset:3px; }

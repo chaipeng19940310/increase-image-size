@@ -137,7 +137,16 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const siteUrl = siteRedirectFor(request.url, env);
     if (siteUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600" } });
-    if (new URL(request.url).pathname.startsWith("/api/")) return api(request,env);
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      // WebKit previews a same-origin link with a HEAD request (the checkout
+      // links the header and every plan card carry). Answering 405 to that put
+      // "due to access control checks" in the console of every page a Safari
+      // visitor opened, for a link they can click; a HEAD now gets the GET
+      // answer's status and headers with no body.
+      if (request.method !== "HEAD") return api(request,env);
+      const answer = await api(new Request(new URL(request.url), { method: "GET", headers: request.headers, redirect: request.redirect }), env);
+      return new Response(null, { status: answer.status, statusText: answer.statusText, headers: answer.headers });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
