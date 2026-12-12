@@ -17,7 +17,12 @@ const fail=(request,code,status,text)=>request.headers.get('accept')?.includes('
 const stageQuery=code=>`signin=failed&stage=${encodeURIComponent(code)}`;
 const bounce=(request,code,status,text,target)=>{
  if(!(request.headers.get('accept')||'').includes('text/html'))return json({error:code},status);
- return redirect(`${target||'/'}${(target||'/').includes('?')?'&':'?'}${stageQuery(code)}`);
+ // A failed sign-in never bounces back into an API route that would only start
+ // the same sign-in again (the buyer would see Google in an endless loop and
+ // never reach a payment page): it lands on the page whose Buy button was
+ // pressed, which says what happened and offers the button again.
+ const page=String(target||'/').startsWith('/api/pay/')?'/pricing/':(target||'/');
+ return redirect(`${page}${page.includes('?')?'&':'?'}${stageQuery(code)}`);
 };
 // The page a failed callback should land on: the intent's own next step when we
 // have one, else the same-origin page the browser came from, else the home page.
@@ -34,6 +39,24 @@ const hintCookie=(name,val,age)=>`${name}=${val}; Path=/; Secure; SameSite=Lax; 
 const loginCookie=(name,val,age)=>`__Host-${name}=${val}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
 function token(request,name){const prefix=name+'=';return request.headers.get('Cookie')?.split(';').map(c=>c.trim()).find(c=>c.startsWith(prefix))?.slice(prefix.length)||null;}
 function redirect(to,...cookies){const headers=new Headers({Location:to,'Cache-Control':'no-store'});for(const c of cookies)headers.append('Set-Cookie',c);return new Response(null,{status:302,headers});}
+// Every step a buyer takes on the way to a paid plan is recorded, not only the
+// checkout itself: a visitor who asks to sign in and never reaches Stripe has to
+// leave a trace (owner ask orq_r1h902ecju: record every checkout open, error and
+// sign-in request). A failed write never fails the sign-in.
+async function record(env,name,props){
+ try{await env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)').bind('evs_'+hex(crypto.getRandomValues(new Uint8Array(8))),name,'/api/auth',JSON.stringify(props&&typeof props==='object'?props:{}),new Date().toISOString()).run();}
+ catch(e){console.log('auth-event-write-failed:'+name);}
+}
+const b64url=s=>btoa(String(s)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64url=s=>{try{const b=String(s||'').replace(/-/g,'+').replace(/_/g,'/');return atob(b+'='.repeat((4-(b.length%4))%4));}catch{return '';}};
+// The plan a destination asks for, for the record only: the destination itself is
+// always re-checked by safeNext before it is followed.
+function destinationOf(next){
+ const value=String(next||'');
+ if(value.startsWith('/api/pay/checkout')){try{return 'checkout:'+(new URLSearchParams(value.split('?')[1]||'').get('plan')||'');}catch{return 'checkout';}}
+ if(value.startsWith('/api/pay/portal'))return 'portal';
+ return 'account';
+}
 function clearSessionCookies(){return [sessionCookie('shipsite_session','',0),hintCookie('shipsite_session_hint','',0),loginCookie('session','',0)];}
 function expiry(value){if(typeof value==='number')return value<1e12?value*1000:value;const n=Number(value);if(Number.isFinite(n)&&n>0)return n<1e12?n*1000:n;return Date.parse(value);}
 export async function account(request,env){return (await identity(request,env))?.id||null;}
@@ -164,7 +187,13 @@ export async function auth(request,env){
  if(request.method!=='GET')return json({error:'method_not_allowed'},405);
  if(p==='/api/auth/google/start'){
   if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return bounce(request,'login_unavailable',503,'Google sign-in is not connected yet. Please try again later.',backTo(request,u.origin,'/'));
-  const next=safeNext(u.searchParams.get('returnTo')||u.searchParams.get('next')||'/');const nonce=random(),browser=random(),state=`${random()}.${browser}`;
+  const next=safeNext(u.searchParams.get('returnTo')||u.searchParams.get('next')||'/');const nonce=random(),browser=random();
+  // The destination rides inside the state (its third segment) beside the intent
+  // row, so a buyer who takes longer on Google's own screens than the row's ten
+  // minutes (a password reset, two-factor) still comes back to the checkout they
+  // pressed instead of the home page, with the purchase lost and nothing recorded.
+  const state=`${random()}.${browser}.${b64url(next)}`;
+  await record(env,'signin_started',{destination:destinationOf(next),signed_in:Boolean(await account(request,env))});
   // The browser id rides inside state as well: mobile browsers (Chrome/Safari on
   // iOS) can drop the __Host-login cookie during the cross-site round trip back
   // from Google, and the callback then still finds the intent by state's second part.
@@ -173,12 +202,30 @@ export async function auth(request,env){
   return redirect('https://accounts.google.com/o/oauth2/v2/auth?'+params,loginCookie('login',browser,600));
  }
  if(p==='/api/auth/google/callback'){
+  const res=await googleCallback(request,env,u,now,cb);
+  await recordSigninOutcome(env,res);
+  return res;
+ }
+ return json({error:'not_found'},404);
+}
+
+/** What Google sent the visitor back with: recorded as one outcome per attempt. */
+async function recordSigninOutcome(env,res){
+ const loc=res.headers.get('Location')||'';
+ if(!loc){if(res.status>=400)await record(env,'signin_failed',{stage:'page',status:res.status});return;}
+ let query='';try{query=loc.split('?')[1]||'';}catch{}
+ const params=new URLSearchParams(query);
+ const failed=params.get('signin')==='failed';
+ await record(env,failed?'signin_failed':'signin_completed',{stage:params.get('stage')||null,destination:destinationOf(loc),status:res.status});
+}
+
+async function googleCallback(request,env,u,now,cb){
   // A visitor reaches this route as a page navigation. Nothing in the body may
   // answer a bare 500 or a JSON object to a browser: every failure, an
   // unexpected throw included, bounces back to the page with ?signin=failed&stage=… .
   let next=backTo(request,u.origin,'/');
   try{
-  const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login')||(state&&/^[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}$/.test(state)?state.split('.')[1]:'');
+  const state=u.searchParams.get('state'),code=u.searchParams.get('code'),browser=token(request,'__Host-login')||(state&&/^[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}(?:\.[A-Za-z0-9_-]+)?$/.test(state)?state.split('.')[1]:'');
   if(u.searchParams.get('error')==='access_denied')return bounce(request,'login_denied',403,'You declined the Google sign-in request. To finish signing in, start again and choose Allow.',next);
  if(!state)return bounce(request,'invalid_callback',400,'This sign-in link has expired or was opened in a different browser. Please try signing in again.',next);
  // The intent is READ here, never consumed: it is deleted only once the
@@ -200,6 +247,11 @@ export async function auth(request,env){
  // (aud, iss and sub) and a code that was never exchanged before.
  if(!intent)console.log('auth-debug: intent_missing');
  if(intent?.next)next=safeNext(intent.next);
+ // The intent row is gone (expired or lost): the destination this state was
+ // issued for still rides inside it, so the sign-in finishes where it started —
+ // at the checkout the buyer pressed — instead of on the home page. safeNext
+ // checks it exactly as it checks an intent's own destination.
+ else{const carried=unb64url(String(state||'').split('.')[2]);if(carried)next=safeNext(carried);}
  if(!code)return bounce(request,'invalid_callback',400,'Sign-in did not complete. Please try signing in again.',next);
   try{
    const resp=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,code,grant_type:'authorization_code',redirect_uri:cb})});
@@ -240,6 +292,4 @@ export async function auth(request,env){
    return redirect(next,...headers);
    }catch(e){console.log('auth-debug: token_exchange_failed');return bounce(request,'login_unavailable',502,'Google sign-in is temporarily unavailable. Please try again.',next);}
   }catch(e){console.log('auth-debug: callback_exception');return bounce(request,'login_unavailable',503,'Sign-in could not be completed just now. Please try again in a moment.',next);}
- }
- return json({error:'not_found'},404);
 }

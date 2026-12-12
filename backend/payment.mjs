@@ -52,7 +52,14 @@ export async function payment(request,env){const u=new URL(request.url),now=seco
   const event=async (name,extra={})=>{
     try{await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)").bind('evs_'+hex(crypto.getRandomValues(new Uint8Array(8))),name,'/api/pay/checkout',JSON.stringify({plan:tier,plan_id:tier,offer_id:offer,variant,moment,ref:sfr,environment:env.SHIPSITE_ENVIRONMENT,...(probe?{probe:1}:{}),...(test?{test:true}:{}),...extra}),new Date().toISOString()).run();}catch{console.error('checkout_event_write_failed:'+name);}
   };
-  const failure=async (code,status,message)=>{await event('checkout_failed',{reason:code});return fail(code,status,message);};
+  const failure=async (code,status,message)=>{
+    // Recorded first: every error a buy click meets is a row, whatever happens next.
+    await event('checkout_failed',{reason:code});
+    // A visitor's browser is never left on a raw JSON answer: send them back to the
+    // pricing page, where the retry lives, with the reason on the URL. An API probe
+    // (an Accept without text/html) still gets the JSON body and its real status.
+    if(String(request.headers.get('accept')||'').includes('text/html'))return jump('/pricing/?checkout=failed&reason='+encodeURIComponent(code));
+    return fail(code,status,message);};
   const handoff=async (url,reused=false)=>{
     // The destination comes only from the authenticated Stripe API (including
     // for reused sessions), not from query parameters or an incoming header.
@@ -63,7 +70,9 @@ export async function payment(request,env){const u=new URL(request.url),now=seco
     return jump(url);
   };
   try{
-  const id=await account(request,env);if(!id){
+  // Every buy that reaches the checkout route is recorded, before anything can
+  // send it away again: open, then the sign-in it needs, the handoff or the error.
+  const id=await account(request,env);await event('checkout_open',{signed_in:Boolean(id)});if(!id){
     await event('checkout_sign_in_required');
     if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return failure('google_not_connected',503,'Google sign-in is unavailable. Please try again later.');
     const resume=new URLSearchParams({plan:tier,...(probe?{probe:'1'}:{}),...(sfr?{sfr}:{}),...(offer?{offer}:{}),...(variant?{variant}:{}),...(moment?{moment}:{})});

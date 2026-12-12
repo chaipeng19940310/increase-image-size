@@ -78,7 +78,10 @@ const ipKey=async(request)=>Array.from(new Uint8Array(await crypto.subtle.digest
 export async function api(request,env){
  const u=new URL(request.url),p=u.pathname,method=request.method;
  if(p==='/api/auth/config' && method==='GET')return json({sign_in_ready:Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET)});
- if(p==='/api/auth/me' && method==='GET' && !request.headers.get('cookie'))return json({signed_in:false,account_id:null});
+ // Same envelope as backend/auth.mjs's own /api/auth/me answer ({signedIn}, user when
+ // signed in): the header and every checkout control read one shape, so a cookie-less
+ // visitor is never mistaken for an unknown state and the Buy control stays actionable.
+ if(p==='/api/auth/me' && method==='GET' && !request.headers.get('cookie'))return json({signedIn:false,signed_in:false,account_id:null});
  if(p.startsWith('/api/pay/')){await ensureStore(env);return payment(request,env);}
  // Read-only trust figure for /pricing: the real number of successful result
  // events in the last 7 days (the result / task_complete sink rows), straight
