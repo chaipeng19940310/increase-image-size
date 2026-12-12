@@ -189,6 +189,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                         </div>
                       );
                     })}
+                    {card.variants.some((variant) => variant.id && variant.id !== "pro" && isActive(variant, billing)) ? (
+                      <p className="plan-note">Paid plans start with Pro at $9/month on monthly billing.</p>
+                    ) : null}
                     <div className="plan-ctas">
                       {card.variants.map((variant) => {
                         const active = isActive(variant, billing);
