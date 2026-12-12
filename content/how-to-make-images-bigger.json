@@ -11,7 +11,7 @@
     },
     {
       "label": "Try the image enlarger",
-      "href": "/increase-resolution-of-image/",
+      "href": "/#target-width",
       "primary": false
     }
   ],
@@ -74,7 +74,7 @@
       "steps": [
         {
           "title": "1. Find the current size",
-          "body": "Right-click the file and open its details, or drop it into the [image enlarger](/increase-resolution-of-image/), which lists the width and height in pixels."
+          "body": "Right-click the file and open its details, or drop it into the [image enlarger](/#target-width), which lists the width and height in pixels."
         },
         {
           "title": "2. Set the target",

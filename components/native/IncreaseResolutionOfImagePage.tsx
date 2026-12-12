@@ -1,41 +1,57 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import ImageSizeTool from "./ImageSizeTool";
 import { Faq, Sections, type FaqItem, type Section } from "./ContentBlocks";
-import { ToolClosing, splitLead } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
-/**
- * The pixel-resolution entrance to the same tool. A visitor here searched for
- * "increase resolution", so the first screen says pixels first and the KB
- * target stays in the tool's optional field.
- */
+const media = "/images/resolution-guide";
+const examples = [
+  { file: "input", width: 360, height: 240, label: "Input JPEG", alt: "Original framing of the red kitten photo" },
+  { file: "proportional", width: 720, height: 480, label: "Width only", alt: "Enlarged kitten photo with the original framing intact" },
+  { file: "crop", width: 720, height: 720, label: "Width and height", alt: "Square crop of the kitten photo with the sides removed" },
+];
+
 export function IncreaseResolutionOfImagePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const sections = (content.sections ?? []) as Section[];
-  const faq = (content.faq ?? []) as FaqItem[];
-  const [first, rest] = splitLead(content.heroText ?? "");
   const cta = content.ctas?.[0];
 
   return (
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <section className="ss-hero" id="tool" aria-labelledby="tool-title">
+        <section className="ss-hero" aria-labelledby="resolution-title">
           <div className="ss-hero-inner">
             <div className="ss-hero-head">
-              <h1 id="tool-title">{content.h1}</h1>
-              <p className="ss-hero-lead">{first}</p>
+              <h1 id="resolution-title">{content.h1}</h1>
+              <p className="ss-hero-lead">{content.heroText}</p>
+              {cta ? <p><a className="ss-primary" href={cta.href}>{cta.label}</a></p> : null}
             </div>
-            <div className="tool-panel">
-              <ImageSizeTool strings={t} />
-            </div>
-            {rest ? <p className="hero-tail">{rest}</p> : null}
           </div>
         </section>
-        <Sections sections={sections} />
-        <Faq items={faq} heading={t.faqHeading} />
-        <ToolClosing cta={cta} />
+        <Sections sections={sections.slice(0, 2)} />
+        <section className="section" aria-labelledby="resolution-demo-title">
+          <div className="wrap">
+            <h2 id="resolution-demo-title">See what changes in each output</h2>
+            <div className="resolution-examples">
+              {examples.map(({ file, width, height, label, alt }) => (
+                <figure key={file}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${media}/${file}.jpg`} width={width} height={height} alt={alt} loading="lazy" />
+                  <figcaption>{label}: {width} × {height} px</figcaption>
+                </figure>
+              ))}
+            </div>
+            <figure className="resolution-video">
+              <video controls playsInline preload="none" poster={`${media}/input.jpg`} width={960} height={540} aria-label="Silent demo comparing the input and both homepage outputs">
+                <source src={`${media}/demo.mp4`} type="video/mp4" />
+              </video>
+              <figcaption>Silent demo: start with the 360 × 240 JPEG. Set width to 720 and leave height blank for 720 × 480. Enter 720 in both fields for a square crop. Check the actual pixel dimensions in the result before downloading.</figcaption>
+            </figure>
+            <p>Photo: <a href="https://commons.wikimedia.org/wiki/File:Red_Kitten_01.jpg">Red Kitten 01</a> by Mathias Erhart. The original was resized to 360 × 240; the tool then enlarged it with and without cropping. The adapted images and video are licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
+          </div>
+        </section>
+        <Sections sections={sections.slice(2)} />
+        <Faq items={(content.faq ?? []) as FaqItem[]} heading={t.faqHeading} />
       </main>
       <SiteFooter config={config} path={route.path} />
     </>
