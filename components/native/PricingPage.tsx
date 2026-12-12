@@ -212,7 +212,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                             data-shipsite-checkout
                             data-shipsite-cta
                             data-shipsite-moment="page"
-                            data-shipsite-offer={`${card.id}-${variant.id.endsWith("-annual") ? "annual" : "monthly"}`}
+                            data-shipsite-offer={`${variant.id}`}
                             data-product={variant.id}
                             rel="nofollow"
                             hidden={!active}
