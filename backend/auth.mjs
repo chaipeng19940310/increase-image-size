@@ -149,7 +149,7 @@ function safeNext(value){
  if (!value?.startsWith('/api/pay/checkout?')) return '/';
  const params=new URLSearchParams(value.slice('/api/pay/checkout?'.length));
  if (!['pro','pro-annual','studio','studio-annual'].includes(params.get('plan'))) return '/';
- if ([...params].some(([key,val])=>!['plan','sfr','offer','variant','moment'].includes(key)||!/^[a-z0-9_:.,-]{1,120}$/i.test(val))) return '/';
+ if ([...params].some(([key,val])=>key==='probe'?val!=='1':(!['plan','sfr','offer','variant','moment'].includes(key)||!/^[a-z0-9_:.,-]{1,120}$/i.test(val)))) return '/';
  return '/api/pay/checkout?'+params.toString();
 }
 export async function auth(request,env){

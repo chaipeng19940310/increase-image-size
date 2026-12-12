@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTRY_OFFER } from "../../lib/plans";
 import Link from "next/link";
 import { useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
@@ -189,9 +190,6 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                         </div>
                       );
                     })}
-                    {card.variants.some((variant) => variant.id && variant.id !== "pro" && isActive(variant, billing)) ? (
-                      <p className="plan-note">Paid plans start with Pro at $9/month on monthly billing.</p>
-                    ) : null}
                     <div className="plan-ctas">
                       {card.variants.map((variant) => {
                         const active = isActive(variant, billing);
@@ -220,7 +218,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                             rel="nofollow"
                             hidden={!active}
                           >
-                            {`Get ${card.name} — $${amount(variant.price)}/${variant.id.endsWith("-annual") ? "year" : "month"}`}
+                            {variant.id === "pro"
+                              ? ENTRY_OFFER.button
+                              : `From $9/month with Pro · Get ${card.name} — $${amount(variant.price)}/${variant.id.endsWith("-annual") ? "year" : "month"}`}
                           </a>
                         );
                       })}
