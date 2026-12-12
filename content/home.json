@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Open the image enlarger",
-      "href": "/increase-resolution-of-image/",
+      "href": "/#tool",
       "primary": true
     },
     {

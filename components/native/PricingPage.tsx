@@ -210,6 +210,9 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                             className={`ss-primary plan-cta${active ? "" : " is-off"}`}
                             href={`/api/pay/checkout?plan=${variant.id}`}
                             data-shipsite-checkout
+                            data-shipsite-cta
+                            data-shipsite-moment="page"
+                            data-shipsite-offer={`${variant.id}`}
                             data-product={variant.id}
                             rel="nofollow"
                             hidden={!active}

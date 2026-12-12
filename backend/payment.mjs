@@ -46,33 +46,36 @@ export async function payment(request,env){const u=new URL(request.url),now=seco
   const sfr=/^[a-f0-9]{16}$/.test(u.searchParams.get('sfr')||'')?u.searchParams.get('sfr'):null;
   const offer=q('offer'),variant=/^(?:[a-z0-9][a-z0-9_.-]{0,39}|[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7}(?:,[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7})*)$/i.test(u.searchParams.get('variant')||'')?u.searchParams.get('variant'):null;
   const momentRaw=u.searchParams.get('moment');const moment=['wait','limit','result','export','return','page'].includes(momentRaw||'')?momentRaw:null;
-  const landing={...(sfr?{shipsite_ref:sfr}:{}),...(offer?{shipsite_offer:offer}:{}),...(variant?{shipsite_variant:variant}:{}),...(moment?{shipsite_moment:moment}:{})};
+  const probe=request.headers.has('x-shipsite-probe')||u.searchParams.get('probe')==='1';
+  const test=env.SHIPSITE_ENVIRONMENT==='preview';
+  const landing={shipsite_plan:tier,...(probe?{shipsite_probe:'1'}:{}),...(sfr?{shipsite_ref:sfr}:{}),...(offer?{shipsite_offer:offer}:{}),...(variant?{shipsite_variant:variant}:{}),...(moment?{shipsite_moment:moment}:{})};
   const event=async (name,extra={})=>{
-    try{await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)").bind('evs_'+hex(crypto.getRandomValues(new Uint8Array(8))),name,'/api/pay/checkout',JSON.stringify({plan_id:tier,offer_id:offer,variant,moment,ref:sfr,environment:env.SHIPSITE_ENVIRONMENT,...extra}),new Date().toISOString()).run();}catch{console.error('checkout_event_write_failed:'+name);}
+    try{await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)").bind('evs_'+hex(crypto.getRandomValues(new Uint8Array(8))),name,'/api/pay/checkout',JSON.stringify({plan:tier,plan_id:tier,offer_id:offer,variant,moment,ref:sfr,environment:env.SHIPSITE_ENVIRONMENT,...(probe?{probe:1}:{}),...(test?{test:true}:{}),...extra}),new Date().toISOString()).run();}catch{console.error('checkout_event_write_failed:'+name);}
   };
   const failure=async (code,status,message)=>{await event('checkout_failed',{reason:code});return fail(code,status,message);};
-  const handoff=async url=>{
+  const handoff=async (url,reused=false)=>{
     // The destination comes only from the authenticated Stripe API (including
     // for reused sessions), not from query parameters or an incoming header.
     const destination=typeof url==='string'?new URL(url):null;
     if(!destination||destination.protocol!=='https:'||destination.username||destination.password)throw Error('Invalid hosted checkout URL');
     // A redirect is observable here; rendering Stripe's cross-origin page is not.
-    await event('checkout_redirected');
+    await event('checkout_started',{handoff:'redirect',reused});
     return jump(url);
   };
   try{
   const id=await account(request,env);if(!id){
     await event('checkout_sign_in_required');
     if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return failure('google_not_connected',503,'Google sign-in is unavailable. Please try again later.');
-    const resume=new URLSearchParams({plan:tier,...(sfr?{sfr}:{}),...(offer?{offer}:{}),...(variant?{variant}:{}),...(moment?{moment}:{})});
+    const resume=new URLSearchParams({plan:tier,...(probe?{probe:'1'}:{}),...(sfr?{sfr}:{}),...(offer?{offer}:{}),...(variant?{variant}:{}),...(moment?{moment}:{})});
     return jump('/api/auth/google/start?next='+encodeURIComponent('/api/pay/checkout?'+resume));
   }
   if(!stripeKey(env)||!priceFor(env,tier))return failure('payment_not_connected',503,'Checkout is unavailable. Please try again later.');
   const plan=await planFor(env,id,now);if(plan)return failure('already_subscribed',409,'Your subscription is already active.');
-  const old=await env.DB.prepare("SELECT * FROM orders WHERE account_id=? AND kind='checkout' AND expires_at>? AND status='open' ORDER BY created_at DESC LIMIT 1").bind(id,now).first();if(old?.provider_session){const s=await stripe(env,'checkout/sessions/'+old.provider_session);if(s.status==='open'&&old.tier===tier)return await handoff(s.url);if(s.status==='open')await stripe(env,'checkout/sessions/'+s.id+'/expire',{});await env.DB.prepare('UPDATE orders SET status=? WHERE id=?').bind(s.status==='open'?'expired':s.status,old.id).run();}
+  const old=await env.DB.prepare("SELECT * FROM orders WHERE account_id=? AND kind='checkout' AND expires_at>? AND status='open' ORDER BY created_at DESC LIMIT 1").bind(id,now).first();if(old?.provider_session){const s=await stripe(env,'checkout/sessions/'+old.provider_session);if(s.status==='open'&&old.tier===tier&&['shipsite_ref','shipsite_offer','shipsite_variant','shipsite_moment','shipsite_probe'].every(k=>(s.metadata?.[k]||null)===(landing[k]||null)))return await handoff(s.url,true);
+   // Probes must not expire a customer's open checkout, or reuse it.
+   if(Boolean(s.metadata?.shipsite_probe)!==probe){/* Different traffic class: leave it alone. */}else{if(s.status==='open')await stripe(env,'checkout/sessions/'+s.id+'/expire',{});await env.DB.prepare('UPDATE orders SET status=? WHERE id=?').bind(s.status==='open'?'expired':s.status,old.id).run();}} 
   const order=crypto.randomUUID();await env.DB.prepare("INSERT INTO orders(id,kind,account_id,tier,status,created_at,expires_at) VALUES(?,'checkout',?,?,'pending',?,?)").bind(order,id,tier,now,now+86400).run();const existing=await env.DB.prepare('SELECT provider_customer FROM plans WHERE account_id=?').bind(id).first();
   const s=await stripe(env,'checkout/sessions',{mode:'subscription','managed_payments[enabled]':'false','line_items[0][price]':priceFor(env,tier),'line_items[0][quantity]':'1',client_reference_id:order,'metadata[order_id]':order,...Object.fromEntries(Object.entries(landing).map(([k,v])=>['metadata['+k+']',v])),'subscription_data[metadata][order_id]':order,...Object.fromEntries(Object.entries(landing).map(([k,v])=>['subscription_data[metadata]['+k+']',v])),...(existing?.provider_customer?{customer:existing.provider_customer}:{}),success_url:u.origin+'/api/pay/return?session_id={CHECKOUT_SESSION_ID}',cancel_url:u.origin+'/pricing/'},order);await env.DB.prepare("UPDATE orders SET status='open',provider_session=?,expires_at=? WHERE id=?").bind(s.id,s.expires_at,order).run();
-  await event('checkout_started');
   return await handoff(s.url);
   }catch{return failure('payment_unavailable',502,'Stripe could not open checkout. Please try again.');}}
 
