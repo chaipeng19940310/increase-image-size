@@ -49,8 +49,7 @@ a{color:var(--accent)}
 .ss-primary:hover{background:var(--accent-hover)}
 .ss-primary:active{background:var(--accent-press);box-shadow:inset 0 0 0 2px #F3F7F1}
 .ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}
-.ss-primary[aria-disabled='true']:hover{background:var(--accent);box-shadow:none}
+.ss-primary[aria-disabled='true'],.ss-primary[aria-disabled='true']:hover{background:#DCE7E0;color:#223C30;cursor:not-allowed;box-shadow:none}
 .iis-run{width:100%;margin-top:14px}
 .iis-work{display:none;background:#EEF2EE;border-radius:var(--radius-ctl);padding:14px 16px;margin-top:14px}
 .iis-work-title{font-family:var(--font-heading);font-weight:600;margin:0 0 8px}
