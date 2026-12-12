@@ -1,46 +1,39 @@
 {
-  "title": "Increase Resolution of Image: Enlarge Width and Height",
-  "description": "Increase the resolution of an image by setting a larger width and height in pixels. Follow a measured photo example, keep its proportions, and verify the output dimensions.",
-  "h1": "Increase Resolution of an Image",
-  "heroText": "To increase the resolution of an image, make it wider and taller in pixels. Set proportional dimensions in the homepage tool, then check the downloaded width and height. Adding KB alone does not enlarge the picture.",
+  "title": "How to Increase Resolution of an Image",
+  "description": "Increase image resolution by setting a larger pixel width or height. See when resizing preserves proportions, when it crops, and how to verify the result.",
+  "h1": "How to Increase Resolution of an Image",
+  "heroText": "Set a larger width or height in pixels. Enter one dimension to keep the photo’s proportions, or enter both to fill an exact size, cropping if the proportions differ. Use the homepage tool for one JPEG, PNG or WebP.",
   "ctas": [
     {
-      "label": "Enlarge an image in pixels",
-      "href": "/#tool",
+      "label": "Open the pixel size controls",
+      "href": "/#target-width",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "two-different-numbers",
-      "title": "Increase pixel size of an image without stretching it",
-      "body": "Multiply both original dimensions by the same factor to keep their proportions. If you know the target width, divide it by the starting width to find the factor. Multiply the starting height by that factor and round to the nearest pixel."
+      "title": "How to increase the pixel size of an image without stretching it",
+      "body": "Multiply both original dimensions by the same factor to keep their proportions. If you know the target width, divide it by the starting width to find the factor. Multiply the starting height by that factor and round to the nearest pixel. For the 360 × 240 px photo below, 720 ÷ 360 = 2, so the proportional height is 240 × 2 = 480 px."
     },
     {
       "id": "what-the-tool-changes",
-      "title": "Measured image resolution increase: 320 × 480 to 640 × 960 px",
-      "body": "The [portrait photo](/images/portrait-worked-example.jpg) measured 320 × 480 px. Doubling both dimensions gives 320 × 2 = 640 px wide and 480 × 2 = 960 px high, keeping the 2:3 aspect ratio. The downloaded JPEG measured 640 × 960 px.",
+      "title": "A measured image resolution increase",
+      "body": "The same 360 × 240 px JPEG was run twice in the homepage tool. The dimensions shown before download matched the downloaded JPEGs in both runs.",
       "steps": [
         {
-          "title": "Open the homepage tool",
-          "body": "[Go to the image tool](/#tool) and choose the photo."
+          "title": "Set one dimension to keep the whole photo",
+          "body": "Choose your image. In Pixel size (optional), enter 720 for width and leave height blank. The tool calculates the height from the original aspect ratio: 720 × 480 px in this example."
         },
         {
-          "title": "Enter both dimensions",
-          "body": "Open Pixel size (optional). Enter 640 for width and 960 for height, then run the tool."
+          "title": "Set two dimensions to fill a specific box",
+          "body": "Enter 720 for width and 720 for height. The tool scales the photo to fill the square, cropping the sides rather than stretching the photo or adding blank space."
         },
         {
-          "title": "Verify and download",
-          "body": "Check that the result lists 640 × 960 px, then download the file. If a form also specifies format or file size, verify those separately."
+          "title": "Check actual dimensions before downloading",
+          "body": "Read the pixel dimensions in the result: 720 × 480 px for width only, or 720 × 720 px for the square crop. If the form also specifies format or file size, check those separately."
         }
-      ],
-      "image": {
-        "src": "/images/portrait-worked-example.jpg",
-        "alt": "Portrait photograph used for the worked examples",
-        "width": 320,
-        "height": 480,
-        "caption": "Source JPEG: 14,756 bytes · 320 × 480 px."
-      }
+      ]
     },
     {
       "id": "when-higher-resolution-is-the-real-fix",
@@ -72,7 +65,7 @@
         },
         {
           "title": "If the form asks for KB or MB only",
-          "body": "Follow the [KB file-size guide](/increase-image-size-in-kb/) for byte limits. For an MB minimum, select MB in the [homepage tool](/#tool) and leave the optional pixel fields blank."
+          "body": "KB and MB measure how many bytes the file takes up. Resolution measures how many pixels it contains across and down. Follow the [KB file-size guide](/increase-image-size-in-kb/) for byte limits. For an MB minimum, select MB and leave the pixel fields blank."
         },
         {
           "title": "No quality claim",
@@ -92,7 +85,7 @@
     },
     {
       "question": "Can I enlarge a photo without changing its proportions?",
-      "answer": "Yes. Multiply both dimensions by the same factor and enter them in the optional pixel fields. For more context, see the [guide to making images bigger](/how-to-make-images-bigger/)."
+      "answer": "Yes. Enter just the width or height and leave the other field blank. For more context, see the [guide to making images bigger](/how-to-make-images-bigger/)."
     },
     {
       "question": "Where does the resizing happen?",
@@ -110,8 +103,8 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Increase Resolution of Image: Enlarge Width and Height",
-    "description": "Increase the resolution of an image by setting a larger width and height in pixels. Follow a measured photo example, keep its proportions, and verify the output dimensions.",
+    "headline": "How to Increase Resolution of an Image",
+    "description": "Increase image resolution by setting a larger pixel width or height. See when resizing preserves proportions, when it crops, and how to verify the result.",
     "author": {
       "@type": "Organization",
       "name": "Increase Image Size",
@@ -130,6 +123,7 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://increase-image-size.com/increase-resolution-of-image/"
-    }
+    },
+    "image": "https://increase-image-size.com/images/resolution-guide/proportional.jpg"
   }
 }

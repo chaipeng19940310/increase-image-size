@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "One image per task, enlarged in your browser until it meets the file-size or pixel target you type. No account, no card. [Try the browser image enlarger](/increase-resolution-of-image/)"
+          "body": "One image per task, enlarged in your browser until it meets the file-size or pixel target you type. No account, no card. [Try the browser image enlarger](/#tool)"
         },
         {
           "title": "Pro · $9 a month",
@@ -132,7 +132,7 @@
     },
     {
       "question": "What happens when I reach my monthly limit?",
-      "answer": "Batched work pauses until the limit resets at the next billing date, or you move up a plan. Single images keep working, and [making one image bigger](/increase-resolution-of-image/) stays free with no account."
+      "answer": "Batched work pauses until the limit resets at the next billing date, or you move up a plan. Single images keep working, and [making one image bigger](/#tool) stays free with no account."
     }
   ],
   "schema": {

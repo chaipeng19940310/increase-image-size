@@ -139,6 +139,54 @@
       }
     ]
   },
+  "/images/resolution-guide/crop.jpg": {
+    "width": 720,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/images/derived/resolution-guide/crop.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/resolution-guide/crop.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/resolution-guide/input.jpg": {
+    "width": 360,
+    "height": 240,
+    "variants": [
+      {
+        "src": "/images/derived/resolution-guide/input.w360.avif",
+        "width": 360,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/resolution-guide/input.w360.webp",
+        "width": 360,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/resolution-guide/proportional.jpg": {
+    "width": 720,
+    "height": 480,
+    "variants": [
+      {
+        "src": "/images/derived/resolution-guide/proportional.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/resolution-guide/proportional.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/sample-ridge.jpg": {
     "width": 1880,
     "height": 1253,
