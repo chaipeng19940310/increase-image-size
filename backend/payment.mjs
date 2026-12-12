@@ -52,19 +52,21 @@ export async function payment(request,env){const u=new URL(request.url),now=seco
   const event=async (name,extra={})=>{
     try{await env.DB.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at) VALUES(?,?,?,?,?)").bind('evs_'+hex(crypto.getRandomValues(new Uint8Array(8))),name,'/api/pay/checkout',JSON.stringify({plan:tier,plan_id:tier,offer_id:offer,variant,moment,ref:sfr,environment:env.SHIPSITE_ENVIRONMENT,...(probe?{probe:1}:{}),...(test?{test:true}:{}),...extra}),new Date().toISOString()).run();}catch{console.error('checkout_event_write_failed:'+name);}
   };
-  const failure=async (code,status,message)=>{await event('checkout_failed',{reason:code});return fail(code,status,message);};
+  // Keep the established funnel names while emitting the contract's outcome events.
+  const outcome=(name,legacy,props)=>Promise.all([event(name,props),event(legacy,props)]);
+  const failure=async (code,status,message)=>{await outcome('checkout_error','checkout_failed',{reason:code});return fail(code,status,message);};
   const handoff=async (url,reused=false)=>{
     // The destination comes only from the authenticated Stripe API (including
     // for reused sessions), not from query parameters or an incoming header.
     const destination=typeof url==='string'?new URL(url):null;
     if(!destination||destination.protocol!=='https:'||destination.username||destination.password)throw Error('Invalid hosted checkout URL');
     // A redirect is observable here; rendering Stripe's cross-origin page is not.
-    await event('checkout_started',{handoff:'redirect',reused});
+    await outcome('checkout_open','checkout_started',{handoff:'redirect',reused});
     return jump(url);
   };
   try{
   const id=await account(request,env);if(!id){
-    await event('checkout_sign_in_required');
+    await outcome('checkout_signin_required','checkout_sign_in_required');
     if(!env.GOOGLE_CLIENT_ID||!env.GOOGLE_CLIENT_SECRET)return failure('google_not_connected',503,'Google sign-in is unavailable. Please try again later.');
     const resume=new URLSearchParams({plan:tier,...(probe?{probe:'1'}:{}),...(sfr?{sfr}:{}),...(offer?{offer}:{}),...(variant?{variant}:{}),...(moment?{moment}:{})});
     return jump('/api/auth/google/start?next='+encodeURIComponent('/api/pay/checkout?'+resume));
