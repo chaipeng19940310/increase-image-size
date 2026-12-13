@@ -91,19 +91,17 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
 }
 
 /** One section of the approved copy: title, lede, then steps, items or a table. */
-export function SectionBlock({ section, index, headingId }: { section: Section; index: number; headingId?: string }) {
+export function SectionBlock({ section, index, headingId, leadWithHeading }: { leadWithHeading?: boolean; section: Section; index: number; headingId?: string }) {
+  const lead = section.body ? <p className="lede"><RichText text={section.body} /></p> : null;
   return (
     <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
       <div className="wrap section-grid">
-        <div className="section-head">
+        <div className={leadWithHeading ? "section-head section-body" : "section-head"}>
           <h2 id={headingId}>{section.title}</h2>
+          {leadWithHeading && lead}
         </div>
         <div className="section-body">
-          {section.body ? (
-            <p className="lede">
-              <RichText text={section.body} />
-            </p>
-          ) : null}
+          {!leadWithHeading && lead}
           {section.steps?.length ? (
             <ol className="step-list">
               {section.steps.map((step, stepIndex) => (
@@ -245,11 +243,11 @@ export function Toc({ sections, heading }: { sections: Section[]; heading: strin
   );
 }
 
-export function Sections({ sections, headingIds }: { sections: Section[]; headingIds?: Record<string, string> }) {
+export function Sections({ sections, headingIds, leadWithHeading }: { leadWithHeading?: boolean; sections: Section[]; headingIds?: Record<string, string> }) {
   return (
     <>
       {sections.map((section, index) => (
-        <SectionBlock key={section.id} section={section} index={index} headingId={headingIds?.[section.id]} />
+        <SectionBlock leadWithHeading={leadWithHeading} key={section.id} section={section} index={index} headingId={headingIds?.[section.id]} />
       ))}
     </>
   );

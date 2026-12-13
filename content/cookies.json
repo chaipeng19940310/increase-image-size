@@ -136,6 +136,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "dateModified": "2026-12-11",
     "name": "Cookies at Increase Image Size",
     "url": "https://increase-image-size.com/cookies/",
     "isPartOf": {
