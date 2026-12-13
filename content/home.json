@@ -8,18 +8,13 @@
       "label": "Open the image enlarger",
       "href": "/#tool",
       "primary": true
-    },
-    {
-      "label": "See how to make images bigger",
-      "href": "/how-to-make-images-bigger/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How the tool works",
-      "body": "Use it when a form or portal has just rejected your photo for being too small. The whole job happens in one card on this page: choose the file, type the numbers the form gave you, press one button, read the receipt, download.",
+      "body": "Use this image enlarger when a form rejects your photo for being too small.",
       "steps": [
         {
           "title": "1. Pick one image",
@@ -27,7 +22,7 @@
         },
         {
           "title": "2. Type the targets the form gave you",
-          "body": "The minimum file size in KB goes in the first field, the minimum width and height in pixels in the next two. A field the form does not mention can stay empty, and the receipt then marks only the targets you typed."
+          "body": "If the form lists a minimum pixel width and height, enter those numbers in the width and height fields. Leave KB blank unless the form also requires a minimum file size."
         },
         {
           "title": "3. Press Process image",
@@ -35,18 +30,18 @@
         },
         {
           "title": "4. Read the receipt",
-          "body": "The result prints the finished weight, the finished pixels and the output format, each with a PASS or FAIL against your number, so a shortfall shows up here instead of at the form."
+          "body": "Check the receipt for the finished width, height, file size and format. PASS or FAIL shows whether the result met the targets you entered."
         },
         {
           "title": "5. Download and upload",
-          "body": "Press Download the image to save the file with its pixel size in its name, then send that file to the form. Start with another image clears the card for the next one."
+          "body": "Download the image and open the saved file’s properties. Compare both its width and its height with the tool result and the form’s requirements before uploading."
         }
       ]
     },
     {
       "id": "file-size-and-dimensions",
       "title": "File size in KB, or a bigger picture?",
-      "body": "One search phrase hides two jobs: the weight of the file and the size of the picture inside it. The three fields of the tool answer both in the same run, and the receipt says which one you got.",
+      "body": "To make an image bigger in pixels, use the width and height fields. For a form that only asks for a heavier file, see the [guide to increasing image size in KB](/increase-image-size-in-kb/).",
       "items": [
         {
           "title": "File size in KB or MB",
@@ -54,7 +49,7 @@
         },
         {
           "title": "Pixel dimensions",
-          "body": "The width and height in pixels, which decide how much space the photo fills in a print, a scan check or a display. One field typed is a floor and the picture keeps its shape as it grows; both fields typed is the exact box a form demands, and the photo is cropped to fill it rather than stretched."
+          "body": "Enter just one dimension to set a minimum and keep the original shape. Enter both to make an exact box: the tool crops to fill it rather than stretching the photo. In the [worked portrait example](/images/portrait-worked-example.jpg), the original measured 320 × 480 px and the downloaded image measured 640 × 960 px."
         },
         {
           "title": "A floor and a ceiling in one rule",
@@ -73,7 +68,7 @@
       "items": [
         {
           "title": "It is not a clarity booster",
-          "body": "More bytes add no sharpness and restore no detail, and the tool claims nothing else. A soft or badly compressed photo comes back soft at its new size; the useful step there is a better original."
+          "body": "Added pixels do not recover original detail. Enlarging a soft or badly compressed photo makes it bigger, not sharper. If the form needs a clearer image, start with a better original."
         },
         {
           "title": "One image at a time",

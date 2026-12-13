@@ -16,7 +16,6 @@ const ORIGIN = new URL(BASE).origin;
 const PAGES = [
   "/",
   "/increase-resolution-of-image/",
-  "/how-to-make-images-bigger/",
   "/increase-image-size-in-kb/",
   "/pricing/",
   "/about/",
@@ -531,7 +530,7 @@ async function main() {
     record("WebKit contact form", /thank|stor|sent|receiv|within|back/i.test(statusText) && !/fail|error|could not/i.test(statusText), `status "${String(statusText).slice(0, 90)}"`);
     flush(seen, "webkit desktop");
     const phone = await openContext(browser, { width: 390, height: 844, mobile: true, touch: true });
-    for (const route of ["/", "/pricing/", "/contact/", "/how-to-make-images-bigger/"]) await visit(phone.page, route, "phone");
+    for (const route of ["/", "/pricing/", "/contact/", "/increase-image-size-in-kb/"]) await visit(phone.page, route, "phone");
     const phoneScroll = await pageScroll(phone.page);
     record("WebKit phone page does not scroll sideways", phoneScroll.width <= phoneScroll.viewport + 1, `${phoneScroll.width} vs ${phoneScroll.viewport}`);
     flush(phone.seen, "webkit phone");

@@ -133,6 +133,21 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    // Retired guide: bypass asset slash normalization so either URL goes straight home.
+    if ((request.method === "GET" || request.method === "HEAD") &&
+        (url.pathname === "/how-to-make-images-bigger" || url.pathname === "/how-to-make-images-bigger/")) {
+      url.pathname = "/";
+      const headers = new Headers({
+        Location: siteRedirectFor(url, env) ?? httpsRedirectFor(url) ?? `${url.pathname}${url.search}`,
+        "Cache-Control": "public, max-age=3600",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "X-Content-Type-Options": "nosniff",
+      });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      else headers.set("X-Frame-Options", "DENY");
+      return new Response(null, { status: 301, headers });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const siteUrl = siteRedirectFor(request.url, env);

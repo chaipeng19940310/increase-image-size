@@ -73,34 +73,6 @@
       "lastModified": "2026-12-11"
     },
     {
-      "path": "/how-to-make-images-bigger/",
-      "contentKey": "how-to-make-images-bigger",
-      "title": "How to make images bigger: pixels vs file size",
-      "description": "Two different jobs hide behind \"make my image bigger\". Learn which one your form wants, then enlarge the image in your browser until it meets the target.",
-      "index": true,
-      "canonical": "/how-to-make-images-bigger/",
-      "navLabel": "Make images bigger",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/how-to-make-images-bigger/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "6800f5cab81ae26dfda48058d771c0517f64385c89a400e32a42ebdecce2e52a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:478f4f40d72f91ea4cf2fe2281307069729e41b6a06b92b74f4d5d5f6eccd1b1",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
       "path": "/increase-image-size-in-kb/",
       "contentKey": "increase-image-size-in-kb",
       "title": "Increase image size in KB or MB to meet an upload minimum",
@@ -330,10 +302,6 @@
       "href": "/increase-resolution-of-image/"
     },
     {
-      "label": "How to make images bigger",
-      "href": "/how-to-make-images-bigger/"
-    },
-    {
       "label": "Increase image size in KB",
       "href": "/increase-image-size-in-kb/"
     },
@@ -346,10 +314,6 @@
     {
       "label": "Guides",
       "items": [
-        {
-          "label": "Guides",
-          "href": "/how-to-make-images-bigger/"
-        },
         {
           "label": "Increase resolution",
           "href": "/increase-resolution-of-image/"
@@ -548,60 +512,6 @@
           {
             "type": "prose",
             "source": "what-not-to-expect"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/how-to-make-images-bigger/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "the same field but shallower: the guide's h1 and one sentenc",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "variant": "the opening distinction set as two labelled paragraphs with",
-            "source": "which-bigger"
-          },
-          {
-            "type": "prose",
-            "variant": "running text with the size arithmetic set as tabular lines",
-            "source": "bigger-in-pixels"
-          },
-          {
-            "type": "prose",
-            "variant": "running text, its three methods as a numbered list at readin",
-            "source": "bigger-in-bytes"
-          },
-          {
-            "type": "prose",
-            "variant": "a tone-step panel holding the practical ceiling, no slogan",
-            "source": "how-far-to-go"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "variant": "the closing checklist, one line per check",
-                "source": "checking-the-file",
-                "span": 7
-              },
-              {
-                "type": "actions",
-                "variant": "one solid primary into the tool by name, plus one quiet seco",
-                "span": 5
-              }
-            ]
           },
           {
             "type": "footer"
@@ -1527,10 +1437,6 @@
     {
       "title": "Guides",
       "links": [
-        {
-          "label": "Make images bigger",
-          "href": "/how-to-make-images-bigger/"
-        },
         {
           "label": "KB and MB guide",
           "href": "/increase-image-size-in-kb/"

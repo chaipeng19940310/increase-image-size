@@ -82,7 +82,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on what a plan covers, how it ends, and where the free path continues when a monthly limit pauses. The steps for a batch live in [how to make images bigger](/how-to-make-images-bigger/), and the byte targets a plan's size reports check are in [the KB and MB guide](/increase-image-size-in-kb/)."
+      "body": "Short answers on what a plan covers, how it ends, and where the free path continues when a monthly limit pauses. For a single image, use the [image enlarger](/). The byte targets a plan's size reports check are in [the KB and MB guide](/increase-image-size-in-kb/)."
     }
   ],
   "faq": [
