@@ -85,7 +85,7 @@
     },
     {
       "question": "Can I enlarge a photo without changing its proportions?",
-      "answer": "Yes. Enter just the width or height and leave the other field blank. For more context, see the [image enlarger on the homepage](/)."
+      "answer": "Yes. In the [image enlarger on the homepage](/), enter either the width or the height. Leave the other field blank to keep the original proportions."
     },
     {
       "question": "Where does the resizing happen?",

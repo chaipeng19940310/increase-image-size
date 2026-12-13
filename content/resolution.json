@@ -87,6 +87,10 @@
       "answer": "Yes, in a current mobile browser. A very large photo can need more memory than a phone has free, so the enlargement of a 4000-pixel original is steadier on a desktop."
     },
     {
+      "question": "Can I enlarge a photo without changing its proportions?",
+      "answer": "Yes. In the [image enlarger on the homepage](/), enter either the width or the height. Leave the other field blank to keep the original proportions."
+    },
+    {
       "question": "Why does my image look blurry after enlarging?",
       "answer": "Scaling up repeats the pixels that already exist and averages between them. The result is a smooth larger picture, not a sharper one: a sharper result needs more original detail, not a bigger pixel count."
     }
