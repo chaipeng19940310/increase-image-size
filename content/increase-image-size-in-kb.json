@@ -31,6 +31,16 @@
       ]
     },
     {
+      "id": "mb-minimum",
+      "title": "What do I enter for a 2 MB minimum?",
+      "body": "To increase image size in MB, check how the form defines a megabyte. This tool counts 1 KB as 1,024 bytes. If the form means 2,097,152 bytes, enter 2048 in Minimum file size (KB). If it means 2,000,000 bytes, enter 1954 (2,000,000 ÷ 1,024 rounded up). Leave width and height blank to keep the original dimensions, then press Process image."
+    },
+    {
+      "id": "check-byte-count",
+      "title": "Check the byte count, not the rounded label",
+      "body": "A file with 1,999,999 bytes can display as 2 MB but still miss a 2,000,000-byte minimum. Compare the exact output bytes with the form’s minimum and any maximum. Check that the output width and height match the original before downloading."
+    },
+    {
       "id": "steps",
       "title": "Raising a file until it passes",
       "body": "The bytes come from pixel dimensions and the output format, so the steps change one, then the other, and read the figure after each change.",

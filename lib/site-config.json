@@ -98,7 +98,7 @@
       "copyContractRef": "copy:12ecdfb6874efdaad47b41ea91b753221e4d80abfdd4234e42966173062fa86d",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/pricing/",
@@ -1492,6 +1492,7 @@
     "ga4": "G-3ERP71510N",
     "clarity": "zommcabzsy"
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-3ERP71510N",
     "clarity": "zommcabzsy",
