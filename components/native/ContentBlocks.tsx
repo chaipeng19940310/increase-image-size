@@ -91,12 +91,12 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
 }
 
 /** One section of the approved copy: title, lede, then steps, items or a table. */
-export function SectionBlock({ section, index }: { section: Section; index: number }) {
+export function SectionBlock({ section, index, headingId }: { section: Section; index: number; headingId?: string }) {
   return (
     <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
       <div className="wrap section-grid">
         <div className="section-head">
-          <h2>{section.title}</h2>
+          <h2 id={headingId}>{section.title}</h2>
         </div>
         <div className="section-body">
           {section.body ? (
@@ -245,23 +245,23 @@ export function Toc({ sections, heading }: { sections: Section[]; heading: strin
   );
 }
 
-export function Sections({ sections }: { sections: Section[] }) {
+export function Sections({ sections, headingIds }: { sections: Section[]; headingIds?: Record<string, string> }) {
   return (
     <>
       {sections.map((section, index) => (
-        <SectionBlock key={section.id} section={section} index={index} />
+        <SectionBlock key={section.id} section={section} index={index} headingId={headingIds?.[section.id]} />
       ))}
     </>
   );
 }
 
-export function Faq({ items, heading }: { items: FaqItem[]; heading: string }) {
+export function Faq({ items, heading, headingId }: { items: FaqItem[]; heading: string; headingId?: string }) {
   if (!items?.length) return null;
   return (
     <section className="band band-alt" id="faq">
       <div className="wrap section-grid">
         <div className="section-head">
-          <h2>{heading}</h2>
+          <h2 id={headingId}>{heading}</h2>
         </div>
         <div className="section-body">
           <div className="faq-list">

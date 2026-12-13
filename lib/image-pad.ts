@@ -120,7 +120,15 @@ function padWebp(src: Uint8Array, need: number): Uint8Array {
 }
 
 async function decodes(blob: Blob): Promise<boolean> {
-  if (typeof document === "undefined") return false;
+  if (typeof document === "undefined") {
+    try {
+      const bitmap = await createImageBitmap(blob);
+      bitmap.close();
+      return true;
+    } catch {
+      return false;
+    }
+  }
   const url = URL.createObjectURL(blob);
   try {
     const img = new Image();
