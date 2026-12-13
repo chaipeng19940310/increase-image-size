@@ -581,6 +581,7 @@ html[data-state="working"] .iis-sample-line {
 }
 
 .data-table {
+  overflow-wrap: normal;
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9375rem;
@@ -593,6 +594,8 @@ html[data-state="working"] .iis-sample-line {
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
+
+.data-table thead th:first-child { white-space: nowrap; }
 
 .data-table thead th {
   font-family: var(--font-heading);
@@ -1043,6 +1046,8 @@ html[data-state="working"] .iis-sample-line {
 }
 
 .legal-body {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   display: grid;
   gap: 22px;
   max-width: 70ch;
