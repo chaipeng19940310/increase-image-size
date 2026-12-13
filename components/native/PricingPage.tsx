@@ -249,6 +249,13 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                 </p>
               ) : null}
               {comparison.table ? <ComparisonTable table={comparison.table} billing={billing} /> : null}
+              {route.lastModified && (
+                <p className="table-date">
+                  Last updated <time dateTime={route.lastModified}>
+                    {new Date(route.lastModified).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
+                  </time>
+                </p>
+              )}
             </div>
           </section>
         ) : null}
