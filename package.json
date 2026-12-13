@@ -10,7 +10,7 @@
     "predev": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/emit-static-assets.mjs",
     "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
     "build": "next build",
-    "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
+    "postbuild": "esbuild lib/image-size.worker.ts --bundle --minify --outfile=dist/image-size.worker.js && node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "cf-build": "opennextjs-cloudflare build",
     "cf-preview": "opennextjs-cloudflare preview"
@@ -29,6 +29,7 @@
     "@types/node": "26.0.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.2",
     "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",

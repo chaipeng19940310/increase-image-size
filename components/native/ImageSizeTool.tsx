@@ -6,7 +6,7 @@
 // target. Nothing is uploaded: every byte stays in this tab.
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { padToSize } from "@/lib/image-pad";
+import { drawImageSize, encodeImageSize, type ImageSizeRender } from "@/lib/image-size-render";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type ToolState = "idle" | "ready" | "working" | "result";
@@ -46,11 +46,36 @@ function baseName(name: string): string {
   return (name || "image").replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9-_]+/g, "-").slice(0, 40) || "image";
 }
 
-function nextFrame(): Promise<void> {
-  return new Promise((resolve) => {
-    if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => resolve());
-    else setTimeout(resolve, 16);
-  });
+const JOB_DEADLINE = 15000;
+
+async function withDeadline<T>(task: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([task, new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Image processing timed out")), JOB_DEADLINE);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function renderInWorker(file: File, options: ImageSizeRender, onPass: (pass: number) => void) {
+  if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined") return null;
+  const worker = new Worker("/image-size.worker.js");
+  try {
+    return await withDeadline(new Promise<{ blob: Blob; width: number; height: number } | null>((resolve, reject) => {
+      worker.onmessage = ({ data }) => {
+        if (data.kind === "progress") onPass(data.pass);
+        else if (data.kind === "result") resolve(data);
+        else if (data.kind === "unsupported") resolve(null);
+        else reject(new Error("Image encoding failed"));
+      };
+      worker.onerror = worker.onmessageerror = () => reject(new Error("Image worker failed"));
+      worker.postMessage({ file, options });
+    }));
+  } finally {
+    worker.terminate();
+  }
 }
 
 export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
@@ -68,6 +93,8 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   const [finished, setFinished] = useState<Finished | null>(null);
 
   const imageRef = useRef<HTMLImageElement | null>(null);
+  const sourceRef = useRef<File | null>(null);
+  const revision = useRef(0);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const resultUrlRef = useRef<string | null>(null);
@@ -82,6 +109,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
 
   useEffect(
     () => () => {
+      revision.current++;
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
       if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
     },
@@ -99,41 +127,41 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   }, []);
 
   const readFile = useCallback(
-    (file: File) => {
-      setRunError(null);
+    async (file: File) => {
+      const id = ++revision.current;
       resetResult();
-      const okType = /^image\/(jpeg|png|webp)$/.test(file.type);
-      if (!okType) {
+      setFileInfo(null);
+      imageRef.current = null;
+      sourceRef.current = null;
+      setState("idle");
+      setFileError(null);
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
         setFileError({ title: s.errNotImage, hint: s.errNotImageHint });
-        setFileInfo(null);
-        imageRef.current = null;
-        setState("idle");
         return;
       }
       if (file.size > MAX_BYTES) {
         setFileError({ title: s.errTooLarge, hint: s.errTooLargeHint });
-        setFileInfo(null);
-        imageRef.current = null;
-        setState("idle");
         return;
       }
-      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
       const url = URL.createObjectURL(file);
       objectUrlRef.current = url;
       const img = new Image();
-      img.onload = () => {
+      img.src = url;
+      try {
+        await withDeadline(img.decode());
+        if (id !== revision.current) return;
         imageRef.current = img;
-        setFileError(null);
+        sourceRef.current = file;
         setFileInfo({ name: file.name, type: file.type, width: img.naturalWidth, height: img.naturalHeight, bytes: file.size });
         setState("ready");
-      };
-      img.onerror = () => {
+      } catch {
+        if (id !== revision.current) return;
+        URL.revokeObjectURL(url);
+        objectUrlRef.current = null;
         setFileError({ title: s.errUnreadable, hint: s.errUnreadableHint });
-        setFileInfo(null);
-        imageRef.current = null;
-        setState("idle");
-      };
-      img.src = url;
+      }
     },
     [resetResult, s],
   );
@@ -155,12 +183,14 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   };
 
   const useSample = async () => {
+    const id = ++revision.current;
     try {
-      const response = await fetch("/images/portrait-input.jpg", { cache: "force-cache" });
+      const response = await fetch("/images/portrait-input.jpg", { cache: "force-cache", signal: AbortSignal.timeout(JOB_DEADLINE) });
       if (!response.ok) throw new Error("sample");
       const blob = await response.blob();
-      readFile(new File([blob], "sample-portrait.jpg", { type: blob.type || "image/jpeg" }));
+      if (id === revision.current) await readFile(new File([blob], "sample-portrait.jpg", { type: "image/jpeg" }));
     } catch {
+      if (id !== revision.current) return;
       setFileError({ title: s.errUnreadable, hint: s.errUnreadableHint });
     }
   };
@@ -183,48 +213,18 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
     return choose(sourceType);
   };
 
-  const encode = (canvas: HTMLCanvasElement, mime: string, quality: number): Promise<Blob> =>
-    new Promise((resolve, reject) => {
-      canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(new Error("encode"))),
-        mime,
-        mime === "image/png" ? undefined : quality,
-      );
-    });
-
-  const draw = (img: HTMLImageElement, width: number, height: number, exact = false): HTMLCanvasElement => {
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("canvas");
-    context.imageSmoothingEnabled = true;
-    context.imageSmoothingQuality = "high";
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, width, height);
-    if (exact && img.naturalWidth > 0 && img.naturalHeight > 0) {
-      // An exact box: fill it, then take the middle of what overflows, so the
-      // photo is never stretched out of shape.
-      const cover = Math.max(width / img.naturalWidth, height / img.naturalHeight);
-      const sw = Math.min(img.naturalWidth, width / cover);
-      const sh = Math.min(img.naturalHeight, height / cover);
-      context.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, width, height);
-    } else {
-      context.drawImage(img, 0, 0, width, height);
-    }
-    return canvas;
-  };
-
   const run = async () => {
     const img = imageRef.current;
-    if (!img || !fileInfo) {
+    const source = sourceRef.current;
+    if (!img || !source || !fileInfo) {
       fileInputRef.current?.focus();
       return;
     }
     const kb = parseFloat(kbTarget) || 0;
     const wantW = Math.round(parseFloat(widthTarget) || 0);
     const wantH = Math.round(parseFloat(heightTarget) || 0);
-    const kbBytes = Math.round(kb * 1024);
+    const kbBytes = Math.max(0, Math.round(kb * 1024));
+    const id = revision.current;
     const target = pickFormat(fileInfo.type);
 
     setRunError(null);
@@ -259,36 +259,45 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         height = Math.max(1, Math.floor(height * shrink));
       }
 
-      let quality = 0.92;
-      let blob: Blob | null = null;
-      let pass = 0;
-      for (;;) {
-        pass += 1;
+      // An oversized KB request can still return an honest partial result.
+      const options = { width, height, exact, mime: target.mime, kbBytes: Math.min(kbBytes, MAX_BYTES) };
+      const onPass = (pass: number) => {
+        if (id !== revision.current) return;
         setStage(pass === 1 ? s.stageRaising : `${s.stageRaising} (${pass})`);
-        setProgress(Math.min(88, 16 + pass * 8));
-        await nextFrame();
-        const canvas = draw(img, width, height, exact);
-        blob = await encode(canvas, target.mime, quality);
-        canvas.width = 0;
-        canvas.height = 0;
-        if (!kbBytes || blob.size >= kbBytes) break;
-        if (target.mime !== "image/png" && quality < 0.98) {
-          quality = Math.min(0.99, quality + 0.04);
-          continue;
+        setProgress(16 + pass * 8);
+      };
+      let output = await renderInWorker(source, options, onPass);
+      if (id !== revision.current) return;
+      if (!output) {
+        // Old browsers without worker canvas still use one bounded draw.
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        try {
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("Canvas unavailable");
+          drawImageSize(context, img, img.naturalWidth, img.naturalHeight, options);
+          const blob = await withDeadline(encodeImageSize(options, (quality) => new Promise((resolve, reject) => {
+            canvas.toBlob((value) => value ? resolve(value) : reject(new Error("Image encoding failed")), target.mime, quality);
+          }), onPass));
+          const url = URL.createObjectURL(blob);
+          try {
+            const result = new Image();
+            result.src = url;
+            await withDeadline(result.decode());
+            output = { blob, width: result.naturalWidth, height: result.naturalHeight };
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        } finally {
+          canvas.width = canvas.height = 0;
         }
-        // A smooth picture stays under the weight even at full quality: the
-        // file is carried to the minimum with a metadata segment rather than
-        // inflating the pixels the visitor asked for. When that cannot be done
-        // the verdict below reports the true size.
-        const padded = await padToSize(blob, kbBytes, target.mime);
-        if (padded) blob = padded;
-        break;
       }
-      if (!blob) throw new Error("empty");
-
+      if (id !== revision.current) return;
+      const { blob } = output;
+      width = output.width;
+      height = output.height;
       setStage(s.stageWriting);
-      setProgress(96);
-      await nextFrame();
 
       const rows: Verdict[] = [];
       if (kbBytes) {
@@ -298,7 +307,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         rows.push({
           label: s.pixels,
           value: formatDims(width, height),
-          pass: (!wantW || width >= wantW - 1) && (!wantH || height >= wantH - 1),
+          pass: exact ? width === wantW && height === wantH : (!wantW || width >= wantW) && (!wantH || height >= wantH),
         });
       }
       if (format !== "same") {
@@ -340,6 +349,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
       setProgress(100);
       setState("result");
     } catch {
+      if (id !== revision.current) return;
       setRunError({ title: s.errProcess, hint: s.errProcessHint });
       setState("ready");
     }
@@ -355,6 +365,8 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   };
 
   const startOver = () => {
+    revision.current++;
+    sourceRef.current = null;
     if (fileInputRef.current) fileInputRef.current.value = "";
     resetResult();
     setFileInfo(null);
