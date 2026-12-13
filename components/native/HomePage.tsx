@@ -1,15 +1,14 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ImageSizeTool from "./ImageSizeTool";
-import { Faq, Sections, type FaqItem, type Section } from "./ContentBlocks";
-import { ToolClosing, splitLead } from "./PageParts";
+import { RichText, Faq, Sections, type FaqItem, type Section } from "./ContentBlocks";
+import { ToolClosing } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const sections = (content.sections ?? []) as Section[];
   const faq = (content.faq ?? []) as FaqItem[];
-  const [first, rest] = splitLead(content.heroText ?? "");
   const cta = content.ctas?.[0];
 
   return (
@@ -20,15 +19,14 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           <div className="ss-hero-inner">
             <div className="ss-hero-head">
               <h1 id="tool-title">{content.h1}</h1>
-              <p className="ss-hero-lead">{first}</p>
             </div>
             <div className="tool-panel">
               <ImageSizeTool strings={t} />
             </div>
-            {rest ? <p className="hero-tail">{rest}</p> : null}
+            <p className="hero-tail"><RichText text={content.heroText ?? ""} /></p>
           </div>
         </section>
-        <Sections sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />
+        <Sections leadWithHeading sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />
         <Faq items={faq} heading={t.faqHeading} headingId="questions-people-ask" />
         <ToolClosing cta={cta} />
       </main>
