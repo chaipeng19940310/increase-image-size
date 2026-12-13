@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "what-we-set",
+      "headingId": "cookies",
       "title": "What is stored on your device",
       "body": "This list covers every entry the site asks your browser to keep. There is nothing hidden beside them, and none of them holds your image or its contents.",
       "table": {
@@ -104,6 +105,7 @@
           "body": "If you start a checkout, the payment provider's own page sets what it needs to take the payment. Those cookies are the provider's, and they are set only after you choose a paid plan."
         },
         {
+          "anchor": "non-affiliation",
           "title": "No partner tracking",
           "body": "Increase Image Size is an independent site run by its owner, with no company or team behind the name, and no affiliate code is added to your visit."
         }

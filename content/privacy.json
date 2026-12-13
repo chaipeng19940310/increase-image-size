@@ -12,6 +12,7 @@
     },
     {
       "id": "what-the-site-keeps",
+      "headingId": "what-is-kept",
       "title": "What the site does keep",
       "body": "Three things, and only when you use the parts that need them.",
       "items": [
@@ -31,6 +32,7 @@
     },
     {
       "id": "measurement",
+      "headingId": "cookies-and-logging",
       "title": "Measurement and cookies",
       "body": "The tool needs no cookie to enlarge an image. If site measurement is switched on, it records page views in aggregate and never the contents of a file. A cookie banner appears before anything optional is stored."
     },

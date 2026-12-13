@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export type SectionItem = { title: string; body?: string };
+export type SectionItem = { anchor?: string; title: string; body?: string };
 export type SectionTableRow = string[] | { cells: string[] };
 export type SectionTable = {
   caption?: string;
@@ -12,6 +12,7 @@ export type SectionTable = {
 };
 export type SectionImage = { src: string; alt: string; caption?: string };
 export type Section = {
+  headingId?: string;
   id: string;
   title: string;
   body?: string;
@@ -165,7 +166,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
 export function SectionProse({ section }: { section: Section }) {
   return (
     <section id={section.id} className="prose-section">
-      <h2>{section.title}</h2>
+      <h2 id={section.headingId}>{section.title}</h2>
       {section.body ? (
         <p>
           <RichText text={section.body} />
@@ -194,7 +195,7 @@ export function SectionProse({ section }: { section: Section }) {
         <ul className="prose-items">
           {section.items.map((item) => (
             <li key={item.title}>
-              <h3>{item.title}</h3>
+              <h3 id={item.anchor}>{item.title}</h3>
               {item.body ? (
                 <p>
                   <RichText text={item.body} />

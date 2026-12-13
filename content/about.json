@@ -13,6 +13,7 @@
   "sections": [
     {
       "id": "what-a-result-looks-like",
+      "headingId": "how-a-result-is-made",
       "title": "How a result is made",
       "body": "The tool reads three things from you and returns one verdict. It opens the file in the browser, reads the picture's current bytes, its width and height and its format, then produces a new file and reports all three again against the targets you typed. The limits follow from where the work happens: it needs a browser that can decode and re-encode JPEG, PNG and WebP on a canvas, and an old browser, a locked-down work machine or a photo above 25 MB will be turned away. A phone with a current browser often works, though a large photo and a heavy target run faster on a computer. Closing the tab ends the run.",
       "items": [

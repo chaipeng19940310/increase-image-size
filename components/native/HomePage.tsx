@@ -29,6 +29,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <Sections leadWithHeading sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />
         <Faq items={faq} heading={t.faqHeading} headingId="questions-people-ask" />
         <ToolClosing cta={cta} />
+        <p className="wrap table-date">Last updated <time dateTime="2026-12-13">December 13, 2026</time></p>
       </main>
       <SiteFooter config={config} path={route.path} />
     </>
