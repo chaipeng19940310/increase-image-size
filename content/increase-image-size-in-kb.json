@@ -37,7 +37,7 @@
       "steps": [
         {
           "title": "1. Read the notice exactly",
-          "body": "Write down the number, its unit and whether it is a minimum or a maximum. A requirement in pixels is a different job: [make the picture bigger](/how-to-make-images-bigger/)."
+          "body": "Write down the number, its unit and whether it is a minimum or a maximum. A requirement in pixels is a different job: [make the picture bigger](/)."
         },
         {
           "title": "2. Note where you start",
@@ -103,7 +103,7 @@
         },
         {
           "title": "When exact size is not the answer",
-          "body": "If the portal measures the photo's detail rather than its bytes, the file needs more pixels and no amount of padding will satisfy it. This tool does one job: it raises file size and leaves the pixels alone. [The size targets explained](/how-to-make-images-bigger/) walks through which number a form is asking for."
+          "body": "If the portal measures the photo's detail rather than its bytes, the file needs more pixels and no amount of padding will satisfy it. This tool does one job: it raises file size and leaves the pixels alone. [The size targets explained](/) walks through which number a form is asking for."
         }
       ]
     },

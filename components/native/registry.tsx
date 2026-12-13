@@ -8,7 +8,6 @@ import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
-import { HowToMakeImagesBiggerPage } from "./HowToMakeImagesBiggerPage";
 import { IncreaseImageSizeInKbPage } from "./IncreaseImageSizeInKbPage";
 import { IncreaseResolutionOfImagePage } from "./IncreaseResolutionOfImagePage";
 import { PricingPage } from "./PricingPage";
@@ -31,7 +30,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
-  "/how-to-make-images-bigger/": HowToMakeImagesBiggerPage,
   "/increase-image-size-in-kb/": IncreaseImageSizeInKbPage,
   "/increase-resolution-of-image/": IncreaseResolutionOfImagePage,
   "/pricing/": PricingPage,
