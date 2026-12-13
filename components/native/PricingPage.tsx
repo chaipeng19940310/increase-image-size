@@ -11,8 +11,8 @@ import type { NativeRouteProps } from "./registry";
 type Variant = { id: string | null; price: string; body: string };
 type Card = { name: string; variants: Variant[] };
 
-/** Every tier the pricing contract sells: Free, Pro, Studio, each monthly and yearly. */
-const SOLD = ["Free", "Pro", "Studio"];
+/** Public plans: Free and Pro, with monthly and yearly Pro billing. */
+const SOLD = ["Free", "Pro"];
 
 function variantFor(item: { title: string; body?: string }): { name: string; variant: Variant } | null {
   const [name, price = ""] = item.title.split(" · ");

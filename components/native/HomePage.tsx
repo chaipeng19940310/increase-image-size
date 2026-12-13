@@ -28,8 +28,8 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             {rest ? <p className="hero-tail">{rest}</p> : null}
           </div>
         </section>
-        <Sections sections={sections} />
-        <Faq items={faq} heading={t.faqHeading} />
+        <Sections sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />
+        <Faq items={faq} heading={t.faqHeading} headingId="questions-people-ask" />
         <ToolClosing cta={cta} />
       </main>
       <SiteFooter config={config} path={route.path} />
