@@ -57,14 +57,14 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
   const rows = (table.rows ?? []).map((row) => (Array.isArray(row) ? row : row.cells ?? []));
   if (!rows.length) return null;
   return (
-    <div className="table-box">
+    <div className="table-box ss-scroll">
       <table className="data-table">
         {table.caption ? <caption>{table.caption}</caption> : null}
         {head.length ? (
           <thead>
             <tr>
               {head.map((cell) => (
-                <th key={cell} scope="col">
+                <th key={cell} scope="col" style={cell === "Output format" ? { whiteSpace: "nowrap" } : undefined}>
                   {cell}
                 </th>
               ))}
@@ -96,7 +96,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
   const lead = section.body ? <p className="lede"><RichText text={section.body} /></p> : null;
   return (
     <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
-      <div className="wrap section-grid">
+      <div className={leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
         <div className={leadWithHeading ? "section-head section-body" : "section-head"}>
           <h2 id={headingId}>{section.title}</h2>
           {leadWithHeading && lead}

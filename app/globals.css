@@ -1043,6 +1043,7 @@ html[data-state="working"] .iis-sample-line {
 }
 
 .legal-body {
+  overflow-wrap: anywhere;
   display: grid;
   gap: 22px;
   max-width: 70ch;
