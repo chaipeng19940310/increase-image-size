@@ -28,6 +28,10 @@
         {
           "title": "What it returns",
           "body": "The finished file with its exact byte count, its pixel dimensions and its format, plus a pass or fail for each target you entered."
+        },
+        {
+          "title": "How to check the download",
+          "body": "Use the [image size tool](/) to enlarge a non-sensitive test JPEG instead of uploading a personal photo. Suppose a form requires at least 50,000 bytes. Compare the downloaded file’s exact Size in bytes (not Size on disk) with that minimum. A hypothetical result of 49,974 bytes would fail even if it displays as 50.0 KB in decimal units."
         }
       ]
     },
