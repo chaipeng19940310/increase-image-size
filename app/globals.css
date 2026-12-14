@@ -1042,8 +1042,12 @@ html[data-state="working"] .iis-sample-line {
   gap: 24px 56px;
 }
 
+.legal-body .table-box.ss-scroll {
+  contain: inline-size;
+  overflow-wrap: normal;
+}
+
 .legal-body {
-  overflow-wrap: anywhere;
   display: grid;
   gap: 22px;
   max-width: 70ch;
