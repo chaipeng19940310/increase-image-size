@@ -28,8 +28,8 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
             </div>
           </div>
         </section>
-        <Sections sections={sections.slice(0, 2)} />
-        <section className="section" aria-labelledby="resolution-demo-title">
+        <Sections sections={sections.slice(0, 2)} headingIds={{ "what-it-returns": "two-different-numbers" }} />
+        <section className="section" id="what-the-tool-changes" aria-labelledby="resolution-demo-title">
           <div className="wrap">
             <h2 id="resolution-demo-title">See what changes in each output</h2>
             <div className="resolution-examples">
@@ -50,7 +50,10 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
             <p>Photo: <a href="https://commons.wikimedia.org/wiki/File:Red_Kitten_01.jpg">Red Kitten 01</a> by Mathias Erhart. The original was resized to 360 × 240; the tool then enlarged it with and without cropping. The adapted images and video are licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
           </div>
         </section>
-        <Sections sections={sections.slice(2)} />
+        <Sections sections={sections.slice(2)} headingIds={{
+          "what-enlarging-pixels-does-not-do": "what-not-to-expect",
+          "worked-example": "when-higher-resolution-is-the-real-fix",
+        }} />
         <Faq items={(content.faq ?? []) as FaqItem[]} heading={t.faqHeading} />
       </main>
       <SiteFooter config={config} path={route.path} />

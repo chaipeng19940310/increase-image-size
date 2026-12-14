@@ -18,6 +18,7 @@
   "sections": [
     {
       "id": "cancel",
+      "headingId": "cancelling",
       "title": "Cancelling a plan",
       "body": "Cancelling takes one step in your account and stops the next charge. Until that date you keep what you paid for.",
       "items": [
