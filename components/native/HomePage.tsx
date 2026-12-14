@@ -23,7 +23,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <div className="tool-panel">
               <ImageSizeTool strings={t} />
             </div>
-            <p className="hero-tail"><RichText text={content.heroText ?? ""} /></p>
+            <p className="hero-tail ss-hero-lead"><RichText text={content.heroText ?? ""} /></p>
           </div>
         </section>
         <Sections leadWithHeading sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />

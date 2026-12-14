@@ -504,6 +504,12 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
             </select>
           </label>
         </div>
+        <p className="iis-sample-line">
+          <button type="button" className="iis-sample" onClick={() => void useSample()}>
+            {s.samplePortrait}
+          </button>
+          <span className="iis-sample-hint">{s.samplePortraitHint}</span>
+        </p>
       </details>
 
       <button
@@ -570,12 +576,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         </button>
       </div>
 
-      <p className="iis-sample-line">
-        <button type="button" className="iis-sample" onClick={() => void useSample()}>
-          {s.samplePortrait}
-        </button>
-        <span className="iis-sample-hint">{s.samplePortraitHint}</span>
-      </p>
+
     </div>
   );
 }

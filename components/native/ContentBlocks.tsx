@@ -94,9 +94,40 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
 /** One section of the approved copy: title, lede, then steps, items or a table. */
 export function SectionBlock({ section, index, headingId, leadWithHeading }: { leadWithHeading?: boolean; section: Section; index: number; headingId?: string }) {
   const lead = section.body ? <p className="lede"><RichText text={section.body} /></p> : null;
+  const rows = leadWithHeading ? section.steps ?? section.items : undefined;
+  if (rows?.length) {
+    return (
+      <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
+        <div className={index % 2 ? "wrap ss-stack" : "ss-stack"}>
+          <div className="section-head section-body">
+            <h2 id={headingId}>{section.title}</h2>
+            {lead}
+          </div>
+          <div className="ss-scroll">
+            <table className="data-table" aria-label={section.title}>
+              <tbody>
+                {rows.map(({ title, body }) => (
+                  <tr key={title}>
+                    <th scope="row">{title}</th>
+                    <td>
+                      {body?.startsWith("A portal can set both") ? (
+                        <ul>
+                          {body.split(/(?<=\.) /).map(sentence => <li key={sentence}>{sentence}</li>)}
+                        </ul>
+                      ) : body ? <RichText text={body} /> : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
-      <div className={leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
+      <div className={section.id === "what-it-returns" ? "wrap ss-stack" : leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
         <div className={leadWithHeading ? "section-head section-body" : "section-head"}>
           <h2 id={headingId}>{section.title}</h2>
           {leadWithHeading && lead}
