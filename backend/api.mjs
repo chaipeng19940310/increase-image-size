@@ -41,39 +41,14 @@ function ensureStore(env){
     env.DB.prepare("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('checkout','event')), account_id TEXT REFERENCES accounts(id), tier TEXT, status TEXT NOT NULL, provider_session TEXT UNIQUE, provider_customer TEXT, provider_subscription TEXT, provider_event TEXT UNIQUE, created_at INTEGER NOT NULL, expires_at INTEGER)"),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS plans (account_id TEXT PRIMARY KEY REFERENCES accounts(id), tier TEXT NOT NULL, provider_customer TEXT NOT NULL UNIQUE, provider_subscription TEXT NOT NULL UNIQUE, status TEXT NOT NULL, anchor_at INTEGER NOT NULL, paid_until INTEGER NOT NULL, cancel_at_end INTEGER NOT NULL, version INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS report_claims (account_id TEXT NOT NULL REFERENCES accounts(id), request_id TEXT NOT NULL, window_start INTEGER NOT NULL, window_end INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(account_id,request_id))'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, request_id TEXT UNIQUE, email TEXT NOT NULL, message TEXT NOT NULL, created_at INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, request_id TEXT UNIQUE, email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL, path TEXT, payload TEXT)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS rate_windows (scope TEXT NOT NULL, key_hash TEXT NOT NULL, window_start INTEGER NOT NULL, hits INTEGER NOT NULL, expires_at INTEGER NOT NULL, PRIMARY KEY(scope,key_hash,window_start))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)'),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)')
-  ]).then(()=>repairContactTable(env)).then(()=>true,(error)=>{storePromise=null;throw error});
+  ]).then(()=>true,(error)=>{storePromise=null;throw error});
   return storePromise;
 }
 
-// An older runtime created shipsite_contact_messages with (path, payload)
-// instead of (email, message). CREATE TABLE IF NOT EXISTS cannot change an
-// existing shape, so on a database made back then every contact insert
-// answered D1 error 1101 and the form's status line said the message was not
-// stored. Rebuild the table in the current shape once per isolate, keeping
-// whatever the old rows still say (their payload was JSON with email/message).
-async function repairContactTable(env){
-  const info=await env.DB.prepare('PRAGMA table_info(shipsite_contact_messages)').all();
-  const cols=(info.results||[]).map(r=>r.name);
-  if(cols.includes('email')&&cols.includes('message'))return;
-  await env.DB.prepare('DROP TABLE IF EXISTS shipsite_contact_messages_legacy').run();
-  await env.DB.prepare('ALTER TABLE shipsite_contact_messages RENAME TO shipsite_contact_messages_legacy').run();
-  await env.DB.prepare('CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, request_id TEXT UNIQUE, email TEXT NOT NULL, message TEXT NOT NULL, created_at INTEGER NOT NULL)').run();
-  try{
-    const old=await env.DB.prepare('SELECT * FROM shipsite_contact_messages_legacy').all();
-    for(const row of old.results||[]){
-      let payload={};try{payload=JSON.parse(row.payload||'{}')||{}}catch{}
-      const email=String(payload.email||'').trim().slice(0,254);
-      const message=String(payload.message||'').trim().slice(0,4000);
-      if(!email||!message)continue;
-      await env.DB.prepare('INSERT OR IGNORE INTO shipsite_contact_messages(id,request_id,email,message,created_at) VALUES(?,?,?,?,?)').bind(row.id||crypto.randomUUID(),row.request_id||crypto.randomUUID(),email,message,Number(row.created_at)||Date.now()).run();
-    }
-  }catch{}
-  await env.DB.prepare('DROP TABLE IF EXISTS shipsite_contact_messages_legacy').run();
-}
 const ipKey=async(request)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(request.headers.get('CF-Connecting-IP')||'local'))),x=>x.toString(16).padStart(2,'0')).join('');
 export async function api(request,env){
  const u=new URL(request.url),p=u.pathname,method=request.method;
@@ -106,7 +81,11 @@ export async function api(request,env){
  const key=await ipKey(request);
  const existing=await env.DB.prepare('SELECT email,message FROM shipsite_contact_messages WHERE request_id=?').bind(d.request_id).first();if(existing)return existing.email===d.email&&existing.message===d.message.trim()?json({ok:true}):json({error:'request_conflict'},409);
  const count=await env.DB.prepare("INSERT INTO rate_windows(scope,key_hash,window_start,hits,expires_at) VALUES('contact',?,?,1,?) ON CONFLICT(scope,key_hash,window_start) DO UPDATE SET hits=hits+1 RETURNING hits").bind(key,win,win+3600).first();if(count.hits>8)return json({error:'rate_limited'},429);
- await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,request_id,email,message,created_at) VALUES(?,?,?,?,?) ON CONFLICT(request_id) DO NOTHING').bind(crypto.randomUUID(),d.request_id,d.email,d.message.trim(),now).run();return json({ok:true});
+ const id='msg_'+crypto.randomUUID().replaceAll('-','').slice(-16);
+ const message=d.message.trim();
+ const payload=JSON.stringify({name:typeof d.name==='string'?d.name.trim():'',email:d.email,message});
+ const path=typeof d.page==='string' && /^\/(?!\/)[^?#]*$/.test(d.page)?d.page:'/contact/';
+ await env.DB.prepare('INSERT INTO shipsite_contact_messages(id,request_id,email,message,path,payload,created_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(request_id) DO NOTHING').bind(id,d.request_id,d.email,message,path,payload,new Date().toISOString()).run();return json({ok:true});
  }
  if(p==='/api/_site/events'){
   if(method!=='POST')return json({error:'method_not_allowed'},405);
