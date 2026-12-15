@@ -10,6 +10,26 @@
       "primary": true
     }
   ],
+  "directAnswer": {
+    "id": "what-increasing-image-size-means",
+    "title": "What does increasing an image size mean?",
+    "body": "\"Increase image size\" is two different requests, and a form almost always asks for one of them, not both at once: bigger pixel dimensions, or a heavier file in KB or MB. Here is the difference, and how this page handles each.",
+    "items": [
+      {
+        "title": "Pixel dimensions",
+        "body": "The picture's width and height in px. Doubling both — a 1920 × 1080 photo enlarged to 3840 × 2160 — quadruples the pixels, from 2,073,600 to 8,294,400. Type the minimum width and height in the tool above and it enlarges the picture to fit."
+      },
+      {
+        "title": "File size in KB or MB",
+        "body": "The bytes the file takes on disk, which is what a portal measures when it says \"at least 100 KB\" or \"minimum 2 MB\". Reaching a KB or MB target is a separate control on this page: type the number in the KB field and the tool raises the file to that weight without inflating the pixels you did not ask for."
+      }
+    ],
+    "cta": {
+    "label": "Increase an image size now",
+    "href": "#tool",
+    "primary": true
+  }
+  },
   "sections": [
     {
       "id": "how-it-works",
