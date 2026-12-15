@@ -1,6 +1,7 @@
 "use client";
 
 import { ENTRY_OFFER } from "../../lib/plans";
+import { track } from "@/lib/shipsite-events";
 import Link from "next/link";
 import { useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
@@ -215,6 +216,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                             data-shipsite-moment="page"
                             data-shipsite-offer={`${variant.id}`}
                             data-product={variant.id}
+                            onClick={() => track("cta_click", { moment: "page", offer_id: variant.id ?? "" })}
                             rel="nofollow"
                             hidden={!active}
                           >
