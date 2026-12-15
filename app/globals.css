@@ -44,6 +44,10 @@
   --gutter: 20px;
   --seam: 72px;
   --seam-sm: 40px;
+  /* one measure for reading text and one for headings, across pages */
+  --measure: 660px;
+  --measure-note: 580px;
+  --measure-head: 44rem;
 }
 
 html {
@@ -65,6 +69,15 @@ li {
 h1,
 h2,
 h3 {
+  text-wrap: balance;
+}
+
+/* Leads break between phrases so their lines read even (finding: a lead's
+   last line came out a sliver under its widest one). */
+.page-hero-lead,
+.legal-hero p,
+.pricing-lead,
+.ss-hero-lead {
   text-wrap: balance;
 }
 
@@ -395,6 +408,7 @@ html[data-state="result"] .ss-tool > .iis-receipt {
 
 .iis-sample-line {
   margin: 0;
+  max-width: var(--measure-note);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -478,13 +492,14 @@ html[data-state="working"] .iis-sample-line {
 
 .section-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, var(--measure));
   gap: 24px 56px;
   align-items: start;
 }
 
 .section-head h2 {
   margin: 0;
+  max-width: var(--measure-head);
 }
 
 .section-body {
@@ -612,7 +627,8 @@ html[data-state="working"] .iis-sample-line {
   gap: 8px;
 }
 
-.section-figure img {
+.section-figure img,
+.section-figure svg {
   width: 100%;
   height: auto;
   border-radius: var(--radius);
@@ -622,6 +638,30 @@ html[data-state="working"] .iis-sample-line {
 .section-figure figcaption {
   font-size: 0.8125rem;
   color: var(--muted);
+}
+
+/* reading text keeps one measure; tables and their cells keep the table's */
+main p,
+main li {
+  max-width: var(--measure);
+}
+
+.data-table p {
+  max-width: none;
+}
+
+.data-table li {
+  max-width: var(--measure);
+}
+
+.table-date,
+.footer-note {
+  max-width: var(--measure-note);
+}
+
+.wrap > h2,
+.ss-stack > h2 {
+  max-width: var(--measure-head);
 }
 
 .faq-list {
@@ -1051,6 +1091,16 @@ html[data-state="working"] .iis-sample-line {
   display: grid;
   gap: 22px;
   max-width: 70ch;
+  padding-bottom: var(--seam);
+}
+
+/* About and Contact prose read at the page's shared measure, like
+   .section-body and .legal-body — never the full wrap width. */
+.about-body,
+.contact-body {
+  display: grid;
+  gap: 18px;
+  max-width: var(--measure);
   padding-bottom: var(--seam);
 }
 

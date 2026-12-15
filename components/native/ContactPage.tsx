@@ -23,6 +23,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
         <section className="page-hero">
           <div className="wrap page-hero-inner">
             <h1>{content.h1}</h1>
+            {route.lastModified ? <p className="table-date">Last updated <time dateTime={route.lastModified}>{new Date(route.lastModified).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time></p> : null}
             <p className="page-hero-lead">{first}</p>
             {rest ? <p className="page-hero-lead">{rest}</p> : null}
           </div>

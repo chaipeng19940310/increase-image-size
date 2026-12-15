@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { Faq, SectionProse, Toc, type FaqItem, type Section } from "./ContentBlocks";
+import { Faq, FaqFigure, SectionProse, Toc, type FaqItem, type Section } from "./ContentBlocks";
 import ImageSizeTool from "./ImageSizeTool";
 import { ToolClosing, splitLead } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
@@ -38,7 +38,7 @@ export function IncreaseImageSizeInKbPage({ route, content, config }: NativeRout
             ))}
           </div>
         </div>
-        <Faq items={faq} heading={t.faqHeading} />
+        <Faq items={faq} heading={t.faqHeading} figure={<FaqFigure />} />
         <ToolClosing cta={cta} />
       </main>
       <SiteFooter config={config} path={route.path} />
