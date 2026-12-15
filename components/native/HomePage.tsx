@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ImageSizeTool from "./ImageSizeTool";
-import { RichText, Faq, Sections, type FaqItem, type Section } from "./ContentBlocks";
+import { RichText, Faq, FaqFigure, Sections, type FaqItem, type Section } from "./ContentBlocks";
 import { ToolClosing } from "./PageParts";
 import type { DirectAnswerBlock } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
@@ -59,7 +59,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         </section>
         <DirectAnswer data={content.directAnswer} />
         <Sections leadWithHeading sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />
-        <Faq items={faq} heading={t.faqHeading} headingId="questions-people-ask" />
+        <Faq items={faq} heading={t.faqHeading} headingId="questions-people-ask" figure={<FaqFigure />} />
         <ToolClosing cta={cta} />
         <p className="table-date">Last updated <time dateTime="2026-12-13">December 13, 2026</time></p>
       </main>

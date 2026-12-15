@@ -275,6 +275,33 @@ export function Toc({ sections, heading }: { sections: Section[]; heading: strin
   );
 }
 
+/**
+ * The FAQ's column keeps a worked example beside its heading: the product's own
+ * result, drawn in code (no stock photograph), so the section has something the
+ * eye can land on before the answers open.
+ */
+export function FaqFigure(): ReactNode {
+  return (
+    <figure className="section-figure">
+      <svg viewBox="0 0 240 118" role="img" aria-label="A 360 by 240 pixel image enlarged to 720 by 480 pixels, its pixels doubled on each side">
+        <rect x="8" y="40" width="66" height="44" rx="3" fill="var(--accent-soft)" stroke="var(--line-strong)" strokeWidth="2" />
+        <rect x="32" y="53" width="18" height="18" fill="var(--accent)" />
+        <line x1="82" y1="62" x2="106" y2="62" stroke="var(--accent)" strokeWidth="2" />
+        <polygon points="106,56 118,62 106,68" fill="var(--accent)" />
+        <rect x="124" y="22" width="100" height="67" rx="3" fill="var(--accent-soft)" stroke="var(--line-strong)" strokeWidth="2" />
+        <rect x="149" y="31" width="50" height="50" fill="var(--accent)" />
+        <text x="41" y="104" textAnchor="middle" fontSize="11" fill="var(--muted)">
+          360 × 240
+        </text>
+        <text x="174" y="104" textAnchor="middle" fontSize="11" fill="var(--muted)">
+          720 × 480
+        </text>
+      </svg>
+      <figcaption>One pixel becomes four: 360 × 240 in, 720 × 480 out.</figcaption>
+    </figure>
+  );
+}
+
 export function Sections({ sections, headingIds, leadWithHeading }: { leadWithHeading?: boolean; sections: Section[]; headingIds?: Record<string, string> }) {
   return (
     <>
@@ -285,13 +312,14 @@ export function Sections({ sections, headingIds, leadWithHeading }: { leadWithHe
   );
 }
 
-export function Faq({ items, heading, headingId }: { items: FaqItem[]; heading: string; headingId?: string }) {
+export function Faq({ items, heading, headingId, figure }: { items: FaqItem[]; heading: string; headingId?: string; figure?: ReactNode }) {
   if (!items?.length) return null;
   return (
     <section className="band band-alt" id="faq">
       <div className="wrap section-grid">
         <div className="section-head">
           <h2 id={headingId}>{heading}</h2>
+          {figure}
         </div>
         <div className="section-body">
           <div className="faq-list">

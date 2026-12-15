@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { Faq, Sections, type FaqItem, type Section } from "./ContentBlocks";
+import { Faq, FaqFigure, Sections, type FaqItem, type Section } from "./ContentBlocks";
 import type { NativeRouteProps } from "./registry";
 
 const media = "/images/resolution-guide";
@@ -54,7 +54,7 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
           "what-enlarging-pixels-does-not-do": "what-not-to-expect",
           "worked-example": "when-higher-resolution-is-the-real-fix",
         }} />
-        <Faq items={(content.faq ?? []) as FaqItem[]} heading={t.faqHeading} />
+        <Faq items={(content.faq ?? []) as FaqItem[]} heading={t.faqHeading} figure={<FaqFigure />} />
       </main>
       <SiteFooter config={config} path={route.path} />
     </>
