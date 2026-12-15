@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { drawImageSize, encodeImageSize, type ImageSizeRender } from "@/lib/image-size-render";
 import type { UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type ToolState = "idle" | "ready" | "working" | "result";
 
@@ -567,7 +568,12 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           ))}
         </ul>
         {finished ? (
-          <a className="ss-primary iis-download" href={finished.url} download={finished.fileName}>
+          <a
+            className="ss-primary iis-download"
+            href={finished.url}
+            download={finished.fileName}
+            onClick={() => track("export", { format: finished.extension })}
+          >
             {s.download}
           </a>
         ) : null}
