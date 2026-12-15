@@ -3,7 +3,38 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import ImageSizeTool from "./ImageSizeTool";
 import { RichText, Faq, Sections, type FaqItem, type Section } from "./ContentBlocks";
 import { ToolClosing } from "./PageParts";
+import type { DirectAnswerBlock } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
+
+function DirectAnswer({ data }: { data?: DirectAnswerBlock }) {
+  if (!data) return null;
+  const rows = data.items ?? [];
+  return (
+    <section className="band band-alt" id={data.id ?? "direct-answer"} aria-labelledby="direct-answer-title">
+      <div className="wrap ss-stack">
+        <h2 id="direct-answer-title">{data.title}</h2>
+        <p className="lede"><RichText text={data.body} /></p>
+        {rows.length ? (
+          <div className="ss-scroll">
+            <table className="data-table" aria-label={data.title}>
+              <tbody>
+                {rows.map(({ title, body }) => (
+                  <tr key={title}>
+                    <th scope="row">{title}</th>
+                    <td><RichText text={body} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+        {data.cta ? (
+          <p className="closing-cta-row"><a className="ss-primary" href="#tool">{data.cta.label}</a></p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
@@ -26,6 +57,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <p className="hero-tail ss-hero-lead"><RichText text={content.heroText ?? ""} /></p>
           </div>
         </section>
+        <DirectAnswer data={content.directAnswer} />
         <Sections leadWithHeading sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />
         <Faq items={faq} heading={t.faqHeading} headingId="questions-people-ask" />
         <ToolClosing cta={cta} />

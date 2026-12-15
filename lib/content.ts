@@ -65,6 +65,16 @@ export type PageSection = {
   steps?: { title: string; body: string; image?: PageImage }[];
 };
 
+// A short "direct answer" block for a search query, set just under the hero:
+// the question answered in plain words, one worked example, one link to the tool.
+export type DirectAnswerBlock = {
+  id?: string;
+  title: string;
+  body: string;
+  items?: { title: string; body: string }[];
+  cta?: PageCta;
+};
+
 export type PageContent = {
   title?: string;
   description?: string;
@@ -72,6 +82,7 @@ export type PageContent = {
   h1: string;
   heroText: string;
   ctas: PageCta[];
+  directAnswer?: DirectAnswerBlock;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
