@@ -505,7 +505,8 @@ html[data-state="working"] .iis-sample-line {
 .section-body {
   display: grid;
   gap: 18px;
-  max-width: 70ch;
+  /* headings in the body keep the one heading measure (704), text stays at --measure */
+  max-width: var(--measure-head);
 }
 
 .lede {
@@ -1073,7 +1074,8 @@ main li {
 .legal-hero p {
   margin: 8px 0 0;
   color: var(--muted);
-  max-width: 60ch;
+  /* reading text keeps the page's one measure (finding: 60ch made a third width) */
+  max-width: var(--measure);
 }
 
 .legal-layout {
@@ -1090,7 +1092,8 @@ main li {
 .legal-body {
   display: grid;
   gap: 22px;
-  max-width: 70ch;
+  /* headings in the body keep the one heading measure (704), text stays at --measure */
+  max-width: var(--measure-head);
   padding-bottom: var(--seam);
 }
 

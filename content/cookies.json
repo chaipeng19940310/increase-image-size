@@ -109,7 +109,18 @@
           "title": "No partner tracking",
           "body": "Increase Image Size is an independent site run by its owner, with no company or team behind the name, and no affiliate code is added to your visit."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What can be set on a visit, and when",
+        "columns": ["What", "Happens when", "Cookie set?"],
+        "rows": [
+          ["Plausible page-view count", "On every page view", "None — Plausible uses no cookie"],
+          ["Google Analytics 4 and Microsoft Clarity", "Only after you answer the cookie box", "The two analytics cookies above"],
+          ["Ad networks or social plug-ins", "Never", "None — the site embeds none"],
+          ["The payment provider's page", "Only after you choose a paid plan", "The provider's own cookies"],
+          ["Affiliate or partner codes", "Never", "None — your visit carries none"]
+        ]
+      }
     },
     {
       "id": "manage-cookies",
