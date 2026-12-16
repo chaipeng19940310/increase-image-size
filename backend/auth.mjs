@@ -193,11 +193,28 @@ export async function auth(request,env){
   // minutes (a password reset, two-factor) still comes back to the checkout they
   // pressed instead of the home page, with the purchase lost and nothing recorded.
   const state=`${random()}.${browser}.${b64url(next)}`;
-  await record(env,'signin_started',{destination:destinationOf(next),signed_in:Boolean(await account(request,env))});
   // The browser id rides inside state as well: mobile browsers (Chrome/Safari on
   // iOS) can drop the __Host-login cookie during the cross-site round trip back
   // from Google, and the callback then still finds the intent by state's second part.
-  await env.DB.prepare('INSERT INTO login_intents(state_hash,browser_hash,nonce,next,expires_at) VALUES(?,?,?,?,?)').bind(await hash(state),await hash(browser),nonce,next,now+600).run();
+  const intent=await env.DB.prepare('INSERT INTO login_intents(state_hash,browser_hash,nonce,next,expires_at) VALUES(?,?,?,?,?)').bind(await hash(state),await hash(browser),nonce,next,now+600).run();
+  if(!intent?.success||intent.meta?.changes===0)throw new Error('Login intent not saved');
+
+  const tracking=(async()=>{
+   let signed_in=null;
+   try{signed_in=Boolean(await account(request,env));}
+   catch{console.log('auth-account-lookup-failed:signin_started');}
+   await record(env,'signin_started',{destination:destinationOf(next),signed_in});
+  })().catch(()=>console.log('auth-tracking-failed:signin_started'));
+  try{
+   // Use the current Worker request lifetime without threading ctx through the router.
+   const {waitUntil}=await import('cloudflare:workers');
+   waitUntil(tracking);
+  }catch{
+   // Outside Workers, allow only a short best-effort flush.
+   let timer;
+   try{await Promise.race([tracking,new Promise(resolve=>{timer=setTimeout(resolve,150);})]);}
+   finally{clearTimeout(timer);}
+  }
   const params=new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,redirect_uri:cb,response_type:'code',scope:'openid email profile',state,nonce});
   return redirect('https://accounts.google.com/o/oauth2/v2/auth?'+params,loginCookie('login',browser,600));
  }
