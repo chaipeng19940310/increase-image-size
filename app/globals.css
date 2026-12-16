@@ -492,7 +492,7 @@ html[data-state="working"] .iis-sample-line {
 
 .section-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, var(--measure));
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.4fr);
   gap: 24px 56px;
   align-items: start;
 }

@@ -11,7 +11,7 @@ function QuickAnswer({ data }: { data?: QuickAnswerBlock }) {
   const steps = data.steps ?? [];
   return (
     <section className="band" id={data.id ?? "how-to-increase-image-size"} aria-labelledby="quick-answer-title">
-      <div className="wrap ss-stack">
+      <div className="ss-stack">
         <h2 id="quick-answer-title">{data.title}</h2>
         <ol className="step-list">
           {steps.map((step, index) => (
