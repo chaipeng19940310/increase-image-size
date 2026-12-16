@@ -75,6 +75,15 @@ export type DirectAnswerBlock = {
   cta?: PageCta;
 };
 
+// An even shorter answer block directly under the hero: a 3-step method, one
+// worked pixel example and the tool link inline in that example.
+export type QuickAnswerBlock = {
+  id?: string;
+  title: string;
+  steps: { title: string; body: string }[];
+  example?: string;
+};
+
 export type PageContent = {
   title?: string;
   description?: string;
@@ -82,6 +91,7 @@ export type PageContent = {
   h1: string;
   heroText: string;
   ctas: PageCta[];
+  quickAnswer?: QuickAnswerBlock;
   directAnswer?: DirectAnswerBlock;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
