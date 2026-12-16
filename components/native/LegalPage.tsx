@@ -24,6 +24,7 @@ export function LegalPage({ route, content, config }: NativeRouteProps) {
                 <RichText text={lead} />
               </p>
             ) : null}
+            {route.lastModified ? <p className="table-date">Last updated <time dateTime={route.lastModified}>{new Date(route.lastModified).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time></p> : null}
           </div>
         </section>
         <div className="wrap legal-layout legal-main">
