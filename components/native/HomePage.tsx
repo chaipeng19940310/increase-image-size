@@ -3,8 +3,32 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import ImageSizeTool from "./ImageSizeTool";
 import { RichText, Faq, FaqFigure, Sections, type FaqItem, type Section } from "./ContentBlocks";
 import { ToolClosing } from "./PageParts";
-import type { DirectAnswerBlock } from "@/lib/content";
+import type { DirectAnswerBlock, QuickAnswerBlock } from "@/lib/content";
 import type { NativeRouteProps } from "./registry";
+
+function QuickAnswer({ data }: { data?: QuickAnswerBlock }) {
+  if (!data) return null;
+  const steps = data.steps ?? [];
+  return (
+    <section className="band" id={data.id ?? "how-to-increase-image-size"} aria-labelledby="quick-answer-title">
+      <div className="wrap ss-stack">
+        <h2 id="quick-answer-title">{data.title}</h2>
+        <ol className="step-list">
+          {steps.map((step, index) => (
+            <li key={step.title} className="step">
+              <span className="step-num" aria-hidden="true">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p><RichText text={step.body} /></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {data.example ? <p className="lede"><RichText text={data.example} /></p> : null}
+      </div>
+    </section>
+  );
+}
 
 function DirectAnswer({ data }: { data?: DirectAnswerBlock }) {
   if (!data) return null;
@@ -57,6 +81,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             <p className="hero-tail ss-hero-lead"><RichText text={content.heroText ?? ""} /></p>
           </div>
         </section>
+        <QuickAnswer data={content.quickAnswer} />
         <DirectAnswer data={content.directAnswer} />
         <Sections leadWithHeading sections={sections} headingIds={{ "how-it-works": "when-forms-reject", limitations: "limits-and-privacy" }} />
         <Faq items={faq} heading={t.faqHeading} headingId="questions-people-ask" figure={<FaqFigure />} />

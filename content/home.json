@@ -10,6 +10,25 @@
       "primary": true
     }
   ],
+  "quickAnswer": {
+    "id": "how-to-increase-image-size",
+    "title": "How to increase image size",
+    "steps": [
+      {
+        "title": "Open the tool",
+        "body": "The enlarger sits at the top of this page and runs entirely in your browser."
+      },
+      {
+        "title": "Upload your image",
+        "body": "Drop one JPEG, PNG or WebP into the box; the file never leaves your device."
+      },
+      {
+        "title": "Set the target width and height in pixels, then download",
+        "body": "Type the px minimums, press Process image, and download the result, whose exact dimensions the receipt prints."
+      }
+    ],
+    "example": "Worked example: a 1200 × 800 photo set to 2400 × 1600 doubles both pixel dimensions — 960,000 pixels become 3,840,000, four times the picture. [Increase an image size now](#tool)."
+  },
   "directAnswer": {
     "id": "what-increasing-image-size-means",
     "title": "What does increasing an image size mean?",
