@@ -1,8 +1,8 @@
 {
-  "title": "How to Increase Resolution of an Image",
-  "description": "Increase image resolution by setting a larger pixel width or height. See when resizing preserves proportions, when it crops, and how to verify the result.",
-  "h1": "How to Increase Resolution of an Image",
-  "heroText": "Set a larger width or height in pixels. Enter one dimension to keep the photo’s proportions, or enter both to fill an exact size, cropping if the proportions differ. Use the homepage tool for one JPEG, PNG or WebP.",
+  "title": "How to Increase Resolution of an Image and Make It Bigger",
+  "description": "Increase image resolution by setting a larger pixel width or height. Making an image bigger means raising its pixel dimensions — see when resizing keeps proportions or crops, and verify the result.",
+  "h1": "How to Increase Resolution of an Image and Make It Bigger",
+  "heroText": "Making an image bigger means raising its pixel dimensions: the width and height in pixels, not the byte count. Enter one larger dimension to keep the photo’s proportions, or enter both to fill an exact size, cropping if the proportions differ. Use the [homepage tool](/) to make a picture bigger — it resizes one JPEG, PNG or WebP in your browser.",
   "ctas": [
     {
       "label": "Open the pixel size controls",
@@ -103,8 +103,8 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to Increase Resolution of an Image",
-    "description": "Increase image resolution by setting a larger pixel width or height. See when resizing preserves proportions, when it crops, and how to verify the result.",
+    "headline": "How to Increase Resolution of an Image and Make It Bigger",
+    "description": "Increase image resolution by setting a larger pixel width or height. Making an image bigger means raising its pixel dimensions — see when resizing keeps proportions or crops, and verify the result.",
     "author": {
       "@type": "Organization",
       "name": "Increase Image Size",
