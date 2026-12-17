@@ -1,3 +1,4 @@
+import { Section as LayoutSection } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ImageSizeTool from "./ImageSizeTool";
@@ -10,23 +11,23 @@ function QuickAnswer({ data }: { data?: QuickAnswerBlock }) {
   if (!data) return null;
   const steps = data.steps ?? [];
   return (
-    <section className="band" id={data.id ?? "how-to-increase-image-size"} aria-labelledby="quick-answer-title">
-      <div className="ss-stack">
-        <h2 id="quick-answer-title">{data.title}</h2>
-        <ol className="step-list">
-          {steps.map((step, index) => (
-            <li key={step.title} className="step">
-              <span className="step-num" aria-hidden="true">{index + 1}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p><RichText text={step.body} /></p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        {data.example ? <p className="lede"><RichText text={data.example} /></p> : null}
-      </div>
-    </section>
+    <LayoutSection
+      id={data.id ?? "how-to-increase-image-size"}
+      title={data.title}
+      aside={data.example ? <p className="lede"><RichText text={data.example} /></p> : null}
+    >
+      <ol className="step-list">
+        {steps.map((step, index) => (
+          <li key={step.title} className="step">
+            <span className="step-num" aria-hidden="true">{index + 1}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p><RichText text={step.body} /></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </LayoutSection>
   );
 }
 

@@ -195,6 +195,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
 
 /** The same section without the full-width band: for guide and legal columns. */
 export function SectionProse({ section }: { section: Section }) {
+  const compareLimits = section.id === "minimum-versus-ceiling";
   return (
     <section id={section.id} className="prose-section">
       <h2 id={section.headingId}>{section.title}</h2>
@@ -222,7 +223,20 @@ export function SectionProse({ section }: { section: Section }) {
           ))}
         </ol>
       ) : null}
-      {section.items?.length ? (
+      {compareLimits && section.items?.length ? (
+        <div className="ss-scroll">
+          <table aria-label={section.title}>
+            <tbody>
+              {section.items.map((item) => (
+                <tr key={item.title}>
+                  <th scope="row" id={item.anchor}>{item.title}</th>
+                  <td>{item.body ? <RichText text={item.body} /> : null}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : section.items?.length ? (
         <ul className="prose-items">
           {section.items.map((item) => (
             <li key={item.title}>
