@@ -1,3 +1,4 @@
+import { Cards } from "@/components/Layout";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -251,6 +252,15 @@ export function SectionProse({ section }: { section: Section }) {
             </tbody>
           </table>
         </div>
+      ) : section.id === "what-we-do-not-set" && section.items?.length ? (
+        <Cards>
+          {section.items.map((item) => (
+            <div key={item.title}>
+              <h3 id={item.anchor}>{item.title}</h3>
+              {item.body ? <p><RichText text={item.body} /></p> : null}
+            </div>
+          ))}
+        </Cards>
       ) : section.items?.length ? (
         <ul className="prose-items">
           {section.items.map((item) => (
