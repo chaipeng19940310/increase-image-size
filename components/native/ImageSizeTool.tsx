@@ -302,20 +302,22 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
 
       const rows: Verdict[] = [];
       if (kbBytes) {
-        rows.push({ label: s.weight, value: formatSize(blob.size), pass: blob.size >= kbBytes });
-      }
-      if (wantW || wantH) {
         rows.push({
-          label: s.pixels,
-          value: formatDims(width, height),
-          pass: exact ? width === wantW && height === wantH : (!wantW || width >= wantW) && (!wantH || height >= wantH),
+          label: s.weight,
+          value: `${blob.size.toLocaleString("en-US")} bytes (${formatSize(blob.size)})`,
+          pass: blob.size >= kbBytes,
         });
       }
+      rows.push({
+        label: s.pixels,
+        value: formatDims(width, height),
+        pass: wantW || wantH
+          ? exact
+            ? width === wantW && height === wantH
+            : (!wantW || width >= wantW) && (!wantH || height >= wantH)
+          : true,
+      });
       if (format !== "same") {
-        rows.push({ label: s.format, value: target.label, pass: true });
-      }
-      if (!rows.length) {
-        rows.push({ label: s.pixels, value: formatDims(width, height), pass: true });
         rows.push({ label: s.format, value: target.label, pass: true });
       }
 

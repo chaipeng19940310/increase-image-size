@@ -25,8 +25,8 @@ export function IncreaseImageSizeInKbPage({ route, content, config }: NativeRout
           <div className="guide-hero-inner">
             <h1>{content.h1}</h1>
             <p>{first}</p>
-            {rest ? <p>{rest}</p> : null}
             <ImageSizeTool strings={t} />
+            {rest ? <p className="iis-hero-rest">{rest}</p> : null}
           </div>
         </section>
         <div className="wrap guide-layout guide-main">
