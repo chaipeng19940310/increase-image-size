@@ -46,24 +46,28 @@
       "body": "The bytes come from pixel dimensions and the output format, so the steps change one, then the other, and read the figure after each change.",
       "steps": [
         {
-          "title": "1. Read the notice exactly",
-          "body": "Write down the number, its unit and whether it is a minimum or a maximum. A requirement in pixels is a different job: [make the picture bigger](/)."
+          "title": "Read the notice exactly",
+          "body": "Write down the number, its unit and whether it is a minimum or a maximum.",
+          "detail": "A requirement in pixels is a different job: [make the picture bigger](/)."
         },
         {
-          "title": "2. Note where you start",
+          "title": "Note where you start",
           "body": "Drop the file in and read the pixel dimensions, the output format and the byte count the tool reports."
         },
         {
-          "title": "3. Raise the bytes at the pixels you already have",
-          "body": "Press Process image with only the KB field filled. The tool pushes the JPEG detail up, and when a smooth picture still falls short it carries the file to the minimum with a metadata segment, so the byte count clears the floor while every pixel stays where it was."
+          "title": "Raise the bytes at the pixels you already have",
+          "body": "Press Process image with only the KB field filled.",
+          "detail": "The tool pushes the JPEG detail up, and when a smooth picture still falls short it carries the file to the minimum with a metadata segment, so the byte count clears the floor while every pixel stays where it was."
         },
         {
-          "title": "4. Enlarge the picture only if the form names pixels",
-          "body": "A pixel floor is a separate number: put it in the width or height field and the picture grows, keeping its shape, which usually brings extra bytes with it. If the enlarged file then sits over a cap, lower that number rather than the detail."
+          "title": "Enlarge the picture only if the form names pixels",
+          "body": "A pixel floor is a separate number: put it in the width or height field and the picture grows, keeping its shape, which usually brings extra bytes with it.",
+          "detail": "If the enlarged file then sits over a cap, lower that number rather than the detail."
         },
         {
-          "title": "5. Confirm pass and download",
-          "body": "The result shows the exact byte count beside the target, marked pass or fail. Download only when it reads pass, then upload."
+          "title": "Confirm pass and download",
+          "body": "The result shows the exact byte count beside the target, marked pass or fail.",
+          "detail": "Download only when it reads pass, then upload."
         }
       ]
     },
@@ -74,23 +78,28 @@
       "items": [
         {
           "title": "20 KB",
-          "body": "In a 20–50 KB window, 20 KB is the floor and 50 KB is the ceiling. If a scan or signature is below the floor, enter 20 KB and check the actual output against both limits."
+          "body": "In a 20–50 KB window, 20 KB is the floor and 50 KB is the ceiling.",
+          "detail": "If a scan or signature is below the floor, enter 20 KB and check the actual output against both limits."
         },
         {
           "title": "50 KB",
-          "body": "If an exam or job portal says at least 50 KB, enter 50 KB only if your photo is smaller. This is a minimum, not an instruction to shrink a larger photo."
+          "body": "If an exam or job portal says at least 50 KB, enter 50 KB only if your photo is smaller.",
+          "detail": "This is a minimum, not an instruction to shrink a larger photo."
         },
         {
           "title": "100 KB",
-          "body": "If an application or scholarship form asks for at least 100 KB, check its separate requirements for dimensions, format and image detail. The number of bytes alone cannot establish whether the photo is suitable."
+          "body": "If an application or scholarship form asks for at least 100 KB, check its separate requirements for dimensions, format and image detail.",
+          "detail": "The number of bytes alone cannot establish whether the photo is suitable."
         },
         {
           "title": "200 KB",
-          "body": "Common on visas, passport renewals and government portals. A phone photo taken at full size may already clear this floor, which the tool reports instead of growing the file."
+          "body": "Common on visas, passport renewals and government portals.",
+          "detail": "A phone photo taken at full size may already clear this floor, which the tool reports instead of growing the file."
         },
         {
           "title": "500 KB and 1 MB",
-          "body": "Rare on identity forms, frequent on document portals and publishers that will not take a small file. Type either as your target and the tool measures the result."
+          "body": "Rare on identity forms, frequent on document portals and publishers that will not take a small file.",
+          "detail": "Type either as your target and the tool measures the result."
         }
       ]
     },
