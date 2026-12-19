@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export type SectionItem = { anchor?: string; title: string; body?: string };
+export type SectionItem = { anchor?: string; title: string; body?: string; detail?: string };
 export type SectionTableRow = string[] | { cells: string[] };
 export type SectionTable = {
   caption?: string;
@@ -148,6 +148,11 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
                         <RichText text={step.body} />
                       </p>
                     ) : null}
+                    {step.detail ? (
+                      <p className="detail-text">
+                        <RichText text={step.detail} />
+                      </p>
+                    ) : null}
                   </div>
                 </li>
               ))}
@@ -161,6 +166,11 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
                   {item.body ? (
                     <p>
                       <RichText text={item.body} />
+                    </p>
+                  ) : null}
+                  {item.detail ? (
+                    <p className="detail-text">
+                      <RichText text={item.detail} />
                     </p>
                   ) : null}
                 </li>
@@ -218,6 +228,11 @@ export function SectionProse({ section }: { section: Section }) {
                     <RichText text={step.body} />
                   </p>
                 ) : null}
+                {step.detail ? (
+                  <p className="detail-text">
+                    <RichText text={step.detail} />
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}
@@ -244,6 +259,11 @@ export function SectionProse({ section }: { section: Section }) {
               {item.body ? (
                 <p>
                   <RichText text={item.body} />
+                </p>
+              ) : null}
+              {item.detail ? (
+                <p className="detail-text">
+                  <RichText text={item.detail} />
                 </p>
               ) : null}
             </li>
