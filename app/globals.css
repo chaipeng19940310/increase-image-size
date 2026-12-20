@@ -1161,6 +1161,14 @@ main li {
   gap: 6px;
 }
 
+/* prose items keep their own card structure inside the legal body too
+   (the .legal-body ul rule above would otherwise pack them at 6px). */
+.legal-body ul.prose-items {
+  margin: 0;
+  padding-left: 0;
+  gap: 16px;
+}
+
 /* ---------- footer ---------- */
 
 .site-footer {
