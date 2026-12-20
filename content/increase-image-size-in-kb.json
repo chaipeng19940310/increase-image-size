@@ -106,7 +106,21 @@
     {
       "id": "meet-50kb-minimum",
       "title": "Does the file meet a 50 KB minimum?",
-      "body": "Whether a 50 KB result clears the floor depends on the exact bytes, not the rounded label. Counted the way this tool counts, 50 KB is 50 × 1,024 = 51,200 bytes, and to increase photo size in KB honestly the saved file has to reach that number on disk. We measured one photograph through a competing enlarger and through this tool: the competitor's result panel displays 50.0 KB, but the saved file is only 49,974 bytes — 226 short — so a portal that checks the real byte count rejects it. The same photo processed here lands on exactly 51,200 bytes, with the pixel dimensions unchanged.",
+      "body": "Whether a 50 KB result clears the floor depends on the exact bytes, not the rounded label.",
+      "items": [
+        {
+          "title": "What 50 KB means here",
+          "body": "Counted the way this tool counts, 50 KB is 50 × 1,024 = 51,200 bytes, and to increase photo size in KB honestly the saved file has to reach that number on disk."
+        },
+        {
+          "title": "What we measured",
+          "body": "We measured one photograph through a competing enlarger and through this tool: the competitor's result panel displays 50.0 KB, but the saved file is only 49,974 bytes — 226 short — so a portal that checks the real byte count rejects it."
+        },
+        {
+          "title": "What this tool returned",
+          "body": "The same photo processed here lands on exactly 51,200 bytes, with the pixel dimensions unchanged."
+        }
+      ],
       "table": {
         "caption": "One photograph, two 50 KB results",
         "columns": [
