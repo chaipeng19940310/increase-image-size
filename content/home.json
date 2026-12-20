@@ -23,11 +23,11 @@
         "body": "Drop one JPEG, PNG or WebP into the box; the file never leaves your device."
       },
       {
-        "title": "Set the target width and height in pixels, then download",
-        "body": "Type the px minimums, press Process image, and download the result, whose exact dimensions the receipt prints."
+        "title": "Set the minimums shown on your form",
+        "body": "A minimum file size goes in the KB field, and a minimum width and height go in the px fields. If the form requires both, fill both together and press Process image once — that is how you increase size of image and file weight in the same run. A maximum is never a minimum: these fields take floors only, and the receipt's PASS is measured against the numbers you typed."
       }
     ],
-    "example": "Worked example: a 1200 × 800 photo set to 2400 × 1600 doubles both pixel dimensions — 960,000 pixels become 3,840,000, four times the picture. [Increase an image size now](#tool)."
+    "example": "Worked example: an everyday JPEG portrait photo ([the page's sample image](/images/portrait-worked-example.jpg)) measured 16,876 bytes and 320 × 480 px before the run — below all three targets. With minimum 50 KB, width 800 px and height 600 px entered, the run finished and the download was saved. Check the downloaded file: the saved file is a JPEG of 74,204 bytes and 800 × 600 px, and each target is judged on it — file size 74,204 bytes ≥ 50 KB (51,200 bytes), pass; width 800 ≥ 800, pass; height 600 ≥ 600, pass. The image size increase is in the file itself, not just in the settings: 16 KB of bytes became 72 KB, and 320 × 480 px became 800 × 600 px. Put your own photo against the same three verified targets — minimum 50 KB, 800 × 600 px: [Increase an image size now](#tool)."
   },
   "directAnswer": {
     "id": "what-increasing-image-size-means",
