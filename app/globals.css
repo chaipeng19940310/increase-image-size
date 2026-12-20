@@ -585,6 +585,31 @@ html[data-state="working"] .iis-sample-line {
   margin: 0 0 6px;
 }
 
+/* Long prose items (bold lead, then sentences) read as their own point, not a
+   wall of packed lines: one item per card, on the same structure as the steps
+   and point lists, separated by space alone (no rules between items). */
+.prose-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.prose-items > li {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.prose-items h3 {
+  margin: 0 0 6px;
+}
+
+.prose-items p {
+  margin: 0;
+}
+
 .point-list p {
   margin: 0;
   font-size: 0.9375rem;
