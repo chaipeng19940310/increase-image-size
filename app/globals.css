@@ -1435,6 +1435,7 @@ select.iis-field-control {
 main p a,
 main li p a,
 main dd a,
+main td a,
 main .section-lede a,
 main .lead a {
   text-decoration: underline;

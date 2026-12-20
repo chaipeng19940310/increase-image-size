@@ -32,12 +32,14 @@ export function RichText({ text }: { text: string }): ReactNode {
   const out: ReactNode[] = [];
   let last = 0;
   let match: RegExpExecArray | null;
+  const isPageHref = (href: string): boolean =>
+    href.startsWith("/") && !/\.(jpe?g|png|webp|gif|svg|avif|ico|css|js|mjs|txt|xml|pdf|json)$/i.test(href);
   LINK.lastIndex = 0;
   while ((match = LINK.exec(text)) !== null) {
     if (match.index > last) out.push(text.slice(last, match.index));
     const [, label, href] = match;
     out.push(
-      href.startsWith("/") ? (
+      isPageHref(href) ? (
         <Link key={`${href}-${match.index}`} href={href}>
           {label}
         </Link>
