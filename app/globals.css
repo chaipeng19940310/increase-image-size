@@ -520,7 +520,7 @@ html[data-state="working"] .iis-sample-line {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 18px;
+  gap: 12px;
   counter-reset: none;
 }
 
@@ -529,6 +529,9 @@ html[data-state="working"] .iis-sample-line {
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
 }
 
 .step-num {
@@ -558,7 +561,7 @@ html[data-state="working"] .iis-sample-line {
 .step .detail-text,
 .point-list .detail-text,
 .prose-items .detail-text {
-  margin: 6px 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
 }
@@ -1336,6 +1339,10 @@ main li {
 .iis-drop .iis-drop-icon {
   width: 26px;
   height: 26px;
+}
+
+.iis-drop .iis-drop-hint {
+  margin-top: 4px;
 }
 
 .iis-fields {
