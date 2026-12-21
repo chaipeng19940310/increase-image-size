@@ -14,7 +14,30 @@ function QuickAnswer({ data }: { data?: QuickAnswerBlock }) {
     <LayoutSection
       id={data.id ?? "how-to-increase-image-size"}
       title={data.title}
-      aside={data.example ? <p className="lede"><RichText text={data.example} /></p> : null}
+      aside={data.example ? (
+        <div className="ss-flow">
+          <h3>Sample portrait: two JPEGs at the same scale</h3>
+          <figure>
+            <svg viewBox="0 0 1740 1300" role="img" aria-label="Full original portrait on the left and downloaded landscape crop on the right">
+              <image href="/images/portrait-input.jpg" width="867" height="1300" />
+              <image href="/images/sample-portrait-800x600.jpg" x="940" y="350" width="800" height="600" />
+            </svg>
+            <figcaption>Original (left) and download (right). The crop removes the top and bottom of the portrait.</figcaption>
+          </figure>
+          <div className="ss-scroll">
+            <table>
+              <caption>Sample measurements · 1 KB = 1,024 bytes</caption>
+              <thead><tr><th>Measure</th><th>Minimum</th><th>Original</th><th>Download</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">File size</th><td>50 KB<br />51,200 bytes</td><td>79.75 KB<br />81,660 bytes</td><td>62.25 KB<br />63,746 bytes</td></tr>
+                <tr><th scope="row">Width</th><td>800 px</td><td>867 px</td><td>800 px</td></tr>
+                <tr><th scope="row">Height</th><td>600 px</td><td>1,300 px</td><td>600 px</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p data-example-settings="portrait"><RichText text={data.example} /></p>
+        </div>
+      ) : null}
     >
       <ol className="step-list">
         {steps.map((step, index) => (

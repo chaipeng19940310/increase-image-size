@@ -85,6 +85,18 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   const [kbTarget, setKbTarget] = useState("");
   const [widthTarget, setWidthTarget] = useState("");
   const [heightTarget, setHeightTarget] = useState("");
+
+  useEffect(() => {
+    const link = document.querySelector('[data-example-settings="portrait"] a[href="#tool"]');
+    function applySettings() {
+      setKbTarget("50");
+      setWidthTarget("800");
+      setHeightTarget("600");
+    }
+    link?.addEventListener("click", applySettings);
+    return () => link?.removeEventListener("click", applySettings);
+  }, []);
+
   const [format, setFormat] = useState("same");
   const [dragOver, setDragOver] = useState(false);
   const [fileError, setFileError] = useState<{ title: string; hint: string } | null>(null);
@@ -189,7 +201,13 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
       const response = await fetch("/images/portrait-input.jpg", { cache: "force-cache", signal: AbortSignal.timeout(JOB_DEADLINE) });
       if (!response.ok) throw new Error("sample");
       const blob = await response.blob();
-      if (id === revision.current) await readFile(new File([blob], "sample-portrait.jpg", { type: "image/jpeg" }));
+      if (id === revision.current) {
+        setKbTarget("50");
+        setWidthTarget("800");
+        setHeightTarget("600");
+        setFormat("same");
+        await readFile(new File([blob], "sample-portrait.jpg", { type: "image/jpeg" }));
+      }
     } catch {
       if (id !== revision.current) return;
       setFileError({ title: s.errUnreadable, hint: s.errUnreadableHint });

@@ -2,7 +2,7 @@
   "title": "Increase Image Size to a KB or Pixel Minimum, Free",
   "description": "Increase image size in your browser: raise a JPEG, PNG or WebP to the KB or pixel minimum a form asks for, and see the exact bytes, pixels and format. Free, no sign-up.",
   "h1": "Increase Image Size to a KB or Pixel Minimum",
-  "heroText": "Some forms reject a photo for being too small, and they usually do not say whether they mean file size or pixel dimensions. This tool takes one JPEG, PNG or WebP, makes it reach the KB target and the pixel width and height you enter, and then shows the finished file's exact bytes, dimensions and output format with a pass or fail for each target. Everything runs in your browser, the image is never uploaded, and nobody has to sign in to finish one photo.",
+  "heroText": "If a form says \"increase size of image,\" check whether it asks for KB, pixels or both. Your image stays in this browser. No sign-in is needed for one photo.",
   "ctas": [
     {
       "label": "Open the image enlarger",
@@ -15,67 +15,30 @@
     "title": "How to increase image size",
     "steps": [
       {
-        "title": "Open the tool",
-        "body": "The enlarger sits at the top of this page and runs entirely in your browser."
+        "title": "Read the form",
+        "body": "Look for minimums in KB or pixels, not maximums."
       },
       {
-        "title": "Upload your image",
-        "body": "Drop one JPEG, PNG or WebP into the box; the file never leaves your device."
+        "title": "Choose one image",
+        "body": "Drop a JPEG, PNG or WebP up to 25 MB. It stays on your device."
       },
       {
-        "title": "Set the minimums shown on your form",
-        "body": "A minimum file size goes in the KB field, and a minimum width and height go in the px fields. If the form requires both, fill both together and press Process image once — that is how you increase size of image and file weight in the same run. A maximum is never a minimum: these fields take floors only, and the receipt's PASS is measured against the numbers you typed."
+        "title": "Enter the form’s minimums",
+        "body": "Press Process image, then check the downloaded file’s bytes, width and height. Open it to check the composition."
       }
     ],
-    "example": "Worked example: an everyday JPEG portrait photo ([the page's sample image](/images/portrait-worked-example.jpg)) measured 16,876 bytes and 320 × 480 px before the run — below all three targets. With minimum 50 KB, width 800 px and height 600 px entered, the run finished and the download was saved. Check the downloaded file: the saved file is a JPEG of 74,204 bytes and 800 × 600 px, and each target is judged on it — file size 74,204 bytes ≥ 50 KB (51,200 bytes), pass; width 800 ≥ 800, pass; height 600 ≥ 600, pass. The image size increase is in the file itself, not just in the settings: 16 KB of bytes became 72 KB, and 320 × 480 px became 800 × 600 px. Put your own photo against the same three verified targets — minimum 50 KB, 800 × 600 px: [Increase an image size now](#tool)."
+    "example": "Both files meet all three minimums. Other form rules can still prevent acceptance. To try these minimums with your own photo, [use the example settings](#tool). For the same JPEG, choose Use the sample portrait under More options."
   },
   "directAnswer": {
     "id": "what-increasing-image-size-means",
     "title": "What does increasing an image size mean?",
-    "body": "\"Increase image size\" is two different requests, and a form almost always asks for one of them, not both at once: bigger pixel dimensions, or a heavier file in KB or MB. Here is the difference, and how this page handles each.",
-    "items": [
-      {
-        "title": "Pixel dimensions",
-        "body": "The picture's width and height in px. Doubling both — a 1920 × 1080 photo enlarged to 3840 × 2160 — quadruples the pixels, from 2,073,600 to 8,294,400. Type the minimum width and height in the tool above and it enlarges the picture to fit."
-      },
-      {
-        "title": "File size in KB or MB",
-        "body": "The bytes the file takes on disk, which is what a portal measures when it says \"at least 100 KB\" or \"minimum 2 MB\". Reaching a KB or MB target is a separate control on this page: type the number in the KB field and the tool raises the file to that weight without inflating the pixels you did not ask for."
-      }
-    ],
-    "cta": {
-    "label": "Increase an image size now",
-    "href": "#tool",
-    "primary": true
-  }
+    "body": "An image size increase can mean more pixels, more bytes or both. Check the units next to the number on your form."
   },
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the tool works",
-      "body": "Use this image enlarger when a form rejects your photo for being too small.",
-      "steps": [
-        {
-          "title": "1. Pick one image",
-          "body": "Drop a JPEG, PNG or WebP into the box or press Choose a file, up to 25 MB. The browser reads it on the spot and prints its name and weight under the box; the file is never uploaded."
-        },
-        {
-          "title": "2. Type the targets the form gave you",
-          "body": "If the form lists a minimum pixel width and height, enter those numbers in the width and height fields. Leave KB blank unless the form also requires a minimum file size."
-        },
-        {
-          "title": "3. Press Process image",
-          "body": "The button reads Add an image first until a file is in, then turns solid. While it works it names the stage — reading the image, raising the file to your targets, writing the finished file — with a progress bar and a percentage beside it."
-        },
-        {
-          "title": "4. Read the receipt",
-          "body": "Check the receipt for the finished width, height, file size and format. PASS or FAIL shows whether the result met the targets you entered."
-        },
-        {
-          "title": "5. Download and upload",
-          "body": "Download the image and open the saved file’s properties. Compare both its width and its height with the tool result and the form’s requirements before uploading."
-        }
-      ]
+      "title": "How to read the result",
+      "body": "The progress bar tracks reading, processing and writing. The receipt shows the finished format and size. PASS or FAIL compares the result only with the targets you entered."
     },
     {
       "id": "file-size-and-dimensions",
@@ -88,7 +51,7 @@
         },
         {
           "title": "Pixel dimensions",
-          "body": "Enter just one dimension to set a minimum and keep the original shape. Enter both to make an exact box: the tool crops to fill it rather than stretching the photo. In the [worked portrait example](/images/portrait-worked-example.jpg), the original measured 320 × 480 px and the downloaded image measured 640 × 960 px."
+          "body": "Enter just one dimension to set a minimum and keep the original shape. Enter both to make an exact box: the tool crops to fill it rather than stretching the photo."
         },
         {
           "title": "A floor and a ceiling in one rule",
@@ -183,7 +146,7 @@
             "name": "How do I increase an image's size to a minimum KB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Type the minimum in KB, and the tool grows the picture in pixels and keeps more of its detail until the file reaches that weight or you run out of room. The panel then shows the exact bytes so you know whether the form will accept it."
+              "text": "Type the minimum in KB, and the tool grows the picture in pixels and keeps more of its detail until the file reaches that weight or you run out of room. The panel then shows the exact bytes so you can compare the result with the minimum."
             }
           },
           {
