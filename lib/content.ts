@@ -82,6 +82,7 @@ export type QuickAnswerBlock = {
   title: string;
   steps: { title: string; body: string }[];
   example?: string;
+  measurements?: { title: string; body: string }[];
 };
 
 export type PageContent = {

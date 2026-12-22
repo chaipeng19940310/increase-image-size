@@ -25,7 +25,7 @@ export const primary = {
   dropTitle: "Drop your image here",
   dropHint: "JPEG, PNG or WebP, up to 25 MB. It is read on this device.",
   samplePortrait: "Use the sample portrait",
-  samplePortraitHint: "A 4000 x 3000 photo, the same file a phone camera makes.",
+  samplePortraitHint: "A real 867 × 1300 photo, measured at 81,660 bytes.",
 
   outputFormat: "Output format",
   moreOptions: "More options",

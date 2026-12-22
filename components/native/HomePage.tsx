@@ -27,6 +27,23 @@ function QuickAnswer({ data }: { data?: QuickAnswerBlock }) {
           </li>
         ))}
       </ol>
+      {data.measurements?.length ? (
+        <div>
+          <h3 id="sample-measurements">Sample measurements</h3>
+          <div className="ss-scroll">
+            <table className="data-table" aria-label="Sample measurements">
+              <tbody>
+                {data.measurements.map(({ title, body }) => (
+                  <tr key={title}>
+                    <th scope="row">{title}</th>
+                    <td><RichText text={body} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
     </LayoutSection>
   );
 }
