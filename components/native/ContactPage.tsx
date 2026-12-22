@@ -6,15 +6,15 @@ import { splitLead } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
 /**
- * Contact: the form is the page. What to send sits beside it, and the rest of
- * the copy answers where the message goes.
+ * Contact: the form is the page, so it leads at the top of the left column.
+ * What to write about sits beside it (the taller column), and the remaining
+ * section fills the rest of the form's column so neither column sits empty.
  */
 export function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const sections = (content.sections ?? []) as Section[];
   const [first, rest] = splitLead(content.heroText ?? "");
-  const beside = sections[0];
-  const below = sections.slice(1);
+  const [beside, extra, ...below] = sections;
 
   return (
     <>
@@ -29,10 +29,15 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
           </div>
         </section>
         <div className="wrap contact-grid">
+          <ContactForm />
           <div className="contact-side">
             {beside ? <SectionProse section={beside} /> : null}
           </div>
-          <ContactForm />
+          {extra ? (
+            <div className="contact-side">
+              <SectionProse section={extra} />
+            </div>
+          ) : null}
         </div>
         {below.length ? (
           <div className="wrap contact-body">
