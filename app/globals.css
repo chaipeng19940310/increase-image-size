@@ -1039,6 +1039,14 @@ main li {
   align-items: start;
 }
 
+/* the form's column stacks its own sections (form + remaining prose), so it
+   carries content however tall the beside column runs — no void under the form */
+.contact-col {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
 .contact-form {
   display: grid;
   gap: 14px;

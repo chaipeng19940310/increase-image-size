@@ -7,8 +7,9 @@ import type { NativeRouteProps } from "./registry";
 
 /**
  * Contact: the form is the page, so it leads at the top of the left column.
- * What to write about sits beside it (the taller column), and the remaining
- * section fills the rest of the form's column so neither column sits empty.
+ * The remaining section is stacked directly under it inside the same column,
+ * so the column carries its own content however tall the beside section runs
+ * and no empty gap can open under the form.
  */
 export function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
@@ -29,15 +30,13 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
           </div>
         </section>
         <div className="wrap contact-grid">
-          <ContactForm />
+          <div className="contact-col">
+            <ContactForm />
+            {extra ? <SectionProse section={extra} /> : null}
+          </div>
           <div className="contact-side">
             {beside ? <SectionProse section={beside} /> : null}
           </div>
-          {extra ? (
-            <div className="contact-side">
-              <SectionProse section={extra} />
-            </div>
-          ) : null}
         </div>
         {below.length ? (
           <div className="wrap contact-body">
