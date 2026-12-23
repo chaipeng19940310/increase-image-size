@@ -19,7 +19,7 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
     <>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <section className="ss-hero" aria-labelledby="resolution-title">
+        <section className="ss-hero ss-hero-flat" aria-labelledby="resolution-title">
           <div className="ss-hero-inner">
             <div className="ss-hero-head">
               <h1 id="resolution-title">{content.h1}</h1>

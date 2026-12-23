@@ -1314,7 +1314,7 @@ main li {
 }
 
 /* Pricing page ------------------------------------------------------- */
-.pricing-hero{padding:64px 0 8px}
+.pricing-hero{background:var(--surface-alt);padding:64px 0 8px}
 .pricing-hero h1{max-width:24ch;margin:0 0 16px;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.1}
 .pricing-lead{max-width:62ch;margin:0 0 28px}
 .billing-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2,#eef2f4)}
