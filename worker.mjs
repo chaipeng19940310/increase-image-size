@@ -1,4 +1,7 @@
 import {api} from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/payment.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -193,6 +196,15 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const siteUrl = siteRedirectFor(request.url, env);
     if (siteUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600" } });
+    // Platform-owned modules (lib/shipsite-auth.mjs, lib/shipsite-relay.mjs —
+    // both rewritten by the build, never edited here): each answers only its own
+    // routes and returns null for everything else, so /api/auth/me,
+    // /api/auth/logout and /api/pay/webhook still reach the site's own handlers
+    // below (owner-accounts.md mount order: before static fallback and handleApi).
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) return api(request,env);
     const canonical = publicHostRedirect(request, env);
     const response = canonical
