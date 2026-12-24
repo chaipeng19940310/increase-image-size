@@ -1,0 +1,223 @@
+{
+  "title": "Increase Image Size in KB Online Free — Hit an Exact KB Limit",
+  "description": "Set an exact KB floor, upload a JPEG, PNG or WebP photo, and get a file that meets it. Increase image size in KB free in your browser, with a byte-exact receipt.",
+  "h1": "Increase image size in KB",
+  "heroText": "Type the minimum size in KB your form demands, upload a JPEG, PNG or WebP photo, and Increase Image Size returns a file that meets it. Everything runs in your browser, so your photo never leaves your device. The result panel reports the exact byte count, pixel dimensions and output format, with a pass or fail for each target you set.",
+  "ctas": [
+    {
+      "label": "Raise my file to the KB floor",
+      "href": "/increase-image-size-in-kb/",
+      "primary": true
+    },
+    {
+      "label": "Try the full KB & MB tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "floors-and-caps",
+      "title": "What a KB floor really checks",
+      "body": "An upload minimum is written in kilobytes, and kilobytes are a count of bytes, not a measure of how large a picture looks. Before you chase a number, it helps to know which number the form is actually reading.",
+      "items": [
+        {
+          "title": "Bytes, not appearance",
+          "body": "A 50 KB file can hold a small thumbnail or a full-page scan. The form never opens your photo to judge it; it reads the file size on disk."
+        },
+        {
+          "title": "Why forms set a floor",
+          "body": "Portals for job applications, exam registrations and government forms reject files below an upload minimum so the document stays legible after their system re-stores it."
+        },
+        {
+          "title": "Floor and ceiling together",
+          "body": "Some forms set both a minimum and a maximum. This tool checks each target you enter against the finished file and marks it pass or fail, so a file that clears the floor but breaks the ceiling is caught before you upload it."
+        },
+        {
+          "title": "Decimal KB versus binary KB",
+          "body": "A kilobyte here means 1,000 bytes, so a 50 KB target is 50,000 bytes. Systems that count in binary units call the same amount 48.8 KiB, and 51,200 bytes is a different, larger figure."
+        }
+      ]
+    },
+    {
+      "id": "kb-steps",
+      "title": "Increase image size in KB, step by step",
+      "body": "The whole job is one pass through the tool: choose the file, name the floor, run it, read the receipt. No account and no sign-up sit in the way.",
+      "steps": [
+        {
+          "title": "Choose your photo",
+          "body": "Pick a JPEG, PNG or WebP file from your device. The tool reads it directly in your browser, so nothing is uploaded to a server and the work starts immediately."
+        },
+        {
+          "title": "Enter the minimum size in KB",
+          "body": "Type the smallest size your form accepts, for example 50. This is the floor the output must clear. If the form also names a maximum, keep that second target in mind for the receipt check."
+        },
+        {
+          "title": "Optionally set width and height",
+          "body": "If the form also demands minimum pixel dimensions, enter them here and the tool raises the image resolution at the same time it raises the file size. Leave the boxes empty to keep the original pixel count. For a job that is purely about pixels, the separate [image resolution tool](/increase-resolution-of-image/) targets pixel size directly."
+        },
+        {
+          "title": "Run it and read the receipt",
+          "body": "The tool writes a new file and shows its exact byte count, pixel dimensions and format, with a pass or fail next to every target you set. You can see whether the file clears the floor before you download anything."
+        },
+        {
+          "title": "Download the finished file",
+          "body": "Save the file to your device and check it against the receipt, then upload it to the form. The next section explains how to confirm the byte count on disk."
+        }
+      ]
+    },
+    {
+      "id": "kb-targets",
+      "title": "Common targets and their byte counts",
+      "body": "Pick a target comfortably above the floor and below the maximum the form allows, so normal display rounding never pushes the file under the upload minimum. The table converts the sizes people are most often asked for into raw byte counts.",
+      "items": [
+        {
+          "title": "Aim a little high",
+          "body": "A file sitting exactly at the floor can read as one step below it on a system that counts in binary units. Setting the target a few kilobytes above the stated minimum removes that risk."
+        },
+        {
+          "title": "Targets in megabytes",
+          "body": "Print submissions and archive portals often ask for 1 MB or more. The [home tool](/) handles MB targets with the same byte-exact receipt, so use it when the floor is in the millions of bytes."
+        }
+      ],
+      "table": {
+        "caption": "KB targets and the byte count each one represents",
+        "columns": [
+          "Target entered in KB",
+          "Bytes on disk (decimal)",
+          "Same amount shown in binary KB"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "10 KB",
+              "10,000 bytes",
+              "9.8 KB"
+            ]
+          },
+          {
+            "cells": [
+              "20 KB",
+              "20,000 bytes",
+              "19.5 KB"
+            ]
+          },
+          {
+            "cells": [
+              "50 KB",
+              "50,000 bytes",
+              "48.8 KB"
+            ]
+          },
+          {
+            "cells": [
+              "100 KB",
+              "100,000 bytes",
+              "97.7 KB"
+            ]
+          },
+          {
+            "cells": [
+              "200 KB",
+              "200,000 bytes",
+              "195.3 KB"
+            ]
+          },
+          {
+            "cells": [
+              "500 KB",
+              "500,000 bytes",
+              "488.3 KB"
+            ]
+          },
+          {
+            "cells": [
+              "1,000 KB (1 MB)",
+              "1,000,000 bytes",
+              "976.6 KB"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "measured",
+      "title": "What the receipt shows",
+      "body": "Every run ends with a plain report of the finished file, written as numbers rather than a spinner or a progress claim. Four lines carry the decision.",
+      "items": [
+        {
+          "title": "Exact byte count",
+          "body": "The file size in bytes, the unit the upload form actually reads, with no rounding to a friendlier figure."
+        },
+        {
+          "title": "Pixel dimensions",
+          "body": "Width and height in pixels, so you can confirm the picture still fits the form's dimension rules."
+        },
+        {
+          "title": "Output format",
+          "body": "JPEG, PNG or WebP, matching the formats most portals accept."
+        },
+        {
+          "title": "Pass or fail per target",
+          "body": "A clear verdict for the minimum size you set, and for any pixel target you entered alongside it."
+        }
+      ]
+    },
+    {
+      "id": "download-check",
+      "title": "Check the file after download",
+      "body": "The receipt describes the file the tool produced; the last step is confirming the copy on your disk says the same thing. It takes a few seconds.",
+      "items": [
+        {
+          "title": "Receipt looks wrong?",
+          "body": "If the downloaded file's byte count does not match the receipt, tell us through the [contact form](/contact/) with the target you set and both sizes, and it will be investigated."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Read the size on disk",
+          "body": "Right-click the downloaded file and open its properties. The size shown there is the byte count the portal will see."
+        },
+        {
+          "title": "Allow for display rounding",
+          "body": "Your operating system may show the size in binary units, so a 50,000-byte file can appear as 48.8 KB. The byte count, not the displayed kilobytes, is what a form checks."
+        },
+        {
+          "title": "Rerun if it falls short",
+          "body": "If a portal still rejects the file, run the tool again with the target set a few kilobytes higher and download the new copy."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "KB targets, answered",
+      "body": "Short answers to the questions that come up most often at this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does 50 KB mean 50,000 bytes or 51,200 bytes?",
+      "answer": "This tool treats 1 KB as 1,000 bytes, so a 50 KB target produces a file of at least 50,000 bytes. Some software counts in binary units, where 50 KiB is 51,200 bytes, and that is a different amount. If you are unsure which unit a form uses, set the target a little above its stated minimum."
+    },
+    {
+      "question": "Can I set a minimum size and fixed dimensions at the same time?",
+      "answer": "Yes. Enter the minimum size in KB and, if the form requires it, a minimum width and height in pixels. The tool checks the finished file against both targets and shows a separate pass or fail for each."
+    },
+    {
+      "question": "Which formats can I upload?",
+      "answer": "JPEG, PNG and WebP. The receipt names the output format of the finished file, so you can confirm it matches what the upload form accepts before you submit."
+    },
+    {
+      "question": "Why does my downloaded file show a different size than the receipt?",
+      "answer": "It probably does not. Operating systems often display sizes in binary kilobytes, so a 50,000-byte file appears as about 48.8 KB. Open the file's properties and read the byte count instead; that is the number an upload form checks."
+    },
+    {
+      "question": "Does my photo get uploaded anywhere?",
+      "answer": "No. The tool reads your file, writes the enlarged copy and shows the receipt entirely in your browser. Your photo never leaves your device, and there is no account to create."
+    },
+    {
+      "question": "What if the result still fails the portal's check?",
+      "answer": "Raise the target a few kilobytes above the stated minimum and run the tool again, then check the new file's byte count on disk. If the receipt itself looks wrong, send the details through the contact form."
+    }
+  ]
+}

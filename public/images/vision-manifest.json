@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T14:14:31.885Z",
+  "updatedAt": "2026-12-11T10:21:20.037Z",
   "assets": {
     "/images/fine-leaf.jpg": {
       "path": "/images/fine-leaf.jpg",
@@ -36,6 +36,39 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-05T14:14:31.885Z",
       "sourceEtag": "647948b35f9ce365d4125d466f4260e4"
+    },
+    "/images/form-and-phone.png": {
+      "path": "/images/form-and-phone.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d5d6da",
+        "#bbb9ba",
+        "#c6c7ca",
+        "#caced4",
+        "#c5bcbd"
+      ],
+      "contentDescription": "A person in a suit fills out a printed application form on a white desk; one hand holds a black pen over the paper while another hand rests at the top edge.",
+      "subjectTags": [
+        "application-form",
+        "paper-document",
+        "hands",
+        "pen",
+        "desk",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-11T10:21:20.037Z",
+      "sourceEtag": "f97c5d8718c06b26f3f9a30c64e4c1d8"
     },
     "/images/portrait-input.jpg": {
       "path": "/images/portrait-input.jpg",
@@ -139,6 +172,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-05T14:14:31.885Z"
+    "lastVlmSuccessAt": "2026-12-11T10:21:20.037Z"
   }
 }

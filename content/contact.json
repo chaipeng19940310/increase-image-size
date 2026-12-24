@@ -1,71 +1,49 @@
 {
   "title": "Contact Increase Image Size",
-  "description": "Write through the form on this page about a wrong result, a missing feature, a plan or billing question, or a privacy request.",
+  "description": "Write to the owner of Increase Image Size about a result that looks wrong, a missing format, a billing question or a privacy request.",
   "h1": "Contact Increase Image Size",
-  "heroText": "Send a message through the form on this page. It reaches the person who runs the site, and every message gets a reply.",
-  "ctas": [],
+  "heroText": "The message form on this page goes straight to the person who runs Increase Image Size. Most messages get a reply within a few days.",
+  "ctas": [
+    {
+      "label": "Ask about a Pro plan",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "One kind of message per subject keeps a reply quick.",
+      "body": "Every message gets read. Whatever you write, include the details listed with it so the answer can be specific.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Paste the pixel dimensions and file size you started with, the target you entered, and the figure you expected to see. That is usually enough to reproduce it."
+          "body": "Say the target you set, the result the receipt showed and the result you expected. If you can, describe the original picture, such as its starting dimensions and format."
         },
         {
-          "title": "A feature you want",
-          "body": "Name the job: the format you upload, the target your form or platform asks for, and what you do with the file afterwards. If you are unsure whether your notice is about pixels or bytes, the [image enlarger](/) explains the difference."
+          "title": "A missing format or feature",
+          "body": "Name the format or file type you tried to use and what happened. JPEG, PNG and WebP are supported today; requests for others decide what gets built next."
         },
         {
-          "title": "A plan or a charge",
-          "body": "Include the email the account uses and the date of the charge. Do not type a card number anywhere in a message."
+          "title": "A Pro plan or billing question",
+          "body": "Give the name of the plan and the date of the payment. Questions about charges, renewals and cancellation are answered here."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Ask for anything the site holds about you to be deleted and name the email or account it belongs to. The [privacy policy](/privacy/) lists what that is."
+          "title": "A privacy or deletion request",
+          "body": "State what you want removed. Files you run through the tool never leave your browser, so there is normally nothing stored to delete; an account holder can ask for their account data."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
       "title": "What this site cannot help with",
-      "body": "Increase Image Size only changes the size of an image you already have. It cannot recover detail that was never captured, edit a photo for you, or tell you what a specific platform will accept. For the rules of a form or marketplace, ask that platform."
+      "body": "The site fixes picture sizes, so some requests are outside what a message here can solve. It cannot fill in a form for you, judge whether your photo meets a specific authority's rules, or open files sent in formats the tool does not read. Legal or official questions about an application go to the organisation that runs it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
+    "@type": "WebPage",
     "name": "Contact Increase Image Size",
-    "url": "https://increase-image-size.com/contact/",
-    "description": "How to reach Increase Image Size and what to include in a message.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Increase Image Size",
-          "item": "https://increase-image-size.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Contact",
-          "item": "https://increase-image-size.com/contact/"
-        }
-      ]
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    }
+    "url": "https://increase-image-size.com/contact/"
   }
 }

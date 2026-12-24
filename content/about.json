@@ -1,104 +1,49 @@
 {
   "title": "About Increase Image Size",
-  "description": "Who runs Increase Image Size, what its browser tool reads and returns, what it leaves out on purpose, and how to reach the person who maintains it.",
+  "description": "What this site does, how the browser-based image tool works, what it leaves out, and who runs it.",
   "h1": "About Increase Image Size",
-  "heroText": "Increase Image Size is a free browser tool for the specific moment when a form refuses a photo for being too small. It is an independent site run by its owner, with no company or team behind the name.",
-  "ctas": [
-    {
-      "label": "Open the image enlarger",
-      "href": "/#tool",
-      "primary": true
-    }
-  ],
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-a-result-looks-like",
-      "headingId": "how-a-result-is-made",
-      "title": "How a result is made",
-      "body": "The tool reads three things from you and returns one verdict. It opens the file in the browser, reads the picture's current bytes, its width and height and its format, then produces a new file and reports all three again against the targets you typed. The limits follow from where the work happens: it needs a browser that can decode and re-encode JPEG, PNG and WebP on a canvas, and an old browser, a locked-down work machine or a photo above 25 MB will be turned away. A phone with a current browser often works, though a large photo and a heavy target run faster on a computer. Closing the tab ends the run.",
-      "items": [
-        {
-          "title": "What it reads",
-          "body": "One JPEG, PNG or WebP and the targets you type: a minimum size in KB or MB, and a minimum width and height in pixels when the form names them."
-        },
-        {
-          "title": "Where it runs",
-          "body": "In your own browser, on your device. Nothing is uploaded and no copy is left on a server, so the result you download is the only result that exists."
-        },
-        {
-          "title": "What it returns",
-          "body": "The finished file with its exact byte count, its pixel dimensions and its format, plus a pass or fail for each target you entered."
-        },
-        {
-          "title": "How to check the download",
-          "body": "Use the [image size tool](/) to enlarge a non-sensitive test JPEG instead of uploading a personal photo. Suppose a form requires at least 50,000 bytes. Compare the downloaded file’s exact Size in bytes (not Size on disk) with that minimum. A hypothetical result of 49,974 bytes would fail even if it displays as 50.0 KB in decimal units."
-        }
-      ]
-    },
-    {
-      "id": "what-it-leaves-out",
-      "title": "What it does not do",
-      "body": "A few things were left out on purpose, and none of them is coming in a later version. It does not sharpen, denoise, remove backgrounds or reconstruct detail that is missing. It does not keep a copy of your photo, so there is no library to return to.",
-      "items": [
-        {
-          "title": "No enhancement or upscaling model",
-          "body": "The job here is to meet an upload rule, and a model that redraws detail answers a different question, so it is not built in."
-        },
-        {
-          "title": "No storage of your images",
-          "body": "Because nothing is uploaded, there is no account gallery and no way to reuse yesterday's photo without choosing it again."
-        }
-      ],
-      "image": {
-        "src": "/images/sample-ridge.jpg",
-        "alt": "A clear-sky landscape over hills with broad, even detail",
-        "caption": "A picture like this is ordinary detail across the whole frame, which is why a photo with a lot of fine texture reaches a heavier file more easily than a flat crop.",
-        "credit": "Vazgen H via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/clear-sky-over-hills-15158458/"
-      }
+      "id": "what-this-site-is",
+      "title": "What this site is",
+      "body": "Increase Image Size is a free browser tool with one job: enlarge a single picture until it clears an exact target, a minimum size in KB or MB or a minimum in pixels, and report the exact result. It is built for people filling in application, exam and visa forms that reject uploads for being too small."
     },
     {
       "id": "who-runs-it",
-      "title": "Who runs it and how to reach them",
-      "body": "One person runs this site. It is independent: not affiliated with the portals and forms whose upload rules it helps you meet, and not with any brand or service it mentions on the tool pages. A wrong result, a format that failed, or a request to delete something you wrote in is best sent through the form on the [contact page](/contact/). For what the paid plan covers, the [pricing page](/pricing/) is the one place that lists it."
+      "title": "Who runs it",
+      "body": "Increase Image Size is an independent site run by its owner, with no company behind it and no affiliation with any form provider or photo service. Questions, corrections and feature requests go through the message form on the [contact page](/contact/)."
+    },
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "Your picture is read and re-encoded in your own browser. Nothing is uploaded to a server, so the file stays on your device the whole time. You enter the target, the tool adjusts the picture's dimensions and encoding until it clears it, and the receipt states the output's exact bytes, pixel dimensions and format, each with a pass or fail mark next to the target you set. It accepts JPEG, PNG and WebP files and needs a current browser, such as a recent Chrome, Edge, Firefox or Safari."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The tool keeps to one job. It does not crop, rotate or retouch a picture, and it does not shrink a file below its original size. It works on one picture at a time, not in batches. And it cannot invent detail: enlarging raises the pixel count and the file size, but a picture that starts out blurry stays blurry.",
+      "items": [
+        {
+          "title": "No editing",
+          "body": "No cropping, rotation or colour changes. Other free editors do that; this one only moves a picture up to the target you set."
+        },
+        {
+          "title": "One picture at a time",
+          "body": "No batch queue. Forms ask for one file, so the tool takes one file."
+        },
+        {
+          "title": "No added detail",
+          "body": "Raising the pixel count fills in smooth transitions, not new sharpness. A small, soft original enlarges to a bigger, soft picture."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://increase-image-size.com/about/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://increase-image-size.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About Increase Image Size",
-            "item": "https://increase-image-size.com/about/"
-          }
-        ]
-      },
-      {
-        "@type": "AboutPage",
-        "@id": "https://increase-image-size.com/about/#page",
-        "url": "https://increase-image-size.com/about/",
-        "name": "About Increase Image Size",
-        "isPartOf": {
-          "@id": "https://increase-image-size.com/#website"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://increase-image-size.com/#org",
-        "name": "Increase Image Size",
-        "url": "https://increase-image-size.com/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "About Increase Image Size",
+    "url": "https://increase-image-size.com/about/"
   }
 }

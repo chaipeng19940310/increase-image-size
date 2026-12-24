@@ -1,78 +1,96 @@
 {
-  "title": "Increase Image Size pricing | Bulk increase image size | Free single images, paid for repeat work",
-  "description": "Price the paid plans for batched images, saved presets and monthly size reports. One image at a time stays free, in your browser, with no sign-up.",
+  "title": "Pricing — Increase Image Size",
+  "description": "The KB and MB tool is free in your browser. The Pro plan adds headroom for regular uploads at $9 a month or $90 a year. See what each tier includes.",
   "h1": "Increase Image Size pricing",
-  "heroText": "Single images stay free, one file at a time. The paid plans are for people who ask the same question every week: a batch of photos that each need a minimum on a form, a folder going up in a shop, or a preset you want applied without re-entering the numbers.",
+  "heroText": "The browser tool is free to use in your browser, with the byte-exact receipt on every run. The Pro plan is for people who hit size targets every week — recruiters, students and administrators who submit forms all season — and want saved presets and a larger monthly quota instead of starting from scratch each time.",
   "ctas": [
     {
-      "label": "Start with a free image",
+      "label": "Use the free tool",
       "href": "/",
-      "primary": true
+      "primary": false
+    },
+    {
+      "label": "Start Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "The plans",
-      "body": "Each plan buys a monthly amount of batched work. The annual price is for the same limits over twelve months.",
+      "title": "Two ways to use the site",
+      "body": "Pick the free tool for an occasional upload, or Pro when size targets are part of your weekly routine. You can try the whole job first on the [KB target tool](/increase-image-size-in-kb/).",
       "items": [
         {
           "title": "Free",
-          "body": "One image per task, enlarged in your browser until it meets the file-size or pixel target you type. No account, no card. [Try the browser image enlarger](/#tool)"
+          "body": "$0. The whole KB and MB tool runs in your browser with no account: set your targets, get the byte-exact receipt, download the file."
         },
         {
-          "title": "Pro · $9 a month",
-          "body": "Billed $9 monthly, cancel anytime."
+          "title": "Pro",
+          "body": "$9 per month. 1 image per task, 300 images per month, 10 saved presets and 300 size reports per month. Built for a season of application deadlines, billed monthly and cancellable."
         },
         {
-          "title": "Pro · $90 a year",
-          "body": "Billed $90 yearly."
+          "title": "Pro yearly",
+          "body": "$7.50 per month, billed $90 yearly — save 17% against paying monthly. The same 1 image per task, 300 images per month, 10 saved presets and 300 size reports per month, for a full year."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per limit that changes between the tiers.",
+      "body": "One line per row, so the difference is the price and the billing period; the quotas travel with both Pro tiers. Checkout is handled by Stripe, and the refund and cancellation terms are written out before you pay.",
       "table": {
-        "caption": "Plan limits, as sold",
+        "caption": "Pro monthly against Pro yearly",
         "columns": [
-          "Plan",
-          "Price",
-          "Images per task",
-          "Images per month",
-          "Saved presets",
-          "Size reports per month"
+          "Pro monthly",
+          "Pro yearly"
         ],
         "rows": [
           {
             "cells": [
-              "Free",
-              "$0",
-              "1",
-              "-",
-              "-",
-              "-"
+              "Price",
+              "$9 billed monthly"
             ]
           },
           {
             "cells": [
-              "Pro (monthly)",
-              "$9 / month",
-              "30",
-              "300",
-              "10",
+              "Images per task",
+              "30"
+            ]
+          },
+          {
+            "cells": [
+              "Images per month",
               "300"
             ]
           },
           {
             "cells": [
-              "Pro (yearly)",
-              "$90 / year",
-              "30",
-              "300",
-              "10",
+              "Saved presets",
+              "10"
+            ]
+          },
+          {
+            "cells": [
+              "Size reports per month",
               "300"
+            ]
+          },
+          {
+            "cells": [
+              "Cancellation",
+              "Anytime"
             ]
           }
         ]
@@ -81,82 +99,29 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers on what a plan covers, how it ends, and where the free path continues when a monthly limit pauses. For a single image, use the [image enlarger](/). The byte targets a plan's size reports check are in [the KB and MB guide](/increase-image-size-in-kb/)."
+      "body": "The questions buyers ask before checkout, answered in plain terms."
     }
   ],
   "faq": [
     {
-      "question": "What is free, exactly?",
-      "answer": "Enlarging one image is free and needs no account: drop a JPEG, PNG or WebP, set a file-size or pixel target, and download the result. The batch tools and saved presets are the paid plans."
+      "question": "What does Pro actually add over the free tool?",
+      "answer": "The free tool already does the whole job for a single upload. Pro is about volume and repetition: 300 images per month, saved presets so a recurring form's targets are one click away, and monthly size reports. The cards above list the exact quotas."
     },
     {
-      "question": "Do the yearly plans renew?",
-      "answer": "Yes. Pro renews at $90 every twelve months or $9 every month, depending on the billing period you choose, until you cancel. Your subscription page, opened from the Manage or cancel your subscription link under the plans on this page, shows the next charge before it happens."
+      "question": "How do I cancel Pro?",
+      "answer": "Cancel anytime; the [refund and cancellation page](/refund/) states when the plan ends and what is returned."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Use the Manage or cancel your subscription link under the plans on this page. It opens your subscription page, where cancelling takes one step, and you keep the paid limits until the end of the period you already paid for. Nothing else is charged after that."
+      "question": "What is the refund policy?",
+      "answer": "Refund and cancellation terms are written out in full on the [refund and cancellation page](/refund/), and they apply to both the monthly and the yearly tier."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Write through the form on the [contact page](/contact/) within 14 days of a charge and the payment is returned in full. A charge older than that can be refunded for the unused part of the period at our discretion."
+      "question": "Are my payment details safe?",
+      "answer": "Checkout runs through Stripe, and the site never sees or stores your card number. You enter payment details on Stripe's own checkout page."
     },
     {
-      "question": "What happens when I reach my monthly limit?",
-      "answer": "Batched work pauses until the limit resets at the next billing date. Single images keep working, and [making one image bigger](/#tool) stays free with no account."
+      "question": "Monthly or yearly — which should I pick?",
+      "answer": "Yearly costs the equivalent of $7.50 a month, 17% less than monthly, and suits a full application season. Monthly suits a short run of deadlines you expect to finish within a month or two."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Increase Image Size pricing",
-    "url": "https://increase-image-size.com/pricing/",
-    "description": "Paid plans for batched images, saved presets and monthly size reports; single images stay free.",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Increase Image Size",
-          "item": "https://increase-image-size.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Pricing",
-          "item": "https://increase-image-size.com/pricing/"
-        }
-      ]
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Increase Image Size",
-      "url": "https://increase-image-size.com/"
-    },
-    "mainEntity": {
-      "@type": "Product",
-      "name": "Increase Image Size plans",
-      "description": "Free single-image enlarging in the browser; paid Pro plans for batches, presets and size reports.",
-      "brand": {
-        "@type": "Brand",
-        "name": "Increase Image Size"
-      },
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Pro",
-          "price": "9",
-          "priceCurrency": "USD",
-          "description": "$9 a month, or $90 a year. 30 images per batch task, 300 batch images per month, 10 saved presets, 300 size reports per month.",
-          "url": "https://increase-image-size.com/pricing/"
-        }
-      ]
-    }
-  }
+  ]
 }
