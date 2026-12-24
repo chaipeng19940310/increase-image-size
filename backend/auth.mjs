@@ -178,11 +178,23 @@ function safeNext(value){
 export async function auth(request,env){
  const u=new URL(request.url),p=u.pathname,now=seconds(),cb=authOrigin(request,env)+'/api/auth/google/callback';
  if(p==='/api/auth/config'&&request.method==='GET')return json({sign_in_ready:!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET)});
- if(p==='/api/auth/me'&&request.method==='GET'){const a=await identity(request,env);if(!a)return json({signedIn:false});return json({signedIn:true,user:{name:a.name||a.email,email:a.email,picture:null}});}
- if(p==='/api/auth/logout'&&request.method==='POST'){
-  if(request.headers.get('Origin')!==u.origin)return json({error:'invalid_origin'},403);
+ if(p==='/api/auth/me'&&request.method==='GET'){const a=await identity(request,env);if(!a)return json({signedIn:false},401);
+  // The entitlement rows the webhook granted: the tier to show and whether a
+  // paid subscription is live. A failed entitlement read never hides the session.
+  let plan='free',subscribed=false;
+  try{const row=await env.DB.prepare("SELECT tier FROM plans WHERE account_id=? AND paid_until>? AND status IN ('active','trialing','past_due')").bind(a.id,now).first();if(row){plan=String(row.tier||'free');subscribed=true;}}catch{console.log('auth-me-plan-lookup-failed');}
+  return json({signedIn:true,user:{name:a.name||a.email,email:a.email,picture:a.picture||null},plan,subscription:subscribed});}
+ if(p==='/api/auth/logout'&&(request.method==='POST'||request.method==='GET')){
+  // POST (the site's own fetch callers) carries an Origin check; a browser
+  // navigation cannot be relied on to send one, so GET skips it.
+  if(request.method==='POST'&&request.headers.get('Origin')!==u.origin)return json({error:'invalid_origin'},403);
   const t=token(request,'shipsite_session')||token(request,'__Host-session');if(t){const digest=await hash(t);await env.DB.batch([env.DB.prepare('DELETE FROM shipsite_sessions WHERE token_hash=?').bind(digest),env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(digest)]);}
-  const r=json({ok:true});for(const c of clearSessionCookies())r.headers.append('Set-Cookie',c);return r;
+  // A browser navigation (signed-out click on a page control) lands back on the
+  // page it came from; a fetch caller keeps its JSON answer. Both get the
+  // session cookies cleared.
+  const wantsRedirect=(request.headers.get('accept')||'').includes('text/html');
+  const r=wantsRedirect?new Response(null,{status:303,headers:{Location:'/'}}):json({ok:true});
+  for(const c of clearSessionCookies())r.headers.append('Set-Cookie',c);return r;
  }
  if(request.method!=='GET')return json({error:'method_not_allowed'},405);
  if(p==='/api/auth/google/start'){
