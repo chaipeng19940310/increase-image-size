@@ -217,6 +217,8 @@ export function SiteFooter({ config }: { config: SiteConfig; path?: string; curr
   }
   const rest = (config.routes ?? [])
     .filter((route) => route.index !== false)
+    /* the home is the footer's brand link; it needs no second footer entry */
+    .filter((route) => route.path !== "/")
     .filter((route) => !linked.has(normalize(route.path)))
     .filter((route) => route.navLabel)
     .map((route) => ({ label: route.navLabel as string, href: route.path }));

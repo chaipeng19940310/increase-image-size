@@ -1,31 +1,83 @@
 "use client";
 
-import { ENTRY_OFFER } from "../../lib/plans";
-import { track } from "@/lib/shipsite-events";
+// /pricing/ — the pricing contract rendered. Every number on this page (the
+// $9 monthly price, the $7.50 monthly equivalent of the $90 yearly plan, the
+// 30/300/10/300 quotas) is the number checkout charges and GET /api/pay/plan
+// serves. Both billing periods stay in the page's HTML; the toggle only
+// decides which set the visitor is looking at.
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { track } from "@/lib/shipsite-events";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Faq, RichText, type FaqItem, type Section, type SectionTable } from "./ContentBlocks";
 import type { NativeRouteProps } from "./registry";
 
-type Variant = { id: string | null; price: string; body: string };
+type Variant = {
+  id: string | null; // null = the free tool: no checkout, no card
+  price: string; // the big figure: what is paid today ($0/$9) or the monthly equivalent of the yearly plan ($7.50)
+  period: string;
+  terms: string; // one line of billing terms, the same words checkout states
+  body: string;
+  offer: string;
+  button: string;
+  checkoutHref: string | null;
+};
 type Card = { name: string; variants: Variant[] };
 
 /** Public plans: Free and Pro, with monthly and yearly Pro billing. */
 const SOLD = ["Free", "Pro"];
 
 function variantFor(item: { title: string; body?: string }): { name: string; variant: Variant } | null {
-  const [name, price = ""] = item.title.split(" · ");
+  const isYear = /year/i.test(item.title);
+  // "Pro" and "Pro yearly" both belong on the Pro card; the yearly variant
+  // switches in with the toggle and shows the $7.50 monthly equivalent.
+  const name = item.title.split(" · ")[0].replace(/\s*yearly$/i, "").trim();
   if (!SOLD.includes(name)) return null;
-  const annual = /year/i.test(price);
-  const id = name === "Free" ? null : annual ? `${name.toLowerCase()}-annual` : /month/i.test(price) ? name.toLowerCase() : null;
-  return { name, variant: { id, price, body: item.body ?? "" } };
-}
-
-function amount(text: string): number | null {
-  const match = /\$\s*([\d.]+)/.exec(text);
-  return match ? Number(match[1]) : null;
+  const body = item.body ?? "";
+  if (name === "Free") {
+    return {
+      name,
+      variant: {
+        id: null,
+        price: "$0",
+        period: "free to use",
+        terms: "",
+        body,
+        offer: "",
+        button: "Use the free tool",
+        checkoutHref: null,
+      },
+    };
+  }
+  if (/year/i.test(item.title)) {
+    return {
+      name,
+      variant: {
+        id: "pro-annual",
+        price: "$7.50",
+        period: "a month",
+        terms: "Billed $90 yearly, save $18 a year against paying monthly. Renews until you cancel. Full refund within 14 days.",
+        body,
+        offer: "pro-annual",
+        button: "Get Pro — $90 a year",
+        checkoutHref: "/api/pay/checkout?plan=pro-annual",
+      },
+    };
+  }
+  return {
+    name,
+    variant: {
+      id: "pro",
+      price: "$9",
+      period: "a month",
+      terms: "Billed $9 monthly, cancel anytime. Renews until you cancel. Full refund within 14 days.",
+      body,
+      offer: "pro",
+      button: "Get Pro — $9/month",
+      checkoutHref: "/api/pay/checkout?plan=pro",
+    },
+  };
 }
 
 function isActive(variant: Variant, billing: "monthly" | "annual"): boolean {
@@ -33,14 +85,10 @@ function isActive(variant: Variant, billing: "monthly" | "annual"): boolean {
   return billing === "annual" ? /-annual$/.test(variant.id) : !/-annual$/.test(variant.id);
 }
 
-function ComparisonTable({ table, billing }: { table: SectionTable; billing: "monthly" | "annual" }) {
+function ComparisonTable({ table }: { table: SectionTable }) {
   const head = table.columns ?? table.head ?? [];
-  const rows = (table.rows ?? [])
-    .map((row) => (Array.isArray(row) ? row : row.cells ?? []))
-    .filter((row) => /^(Free|Pro|Studio)\b/.test(row[0] ?? ""))
-    .filter((row) => /^Free\b/.test(row[0] ?? "") || (billing === "annual" ? /year/i : /month/i).test(row[1] ?? ""));
+  const rows = (table.rows ?? []).map((row) => (Array.isArray(row) ? row : row.cells ?? []));
   if (!rows.length) return null;
-  const checked = table.lastCheckedAt;
   return (
     <div className="table-box">
       <table className="data-table">
@@ -72,11 +120,6 @@ function ComparisonTable({ table, billing }: { table: SectionTable; billing: "mo
           ))}
         </tbody>
       </table>
-      {checked ? (
-        <p className="table-date">
-          Checked <time dateTime={checked}>{checked}</time>
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -91,6 +134,11 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
   const comparison = sections.find((section) => section.id === "comparison");
   const faqSection = sections.find((section) => section.id === "faq");
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
+
+  // The page shows prices: the funnel's price_view fires once per load.
+  useEffect(() => {
+    track("price_view", { moment: "page" });
+  }, []);
 
   const cards: Card[] = [];
   for (const item of plans?.items ?? []) {
@@ -148,88 +196,71 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
               </p>
             ) : null}
             <div className="pricing-grid">
-              {cards.map((card) => {
-                const monthly = card.variants.find((variant) => /month/i.test(variant.price));
-                const annual = card.variants.find((variant) => /year/i.test(variant.price));
-                const perMonth = amount(monthly?.price ?? "");
-                const perYear = amount(annual?.price ?? "");
-                const saving = perMonth && perYear ? Math.round(perMonth * 12 - perYear) : null;
-                return (
-                  <div className="plan-card" key={card.name} data-featured={card.name === "Pro"}>
-                    <div className="plan-card-head">
-                      <h3 className="plan-name">{card.name}</h3>
-                      {card.name === "Pro" ? (
-                        <span className="plan-tag">{word("recommended", "Recommended")}</span>
-                      ) : null}
-                    </div>
+              {cards.map((card) => (
+                <div className="plan-card" key={card.name} data-featured={card.name === "Pro"}>
+                  <div className="plan-card-head">
+                    <h3 className="plan-name">{card.name}</h3>
+                    {card.name === "Pro" ? (
+                      <span className="plan-tag">{word("recommended", "Recommended")}</span>
+                    ) : null}
+                  </div>
+                  {card.variants.map((variant) => {
+                    const active = isActive(variant, billing);
+                    return (
+                      <div key={variant.id ?? "free"} className={`plan-variant${active ? "" : " is-off"}`} hidden={!active}>
+                        <p className="plan-price">
+                          <span className="plan-price-amount">{variant.price}</span>
+                          <span className="plan-price-period">{variant.period}</span>
+                        </p>
+                        {variant.terms ? (
+                          <p className="plan-note">
+                            <RichText text={variant.terms} />
+                          </p>
+                        ) : null}
+                        {variant.body ? (
+                          <p className="plan-body">
+                            <RichText text={variant.body} />
+                          </p>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                  <div className="plan-ctas">
                     {card.variants.map((variant) => {
                       const active = isActive(variant, billing);
-                      const isAnnual = Boolean(variant.id && /year/i.test(variant.price));
-                      const big = amount(variant.price);
-                      return (
-                        <div key={variant.id ?? "free"} className={`plan-variant${active ? "" : " is-off"}`} hidden={!active}>
-                          <p className="plan-price">
-                            <span className="plan-price-amount">{big !== null ? `$${big}` : variant.price}</span>
-                            <span className="plan-price-period">
-                              {variant.id
-                                ? isAnnual
-                                  ? `${word("perYear", "a year")}, billed yearly`
-                                  : `${word("perMonth", "a month")}, ${word("cancelAnytime", "cancel anytime")}`
-                                : word("planFreePeriod", "free to use")}
-                            </span>
-                          </p>
-                          {isAnnual && saving ? (
-                            <p className="plan-note">
-                              {word("savePrefix", "Save")} ${saving} {word("saveSuffix", "against twelve monthly payments")}
-                            </p>
-                          ) : null}
-                          {variant.body ? (
-                            <p className="plan-body">
-                              <RichText text={variant.body} />
-                            </p>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                    <div className="plan-ctas">
-                      {card.variants.map((variant) => {
-                        const active = isActive(variant, billing);
-                        if (!variant.id) {
-                          return (
-                            <Link
-                              key="free"
-                              className={`ss-primary plan-cta${active ? "" : " is-off"}`}
-                              href={freeCta?.href ?? "/"}
-                              hidden={!active}
-                            >
-                              {freeCta?.label ?? word("planFreeCta", "Start with a free image")}
-                            </Link>
-                          );
-                        }
+                      if (!variant.id) {
                         return (
-                          <a
-                            key={variant.id}
+                          <Link
+                            key="free"
                             className={`ss-primary plan-cta${active ? "" : " is-off"}`}
-                            href={`/api/pay/checkout?plan=${variant.id}`}
-                            data-shipsite-checkout
-                            data-shipsite-cta
-                            data-shipsite-moment="page"
-                            data-shipsite-offer={`${variant.id}`}
-                            data-product={variant.id}
-                            onClick={() => track("cta_click", { moment: "page", offer_id: variant.id ?? "" })}
-                            rel="nofollow"
+                            href={freeCta?.href ?? "/"}
                             hidden={!active}
                           >
-                            {variant.id === "pro"
-                              ? ENTRY_OFFER.button
-                              : `From $9/month with Pro · Get ${card.name} — $${amount(variant.price)}/${variant.id.endsWith("-annual") ? "year" : "month"}`}
-                          </a>
+                            {freeCta?.label ?? word("planFreeCta", "Use the free tool")}
+                          </Link>
                         );
-                      })}
-                    </div>
+                      }
+                      return (
+                        <a
+                          key={variant.id}
+                          className={`ss-primary plan-cta${active ? "" : " is-off"}`}
+                          href={variant.checkoutHref ?? "/api/pay/checkout"}
+                          data-shipsite-checkout
+                          data-shipsite-cta
+                          data-shipsite-moment="page"
+                          data-shipsite-offer={variant.offer}
+                          data-product={variant.id}
+                          onClick={() => track("cta_click", { moment: "page", offer_id: variant.offer })}
+                          rel="nofollow"
+                          hidden={!active}
+                        >
+                          {variant.button}
+                        </a>
+                      );
+                    })}
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
             <p className="lede pricing-manage">
               Already subscribed?{" "}
@@ -250,14 +281,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                   <RichText text={comparison.body} />
                 </p>
               ) : null}
-              {comparison.table ? <ComparisonTable table={comparison.table} billing={billing} /> : null}
-              {route.lastModified && (
-                <p className="table-date">
-                  Last updated <time dateTime={route.lastModified}>
-                    {new Date(route.lastModified).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
-                  </time>
-                </p>
-              )}
+              {comparison.table ? <ComparisonTable table={comparison.table} /> : null}
             </div>
           </section>
         ) : null}

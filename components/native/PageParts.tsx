@@ -1,19 +1,31 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { PageCta } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 /** The one closing action on a page: back to this page's tool. */
-export function ToolClosing({ cta, anchor = "#tool" }: { cta?: PageCta; anchor?: string }) {
+export function ToolClosing({
+  cta,
+  anchor = "#tool",
+  title,
+  body,
+}: {
+  cta?: PageCta;
+  anchor?: string;
+  /** The page's own closing section carries the band's words. */
+  title?: string;
+  body?: ReactNode;
+}) {
   const t = uiStringsFor("en");
   return (
     <section className="closing" aria-labelledby="closing-title">
       <div className="closing-inner">
         <div>
-          <h2 id="closing-title">{cta?.label ?? t.closingTitle}</h2>
-          <p>{t.closingBody}</p>
+          <h2 id="closing-title">{title ?? cta?.label ?? t.closingTitle}</h2>
+          {body ?? <p>{t.closingBody}</p>}
         </div>
         <a className="ss-primary" href={anchor}>
-          {t.closingCta}
+          {cta?.label ?? t.closingCta}
         </a>
       </div>
     </section>

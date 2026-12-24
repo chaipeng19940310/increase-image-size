@@ -6,848 +6,410 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Increase Image Size Online Free — Exact KB & MB Targets",
-    "description": "Increase image size online free to an exact KB or MB target. Your photo is processed in your browser, and the receipt shows the exact bytes, dimensions and format before you download.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "ab96737640a4a4201b9b186ca79dfe19e9f5beb27d66c477cac75580ab6c3b01",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:0dc71c15451534ca52181411ac2b1536522c6a4fb391dffeaa479b292d8e8ae1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/increase-image-size-in-kb/",
-    "contentKey": "kb",
-    "title": "Increase Image Size in KB Online Free — Hit an Exact KB Limit",
-    "description": "Set an exact KB floor, upload a JPEG, PNG or WebP photo, and get a file that meets it. Increase image size in KB free in your browser, with a byte-exact receipt.",
-    "index": true,
-    "canonical": "/increase-image-size-in-kb/",
-    "navLabel": "Image Size in KB",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/increase-image-size-in-kb/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3439a36a7ec0c09f07bd053a56cbdf339cbadbc504268fba8adfb74d02f6e455",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c0b5fd944e9847e53e42c6d5e8420a4c6a26e02d00a42419a5ac1569da03ec23",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/increase-resolution-of-image/",
-    "contentKey": "resolution",
-    "title": "Increase Resolution of Image Online Free — Raise Pixel Size",
-    "description": "Raise the pixel size of a JPEG, PNG or WebP picture to an exact target in your browser. Free, no upload, with the exact output dimensions shown.",
-    "index": true,
-    "canonical": "/increase-resolution-of-image/",
-    "navLabel": "Image Resolution",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/increase-resolution-of-image/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "115a7c1169220ab44f0ef6fe18e541a264081074cbdb0b1398f8846a93a85826",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c5df6f48ced04f7c442ff1dba8e129b0f9d0d52dd015e1af35787670bd013c95",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing — Increase Image Size",
-    "description": "The KB and MB tool is free in your browser. The Pro plan adds headroom for regular uploads at $9 a month or $90 a year. See what each tier includes.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9bdec6777f8d650b73f1ac846c0f237a2414138922b4433ec078d1b6015357ea",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:f611a41b38dc43f6b1afcc60d430c0a189aae5f527de72cca0b1a8ac99246b76",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Increase Image Size",
-    "description": "What this site does, how the browser-based image tool works, what it leaves out, and who runs it.",
-    "index": true,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3acac2a604e8a932ba91098b17824efdb7fea47a4e74140f7cdab9f720017c81",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b3640db977f36722b3ef30653c34e3cae064495d03b27e77436dff950255e5fe",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Increase Image Size",
-    "description": "Write to the owner of Increase Image Size about a result that looks wrong, a missing format, a billing question or a privacy request.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "34f2c728d3cbcdacb87ae6b161945ea950893860af2373101cab383fa247204c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:0fa67a34c6b3c7c449af8ed2089a52cc51ce93ef256f2dcd2587c462139a98a5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Increase Image Size",
-    "description": "How Increase Image Size handles your images and data: photos are processed in your browser and never uploaded to a server.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ed5cea9f1c59d3c4182e44081f92506432a10b1ed11d95e7e752bddb2db3095e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:591f943cf891b2c5bf2fb0142ca20225fdb1ae4bdcf3e20e81550cf2e900f1d0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Increase Image Size",
-    "description": "The terms for using Increase Image Size: the free tool, the Pro plan, acceptable use, and what the service does not promise.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d5b7df0b8c7cbea70f21858a757cdf36199dd7debe7832b8d33c5001f1154880",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b1d1147ff0ef95fa3288f69d9df545847e04a487e41710ef3763f02f4b7c2bec",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies Policy — Increase Image Size",
-    "description": "The few cookies Increase Image Size uses: sign-in for Pro subscribers. No advertising or tracking cookies.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "036623f96fea11127b57daba3710354eaa0d943a42e7866d23e3730185cf058f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b6491ea872e39559e0501e29a438b058982895448cab1979dccae589dff70bc2",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund & Cancellation — Increase Image Size",
-    "description": "How to cancel Pro and when a payment is refunded: cancel anytime, refunds for accidental or duplicate charges.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6bd27f4a9f2e08d99ee9831b1c45d1c5b85210e639ce40f23ee11a0876fb7f8c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a91663d252134c8db7c2be8a2e839072d0b07b91b3553870f827e7697d0ac12a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-24"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Increase Image Size Online Free — Exact KB & MB Targets",
+      "description": "Increase image size online free to an exact KB or MB target. Your photo is processed in your browser, and the receipt shows the exact bytes, dimensions and format before you download.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ab96737640a4a4201b9b186ca79dfe19e9f5beb27d66c477cac75580ab6c3b01",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:0dc71c15451534ca52181411ac2b1536522c6a4fb391dffeaa479b292d8e8ae1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/increase-image-size-in-kb/",
+      "contentKey": "kb",
+      "title": "Increase Image Size in KB Online Free — Hit an Exact KB Limit",
+      "description": "Set an exact KB floor, upload a JPEG, PNG or WebP photo, and get a file that meets it. Increase image size in KB free in your browser, with a byte-exact receipt.",
+      "index": true,
+      "canonical": "/increase-image-size-in-kb/",
+      "navLabel": "Image Size in KB",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-image-size-in-kb/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3439a36a7ec0c09f07bd053a56cbdf339cbadbc504268fba8adfb74d02f6e455",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c0b5fd944e9847e53e42c6d5e8420a4c6a26e02d00a42419a5ac1569da03ec23",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/increase-resolution-of-image/",
+      "contentKey": "resolution",
+      "title": "Increase Resolution of Image Online Free — Raise Pixel Size",
+      "description": "Raise the pixel size of a JPEG, PNG or WebP picture to an exact target in your browser. Free, no upload, with the exact output dimensions shown.",
+      "index": true,
+      "canonical": "/increase-resolution-of-image/",
+      "navLabel": "Image Resolution",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/increase-resolution-of-image/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "115a7c1169220ab44f0ef6fe18e541a264081074cbdb0b1398f8846a93a85826",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c5df6f48ced04f7c442ff1dba8e129b0f9d0d52dd015e1af35787670bd013c95",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Increase Image Size",
+      "description": "The KB and MB tool is free in your browser. The Pro plan adds headroom for regular uploads at $9 a month or $90 a year. See what each tier includes.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9bdec6777f8d650b73f1ac846c0f237a2414138922b4433ec078d1b6015357ea",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:f611a41b38dc43f6b1afcc60d430c0a189aae5f527de72cca0b1a8ac99246b76",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Increase Image Size",
+      "description": "What this site does, how the browser-based image tool works, what it leaves out, and who runs it.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3acac2a604e8a932ba91098b17824efdb7fea47a4e74140f7cdab9f720017c81",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b3640db977f36722b3ef30653c34e3cae064495d03b27e77436dff950255e5fe",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Increase Image Size",
+      "description": "Write to the owner of Increase Image Size about a result that looks wrong, a missing format, a billing question or a privacy request.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "34f2c728d3cbcdacb87ae6b161945ea950893860af2373101cab383fa247204c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:0fa67a34c6b3c7c449af8ed2089a52cc51ce93ef256f2dcd2587c462139a98a5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Increase Image Size",
+      "description": "How Increase Image Size handles your images and data: photos are processed in your browser and never uploaded to a server.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ed5cea9f1c59d3c4182e44081f92506432a10b1ed11d95e7e752bddb2db3095e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:591f943cf891b2c5bf2fb0142ca20225fdb1ae4bdcf3e20e81550cf2e900f1d0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Increase Image Size",
+      "description": "The terms for using Increase Image Size: the free tool, the Pro plan, acceptable use, and what the service does not promise.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d5b7df0b8c7cbea70f21858a757cdf36199dd7debe7832b8d33c5001f1154880",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b1d1147ff0ef95fa3288f69d9df545847e04a487e41710ef3763f02f4b7c2bec",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies Policy — Increase Image Size",
+      "description": "The few cookies Increase Image Size uses: sign-in for Pro subscribers. No advertising or tracking cookies.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "036623f96fea11127b57daba3710354eaa0d943a42e7866d23e3730185cf058f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b6491ea872e39559e0501e29a438b058982895448cab1979dccae589dff70bc2",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund & Cancellation — Increase Image Size",
+      "description": "How to cancel Pro and when a payment is refunded: cancel anytime, refunds for accidental or duplicate charges.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6bd27f4a9f2e08d99ee9831b1c45d1c5b85210e639ce40f23ee11a0876fb7f8c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a91663d252134c8db7c2be8a2e839072d0b07b91b3553870f827e7697d0ac12a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Increase resolution",
+      "href": "/increase-resolution-of-image/"
+    },
+    {
+      "label": "Increase image size in KB",
+      "href": "/increase-image-size-in-kb/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Image Size in KB",
-        "href": "/increase-image-size-in-kb/"
-      },
-      {
-        "label": "Image Resolution",
-        "href": "/increase-resolution-of-image/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Image Size in KB",
+          "href": "/increase-image-size-in-kb/"
+        },
+        {
+          "label": "Image Resolution",
+          "href": "/increase-resolution-of-image/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#eff1ea",
-  "surface": "#faf8f1",
-  "text": "#1c2b22",
-  "accent": "#1f5c41",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A counter: the tool stage is one committed dark-moss band ho",
-  "navigationModel": "Header keeps the brand left, four task links grouped centre-",
-  "heroComposition": "One compact h1 on the moss field, then the slip; the short a",
-  "radiusFamily": "Outer frames 12px, inner controls 8px, receipt stamps nearly",
-  "buttonGeometry": "Flat fills, 2px borders, 8px corners, 44px minimum height; n",
-  "surfaceTreatment": "Panels are fills one tone step from their ground: the slip i",
-  "backgroundTexture": "None; the field reads solid, the receipt is the only paper",
-  "dataDisplay": "Receipt rows: tabular numerals, reading on the right, verdic",
-  "iconLanguage": "Two-stroke line icons at 2px, drawn from the same weight as",
-  "sectionSequence": [
-    "tool-stage",
-    "how-it-works",
-    "why-forms-reject",
-    "what-the-receipt-shows",
-    "quality-and-resolution",
-    "free-and-pro",
-    "closing-action-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "the verdict stamp presses in with a slight rotation when it",
-    "controls answer in 120ms ease",
-    "receipt rows settle in once and rest"
-  ],
-  "typeScale": 1.45,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#eff1ea",
     "surface": "#faf8f1",
     "text": "#1c2b22",
     "accent": "#1f5c41",
-    "secondary": "#a9b84a",
-    "gradient": {
-      "angle": 165,
-      "from": "#d6dfd6",
-      "to": "#b1c4b7"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A counter: the tool stage is one committed dark-moss band ho",
+    "navigationModel": "Header keeps the brand left, four task links grouped centre-",
+    "heroComposition": "One compact h1 on the moss field, then the slip; the short a",
+    "radiusFamily": "Outer frames 12px, inner controls 8px, receipt stamps nearly",
+    "buttonGeometry": "Flat fills, 2px borders, 8px corners, 44px minimum height; n",
+    "surfaceTreatment": "Panels are fills one tone step from their ground: the slip i",
+    "backgroundTexture": "None; the field reads solid, the receipt is the only paper",
+    "dataDisplay": "Receipt rows: tabular numerals, reading on the right, verdic",
+    "iconLanguage": "Two-stroke line icons at 2px, drawn from the same weight as",
+    "sectionSequence": [
+      "tool-stage",
+      "how-it-works",
+      "why-forms-reject",
+      "what-the-receipt-shows",
+      "quality-and-resolution",
+      "free-and-pro",
+      "closing-action-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "the verdict stamp presses in with a slight rotation when it",
+      "controls answer in 120ms ease",
+      "receipt rows settle in once and rest"
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#eff1ea",
+      "surface": "#faf8f1",
+      "text": "#1c2b22",
+      "accent": "#1f5c41",
+      "secondary": "#a9b84a",
+      "gradient": {
+        "angle": 165,
+        "from": "#d6dfd6",
+        "to": "#b1c4b7"
+      },
+      "font": "'Asap','Helvetica Neue',Arial,sans-serif",
+      "headingFont": "'Sora','Helvetica Neue',Arial,sans-serif"
     },
-    "font": "'Asap','Helvetica Neue',Arial,sans-serif",
-    "headingFont": "'Sora','Helvetica Neue',Arial,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "moss field band, compact h1 only",
-    "tool": "paper slip, drop zone and targets left, receipt right, prima",
-    "alert": "one-line status above the affected control, tone by fill ste"
-  },
-  "aestheticDirection": "counter receipt: deep moss field, bright paper slip, ink-sta",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.05,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "moss field band, compact h1 only",
+      "tool": "paper slip, drop zone and targets left, receipt right, prima",
+      "alert": "one-line status above the affected control, tone by fill ste"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "A file that passes, with the receipt to prove it.",
-    "lede": "Set a KB or MB target, drop your photo, and download a file the receipt shows meets it — pixels unchanged."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "counter receipt: deep moss field, bright paper slip, ink-sta",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.15
       },
-      {
-        "type": "hero",
-        "variant": "deep moss field band; one compact h1 that reads as the tool'",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "bright paper slip on the moss field; drop zone and target in",
-        "label": "Increase image size",
-        "capability": "image-size-increaser"
-      },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "steps",
-            "variant": "three plainly numbered steps set large, one line each",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "why-forms-reject",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "tall figure with small caption, desk scene cut with soft rou",
-                "source": "why-forms-reject",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "what-the-receipt-shows",
-                "span": 6
-              },
-              {
-                "type": "dataGrid",
-                "variant": "a worked receipt slip: rows of reading and verdict, Pass sta",
-                "source": "what-the-receipt-shows",
-                "span": 6,
-                "mobilePresentation": "cards"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "quality-and-resolution",
-                "span": 7
-              },
-              {
-                "type": "prose",
-                "source": "free-and-pro",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "variant": "one closing action in the tool's own verb linking to the too"
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/increase-image-size-in-kb/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "same moss field, h1 naming the KB variant",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the home's slip preset to a KB floor: unit select already KB",
-          "capability": "image-size-increaser"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "floors-and-caps"
-            },
-            {
-              "type": "steps",
-              "source": "kb-steps"
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "kb-targets",
-                  "span": 7
-                },
-                {
-                  "type": "media",
-                  "variant": "portrait example figure with caption",
-                  "source": "kb-targets",
-                  "span": 5
-                }
-              ]
-            },
-            {
-              "type": "prose",
-              "source": "measured"
-            },
-            {
-              "type": "prose",
-              "source": "download-check"
-            },
-            {
-              "type": "faq",
-              "source": "faq"
-            },
-            {
-              "type": "actions",
-              "variant": "one closing action in the tool's own verb linking to this pa"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "A file that passes, with the receipt to prove it.",
+      "lede": "Set a KB or MB target, drop your photo, and download a file the receipt shows meets it — pixels unchanged."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/increase-resolution-of-image/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "same moss field, h1 naming the pixel variant",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "the slip preset to a pixel-width target",
-          "capability": "image-size-increaser"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-you-get"
-            },
-            {
-              "type": "prose",
-              "source": "pixel-targets"
-            },
-            {
-              "type": "row",
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "worked-example",
-                  "span": 7
-                },
-                {
-                  "type": "media",
-                  "variant": "landscape example figure with caption",
-                  "source": "worked-example",
-                  "span": 5
-                }
-              ]
-            },
-            {
-              "type": "faq",
-              "source": "faq"
-            },
-            {
-              "type": "prose",
-              "source": "common-pixel-targets"
-            },
-            {
-              "type": "actions",
-              "variant": "one closing action in the tool's own verb linking to this pa"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one-line pricing headline with the billing toggle beside it"
-        },
-        {
-          "type": "cards",
-          "variant": "Free and Pro cards side by side, Pro highlighted by an accen",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "grouped feature comparison, recommended column tinted",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "compact about headline"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-this-site-is"
-            },
-            {
-              "type": "prose",
-              "source": "who-runs-it"
-            },
-            {
-              "type": "prose",
-              "source": "how-a-result-is-made"
-            },
-            {
-              "type": "prose",
-              "source": "what-it-does-not-do"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "compact contact headline"
-        },
-        {
-          "type": "prose",
-          "source": "what-to-write-about"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help-with"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "images"
-            },
-            {
-              "type": "prose",
-              "source": "accounts"
-            },
-            {
-              "type": "prose",
-              "source": "messages"
-            },
-            {
-              "type": "prose",
-              "source": "changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "service"
-            },
-            {
-              "type": "prose",
-              "source": "no-guarantee"
-            },
-            {
-              "type": "prose",
-              "source": "acceptable-use"
-            },
-            {
-              "type": "prose",
-              "source": "liability"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-we-use"
-            },
-            {
-              "type": "prose",
-              "source": "no-tracking"
-            },
-            {
-              "type": "prose",
-              "source": "more"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "cancel"
-            },
-            {
-              "type": "prose",
-              "source": "refunds"
-            },
-            {
-              "type": "prose",
-              "source": "how-long"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -932,576 +494,1032 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "image-size-increaser",
-    "title": "Increase image size",
-    "jtbd": "Enlarge a single JPEG, PNG or WebP image in the browser until it meets the file-size or pixel target the visitor enters, and show the exact output bytes, dimensions and format with a clear pass or fail for each target.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Choose image (JPEG, PNG or WebP)",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "a phone photo or scan, JPEG 200 KB - 6 MB, sometimes a small screenshot under the form's floor"
-        }
-      },
-      {
-        "id": "target",
-        "kind": "number",
-        "label": "Target file size",
-        "required": true
-      },
-      {
-        "id": "unit",
-        "kind": "select",
-        "label": "Unit",
-        "options": [
+  },
+  "routeCompositions": {
+    "/increase-image-size-in-kb/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "KB",
-            "label": "KB"
+            "type": "nav"
           },
           {
-            "value": "MB",
-            "label": "MB"
+            "type": "hero",
+            "variant": "same moss field, h1 naming the KB variant",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "the home's slip preset to a KB floor: unit select already KB",
+            "capability": "image-size-increaser"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "floors-and-caps"
+              },
+              {
+                "type": "steps",
+                "source": "kb-steps"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "kb-targets",
+                    "span": 7
+                  },
+                  {
+                    "type": "media",
+                    "variant": "portrait example figure with caption",
+                    "source": "kb-targets",
+                    "span": 5
+                  }
+                ]
+              },
+              {
+                "type": "prose",
+                "source": "measured"
+              },
+              {
+                "type": "prose",
+                "source": "download-check"
+              },
+              {
+                "type": "faq",
+                "source": "faq"
+              },
+              {
+                "type": "actions",
+                "variant": "one closing action in the tool's own verb linking to this pa"
+              }
+            ]
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "width",
-        "kind": "number",
-        "label": "Target pixel width"
       }
-    ],
-    "output": {
-      "label": "Size receipt",
-      "description": "A receipt slip printed beside the controls: before and after byte counts read under both the decimal floor (target × 1,000) and the binary floor (target × 1,024), each stamped Pass or Short; output di"
     },
-    "acceptance": [
-      {
-        "id": "kb-floor-50",
-        "given": {
-          "target": "50",
-          "unit": "KB"
-        },
-        "expect": [
+    "/increase-resolution-of-image/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "50,000 bytes"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "51,200 bytes"
+            "type": "hero",
+            "variant": "same moss field, h1 naming the pixel variant",
+            "emphasis": "lead"
           },
           {
-            "kind": "contains",
-            "value": "1 × 1"
+            "type": "tool",
+            "variant": "the slip preset to a pixel-width target",
+            "capability": "image-size-increaser"
           },
           {
-            "kind": "contains",
-            "value": "Pass"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "dot.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-          }
-        }
-      },
-      {
-        "id": "pixel-width-400",
-        "given": {
-          "target": "50",
-          "unit": "KB",
-          "width": "400"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "400 × 400"
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-you-get"
+              },
+              {
+                "type": "prose",
+                "source": "pixel-targets"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "worked-example",
+                    "span": 7
+                  },
+                  {
+                    "type": "media",
+                    "variant": "landscape example figure with caption",
+                    "source": "worked-example",
+                    "span": 5
+                  }
+                ]
+              },
+              {
+                "type": "faq",
+                "source": "faq"
+              },
+              {
+                "type": "prose",
+                "source": "common-pixel-targets"
+              },
+              {
+                "type": "actions",
+                "variant": "one closing action in the tool's own verb linking to this pa"
+              }
+            ]
           },
           {
-            "kind": "contains",
-            "value": "Pass"
+            "type": "footer"
           }
-        ],
-        "files": {
-          "source": {
-            "name": "dot.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-          }
-        }
-      },
-      {
-        "id": "target-too-small",
-        "given": {
-          "target": "0",
-          "unit": "KB"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "at least 1"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "dot.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-          }
-        },
-        "expectedState": "error"
+        ]
       }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line pricing headline with the billing toggle beside it"
+          },
+          {
+            "type": "cards",
+            "variant": "Free and Pro cards side by side, Pro highlighted by an accen",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "grouped feature comparison, recommended column tinted",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "compact about headline"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-this-site-is"
+              },
+              {
+                "type": "prose",
+                "source": "who-runs-it"
+              },
+              {
+                "type": "prose",
+                "source": "how-a-result-is-made"
+              },
+              {
+                "type": "prose",
+                "source": "what-it-does-not-do"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "compact contact headline"
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write-about"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "images"
+              },
+              {
+                "type": "prose",
+                "source": "accounts"
+              },
+              {
+                "type": "prose",
+                "source": "messages"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "service"
+              },
+              {
+                "type": "prose",
+                "source": "no-guarantee"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-use"
+              },
+              {
+                "type": "prose",
+                "source": "no-tracking"
+              },
+              {
+                "type": "prose",
+                "source": "more"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "cancel"
+              },
+              {
+                "type": "prose",
+                "source": "refunds"
+              },
+              {
+                "type": "prose",
+                "source": "how-long"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "deep moss field band; one compact h1 that reads as the tool'",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "bright paper slip on the moss field; drop zone and target in",
+            "label": "Increase image size",
+            "capability": "image-size-increaser"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "three plainly numbered steps set large, one line each",
+                "source": "how-it-works"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-forms-reject",
+                    "span": 7
+                  },
+                  {
+                    "type": "media",
+                    "variant": "tall figure with small caption, desk scene cut with soft rou",
+                    "source": "why-forms-reject",
+                    "span": 5
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-the-receipt-shows",
+                    "span": 6
+                  },
+                  {
+                    "type": "dataGrid",
+                    "variant": "a worked receipt slip: rows of reading and verdict, Pass sta",
+                    "source": "what-the-receipt-shows",
+                    "span": 6,
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "quality-and-resolution",
+                    "span": 7
+                  },
+                  {
+                    "type": "prose",
+                    "source": "free-and-pro",
+                    "span": 5
+                  }
+                ]
+              },
+              {
+                "type": "actions",
+                "variant": "one closing action in the tool's own verb linking to the too"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "image-size-increaser",
+      "title": "Increase image size",
+      "jtbd": "Enlarge a single JPEG, PNG or WebP image in the browser until it meets the file-size or pixel target the visitor enters, and show the exact output bytes, dimensions and format with a clear pass or fail for each target.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Choose image (JPEG, PNG or WebP)",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "a phone photo or scan, JPEG 200 KB - 6 MB, sometimes a small screenshot under the form's floor"
+          }
+        },
+        {
+          "id": "target",
+          "kind": "number",
+          "label": "Target file size",
+          "required": true
+        },
+        {
+          "id": "unit",
+          "kind": "select",
+          "label": "Unit",
+          "options": [
+            {
+              "value": "KB",
+              "label": "KB"
+            },
+            {
+              "value": "MB",
+              "label": "MB"
+            }
+          ]
+        },
+        {
+          "id": "width",
+          "kind": "number",
+          "label": "Target pixel width"
+        }
+      ],
+      "output": {
+        "label": "Size receipt",
+        "description": "A receipt slip printed beside the controls: before and after byte counts read under both the decimal floor (target × 1,000) and the binary floor (target × 1,024), each stamped Pass or Short; output di"
+      },
+      "acceptance": [
+        {
+          "id": "kb-floor-50",
+          "given": {
+            "target": "50",
+            "unit": "KB"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "50,000 bytes"
+            },
+            {
+              "kind": "contains",
+              "value": "51,200 bytes"
+            },
+            {
+              "kind": "contains",
+              "value": "1 × 1"
+            },
+            {
+              "kind": "contains",
+              "value": "Pass"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "dot.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
+          }
+        },
+        {
+          "id": "pixel-width-400",
+          "given": {
+            "target": "50",
+            "unit": "KB",
+            "width": "400"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "400 × 400"
+            },
+            {
+              "kind": "contains",
+              "value": "Pass"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "dot.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
+          }
+        },
+        {
+          "id": "target-too-small",
+          "given": {
+            "target": "0",
+            "unit": "KB"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "at least 1"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "dot.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The image is decoded, re-encoded and measured entirely in the visitor's browser; no bytes are sent to any server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Enlarge a single JPEG, PNG or WebP image in the browser until it meets the file-size or pixel target the visitor enters, and show the exact output bytes, dimensions and format with a clear pass or fail for each target."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The image is decoded, re-encoded and measured entirely in the visitor's browser; no bytes are sent to any server."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Enlarge a single JPEG, PNG or WebP image in the browser until it meets the file-size or pixel target the visitor enters, and show the exact output bytes, dimensions and format with a clear pass or fail for each target."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "4cc4e96192ac221b53c6eaa5854d4cecfbc45f5791455d9054121d088aad3b2c",
   "assetPlan": [
-  {
-    "path": "/images/form-and-phone.png",
-    "subject": "A person in a suit filling out a printed application form on a white desk, one hand holding a phone",
-    "purpose": "",
-    "alt": "A person filling out a printed application form at a desk while holding a phone",
-    "source": "https://images.pexels.com/photos/8441786/pexels-photo-8441786.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-paper-8441786/",
-    "license": "pexels-license",
-    "attribution": "Kampus Production via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "why-forms-reject",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a tall figure beside the section text at column width, soft 12px corners, small caption beneath; it sits after the tool, never above it"
-  },
-  {
-    "path": "/images/portrait-input.jpg",
-    "subject": "Studio portrait of a smiling young woman, the kind of photo job and exam portals ask applicants to upload",
-    "purpose": "",
-    "alt": "Studio portrait of a smiling young woman in a maroon top",
-    "source": "https://images.pexels.com/photos/37932383/pexels-photo-37932383.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/portrait-of-a-smiling-woman-in-red-sweater-37932383/",
-    "license": "pexels-license",
-    "attribution": "Mahyaddin Jabbarli via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/increase-image-size-in-kb/",
-    "sectionId": "kb-targets",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "A portrait-cut figure beside the KB-targets text, its measured values annotated around it drawn in code, captioned as a typical upload"
-  },
-  {
-    "path": "/images/sample-ridge.jpg",
-    "subject": "Wide view of alpine mountain ridges under a clear teal sky, hazy layered peaks",
-    "purpose": "",
-    "alt": "Layered mountain ridges under a clear sky",
-    "source": "https://images.pexels.com/photos/15158458/pexels-photo-15158458.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/clear-sky-over-hills-15158458/",
-    "license": "pexels-license",
-    "attribution": "Vazgen H via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/increase-resolution-of-image/",
-    "sectionId": "worked-example",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Landscape figure beside the worked-example text; the before/after pixel figures are drawn in code as receipt rows under the figure, never baked into the picture"
-  },
-  {
-    "path": "/images/entities/10-kb.svg",
-    "subject": "10 KB",
-    "purpose": "",
-    "alt": "10 KB",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "10 KB",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/20-kb.svg",
-    "subject": "20 KB",
-    "purpose": "",
-    "alt": "20 KB",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "20 KB",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/50-kb.svg",
-    "subject": "50 KB",
-    "purpose": "",
-    "alt": "50 KB",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "50 KB",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/100-kb.svg",
-    "subject": "100 KB",
-    "purpose": "",
-    "alt": "100 KB",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "100 KB",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/200-kb.svg",
-    "subject": "200 KB",
-    "purpose": "",
-    "alt": "200 KB",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "200 KB",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/500-kb.svg",
-    "subject": "500 KB",
-    "purpose": "",
-    "alt": "500 KB",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "500 KB",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/1-000-kb-1-mb.svg",
-    "subject": "1,000 KB (1 MB)",
-    "purpose": "",
-    "alt": "1,000 KB (1 MB)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "1,000 KB (1 MB)",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pixel-600x600.svg",
-    "subject": "Square photo with a face (visa-style)",
-    "purpose": "",
-    "alt": "Square photo with a face (visa-style)",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pixel-600x600",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pixel-350x450.svg",
-    "subject": "Standard ID or application photo",
-    "purpose": "",
-    "alt": "Standard ID or application photo",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pixel-350x450",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pixel-200x200.svg",
-    "subject": "Profile picture, minimum",
-    "purpose": "",
-    "alt": "Profile picture, minimum",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pixel-200x200",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pixel-1050x1500.svg",
-    "subject": "Printable postcard at 300 DPI",
-    "purpose": "",
-    "alt": "Printable postcard at 300 DPI",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pixel-1050x1500",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/images-per-task.svg",
-    "subject": "Images per task",
-    "purpose": "",
-    "alt": "Images per task",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Images per task",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/images-per-month.svg",
-    "subject": "Images per month",
-    "purpose": "",
-    "alt": "Images per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Images per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/saved-presets.svg",
-    "subject": "Saved presets",
-    "purpose": "",
-    "alt": "Saved presets",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Saved presets",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/size-reports-per-month.svg",
-    "subject": "Size reports per month",
-    "purpose": "",
-    "alt": "Size reports per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Size reports per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cancellation.svg",
-    "subject": "Cancellation",
-    "purpose": "",
-    "alt": "Cancellation",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cancellation",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/form-and-phone.png",
+      "subject": "A person in a suit filling out a printed application form on a white desk, one hand holding a phone",
+      "purpose": "",
+      "alt": "A person filling out a printed application form at a desk while holding a phone",
+      "source": "https://images.pexels.com/photos/8441786/pexels-photo-8441786.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-holding-a-paper-8441786/",
+      "license": "pexels-license",
+      "attribution": "Kampus Production via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "why-forms-reject",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a tall figure beside the section text at column width, soft 12px corners, small caption beneath; it sits after the tool, never above it"
+    },
+    {
+      "path": "/images/portrait-input.jpg",
+      "subject": "Studio portrait of a smiling young woman, the kind of photo job and exam portals ask applicants to upload",
+      "purpose": "",
+      "alt": "Studio portrait of a smiling young woman in a maroon top",
+      "source": "https://images.pexels.com/photos/37932383/pexels-photo-37932383.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-smiling-woman-in-red-sweater-37932383/",
+      "license": "pexels-license",
+      "attribution": "Mahyaddin Jabbarli via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/increase-image-size-in-kb/",
+      "sectionId": "kb-targets",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A portrait-cut figure beside the KB-targets text, its measured values annotated around it drawn in code, captioned as a typical upload"
+    },
+    {
+      "path": "/images/sample-ridge.jpg",
+      "subject": "Wide view of alpine mountain ridges under a clear teal sky, hazy layered peaks",
+      "purpose": "",
+      "alt": "Layered mountain ridges under a clear sky",
+      "source": "https://images.pexels.com/photos/15158458/pexels-photo-15158458.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/clear-sky-over-hills-15158458/",
+      "license": "pexels-license",
+      "attribution": "Vazgen H via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/increase-resolution-of-image/",
+      "sectionId": "worked-example",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Landscape figure beside the worked-example text; the before/after pixel figures are drawn in code as receipt rows under the figure, never baked into the picture"
+    },
+    {
+      "path": "/images/entities/10-kb.svg",
+      "subject": "10 KB",
+      "purpose": "",
+      "alt": "10 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "10 KB",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/20-kb.svg",
+      "subject": "20 KB",
+      "purpose": "",
+      "alt": "20 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "20 KB",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/50-kb.svg",
+      "subject": "50 KB",
+      "purpose": "",
+      "alt": "50 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "50 KB",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/100-kb.svg",
+      "subject": "100 KB",
+      "purpose": "",
+      "alt": "100 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "100 KB",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/200-kb.svg",
+      "subject": "200 KB",
+      "purpose": "",
+      "alt": "200 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "200 KB",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/500-kb.svg",
+      "subject": "500 KB",
+      "purpose": "",
+      "alt": "500 KB",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "500 KB",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/1-000-kb-1-mb.svg",
+      "subject": "1,000 KB (1 MB)",
+      "purpose": "",
+      "alt": "1,000 KB (1 MB)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "1,000 KB (1 MB)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pixel-600x600.svg",
+      "subject": "Square photo with a face (visa-style)",
+      "purpose": "",
+      "alt": "Square photo with a face (visa-style)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pixel-600x600",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pixel-350x450.svg",
+      "subject": "Standard ID or application photo",
+      "purpose": "",
+      "alt": "Standard ID or application photo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pixel-350x450",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pixel-200x200.svg",
+      "subject": "Profile picture, minimum",
+      "purpose": "",
+      "alt": "Profile picture, minimum",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pixel-200x200",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pixel-1050x1500.svg",
+      "subject": "Printable postcard at 300 DPI",
+      "purpose": "",
+      "alt": "Printable postcard at 300 DPI",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pixel-1050x1500",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/images-per-task.svg",
+      "subject": "Images per task",
+      "purpose": "",
+      "alt": "Images per task",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Images per task",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/images-per-month.svg",
+      "subject": "Images per month",
+      "purpose": "",
+      "alt": "Images per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Images per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-presets.svg",
+      "subject": "Saved presets",
+      "purpose": "",
+      "alt": "Saved presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/size-reports-per-month.svg",
+      "subject": "Size reports per month",
+      "purpose": "",
+      "alt": "Size reports per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Size reports per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cancellation.svg",
+      "subject": "Cancellation",
+      "purpose": "",
+      "alt": "Cancellation",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cancellation",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#EFF1EA;--surface:#FAF8F1;--field:#173126;--field-ink:#F2F4EC;--text:#1C2B22;--muted:#54655B;--accent:#1F5C41;--on-accent:#FFFFFF;--secondary:#A9B84A;--on-secondary:#173126;--line:#2B3D33;--radius:12px;--radius-small:8px;--font-heading:'Sora','Helvetica Neue',Arial,sans-serif;--font-body:'Asap','Helvetica Neue',Arial,sans-serif}\nhtml{background:var(--background)}\nbody{color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55}\nh1{font-family:var(--font-heading);font-weight:600;font-size:40px;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance}\nh2{font-family:var(--font-heading);font-weight:600;font-size:26px;line-height:1.2;letter-spacing:-0.01em}\n.lead{font-size:19px;line-height:1.5}\nsmall,.text-small{font-size:14px}\n \n.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius)}\n.docket{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-small)}\n.docket-row{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}\n.stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);border-radius:3px;padding:3px 10px;font-family:var(--font-heading);font-weight:600;transform:rotate(-2deg)}\n.stamp.is-short{border-color:#8A3B32;color:#8A3B32}\n \n.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-small);transition:border-color 120ms ease,background-color 120ms ease}\n.ss-drop.is-over{border-style:solid;border-color:var(--accent)}\n.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:var(--radius-small);font-weight:600;transition:background-color 120ms ease}\n.ss-primary:hover{background:#184B35}\n.ss-primary:active{background:#123D2B}\n.ss-primary[aria-disabled=\"true\"]{background:#7C9188;color:#EDF1EC;border-color:#7C9188}\n.ss-primary[aria-disabled=\"true\"]:hover{background:#6E847B}\n.ss-secondary,.ss-choose{background:transparent;border:2px solid var(--accent);color:var(--accent);border-radius:var(--radius-small);font-weight:600;transition:background-color 120ms ease,color 120ms ease}\n.ss-secondary:hover,.ss-choose:hover{background:var(--accent);color:var(--on-accent)}\n.ss-secondary:active,.ss-choose:active{background:#123D2B;border-color:#123D2B;color:var(--on-accent)}\n.ss-quiet{background:none;border:0;text-decoration:underline;text-underline-offset:3px}\n.ss-field input,.ss-field select{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-small);font:inherit;font-variant-numeric:tabular-nums}\n.ss-field input:hover,.ss-field select:hover{border-color:var(--text)}\n.ss-field select{appearance:none;-webkit-appearance:none;padding-right:16px}\ninput[type=range]{appearance:none;-webkit-appearance:none;background:transparent}\ninput[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}\ninput[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent)}\ninput[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}\ninput[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent)}\n.ss-drop:focus-visible,.ss-primary:focus-visible,.ss-secondary:focus-visible,.ss-choose:focus-visible,.ss-field input:focus-visible,.ss-field select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\ninput,select,button,a{min-height:44px}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "image-size-increaser"
+    "executableCapabilityIds": [
+      "image-size-increaser"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Asap:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Asap:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"],
   "ogImage": "/images/form-and-phone.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Image Size in KB",
-        "href": "/increase-image-size-in-kb/"
-      },
-      {
-        "label": "Image Resolution",
-        "href": "/increase-resolution-of-image/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Image Size in KB",
+          "href": "/increase-image-size-in-kb/"
+        },
+        {
+          "label": "Image Resolution",
+          "href": "/increase-resolution-of-image/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Increase Image Size is an independent site run by its owner and is not affiliated with any form, agency or tool named on it. Your photos are processed in your browser and never uploaded. Pro is $9 a month or $90 a year, cancels anytime — see the refund policy."
 }

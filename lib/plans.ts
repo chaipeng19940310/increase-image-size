@@ -1,7 +1,7 @@
-// What the pricing page and the paywalls say, in one place: the numbers from
-// the pricing contract and the words around them. The page and the tool read
-// the same entries, so a price cannot drift between the home, the cards and
-// the checkout.
+// What the pricing page, the paywall cards and the tool say about plans, in
+// one place: the numbers from the pricing contract (also served by
+// GET /api/pay/plan), so a price cannot drift between the home page, the
+// cards, the tool and the checkout.
 export type PlanTier = {
   id: "free" | "pro";
   name: string;
@@ -9,12 +9,18 @@ export type PlanTier = {
   period: string;
   note?: string;
   checkout: string | null;
-  limits: { imagesPerMonth: number; imagesPerBatch: number; maxFileMb: number; presets: number };
+  limits: {
+    imagesPerTask: number;
+    imagesPerMonth: number;
+    maxFileMb: number;
+    presets: number;
+    reportsPerMonth: number;
+  };
   highlights: string[];
 };
 
 export const FREE_MAX_BYTES = 25 * 1024 * 1024;
-export const PRO_MAX_BYTES = 50 * 1024 * 1024;
+export const PRO_MAX_BYTES = 100 * 1024 * 1024;
 
 export const PLANS: PlanTier[] = [
   {
@@ -23,12 +29,12 @@ export const PLANS: PlanTier[] = [
     price: "$0",
     period: "forever",
     checkout: null,
-    limits: { imagesPerMonth: 300, imagesPerBatch: 1, maxFileMb: 25, presets: 0 },
+    limits: { imagesPerTask: 1, imagesPerMonth: 0, maxFileMb: 25, presets: 0, reportsPerMonth: 0 },
     highlights: [
       "Hit any KB or MB target on one JPEG, PNG or WebP, right in your browser",
       "No sign-in, no watermark, no email: the file never leaves your device",
-      "Up to 300 images a month, one at a time",
-      "Form presets (50 KB, 100 KB, 200 KB, 500 KB, 1 MB, 2 MB) one tap on every run",
+      "One image per task, up to 25 MB",
+      "Quick targets (50 KB, 100 KB, 200 KB, 500 KB, 1 MB, 2 MB) one tap on every run",
     ],
   },
   {
@@ -36,14 +42,14 @@ export const PLANS: PlanTier[] = [
     name: "Pro",
     price: "$9",
     period: "a month",
-    note: "Or $90 a year: $7.50 a month, save 17%.",
+    note: "Or $90 a year: $7.50 a month, save $18.",
     checkout: "/api/pay/checkout?plan=pro",
-    limits: { imagesPerMonth: 1000, imagesPerBatch: 25, maxFileMb: 50, presets: 20 },
+    limits: { imagesPerTask: 30, imagesPerMonth: 300, maxFileMb: 100, presets: 10, reportsPerMonth: 300 },
     highlights: [
-      "Run up to 25 photos in one go, each with its own KB or MB target, and leave with a single ZIP",
-      "Your form targets stay saved, so the next 50 KB photo or 200 KB signature is one tap",
-      "Up to 1,000 images a month and files up to 50 MB each",
-      "A reply from the person who runs the tool within one business day, by email",
+      "Up to 30 images per task and 300 images a month — a season of forms in one sitting",
+      "Save 10 presets, so a recurring form's targets are one tap",
+      "Files up to 100 MB each, and 300 size reports a month",
+      "Cancel from your account at any time; full refund within 14 days",
     ],
   },
 ];
@@ -55,7 +61,7 @@ export const ANNUAL = {
   price: "$90",
   period: "a year",
   monthly: "$7.50 a month",
-  saving: "save 17%",
+  saving: "save $18 a year",
   billed: "billed $90 yearly",
   checkout: "/api/pay/checkout?plan=pro-annual",
 };
@@ -68,25 +74,27 @@ export const PRICING_COPY = {
   annual: "Annual",
   perMonth: "a month",
   billed: "billed $90 yearly",
-  save: "save 17%",
+  save: "save $18",
   recommended: "Recommended",
   freeCta: "Start with the free tool",
   freeNote: "No account needed.",
   proCtaMonthly: "Get Pro — $9/month",
   proCtaAnnual: "Get Pro — $90 a year",
-  proTerms: "Renews monthly at $9 until you cancel.",
-  proTermsAnnual: "Renews yearly at $90 until you cancel.",
+  proTerms: "Renews monthly at $9 until you cancel. Full refund within 14 days.",
+  proTermsAnnual: "Renews yearly at $90 until you cancel. Full refund within 14 days.",
   compareHeading: "What changes with Pro",
   faqHeading: "Questions",
+  managePortal: "Manage billing",
+  manageNote: "Already have Pro? Your plan, invoices and cancellation live in the billing portal.",
 };
 
 export const COMPARE_ROWS: { label: string; free: string; pro: string }[] = [
-  { label: "Images a month", free: "300", pro: "1,000" },
-  { label: "Images in one run", free: "1", pro: "25" },
-  { label: "Largest file", free: "25 MB", pro: "50 MB" },
-  { label: "Saved form presets", free: "None", pro: "20" },
-  { label: "One ZIP for the batch", free: "—", pro: "Yes" },
-  { label: "Email reply", free: "—", pro: "One business day" },
+  { label: "Price", free: "$0", pro: "$9 a month, or $90 a year" },
+  { label: "Images per task", free: "1", pro: "30" },
+  { label: "Images a month", free: "—", pro: "300" },
+  { label: "Saved presets", free: "None", pro: "10" },
+  { label: "Size reports a month", free: "None", pro: "300" },
+  { label: "Largest file", free: "25 MB", pro: "100 MB" },
 ];
 
 /** The entry offer the paywall cards in the tool render. */
@@ -94,6 +102,15 @@ export const ENTRY_OFFER = {
   id: "pro-monthly",
   tierId: "pro",
   button: "Get Pro — $9/month",
-  terms: "$9 a month, renews monthly until you cancel.",
+  terms: "$9 a month, renews monthly until you cancel. Full refund within 14 days.",
   href: "/api/pay/checkout?plan=pro",
+};
+
+/** The same tier on annual billing, for the pricing page's yearly variant. */
+export const ANNUAL_OFFER = {
+  id: "pro-annual",
+  tierId: "pro",
+  button: "Get Pro — $90 a year",
+  terms: "$90 a year, renews yearly until you cancel. Full refund within 14 days.",
+  href: "/api/pay/checkout?plan=pro-annual",
 };

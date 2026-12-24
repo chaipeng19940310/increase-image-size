@@ -26,6 +26,10 @@ export const primary = {
   dropHint: "JPEG, PNG or WebP, up to 25 MB. It is read on this device.",
   samplePortrait: "Use the sample portrait",
   samplePortraitHint: "A real 867 × 1300 photo, measured at 81,660 bytes.",
+  samplePhoto: "Use the example photo",
+  samplePhotoHint: "A real 400 \u00d7 252 landscape photo \u2014 the one this page's worked example follows.",
+  runSample: "Run this sample",
+  runSampleNote: "Loads the portrait above into the tool and raises it to 50 KB on the real engine. “Start with another image” undoes it.",
 
   outputFormat: "Output format",
   moreOptions: "More options",
@@ -49,8 +53,19 @@ export const primary = {
   weight: "Weight",
   pixels: "Pixels",
   format: "Format",
-  pass: "PASS",
-  fail: "FAIL",
+  pass: "Pass",
+  fail: "Short",
+  floorDecimal: "decimal floor (× 1,000)",
+  floorBinary: "binary floor (× 1,024)",
+  bytesWord: "bytes",
+  outWord: "out",
+  targetMinimum: "Minimum",
+  atLeast: "At least",
+  pxWide: "px wide",
+  pxTall: "px tall",
+  noTargetText: "No target typed, so the file was re-encoded at its own size",
+  errTargetMin: "The target must be at least 1",
+  errTargetMinHint: "Type a minimum of at least 1 KB, or at least 1 pixel for width or height. Leave a box empty to skip it.",
 
   download: "Download the image",
   again: "Start with another image",
@@ -74,6 +89,34 @@ export const primary = {
   useFree: "Use the free tool",
   planFreePeriod: "free to use",
   planFreeCta: "Start with a free image",
+  planFree: "Free",
+  planPro: "Pro",
+  planBadgePro: "Pro plan",
+  planBadgeRemaining: "{n} of {m} size reports left this month",
+  batchStage: "Image {n} of {m}",
+  batchProgress: "Working: {n} of {m}",
+  batchDone: "{n} of {m} images processed",
+  batchTooMany: "{n} files beyond your plan's {m} per task were not added.",
+  limitCardTitle: "Free does one image per task",
+  limitCardTitleMulti: "{n} files here would need Pro",
+  limitCardWorkaround: "Free runs the first image; the rest go one at a time — press Start over between images.",
+  limitCardWorkaroundHold: "Your image is held. Press Start over to run it — Free does one image per task.",
+  offerResultTitle: "Your receipt is exact — Pro keeps this going at volume",
+  offerResultBullets: [
+    "30 images per task, 300 a month — a season of forms in one sitting",
+    "Save 10 presets, so a recurring form's targets are one tap",
+    "Files up to 100 MB each, and 300 size reports a month",
+  ],
+  offerResultWorkaround: "Free stays free: one image per task, no sign-in.",
+  quotaTitle: "Monthly size reports used up",
+  quotaBody: "Your {m} reports reset on {date}; finished files stay downloaded.",
+  quotaWhenRenews: "when your plan renews",
+  manageBilling: "Manage billing",
+  presetSave: "Save these targets as a preset",
+  presetFull: "All 10 preset slots are in use — remove one first.",
+  presetEmpty: "Set a target first, then save it.",
+  presetRemove: "Remove preset",
+  presetHintFree: "Pro saves up to 10 presets, so a recurring form's targets are one tap.",
   planCta: "Choose this plan",
   recommended: "Recommended",
 
@@ -98,7 +141,9 @@ export const primary = {
 } as const;
 
 export type UiStringKey = keyof typeof primary;
-export type UiStrings = { [K in UiStringKey]: string };
+export type UiStrings = {
+  [K in UiStringKey]: K extends "offerResultBullets" ? readonly string[] : string;
+};
 
 const dictionaries: Record<string, Partial<UiStrings>> = {};
 

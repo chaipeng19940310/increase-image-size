@@ -1,15 +1,16 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { SectionProse, type Section } from "./ContentBlocks";
-import { ToolClosing, splitLead } from "./PageParts";
+import { splitLead } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
-/** Who runs the site, why it exists, and what it does not do. */
+/**
+ * Who runs the site, why it exists, and what it does not do. The page ends on
+ * what it is for — the contact link sits inside the copy's own sentence, and
+ * the footer, not a closing band, gives the way back to the tool.
+ */
 export function AboutPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language ?? "en");
   const sections = (content.sections ?? []) as Section[];
   const [first, rest] = splitLead(content.heroText ?? "");
-  const cta = content.ctas?.[0];
 
   return (
     <>
@@ -18,8 +19,7 @@ export function AboutPage({ route, content, config }: NativeRouteProps) {
         <section className="page-hero">
           <div className="wrap page-hero-inner">
             <h1>{content.h1}</h1>
-              {route.lastModified ? <p className="table-date">Last updated <time dateTime={route.lastModified}>{new Date(route.lastModified).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time></p> : null}
-            <p className="page-hero-lead">{first}</p>
+            {first ? <p className="page-hero-lead">{first}</p> : null}
             {rest ? <p className="page-hero-lead">{rest}</p> : null}
           </div>
         </section>
@@ -28,7 +28,6 @@ export function AboutPage({ route, content, config }: NativeRouteProps) {
             <SectionProse key={section.id} section={section} />
           ))}
         </div>
-        <ToolClosing cta={cta} />
       </main>
       <SiteFooter config={config} path={route.path} />
     </>

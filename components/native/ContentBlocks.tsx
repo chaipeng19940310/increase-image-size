@@ -55,7 +55,7 @@ export function RichText({ text }: { text: string }): ReactNode {
   return <>{out}</>;
 }
 
-function SectionTableBlock({ table }: { table: SectionTable }) {
+export function SectionTableBlock({ table }: { table: SectionTable }) {
   const head = table.columns ?? table.head ?? [];
   const rows = (table.rows ?? []).map((row) => (Array.isArray(row) ? row : row.cells ?? []));
   if (!rows.length) return null;
@@ -358,13 +358,30 @@ export function Sections({ sections, headingIds, leadWithHeading }: { leadWithHe
   );
 }
 
-export function Faq({ items, heading, headingId, figure }: { items: FaqItem[]; heading: string; headingId?: string; figure?: ReactNode }) {
+export function Faq({
+  items,
+  heading,
+  headingId,
+  figure,
+  intro,
+}: {
+  items: FaqItem[];
+  heading: string;
+  headingId?: string;
+  figure?: ReactNode;
+  intro?: string;
+}) {
   if (!items?.length) return null;
   return (
     <section className="band band-alt" id="faq">
       <div className="wrap section-grid">
         <div className="section-head">
           <h2 id={headingId}>{heading}</h2>
+          {intro ? (
+            <p className="lede">
+              <RichText text={intro} />
+            </p>
+          ) : null}
           {figure}
         </div>
         <div className="section-body">

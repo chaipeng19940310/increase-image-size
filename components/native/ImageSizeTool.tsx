@@ -9,6 +9,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { drawImageSize, encodeImageSize, type ImageSizeRender } from "@/lib/image-size-render";
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/shipsite-events";
+import { LimitCard, OfferCard } from "@/components/Paywall";
+import { ENTRY_OFFER, PLANS, FREE_MAX_BYTES, PRO_MAX_BYTES } from "@/lib/plans";
 
 type ToolState = "idle" | "ready" | "working" | "result";
 
@@ -29,6 +31,29 @@ type Finished = {
   minLabel: string;
 };
 
+type BatchRow = {
+  name: string;
+  sizeText: string;
+  passAll: boolean;
+  url: string;
+  fileName: string;
+  extension: string;
+};
+
+type PlanInfo = {
+  paid: boolean;
+  tier: string;
+  perTask: number;
+  perMonth: number;
+  remaining: number | null;
+  resetsAt: string | null;
+};
+
+type PresetItem = { name: string; kb: string; width: string; height: string; format: string };
+
+const PRO_IMAGES_PER_TASK = PLANS.find((plan) => plan.id === "pro")?.limits.imagesPerTask ?? 30;
+const PRO_PRESET_SLOTS = PLANS.find((plan) => plan.id === "pro")?.limits.presets ?? 10;
+
 const MAX_BYTES = 25 * 1024 * 1024;
 const MAX_SIDE = 12000;
 const MAX_AREA = 40_000_000;
@@ -40,7 +65,7 @@ function formatSize(bytes: number): string {
 }
 
 function formatDims(width: number, height: number): string {
-  return `${width} x ${height} px`;
+  return `${width} × ${height} px`;
 }
 
 function baseName(name: string): string {
@@ -79,26 +104,56 @@ async function renderInWorker(file: File, options: ImageSizeRender, onPass: (pas
   }
 }
 
-export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
+export default function ImageSizeTool({
+  strings: s,
+  initialKb,
+  initialWidth,
+  sampleSrc,
+  sampleLabel,
+  sampleHint,
+}: {
+  strings: UiStrings;
+  /** A page whose floor is already decided opens with it filled in ("" opens with neither field set). */
+  initialKb?: string;
+  /** The pixel-floor page opens with a minimum width instead of a KB floor. */
+  initialWidth?: string;
+  /** The worked example hands its own photo to the tool so the visitor can reproduce it. */
+  sampleSrc?: string;
+  sampleLabel?: string;
+  sampleHint?: string;
+}) {
   const [state, setState] = useState<ToolState>("idle");
   const [fileInfo, setFileInfo] = useState<{ name: string; type: string; width: number; height: number; bytes: number } | null>(null);
-  const [kbTarget, setKbTarget] = useState("");
-  const [widthTarget, setWidthTarget] = useState("");
+  // A page whose visitor arrives with the target already decided (the KB page)
+  // opens with that floor filled in; the field stays editable either way.
+  const [kbTarget, setKbTarget] = useState(initialKb ?? "50");
+  const [widthTarget, setWidthTarget] = useState(initialWidth ?? "");
   const [heightTarget, setHeightTarget] = useState("");
   const [format, setFormat] = useState("same");
   const [dragOver, setDragOver] = useState(false);
-  const [fileError, setFileError] = useState<{ title: string; hint: string } | null>(null);
-  const [runError, setRunError] = useState<{ title: string; hint: string } | null>(null);
+  const [fileError, setFileError] = useState<{ title: string; hint: string; reason: string } | null>(null);
+  const [runError, setRunError] = useState<{ title: string; hint: string; reason: string } | null>(null);
   const [stage, setStage] = useState(s.stageReading);
   const [progress, setProgress] = useState(0);
   const [finished, setFinished] = useState<Finished | null>(null);
+  const [plan, setPlan] = useState<PlanInfo>({ paid: false, tier: "free", perTask: 1, perMonth: 0, remaining: null, resetsAt: null });
+  const [showLimitCard, setShowLimitCard] = useState(false);
+  const [limitExtra, setLimitExtra] = useState(0);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const [batch, setBatch] = useState<{ total: number; done: number; rows: BatchRow[] } | null>(null);
+  const [batchNote, setBatchNote] = useState<string | null>(null);
+  const [quotaStop, setQuotaStop] = useState<{ resetsAt: string } | null>(null);
+  const [presets, setPresets] = useState<PresetItem[]>([]);
+  const [presetNote, setPresetNote] = useState<string | null>(null);
 
   const imageRef = useRef<HTMLImageElement | null>(null);
+  const fileInfoRef = useRef<{ name: string; type: string; width: number; height: number; bytes: number } | null>(null);
   const sourceRef = useRef<File | null>(null);
   const revision = useRef(0);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const resultUrlRef = useRef<string | null>(null);
+  const receiptRef = useRef<HTMLDivElement | null>(null);
 
   // The recipe's state machine reads the root element's data-state.
   useEffect(() => {
@@ -117,6 +172,58 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
     [],
   );
 
+  // What this visitor's plan allows, once on mount: the free lane needs no
+  // account; a paid plan brings its batch size and this month's report pool.
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/plan", { signal: AbortSignal.timeout(8000) })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { paid?: boolean; tier?: string; remaining?: number; resets_at?: unknown; limits?: Record<string, unknown> } | null) => {
+        if (!alive || !data) return;
+        const paid = data.paid === true;
+        const limits = data.limits ?? {};
+        setPlan({
+          paid,
+          tier: String(data.tier ?? (paid ? "pro" : "free")),
+          perTask: Math.max(1, Number(paid ? limits.batch_images_per_task : 1) || (paid ? 30 : 1)),
+          perMonth: Number(limits.size_report_images_per_month) || 0,
+          remaining: paid ? Math.max(0, Number(data.remaining) || 0) : null,
+          resetsAt: paid && typeof data.resets_at === "string" ? data.resets_at : null,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Saved presets live on this device (a browser tool keeps its own memory);
+  // a paid plan stores up to 10 so a recurring form's targets are one tap.
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("iis-presets");
+      if (raw) setPresets(JSON.parse(raw) as PresetItem[]);
+    } catch {}
+  }, []);
+
+  // The result lands where the visitor is looking: when a receipt appears
+  // off-screen (a phone run, or the worked sample started lower on the
+  // page), the page brings it into view; a receipt already beside the
+  // controls does not move the page.
+  useEffect(() => {
+    if (!finished) return;
+    const node = receiptRef.current;
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
+    if (rect.top < 96) {
+      window.scrollBy({ top: rect.top - 96, behavior });
+    } else if (rect.top > window.innerHeight * 0.45) {
+      window.scrollBy({ top: rect.top - window.innerHeight * 0.3, behavior });
+    }
+  }, [finished]);
+
   const resetResult = useCallback(() => {
     if (resultUrlRef.current) {
       URL.revokeObjectURL(resultUrlRef.current);
@@ -128,10 +235,11 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   }, []);
 
   const readFile = useCallback(
-    async (file: File) => {
+    async (file: File, keep?: boolean) => {
       const id = ++revision.current;
-      resetResult();
+      if (!keep) resetResult();
       setFileInfo(null);
+      fileInfoRef.current = null;
       imageRef.current = null;
       sourceRef.current = null;
       setState("idle");
@@ -139,12 +247,12 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
       objectUrlRef.current = null;
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
-        setFileError({ title: s.errNotImage, hint: s.errNotImageHint });
-        return;
+        setFileError({ title: s.errNotImage, hint: s.errNotImageHint, reason: "not-image" });
+        return false;
       }
-      if (file.size > MAX_BYTES) {
-        setFileError({ title: s.errTooLarge, hint: s.errTooLargeHint });
-        return;
+      if (file.size > (plan.paid ? PRO_MAX_BYTES : FREE_MAX_BYTES)) {
+        setFileError({ title: s.errTooLarge, hint: s.errTooLargeHint, reason: "too-large" });
+        return false;
       }
       const url = URL.createObjectURL(file);
       objectUrlRef.current = url;
@@ -155,24 +263,27 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         if (id !== revision.current) return;
         imageRef.current = img;
         sourceRef.current = file;
-        setFileInfo({ name: file.name, type: file.type, width: img.naturalWidth, height: img.naturalHeight, bytes: file.size });
+        const loadedInfo = { name: file.name, type: file.type, width: img.naturalWidth, height: img.naturalHeight, bytes: file.size };
+        fileInfoRef.current = loadedInfo;
+        setFileInfo(loadedInfo);
         setState("ready");
+        return true;
       } catch {
         if (id !== revision.current) return;
         URL.revokeObjectURL(url);
         objectUrlRef.current = null;
-        setFileError({ title: s.errUnreadable, hint: s.errUnreadableHint });
+        setFileError({ title: s.errUnreadable, hint: s.errUnreadableHint, reason: "unreadable" });
       }
     },
-    [resetResult, s],
+    [resetResult, s, plan],
   );
 
   const onInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    // The chosen file stays on the input (the file it holds is what the visitor
-    // picked); the value is cleared when the picker is opened again, so picking
-    // the same file a second time still fires a change.
-    const file = event.target.files?.[0];
-    if (file) readFile(file);
+    // The chosen files stay on the input (they are what the visitor picked);
+    // the value is cleared when the picker is opened again, so picking the
+    // same file a second time still fires a change.
+    const files = Array.from(event.target.files ?? []);
+    if (files.length) takeFiles(files);
   };
 
   const openPicker = () => {
@@ -184,16 +295,49 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
   };
 
   const useSample = async () => {
+    const sampleUrl = sampleSrc ?? "/images/portrait-input.jpg";
     const id = ++revision.current;
     try {
-      const response = await fetch("/images/portrait-input.jpg", { cache: "force-cache", signal: AbortSignal.timeout(JOB_DEADLINE) });
+      const response = await fetch(sampleUrl, { cache: "force-cache", signal: AbortSignal.timeout(JOB_DEADLINE) });
       if (!response.ok) throw new Error("sample");
       const blob = await response.blob();
-      if (id === revision.current) await readFile(new File([blob], "sample-portrait.jpg", { type: "image/jpeg" }));
+      if (id === revision.current) await readFile(new File([blob], sampleUrl.split("/").pop() ?? "portrait-input.jpg", { type: "image/jpeg" }));
     } catch {
       if (id !== revision.current) return;
-      setFileError({ title: s.errUnreadable, hint: s.errUnreadableHint });
+      setFileError({ title: s.errUnreadable, hint: s.errUnreadableHint, reason: "sample-unreadable" });
     }
+  };
+
+  // What arrives at the picker, inside the visitor's plan: Free holds one
+  // image per task and answers a second one right here (never silently); a
+  // paid plan queues up to its batch size into one task.
+  const takeFiles = (files: File[]) => {
+    if (!files.length) return;
+    if (!plan.paid) {
+      const single = files[0];
+      if (files.length > 1 || finished) {
+        setShowLimitCard(true);
+        setLimitExtra(Math.max(1, files.length - 1));
+        setPendingFile(files.length > 1 ? null : single);
+        if (files.length === 1) return;
+        void readFile(single);
+        return;
+      }
+      setShowLimitCard(false);
+      setPendingFile(null);
+      void readFile(single);
+      return;
+    }
+    const queue = files.slice(0, plan.perTask);
+    const dropped = files.length - queue.length;
+    setShowLimitCard(false);
+    setPendingFile(null);
+    setBatchNote(dropped > 0 ? s.batchTooMany.replace("{n}", String(dropped)).replace("{m}", String(plan.perTask)) : null);
+    if (queue.length === 1) {
+      void readFile(queue[0]);
+      return;
+    }
+    void runQueue(queue);
   };
 
   const pickFormat = (sourceType: string): { mime: string; label: string; ext: string } => {
@@ -214,25 +358,68 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
     return choose(sourceType);
   };
 
-  const run = async () => {
+  const processCurrent = async (preset?: { kb?: string; claim?: boolean; index?: number; total?: number; keepPrevious?: boolean }): Promise<Finished | "quota" | null> => {
     const img = imageRef.current;
     const source = sourceRef.current;
-    if (!img || !source || !fileInfo) {
+    const info = fileInfoRef.current;
+    if (!img || !source || !info) {
       fileInputRef.current?.focus();
-      return;
+      return null;
     }
-    const kb = parseFloat(kbTarget) || 0;
-    const wantW = Math.round(parseFloat(widthTarget) || 0);
-    const wantH = Math.round(parseFloat(heightTarget) || 0);
+    const kbRaw = preset?.kb ?? kbTarget;
+    const kbTyped = kbRaw.trim() !== "";
+    const wantWTyped = widthTarget.trim() !== "";
+    const wantHTyped = heightTarget.trim() !== "";
+    const kb = kbTyped ? parseFloat(kbRaw) || 0 : 0;
+    const wantW = wantWTyped ? Math.round(parseFloat(widthTarget) || 0) : 0;
+    const wantH = wantHTyped ? Math.round(parseFloat(heightTarget) || 0) : 0;
     const kbBytes = Math.max(0, Math.round(kb * 1024));
+    // A typed target below 1 is a mistyped floor, not "no target": answer with
+    // an error by the control that caused it and keep the file already chosen.
+    if ((kbTyped && kb < 1) || (wantWTyped && wantW < 1) || (wantHTyped && wantH < 1)) {
+      resetResult();
+      setRunError({ title: s.errTargetMin, hint: s.errTargetMinHint, reason: "target-too-small" });
+      return null;
+    }
     const id = revision.current;
-    const target = pickFormat(fileInfo.type);
+    const target = pickFormat(info.type);
+
+    // A paid report is metered before the work: the claim names this one
+    // image, and a 429 answer pauses the queue until the month renews. A
+    // meter that cannot be reached never stops the visitor's own file.
+    if (preset?.claim && plan.paid) {
+      try {
+        const requestId = typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `r-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const claimResponse = await fetch("/api/pay/report/claim", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ requestId }),
+          signal: AbortSignal.timeout(8000),
+        });
+        const claimData = (await claimResponse.json().catch(() => null)) as { resets_at?: string; remaining?: number } | null;
+        if (claimResponse.status === 429) {
+          setQuotaStop({ resetsAt: String(claimData?.resets_at ?? plan.resetsAt ?? "") });
+          setState("ready");
+          return "quota";
+        }
+        if (claimResponse.ok && claimData && typeof claimData.remaining === "number") {
+          const remaining = Math.max(0, Math.round(claimData.remaining));
+          setPlan((previous) => ({ ...previous, remaining }));
+        }
+      } catch {}
+    }
 
     setRunError(null);
-    resetResult();
+    if (preset?.keepPrevious) {
+      setFinished(null);
+      setProgress(0);
+    } else {
+      resetResult();
+    }
     setState("working");
     setStage(s.stageReading);
     setProgress(8);
+    if (preset?.index && preset?.total) setStage(s.batchStage.replace("{n}", String(preset.index)).replace("{m}", String(preset.total)));
 
     try {
       // Both sides typed is the exact box a form demands; one typed side is a
@@ -268,7 +455,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         setProgress(16 + pass * 8);
       };
       let output = await renderInWorker(source, options, onPass);
-      if (id !== revision.current) return;
+      if (id !== revision.current) return null;
       if (!output) {
         // Old browsers without worker canvas still use one bounded draw.
         const canvas = document.createElement("canvas");
@@ -294,7 +481,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           canvas.width = canvas.height = 0;
         }
       }
-      if (id !== revision.current) return;
+      if (id !== revision.current) return null;
       const { blob } = output;
       width = output.width;
       height = output.height;
@@ -302,9 +489,18 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
 
       const rows: Verdict[] = [];
       if (kbBytes) {
+        // Both kilobyte readings a form may use, each with its own verdict:
+        // the decimal reading (1 KB = 1,000 bytes) and the binary one (1,024).
+        const out = blob.size.toLocaleString("en-US");
+        const decimalFloor = Math.round(kb * 1000);
         rows.push({
-          label: s.weight,
-          value: `${blob.size.toLocaleString("en-US")} bytes (${formatSize(blob.size)})`,
+          label: `${s.weight} · ${s.floorDecimal}`,
+          value: `${decimalFloor.toLocaleString("en-US")} ${s.bytesWord} — ${out} ${s.bytesWord} ${s.outWord}`,
+          pass: blob.size >= decimalFloor,
+        });
+        rows.push({
+          label: `${s.weight} · ${s.floorBinary}`,
+          value: `${kbBytes.toLocaleString("en-US")} ${s.bytesWord} — ${out} ${s.bytesWord} ${s.outWord}`,
           pass: blob.size >= kbBytes,
         });
       }
@@ -322,12 +518,12 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
       }
 
       const targetParts: string[] = [];
-      if (kbBytes) targetParts.push(`Minimum ${kb} KB`);
+      if (kbBytes) targetParts.push(`${s.targetMinimum} ${kb} KB`);
       if (wantW && wantH) targetParts.push(formatDims(wantW, wantH));
-      else if (wantW) targetParts.push(`At least ${wantW} px wide`);
-      else if (wantH) targetParts.push(`At least ${wantH} px tall`);
+      else if (wantW) targetParts.push(`${s.atLeast} ${wantW} ${s.pxWide}`);
+      else if (wantH) targetParts.push(`${s.atLeast} ${wantH} ${s.pxTall}`);
       if (format !== "same") targetParts.push(target.label);
-      const noTargetText = "No target typed, so the file was re-encoded at its own size";
+      const noTargetText = s.noTargetText;
       const outSize = formatSize(blob.size);
       const ratio = kbBytes ? Math.min(1, blob.size / kbBytes) : 1;
 
@@ -335,27 +531,97 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
       const url = URL.createObjectURL(blob);
       resultUrlRef.current = url;
 
-      setFinished({
+      const done: Finished = {
         url,
         bytes: blob.size,
         width,
         height,
         formatLabel: target.label,
         extension: target.ext,
-        fileName: `${baseName(fileInfo.name)}-${width}x${height}.${target.ext}`,
+        fileName: `${baseName(info.name)}-${width}x${height}.${target.ext}`,
         rows,
         sizeText: outSize,
         targetText: targetParts.length ? targetParts.join(" · ") : noTargetText,
         share: ratio,
-        minLabel: kbBytes ? `Minimum ${kb} KB` : `${formatDims(width, height)}`,
-      });
+        minLabel: kbBytes ? `${s.targetMinimum} ${kb} KB` : `${formatDims(width, height)}`,
+      };
+      setFinished(done);
       setProgress(100);
       setState("result");
+      return done;
     } catch {
-      if (id !== revision.current) return;
-      setRunError({ title: s.errProcess, hint: s.errProcessHint });
+      if (id !== revision.current) return null;
+      setRunError({ title: s.errProcess, hint: s.errProcessHint, reason: "process-failed" });
       setState("ready");
+      return null;
     }
+  };
+
+  const run = (preset?: { kb?: string }) => processCurrent({ kb: preset?.kb, claim: true });
+
+  // A paid batch: one task, up to the plan's images per task, each metered
+  // before it runs; earlier results stay downloadable as later ones finish.
+  const runQueue = async (files: File[]) => {
+    const rows: BatchRow[] = [];
+    setBatch({ total: files.length, done: 0, rows: [] });
+    setQuotaStop(null);
+    for (let index = 0; index < files.length; index++) {
+      setBatch((current) => (current ? { ...current, done: index, rows: [...rows] } : current));
+      const loaded = await readFile(files[index], index > 0);
+      if (!loaded) continue;
+      const outcome = await processCurrent({ claim: true, index: index + 1, total: files.length, keepPrevious: index > 0 });
+      if (outcome === "quota") break;
+      if (outcome) {
+        rows.push({
+          name: outcome.fileName,
+          sizeText: outcome.sizeText,
+          passAll: outcome.rows.every((row) => row.pass),
+          url: outcome.url,
+          fileName: outcome.fileName,
+          extension: outcome.extension,
+        });
+        setBatch((current) => (current ? { ...current, done: index + 1, rows: [...rows] } : current));
+      }
+    }
+    setBatch((current) => (current ? { ...current, done: Math.max(current.done, rows.length) } : current));
+  };
+
+  const persistPresets = (next: PresetItem[]) => {
+    setPresets(next);
+    try {
+      window.localStorage.setItem("iis-presets", JSON.stringify(next));
+    } catch {}
+  };
+
+  const savePreset = () => {
+    const parts: string[] = [];
+    if (kbTarget.trim()) parts.push(`${kbTarget.trim()} KB`);
+    if (widthTarget.trim()) parts.push(`${widthTarget.trim()} px wide`);
+    if (heightTarget.trim()) parts.push(`${heightTarget.trim()} px tall`);
+    if (format !== "same") parts.push(format.toUpperCase());
+    if (!parts.length) {
+      setPresetNote(s.presetEmpty);
+      return;
+    }
+    if (presets.length >= PRO_PRESET_SLOTS) {
+      setPresetNote(s.presetFull);
+      return;
+    }
+    const name = parts.join(" · ");
+    persistPresets([...presets.filter((item) => item.name !== name), { name, kb: kbTarget, width: widthTarget, height: heightTarget, format }]);
+    setPresetNote(null);
+  };
+
+  const applyPreset = (preset: PresetItem) => {
+    setKbTarget(preset.kb);
+    setWidthTarget(preset.width);
+    setHeightTarget(preset.height);
+    setFormat(preset.format);
+    setPresetNote(null);
+  };
+
+  const removePreset = (name: string) => {
+    persistPresets(presets.filter((item) => item.name !== name));
   };
 
   const onPrimary = () => {
@@ -367,15 +633,38 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
     void run();
   };
 
+  // The worked receipt on the page hands this exact job to the tool: the
+  // sample portrait and the target its numbers were measured at, so a visitor
+  // can reproduce the sample on the real engine and then edit or undo freely.
+  useEffect(() => {
+    const onSampleRun = () => {
+      void (async () => {
+        await useSample();
+        // The worked example stays out of every count: it claims no report.
+        await processCurrent({ claim: false });
+      })();
+    };
+    window.addEventListener("iis:sample-run", onSampleRun);
+    return () => window.removeEventListener("iis:sample-run", onSampleRun);
+  });
+
   const startOver = () => {
     revision.current++;
     sourceRef.current = null;
     if (fileInputRef.current) fileInputRef.current.value = "";
     resetResult();
     setFileInfo(null);
+    fileInfoRef.current = null;
     imageRef.current = null;
     setFileError(null);
+    setBatch(null);
+    setShowLimitCard(false);
+    setQuotaStop(null);
+    setBatchNote(null);
     setState("idle");
+    const held = pendingFile;
+    setPendingFile(null);
+    if (held) void readFile(held);
     window.requestAnimationFrame(() => fileInputRef.current?.focus());
   };
 
@@ -386,6 +675,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
       data-capability="raise-image-size"
       data-operation="raise-image-size"
       data-state={fileError || runError ? "error" : state}
+      data-task-reason={fileError?.reason ?? runError?.reason}
     >
       <div
         className={`iis-drop ss-drop${dragOver ? " is-over" : ""}${fileError ? " is-error" : ""}`}
@@ -397,8 +687,8 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         onDrop={(event) => {
           event.preventDefault();
           setDragOver(false);
-          const dropped = event.dataTransfer?.files?.[0];
-          if (dropped) readFile(dropped);
+          const dropped = Array.from(event.dataTransfer?.files ?? []);
+          if (dropped.length) takeFiles(dropped);
         }}
       >
         <input
@@ -432,6 +722,21 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           </div>
         ) : null}
       </div>
+
+      {showLimitCard ? (
+        <div className="iis-limit">
+          <LimitCard
+            offer={ENTRY_OFFER}
+            title={limitExtra > 1 ? s.limitCardTitleMulti.replace("{n}", String(limitExtra)) : s.limitCardTitle}
+            limit={{ free: 1, paid: PRO_IMAGES_PER_TASK, unit: "images per task" }}
+            freeLabel={s.planFree}
+            paidLabel={s.planPro}
+            formatValue={(value) => `${value} image${value === 1 ? "" : "s"} per task`}
+            workaround={pendingFile ? s.limitCardWorkaroundHold : s.limitCardWorkaround}
+            id="iis-limit"
+          />
+        </div>
+      ) : null}
 
       <div className="iis-file">
         <span className="iis-file-name">{fileInfo?.name}</span>
@@ -506,12 +811,47 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
               <option value="webp">{s.formatWebp}</option>
             </select>
           </label>
+          <div className="iis-presets">
+            {plan.paid ? (
+              <>
+                <button type="button" className="iis-preset-save" onClick={savePreset}>
+                  {s.presetSave}
+                </button>
+                {presetNote ? (
+                  <p className="iis-preset-note" role="status">
+                    {presetNote}
+                  </p>
+                ) : null}
+                {presets.length ? (
+                  <ul className="iis-preset-list">
+                    {presets.map((preset) => (
+                      <li className="iis-preset-item" key={preset.name}>
+                        <button type="button" className="iis-preset-apply" onClick={() => applyPreset(preset)}>
+                          {preset.name}
+                        </button>
+                        <button
+                          type="button"
+                          className="iis-preset-remove"
+                          aria-label={`${s.presetRemove}: ${preset.name}`}
+                          onClick={() => removePreset(preset.name)}
+                        >
+                          ×
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            ) : (
+              <p className="iis-preset-hint">{s.presetHintFree}</p>
+            )}
+          </div>
         </div>
         <p className="iis-sample-line">
           <button type="button" className="iis-sample" onClick={() => void useSample()}>
-            {s.samplePortrait}
+            {sampleLabel ?? s.samplePortrait}
           </button>
-          <span className="iis-sample-hint">{s.samplePortraitHint}</span>
+          <span className="iis-sample-hint">{sampleHint ?? s.samplePortraitHint}</span>
         </p>
       </details>
 
@@ -530,6 +870,31 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         <span className="iis-l-work">{s.runWorking}</span>
       </button>
 
+      {plan.paid ? (
+        <p className="iis-plan-badge">
+          {s.planBadgePro} · {s.planBadgeRemaining.replace("{n}", String(plan.remaining ?? 0)).replace("{m}", String(plan.perMonth || 300))}
+        </p>
+      ) : null}
+      {batchNote ? <p className="iis-batch-note">{batchNote}</p> : null}
+      {quotaStop ? (
+        <div className="iis-quota" role="alert" data-task-reason="quota-exhausted">
+          <p className="iis-quota-line">
+            <strong>{s.quotaTitle}</strong>{" "}
+            {s.quotaBody
+              .replace(
+                "{date}",
+                quotaStop.resetsAt && !Number.isNaN(Date.parse(quotaStop.resetsAt))
+                  ? new Date(quotaStop.resetsAt).toLocaleDateString("en-US", { month: "long", day: "numeric" })
+                  : s.quotaWhenRenews,
+              )
+              .replace("{m}", String(plan.perMonth || 300))}
+          </p>
+          <a className="iis-quota-link" href="/api/pay/portal">
+            {s.manageBilling}
+          </a>
+        </div>
+      ) : null}
+
       <div className="iis-work" role="status" aria-live="polite">
         <p className="iis-work-title">{stage}</p>
         <div className="iis-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={stage}>
@@ -545,7 +910,7 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
         </p>
       ) : null}
 
-      <div className="iis-receipt" data-tool-output={finished ? "result" : undefined} aria-live="polite">
+      <div ref={receiptRef} className="iis-receipt" data-tool-output={finished ? "result" : undefined} aria-live="polite">
         <div className="iis-receipt-head">
           <span>{fileInfo?.name}</span>
           <span>{finished?.formatLabel}</span>
@@ -583,6 +948,42 @@ export default function ImageSizeTool({ strings: s }: { strings: UiStrings }) {
           {s.again}
         </button>
       </div>
+
+      {finished && !plan.paid && !showLimitCard ? (
+        <OfferCard
+          offer={ENTRY_OFFER}
+          title={s.offerResultTitle}
+          bullets={s.offerResultBullets}
+          workaround={s.offerResultWorkaround}
+        />
+      ) : null}
+
+      {batch && batch.rows.length ? (
+        <div className="iis-batch" data-tool-output={batch.done >= batch.total ? "result" : undefined}>
+          <p className="iis-batch-line" role="status">
+            {batch.done >= batch.total
+              ? s.batchDone.replace("{n}", String(batch.rows.length)).replace("{m}", String(batch.total))
+              : s.batchProgress.replace("{n}", String(batch.done + 1)).replace("{m}", String(batch.total))}
+          </p>
+          <ul className="iis-batch-rows">
+            {batch.rows.map((row, index) => (
+              <li className="iis-batch-row" key={`${row.fileName}-${index}`}>
+                <span className="iis-batch-name">{row.name}</span>
+                <span className="iis-batch-size">{row.sizeText}</span>
+                <span className={`iis-verdict${row.passAll ? "" : " is-fail"}`}>{row.passAll ? s.pass : s.fail}</span>
+                <a
+                  className="iis-batch-get"
+                  href={row.url}
+                  download={row.fileName}
+                  onClick={() => track("export", { format: row.extension, batch: "true" })}
+                >
+                  {s.download}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
 
     </div>

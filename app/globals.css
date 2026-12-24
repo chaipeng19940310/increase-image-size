@@ -48,6 +48,39 @@
   --measure: 660px;
   --measure-note: 580px;
   --measure-head: 44rem;
+  /* Aliases for the earlier variable names the pages and the kit still use,
+     mapped onto the receipt palette the recipe sets (recipe-styles.ts):
+     pale sage counter, bright paper slip, deep moss field and ink stamps. */
+  --ink: var(--text);
+  --paper: var(--surface);
+  --text-muted: var(--muted);
+  --surface-alt: #e7ebe2;
+  --surface-2: #e7ebe2;
+  --surface-3: #dde4d9;
+  --accent-hover: #184b35;
+  --accent-press: #123d2b;
+  --accent-ink: var(--on-accent);
+  --accent-soft: #dce7e0;
+  --accent-line: var(--accent);
+  --on-accent-soft: #d7e2da;
+  --secondary-ink: var(--on-secondary);
+  --secondary-soft: #eef2da;
+  --secondary-line: var(--secondary);
+  --line-strong: var(--line);
+  --ok: var(--accent);
+  --ok-ink: var(--accent);
+  --ok-soft: #dce7e0;
+  --ok-line: var(--accent);
+  --warn: #8a6a1f;
+  --warn-ink: #8a6a1f;
+  --warn-soft: #f1e8d3;
+  --warn-line: #8a6a1f;
+  --bad: #8a3b32;
+  --bad-ink: #8a3b32;
+  --bad-soft: #f2e2de;
+  --bad-line: #8a3b32;
+  --fail: #8a3b32;
+  --fail-soft: #f2e2de;
 }
 
 html {
@@ -82,7 +115,7 @@ h3 {
 }
 
 h2 {
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: 1.625rem;
   line-height: 1.16;
   margin: 0 0 12px;
 }
@@ -262,6 +295,12 @@ h3 {
 
 .ss-hero {
   padding: 0;
+  /* the moss band runs edge to edge: the hero takes the layout kit's full
+     column (main's grid), the bright paper slip sits on it inside the wrap */
+  grid-column: full;
+  /* the counter's moss field: the tool's bright paper slip sits on it */
+  background: var(--field);
+  color: var(--field-ink);
 }
 
 .ss-hero-inner {
@@ -277,9 +316,10 @@ h3 {
 }
 
 .ss-hero h1 {
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-size: 2.5rem;
   line-height: 1.06;
   margin: 0 0 10px;
+  color: var(--field-ink);
 }
 
 .ss-hero-lead {
@@ -287,6 +327,8 @@ h3 {
   line-height: 1.55;
   margin: 0;
   max-width: 58ch;
+  /* small print on the moss field, a solid tone so it always reads */
+  color: #c9d3cb;
 }
 
 .ss-tool {
@@ -326,7 +368,7 @@ h3 {
   padding: 10px 12px;
   border: 2px solid var(--line-strong);
   border-radius: var(--radius-control);
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font: inherit;
   font-size: 0.9375rem;
@@ -368,6 +410,31 @@ select.ss-field-control {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent-line);
+  border-radius: var(--radius-control);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ss-drop .iis-choose:hover {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.ss-drop .iis-choose:active {
+  color: var(--accent-press);
+  border-color: var(--accent-hover);
+}
+
+.ss-drop .iis-choose:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .iis-err-action {
@@ -377,6 +444,50 @@ select.ss-field-control {
 
 .iis-choose-quiet {
   border-width: 2px;
+}
+
+/* The file row's "Change" action: a quiet underlined link, like the sample
+   action beside the drop zone. */
+.iis-change {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  min-height: 44px;
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.iis-change:hover {
+  color: var(--accent-hover);
+}
+
+.iis-change:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Contact: the message form leads the page, centred in one quiet panel. */
+.page-hero-cta {
+  margin-top: 18px;
+  font-size: 1rem;
+}
+
+.page-hero-cta a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-panel {
+  max-width: 640px;
+  margin: 0 auto;
 }
 
 .ss-tool > .iis-file {
@@ -443,8 +554,8 @@ html[data-state="working"] .iis-sample-line {
 .iis-run-err {
   margin: 0;
   border: 2px solid var(--fail);
-  background: #FBECE8;
-  color: #7C231A;
+  background: var(--bad-soft);
+  color: var(--bad-ink);
   border-radius: var(--radius-control);
   padding: 10px 12px;
   font-size: 0.9375rem;
@@ -765,7 +876,7 @@ main li {
 }
 
 .closing h2 {
-  color: #F6FAF2;
+  color: var(--on-accent);
   margin: 0 0 6px;
 }
 
@@ -776,7 +887,7 @@ main li {
 }
 
 .closing .ss-primary {
-  background: #F6FAF2;
+  background: var(--surface);
   color: var(--accent-press);
   min-width: 0;
   padding: 0 22px;
@@ -787,7 +898,7 @@ main li {
 }
 
 .closing .ss-primary:hover {
-  background: #ffffff;
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent));
 }
 
 /* ---------- plain content pages (about, contact) ---------- */
@@ -806,7 +917,7 @@ main li {
 
 .page-hero h1 {
   margin: 0;
-  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-size: 2.5rem;
   line-height: 1.1;
   max-width: 24ch;
 }
@@ -838,7 +949,7 @@ main li {
 }
 
 .guide-hero h1 {
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: 2.5rem;
   line-height: 1.1;
   margin: 0;
   max-width: 24ch;
@@ -931,7 +1042,7 @@ main li {
 .price-card.is-featured h2,
 .price-card.is-featured .price-figure,
 .price-card.is-featured .price-terms {
-  color: #F6FAF2;
+  color: var(--field-ink);
 }
 
 .price-card.is-featured ul,
@@ -989,7 +1100,7 @@ main li {
 }
 
 .price-card.is-featured li::before {
-  color: #F6FAF2;
+  color: var(--field-ink);
 }
 
 .plan-badge {
@@ -1014,7 +1125,7 @@ main li {
 }
 
 .price-card.is-featured .ss-primary {
-  background: #F6FAF2;
+  background: var(--surface);
   color: var(--accent-press);
 }
 
@@ -1026,8 +1137,8 @@ main li {
 
 .price-card.is-featured .price-secondary {
   background: transparent;
-  color: #F6FAF2;
-  border-color: var(--on-accent-soft);
+  color: var(--field-ink);
+  border-color: #c9d3cb;
 }
 
 /* ---------- contact ---------- */
@@ -1062,6 +1173,13 @@ main li {
   font-size: 0.9375rem;
 }
 
+.contact-form .field-hint {
+  display: block;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
 .contact-form input,
 .contact-form textarea {
   width: 100%;
@@ -1069,7 +1187,7 @@ main li {
   padding: 10px 12px;
   border: 2px solid var(--line-strong);
   border-radius: var(--radius-control);
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font: inherit;
   font-size: 1rem;
@@ -1113,7 +1231,7 @@ main li {
 
 .legal-hero h1 {
   margin: 0;
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-size: 2.5rem;
 }
 
 .legal-hero p {
@@ -1180,7 +1298,9 @@ main li {
 /* ---------- footer ---------- */
 
 .site-footer {
-  background: var(--surface-alt);
+  /* the counter's dark edge: the moss field grounds the page */
+  background: var(--field);
+  color: var(--field-ink);
   padding: 44px 0 26px;
   margin-top: var(--seam);
 }
@@ -1200,14 +1320,14 @@ main li {
 .footer-brand p {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--muted);
+  color: #c9d3cb;
   max-width: 34ch;
 }
 
 .footer-group h2 {
   font-size: 0.875rem;
   margin: 0 0 8px;
-  color: var(--text);
+  color: var(--field-ink);
 }
 
 .footer-group ul {
@@ -1222,25 +1342,25 @@ main li {
   display: inline-flex;
   align-items: center;
   min-height: 34px;
-  color: var(--muted);
+  color: #c9d3cb;
   text-decoration: none;
   font-size: 0.9375rem;
   margin-right: 14px;
 }
 
 .footer-group a:hover {
-  color: var(--accent);
+  color: var(--field-ink);
   text-decoration: underline;
 }
 
 .footer-note {
   margin: 28px 0 0;
   font-size: 0.8125rem;
-  color: var(--muted);
+  color: #c9d3cb;
 }
 
 .footer-note a {
-  color: var(--muted);
+  color: #c9d3cb;
 }
 
 /* ---------- phone ---------- */
@@ -1248,6 +1368,13 @@ main li {
 @media (max-width: 760px) {
   :root {
     --seam: 48px;
+  }
+
+  .ss-hero h1,
+  .page-hero h1,
+  .guide-hero h1,
+  .pricing-hero h1 {
+    font-size: 1.75rem;
   }
 
   .section-grid,
@@ -1315,7 +1442,7 @@ main li {
 
 /* Pricing page ------------------------------------------------------- */
 .pricing-hero{background:var(--surface-alt);padding:64px 0 8px}
-.pricing-hero h1{max-width:24ch;margin:0 0 16px;font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.1}
+.pricing-hero h1{max-width:24ch;margin:0 0 16px;font-size:2.5rem;line-height:1.1}
 .pricing-lead{max-width:62ch;margin:0 0 28px}
 .billing-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2,#eef2f4)}
 .billing-option{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
@@ -1349,6 +1476,7 @@ main li {
 }
 @media (max-width:760px){
   .pricing-hero{padding:36px 0 0}
+  .pricing-hero h1{font-size:1.75rem}
   .pricing-grid{grid-template-columns:1fr}
   .plan-card{padding:22px}
   .plan-price-amount{font-size:38px}
@@ -1365,8 +1493,8 @@ main li {
 }
 
 .ss-hero h1 {
-  font-size: clamp(1.7rem, 2.7vw, 2.4rem);
-  line-height: 1.1;
+  /* the type scale's literal h1 step (40px) holds here; the phone step is
+     re-set in the max-width 760px block below */
   margin: 0 0 8px;
   text-wrap: balance;
 }
@@ -1412,7 +1540,7 @@ main li {
   padding: 9px 12px;
   border: 2px solid var(--line-strong);
   border-radius: var(--radius-control);
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   font: inherit;
   font-size: 0.9375rem;
@@ -1449,6 +1577,72 @@ select.iis-field-control {
 .iis-more-body {
   grid-template-columns: minmax(0, 1fr);
   margin-block-start: 10px;
+}
+
+/* "More options" is a disclosure, not a heading: it reads as a control, with
+   a chevron that turns as it opens. */
+.ss-tool-more {
+  margin-top: 14px;
+}
+
+.ss-tool-more summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.ss-tool-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ss-tool-more summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.ss-tool-more[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 3px;
+}
+
+.ss-tool-more summary:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ss-tool-more summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Not-ready primary keeps its shape and hue but reads: the recipe's grey
+   fill measured 2.9:1 (the live check's text-invisible finding); the paper
+   fill with deep moss ink is the palette's own not-ready look at 9.4:1. */
+.ss-primary[aria-disabled="true"],
+.ss-tool .ss-primary[aria-disabled="true"] {
+  background: #DCE7E0;
+  border-color: #DCE7E0;
+  color: #223C30;
+}
+.ss-primary[aria-disabled="true"]:hover,
+.ss-tool .ss-primary[aria-disabled="true"]:hover {
+  background: #CFDCCF;
 }
 
 .iis-run {
@@ -1559,3 +1753,356 @@ main .lead a {
 .consent-link:active {
   background: color-mix(in srgb, var(--text-muted) 22%, transparent);
 }
+
+/* ---------- the receipt docket (the tool's artefact) ---------- */
+
+.iis-receipt {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.iis-receipt-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.iis-figure-big {
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.iis-figure-sub {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.iis-rail {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.iis-rail-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.iis-rail-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text);
+}
+
+.iis-rail-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.iis-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.iis-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 3px;
+  align-items: center;
+  padding: 9px 0;
+}
+
+/* rows separated by spacing alone — no rules between the docket's rows */
+
+.iis-row-label {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.iis-row-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.iis-verdict {
+  justify-self: start;
+  padding: 1px 8px;
+  border: 2px solid var(--ok-line);
+  border-radius: 3px;
+  color: var(--ok-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+.iis-verdict.is-fail {
+  border-color: var(--bad-line);
+  color: var(--bad-ink);
+}
+
+.iis-download {
+  margin-top: 4px;
+}
+
+/* ---------- the slip: controls left, receipt right, on wide screens ---------- */
+
+@media (min-width: 901px) {
+  .ss-tool[data-state="working"],
+  .ss-tool[data-state="result"] {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .ss-tool[data-state="working"] > .iis-drop,
+  .ss-tool[data-state="working"] > .iis-file,
+  .ss-tool[data-state="working"] > .iis-fields,
+  .ss-tool[data-state="working"] > .ss-tool-more,
+  .ss-tool[data-state="working"] > .iis-run,
+  .ss-tool[data-state="working"] > .iis-run-err,
+  .ss-tool[data-state="result"] > .iis-drop,
+  .ss-tool[data-state="result"] > .iis-file,
+  .ss-tool[data-state="result"] > .iis-fields,
+  .ss-tool[data-state="result"] > .ss-tool-more,
+  .ss-tool[data-state="result"] > .iis-run,
+  .ss-tool[data-state="result"] > .iis-run-err {
+    grid-column: 1;
+  }
+
+  /* progress and the receipt land in the same right-hand slot: the receipt
+     is where the result will be, so the wait happens where it ends */
+  .ss-tool[data-state="working"] > .iis-work,
+  .ss-tool[data-state="result"] > .iis-receipt {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+  }
+}
+
+/* ---------- the worked receipt sample (what-the-receipt-shows) ---------- */
+
+.receipt-sample {
+  display: grid;
+  gap: 14px;
+}
+
+.receipt-sample-figure {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin: 0;
+}
+
+.receipt-sample-figure img {
+  width: 108px;
+  height: auto;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  display: block;
+}
+
+.receipt-sample-figure figcaption {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.receipt-sample-cta {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+}
+
+.receipt-sample-cta:hover {
+  background: color-mix(in srgb, var(--accent-soft) 80%, var(--accent) 20%);
+}
+
+.receipt-sample-cta:active {
+  background: color-mix(in srgb, var(--accent-soft) 62%, var(--accent) 38%);
+}
+
+.receipt-sample-cta:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.receipt-sample-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .receipt-sample-figure {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+  .receipt-sample-figure img {
+    width: 84px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ss-hero h1 {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+}
+
+/* ==== Tool-page layout (home + tool variants), drawn on the receipt system:
+   sections separated by space only, rows aligned to one column grid. ==== */
+.tool-panel {
+  width: min(720px, 100%);
+  margin-inline: auto;
+}
+.hero-tail {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.home-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--seam-sm) 48px;
+  align-items: start;
+}
+.home-row-head h2,
+.home-prose h2 {
+  max-width: var(--measure-head);
+}
+.home-row-head .lede,
+.home-prose .lede {
+  margin-top: 14px;
+}
+.home-row-75 {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.home-row-66 {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+}
+.home-prose p,
+.home-prose li {
+  max-width: var(--measure);
+}
+.home-prose p + p {
+  margin-top: 0.75em;
+}
+.steps-plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  max-width: var(--measure);
+}
+.steps-plain li {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  column-gap: 10px;
+}
+.steps-plain li p {
+  margin: 0;
+  max-width: none;
+}
+.steps-plain-num {
+  font-weight: 650;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.point-list-plain {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.point-list-plain li {
+  margin: 0;
+  padding: 0;
+}
+.home-figure {
+  margin: 0;
+}
+.home-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+}
+.home-figure figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: var(--measure-note);
+}
+@media (max-width: 900px) {
+  .home-row-75,
+  .home-row-66 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ---------- run button: one label per state ---------- */
+
+/* One run label per state: the spans are all in the DOM, so each hides by
+   default and its own state shows it (failure returns the tool to "ready"). */
+.iis-l-idle,
+.iis-l-ready,
+.iis-l-work { display: none; }
+html[data-state="idle"] .iis-l-idle,
+.ss-tool[data-state="idle"] .iis-l-idle { display: inline; }
+html[data-state="ready"] .iis-l-ready,
+.ss-tool[data-state="ready"] .iis-l-ready { display: inline; }
+html[data-state="working"] .iis-l-work,
+.ss-tool[data-state="working"] .iis-l-work { display: inline; }
+html[data-state="result"] .iis-l-ready,
+.ss-tool[data-state="result"] .iis-l-ready { display: inline; }

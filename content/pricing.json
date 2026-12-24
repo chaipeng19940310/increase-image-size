@@ -22,7 +22,7 @@
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
-      "product": "pro-yearly",
+      "product": "pro-annual",
       "provider": "stripe"
     }
   ],
@@ -38,59 +38,73 @@
         },
         {
           "title": "Pro",
-          "body": "$9 per month. 1 image per task, 300 images per month, 10 saved presets and 300 size reports per month. Built for a season of application deadlines, billed monthly and cancellable."
+          "body": "$9 per month. 30 images per task, 300 images per month, 10 saved presets and 300 size reports per month. Built for a season of application deadlines, billed monthly and cancellable."
         },
         {
           "title": "Pro yearly",
-          "body": "$7.50 per month, billed $90 yearly — save 17% against paying monthly. The same 1 image per task, 300 images per month, 10 saved presets and 300 size reports per month, for a full year."
+          "body": "$7.50 per month, billed $90 yearly — save 17% against paying monthly. The same 30 images per task, 300 images per month, 10 saved presets and 300 size reports per month, for a full year."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One line per row, so the difference is the price and the billing period; the quotas travel with both Pro tiers. Checkout is handled by Stripe, and the refund and cancellation terms are written out before you pay.",
+      "body": "Free against Pro at the numbers that change what you can submit: batch size, monthly volume, saved presets and size reports. Checkout is handled by Stripe, and the [refund and cancellation terms](/refund/) are written out before you pay.",
       "table": {
-        "caption": "Pro monthly against Pro yearly",
+        "caption": "Free against Pro",
         "columns": [
-          "Pro monthly",
-          "Pro yearly"
+          "What you get",
+          "Free",
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
               "Price",
-              "$9 billed monthly"
+              "$0",
+              "$9 a month, or $90 a year"
             ]
           },
           {
             "cells": [
               "Images per task",
+              "1",
               "30"
             ]
           },
           {
             "cells": [
-              "Images per month",
+              "Images a month",
+              "—",
               "300"
             ]
           },
           {
             "cells": [
               "Saved presets",
+              "None",
               "10"
             ]
           },
           {
             "cells": [
-              "Size reports per month",
+              "Size reports a month",
+              "None",
               "300"
             ]
           },
           {
             "cells": [
-              "Cancellation",
-              "Anytime"
+              "Largest file",
+              "25 MB",
+              "100 MB"
+            ]
+          },
+          {
+            "cells": [
+              "Billing period",
+              "Free forever",
+              "Monthly or yearly, cancel anytime"
             ]
           }
         ]
