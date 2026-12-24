@@ -243,7 +243,7 @@
       "id": "when-a-tool-is-not-enough",
       "headingId": "limits-and-privacy",
       "title": "When the file still will not fit",
-      "body": "If a form caps the file low and the picture must stay sharp, lower the pixel dimensions rather than the quality; a 2,000-pixel photo saved as a heavily compressed JPEG looks worse than a 1,200-pixel photo saved well. If a minimum cannot be met with the pixels you have, the original is too small for that platform and a larger one is needed."
+      "body": "If a form caps the file low and the picture must stay sharp, lower the pixel dimensions rather than the quality; a 2,000-pixel photo saved as a heavily compressed JPEG looks worse than a 1,200-pixel photo saved well. If a minimum cannot be met with the pixels you have, the original is too small for that platform and a larger one is needed. If the tool's output still fails the form, [tell us](/contact/) what the notice said and we will look into it."
     }
   ],
   "faq": [
