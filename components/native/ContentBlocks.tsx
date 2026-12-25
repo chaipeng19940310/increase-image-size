@@ -130,7 +130,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
   }
   return (
     <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
-      <div className={section.id === "what-it-returns" ? "wrap ss-stack" : leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
+      <div className={section.id === "what-it-returns" ? "ss-stack" : leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
         <div className={leadWithHeading ? "section-head section-body" : "section-head"}>
           <h2 id={headingId}>{section.title}</h2>
           {leadWithHeading && lead}
@@ -162,7 +162,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
             </ol>
           ) : null}
           {section.items?.length ? (
-            <ul className="point-list">
+            <ul className={section.id === "what-it-returns" ? "step-list" : "point-list"}>
               {section.items.map((item) => (
                 <li key={item.title}>
                   <h3>{item.title}</h3>
@@ -207,10 +207,10 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
 }
 
 /** The same section without the full-width band: for guide and legal columns. */
-export function SectionProse({ section }: { section: Section }) {
+export function SectionProse({ section, region = false }: { section: Section; region?: boolean }) {
   const compareLimits = section.id === "minimum-versus-ceiling";
   return (
-    <section id={section.id} className="prose-section">
+    <section id={section.id} className={region ? "prose-section ss-region" : "prose-section"}>
       <h2 id={section.headingId}>{section.title}</h2>
       {section.body ? (
         <p>
@@ -224,7 +224,7 @@ export function SectionProse({ section }: { section: Section }) {
               <span className="step-num" aria-hidden="true">
                 {stepIndex + 1}
               </span>
-              <div>
+              <div className={section.id === "steps" ? "ss-stack" : undefined}>
                 <h3>{step.title}</h3>
                 {step.body ? (
                   <p>

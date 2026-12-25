@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Faq, FaqFigure, SectionProse, Toc, type FaqItem, type Section } from "./ContentBlocks";
-import ImageSizeTool from "./ImageSizeTool";
+import { ImageSizeTool } from "./RouteClients";
 import { ToolClosing, splitLead } from "./PageParts";
 import type { NativeRouteProps } from "./registry";
 
