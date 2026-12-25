@@ -1,7 +1,7 @@
 import { Section as LayoutSection } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import ImageSizeTool from "./ImageSizeTool";
+import { ImageSizeTool } from "./RouteClients";
 import { RichText, Faq, FaqFigure, Sections, type FaqItem, type Section } from "./ContentBlocks";
 import { ToolClosing } from "./PageParts";
 import type { DirectAnswerBlock, QuickAnswerBlock } from "@/lib/content";

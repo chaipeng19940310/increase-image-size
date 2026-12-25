@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountArea } from "@/components/AccountArea";
 import AnalyticsConsent from "@/components/site/AnalyticsConsent";
@@ -115,11 +115,28 @@ function BrandLock({ config }: { config: SiteConfig }) {
   return <BrandMark />;
 }
 
+// A slow third-party script inserted before load can hold the document open.
+function AboutTags({ config }: { config: SiteConfig }) {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const ready = () => setLoaded(true);
+    if (document.readyState === "complete") ready();
+    else window.addEventListener("load", ready, { once: true });
+    return () => window.removeEventListener("load", ready);
+  }, []);
+  if (!loaded) return null;
+  return <>
+    {config.fontLinks?.map(href => <link key={href} rel="stylesheet" href={href} />)}
+    <AnalyticsTags config={config} />
+  </>;
+}
+
 export function SiteHeader({ config, path, currentPath }: ChromeProps) {
   const [open, setOpen] = useState(false);
   const routerPath = usePathname();
   const current = normalize(currentPath || path || routerPath || "/");
   const t = uiStringsFor(config.language ?? "en");
+  const Link = current === "/about" ? "a" : NextLink;
   const nav = config.nav ?? [];
 
   useEffect(() => {
@@ -138,7 +155,7 @@ export function SiteHeader({ config, path, currentPath }: ChromeProps) {
   return (
     <header className="site-header" data-shipsite-header>
       <SiteEvents />
-      <AnalyticsTags config={config} />
+      {current === "/about" ? <AboutTags config={config} /> : <AnalyticsTags config={config} />}
       <a className="skip-link" href="#main">
         {t.skipToContent}
       </a>
@@ -207,7 +224,8 @@ export function SiteHeader({ config, path, currentPath }: ChromeProps) {
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig; path?: string; currentPath?: string }) {
+export function SiteFooter({ config, path, currentPath }: { config: SiteConfig; path?: string; currentPath?: string }) {
+  const Link = normalize(currentPath || path || "/") === "/about" ? "a" : NextLink;
   const groups = config.footerGroups ?? [];
   const t = uiStringsFor(config.language ?? "en");
   const linked = new Set<string>();
@@ -244,7 +262,7 @@ export function SiteFooter({ config }: { config: SiteConfig; path?: string; curr
               <ul>
                 {(group.links ?? []).map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
+                    {normalize(link.href) === "/about" ? <a href={link.href}>{link.label}</a> : <Link href={link.href}>{link.label}</Link>}
                   </li>
                 ))}
               </ul>

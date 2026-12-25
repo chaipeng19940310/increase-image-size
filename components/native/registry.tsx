@@ -10,7 +10,7 @@ import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { IncreaseImageSizeInKbPage } from "./IncreaseImageSizeInKbPage";
 import { IncreaseResolutionOfImagePage } from "./IncreaseResolutionOfImagePage";
-import { PricingPage } from "./PricingPage";
+import { PricingPage } from "./RouteClients";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPage } from "./RefundPage";
 import { TermsPage } from "./TermsPage";

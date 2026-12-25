@@ -28,7 +28,7 @@ export function AboutPage({ route, content, config }: NativeRouteProps) {
             <SectionProse region key={section.id} section={section} />
           ))}
         </div>
-        <ToolClosing cta={cta} />
+        <ToolClosing cta={cta} anchor="/#tool" />
       </main>
       <SiteFooter config={config} path={route.path} />
     </>
