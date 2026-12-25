@@ -25,7 +25,7 @@ export function AboutPage({ route, content, config }: NativeRouteProps) {
         </section>
         <div className="wrap about-body">
           {sections.map((section) => (
-            <SectionProse key={section.id} section={section} />
+            <SectionProse region key={section.id} section={section} />
           ))}
         </div>
         <ToolClosing cta={cta} />

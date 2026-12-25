@@ -14,7 +14,13 @@ function QuickAnswer({ data }: { data?: QuickAnswerBlock }) {
     <LayoutSection
       id={data.id ?? "how-to-increase-image-size"}
       title={data.title}
-      aside={data.example ? <p className="lede"><RichText text={data.example} /></p> : null}
+      aside={data.example ? (
+        <div className="ss-stack">
+          {data.example.split(/(?<=\.) (?=[A-Z])/).map(sentence => (
+            <p className="lede" key={sentence}><RichText text={sentence} /></p>
+          ))}
+        </div>
+      ) : null}
     >
       <ol className="step-list">
         {steps.map((step, index) => (
@@ -22,7 +28,9 @@ function QuickAnswer({ data }: { data?: QuickAnswerBlock }) {
             <span className="step-num" aria-hidden="true">{index + 1}</span>
             <div>
               <h3>{step.title}</h3>
-              <p><RichText text={step.body} /></p>
+              {step.body.split(/(?<=\.) (?=[A-Z])/).map((sentence, i) => (
+                <p className={i ? "detail-text" : undefined} key={sentence}><RichText text={sentence} /></p>
+              ))}
             </div>
           </li>
         ))}
