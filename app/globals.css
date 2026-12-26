@@ -1142,6 +1142,15 @@ main li {
   padding-bottom: var(--seam);
 }
 
+/* The legal column is one measure wide, so its card grids keep one card per
+   row there: in two columns a card's text runs about 32 characters a line,
+   under the site's 45-character floor. Outside the column they keep their
+   columns. */
+.legal-body .point-list,
+.legal-body .ss-cards[data-columns] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* About and Contact prose read at the page's shared measure, like
    .section-body and .legal-body — never the full wrap width. */
 .about-body,
