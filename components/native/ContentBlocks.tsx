@@ -1,4 +1,4 @@
-import { Cards } from "@/components/Layout";
+import { Cards, Section as LayoutSection } from "@/components/Layout";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -96,7 +96,24 @@ function SectionTableBlock({ table }: { table: SectionTable }) {
 
 /** One section of the approved copy: title, lede, then steps, items or a table. */
 export function SectionBlock({ section, index, headingId, leadWithHeading }: { leadWithHeading?: boolean; section: Section; index: number; headingId?: string }) {
-  const lead = section.body ? <p className="lede"><RichText text={section.body} /></p> : null;
+  const paragraphs = section.body?.startsWith("Scaling up interpolates:")
+    ? section.body.split(/ (?=A 400 x 400 crop|If a marketplace)/)
+    : section.body ? [section.body] : [];
+  const lead = paragraphs.map(text => <p className="lede" key={text}><RichText text={text} /></p>);
+  if (section.id === "what-it-returns" && section.items) {
+    return (
+      <LayoutSection id={section.id} title={<span id={headingId}>{section.title}</span>} lead={section.body && <RichText text={section.body} />}>
+        <Cards>
+          {section.items.map(item => (
+            <div key={item.title}>
+              <h3>{item.title}</h3>
+              {item.body && <p><RichText text={item.body} /></p>}
+            </div>
+          ))}
+        </Cards>
+      </LayoutSection>
+    );
+  }
   const rows = leadWithHeading ? section.steps ?? section.items : undefined;
   if (rows?.length) {
     return (
@@ -130,7 +147,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
   }
   return (
     <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
-      <div className={section.id === "what-it-returns" ? "ss-stack" : leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
+      <div className={leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
         <div className={leadWithHeading ? "section-head section-body" : "section-head"}>
           <h2 id={headingId}>{section.title}</h2>
           {leadWithHeading && lead}
@@ -162,7 +179,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
             </ol>
           ) : null}
           {section.items?.length ? (
-            <ul className={section.id === "what-it-returns" ? "step-list" : "point-list"}>
+            <ul className="point-list">
               {section.items.map((item) => (
                 <li key={item.title}>
                   <h3>{item.title}</h3>
@@ -217,7 +234,17 @@ export function SectionProse({ section, region = false }: { section: Section; re
           <RichText text={section.body} />
         </p>
       ) : null}
-      {section.steps?.length ? (
+      {section.id === "manage-cookies" && section.steps?.length ? (
+        <Cards>
+          {section.steps.map((step, index) => (
+            <div key={step.title}>
+              <h3>{index + 1}. {step.title}</h3>
+              {step.body && <p><RichText text={step.body} /></p>}
+              {step.detail && <p><RichText text={step.detail} /></p>}
+            </div>
+          ))}
+        </Cards>
+      ) : section.steps?.length ? (
         <ol className="step-list">
           {section.steps.map((step, stepIndex) => (
             <li key={step.title} className="step">
@@ -241,14 +268,21 @@ export function SectionProse({ section, region = false }: { section: Section; re
           ))}
         </ol>
       ) : null}
-      {compareLimits && section.items?.length ? (
+      {(compareLimits || section.id === "kb-presets") && section.items?.length ? (
         <div className="ss-scroll">
           <table aria-label={section.title}>
             <tbody>
               {section.items.map((item) => (
                 <tr key={item.title}>
                   <th scope="row" id={item.anchor}>{item.title}</th>
-                  <td>{item.body ? <RichText text={item.body} /> : null}</td>
+                  <td>
+                    {section.id === "kb-presets" && item.detail ? (
+                      <div className="ss-flow">
+                        {item.body && <p><RichText text={item.body} /></p>}
+                        <p><RichText text={item.detail} /></p>
+                      </div>
+                    ) : item.body ? <RichText text={item.body} /> : null}
+                  </td>
                 </tr>
               ))}
             </tbody>
