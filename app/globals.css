@@ -1142,6 +1142,15 @@ main li {
   padding-bottom: var(--seam);
 }
 
+/* The legal column is one measure wide, so its card grids keep one card per
+   row there: in two columns a card's text runs about 32 characters a line,
+   under the site's 45-character floor. Outside the column they keep their
+   columns. */
+.legal-body .point-list,
+.legal-body .ss-cards[data-columns] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* About and Contact prose read at the page's shared measure, like
    .section-body and .legal-body — never the full wrap width. */
 .about-body,
@@ -1457,10 +1466,17 @@ select.iis-field-control {
 
 @media (max-width: 900px) {
   /* The sign-in control stays on the page at every width: only the wordmark
-     gives way, so the account and the menu button still fit 390px. */
+     gives way, so the account and the menu button still fit 390px. The area
+     itself may shrink (min-width: 0), so a long signed-in name truncates
+     inside the pill instead of pushing the menu button past the screen. */
   .site-account {
     display: flex;
     margin-left: auto;
+    min-width: 0;
+  }
+
+  .site-account > * {
+    min-width: 0;
   }
 
   .site-menu-button {
