@@ -27,7 +27,7 @@
         "body": "A minimum file size goes in the KB field, and a minimum width and height go in the px fields. If the form requires both, fill both together and press Process image once — that is how you increase size of image and file weight in the same run. A maximum is never a minimum: these fields take floors only, and the receipt's PASS is measured against the numbers you typed."
       }
     ],
-    "example": "Worked example: the tool's [own sample portrait](/images/portrait-input.jpg) measured 81,660 bytes and 867 × 1300 px before the run — below all three targets of minimum 200 KB, width 1200 px and height 1800 px. Press Use the sample portrait in the tool above, enter those same targets and press Process image: the receipt prints the finished file's exact bytes, dimensions and format, with a PASS or FAIL for each target. To verify the download yourself, right-click the saved file and open Properties (Windows) or Get Info (macOS) — the size and dimensions shown there are the numbers to read against the receipt. The before-run figures are listed in the sample measurements table below. Put your own photo against the targets your form gives: [Increase an image size now](#tool).",
+    "example": "Worked example: the tool's [own sample portrait](/images/portrait-input.jpg) measured 81,660 bytes and 867 × 1300 px before the run — below all three targets of minimum 200 KB, width 1200 px and height 1800 px. Press Use the sample portrait in the tool above, enter those same targets and press Process image: the receipt prints the finished file's exact bytes, dimensions and format, with a PASS or FAIL for each target. To verify the download yourself, right-click the saved file and open Properties (Windows) or Get Info (macOS) — the size and dimensions shown there are the numbers to read against the receipt. If the numbers don’t match, you can [report a result that looks wrong](/contact/). The before-run figures are listed in the sample measurements table below. Put your own photo against the targets your form gives: [Increase an image size now](#tool).",
     "measurements": [
       {
         "title": "Original photo",
@@ -121,7 +121,7 @@
     {
       "id": "limitations",
       "title": "What it cannot do",
-      "body": "Knowing the edges of the tool saves a second attempt on a deadline. If a result looks wrong or something breaks, [write to us](/contact/) and tell us what happened — the contact form is the fastest way to get it fixed.",
+      "body": "Knowing the edges of the tool saves a second attempt on a deadline. If a result looks wrong or something breaks, write to us and tell us what happened — the contact form is the fastest way to get it fixed.",
       "items": [
         {
           "title": "It is not a clarity booster",
