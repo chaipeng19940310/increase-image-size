@@ -11,7 +11,7 @@ const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control
 // secrets: the only identifier stored alongside an event is the anonymous
 // rate-limit key (a hash), and sid is stored only as the page sent it — this
 // site measures in "aggregate" mode and never sends one.
-const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use','checkout','checkout_click','price_view']);
+const EVENTS=new Set(['page_view','tool_start','result','task_start','task_complete','export','task_error','tool_job','paywall_shown','upgrade_clicked','cta_click','first_paid_use','checkout','checkout_click','checkout_open','price_view']);
 // Server-only events. This tool encodes locally: browser task_complete and
 // task_error reports prove neither a reservation nor delivery. Never promote
 // them to trial_task or use a plan lookup as settlement evidence.
