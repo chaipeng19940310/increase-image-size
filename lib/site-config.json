@@ -162,7 +162,7 @@
       "contentKey": "contact",
       "title": "Contact Increase Image Size",
       "description": "Write through the form on this page about a wrong result, a missing feature, a plan or billing question, or a privacy request.",
-      "index": false,
+      "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
       "role": "contact",
