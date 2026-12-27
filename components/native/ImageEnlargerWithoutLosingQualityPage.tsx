@@ -25,6 +25,9 @@ export function ImageEnlargerWithoutLosingQualityPage({ route, content, config }
         <section className="guide-hero" aria-labelledby="enlarger-quality-title">
           <div className="guide-hero-inner">
             <h1 id="enlarger-quality-title">{content.h1}</h1>
+            {route.lastModified ? (
+              <p className="table-date">Last updated <time dateTime={route.lastModified}>{new Date(route.lastModified).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}</time></p>
+            ) : null}
             <p>
               <RichText text={String(content.heroText ?? "")} />
             </p>
