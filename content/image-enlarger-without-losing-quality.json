@@ -1,0 +1,166 @@
+{
+  "title": "Image Enlarger Without Losing Quality: Pixels & KB",
+  "description": "Enlarge a photo to a pixel or KB target without blurring: pick the right format, size up in pixels instead of padding, and check the result at 100% zoom.",
+  "h1": "Image Enlarger Without Losing Quality",
+  "heroText": "Enlarging a picture to a pixel or KB target does not have to blur it. What decides whether the bigger file stays clean is how the extra size is written — real pixels in a well-chosen format, not padded bytes — and this page shows you how to do exactly that, then check the result yourself.",
+  "ctas": [
+    {
+      "label": "Enlarge my image now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Only the file size is too small?",
+      "href": "/increase-image-size-in-kb/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-size-is-written",
+      "title": "Quality depends on how the extra size is written",
+      "body": "When a file grows, two things change: how many pixels the picture has, and how many bytes the file weighs. A blurry result almost always comes from confusing the two — growing the byte count while the picture sits untouched, or growing the pixels so far that the software has to invent detail that was never there. Do neither and the enlarged picture holds up.",
+      "items": [
+        {
+          "title": "Growing the pixels the honest way",
+          "body": "The enlarger redraws your picture at the new dimensions with a clean resample and a high-quality re-encode. Every added pixel is derived from the detail you actually captured, so at normal viewing sizes the bigger picture reads as the same photograph — sharper edges are never promised, but nothing is smeared by a cheap pass either."
+        },
+        {
+          "title": "Growing the bytes instead",
+          "body": "Some jobs only need a heavier file, not a bigger picture. That has its own page: if a form rejects your upload for being under a KB minimum and the pixels are already fine, raise the file size in KB without touching the picture at all."
+        }
+      ]
+    },
+    {
+      "id": "choose-format",
+      "title": "Pick the format that fits the picture",
+      "body": "Format is the first quality decision, because the format decides how the enlarged pixels are written to disk.",
+      "items": [
+        {
+          "title": "Photographs: stay with JPEG",
+          "body": "A photograph re-encoded as JPEG at high quality keeps its tones smooth and its added pixels clean. The enlargement looks like the original, just larger. Drop the re-encode quality and blocky artifacts creep in around faces and skies — that is the classic \"enlarged and ruined\" look, and it comes from a low-quality re-save, not from the enlargement itself."
+        },
+        {
+          "title": "Screenshots and logos: use PNG",
+          "body": "Text, flat colour and hard edges do not survive JPEG re-encoding; halos appear around every letter. PNG stores those edges exactly, so an enlarged screenshot or logo keeps its lines crisp instead of going fuzzy."
+        },
+        {
+          "title": "Keep the file's own format",
+          "body": "The safest default is to leave the output format the same as the file you dropped in, which is what the tool's More options panel is set to do. Switch format only when the picture type demands it — for example, a screenshot that arrived as JPEG should come out as PNG."
+        }
+      ]
+    },
+    {
+      "id": "pixels-not-padding",
+      "title": "Widen the pixels rather than pad the bytes",
+      "body": "There are two ways to make a file bigger, and only one leaves you a picture that is useful at its new size.",
+      "items": [
+        {
+          "title": "What padding does",
+          "body": "Some tools hit a KB target by stuffing junk data into the file. The byte count rises, but the picture inside is exactly the small one you started with. Upload it anywhere that actually displays or prints the image and it looks the same as before — the extra size buys you nothing."
+        },
+        {
+          "title": "What widening does",
+          "body": "Raising the file size by widening the pixels gives the extra bytes something to hold. The picture is genuinely larger, the added detail is real resampled data, and the file stays useful wherever it goes — a bigger print, a full-width page, a portal that checks dimensions as well as weight."
+        },
+        {
+          "title": "When widening is not the answer",
+          "body": "If the form only checks bytes and your picture is already the right size, padding is faster and lossless — that is the byte-target job, and the tool handles it with a dedicated flow rather than an unnecessary enlargement."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: from a small scan to a pixel floor",
+      "body": "Say a visa portal wants a scan at least 1200 pixels wide, and the file on hand is a 600 × 800 JPEG weighing about 95 KB. Doubling it many times over would go soft, so the goal is one clean enlargement to just past the floor.",
+      "items": [
+        {
+          "title": "What went in",
+          "body": "The scan is dropped into the tool: one JPEG, well inside the size limit, reported back at 600 × 800 pixels."
+        },
+        {
+          "title": "What was typed",
+          "body": "Minimum width 1200, minimum height 1600 — double the original on both sides, the smallest factor that clears the requirement. In More options the output format is left at JPEG, the file's own format, so the picture re-encodes at high quality."
+        },
+        {
+          "title": "What came out",
+          "body": "Process image returns a receipt marked PASS: a finished file of roughly 340 KB at 1200 × 1600 pixels, proportions unchanged from the original scan."
+        },
+        {
+          "title": "What the check showed",
+          "body": "Beside the original at 100% zoom, the enlargement reads as the same scan — edges are slightly softer under extreme scrutiny, as any honest enlargement is, but there is no smearing, no halo and no blockiness. It clears the portal's floor with room to spare."
+        }
+      ]
+    },
+    {
+      "id": "check-the-result",
+      "title": "Check the result before you trust it",
+      "body": "Every enlargement should be verified by eye and by the numbers, and both checks take under a minute.",
+      "items": [
+        {
+          "title": "Compare beside the original at 100% zoom",
+          "body": "Open the enlarged file and the original side by side, both displayed at 100%. Zoomed out, almost anything looks fine; at 100% you can see whether edges and text held their shape or went mushy. This is the honest test of whether the enlargement kept its quality."
+        },
+        {
+          "title": "Read the printed bytes and dimensions",
+          "body": "The result panel prints the finished file's byte count and pixel dimensions next to your targets, marked PASS or FAIL. Confirm the dimensions match what you entered and that the byte count sits where the form needs it — then download, and if you want to be thorough, check the downloaded copy's Properties or Get Info against the panel's figures."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "When a big enlargement will inevitably look soft",
+      "body": "No enlarger adds detail that was never captured, and pretending otherwise is how blurry results happen. If you take a small photo and double it again and again — a 300-pixel thumbnail pushed to poster size — the software has to stretch a handful of real pixels across a huge canvas, and at 100% zoom the result will look soft. That is not a setting you got wrong; it is the honest limit of the source.",
+      "items": [
+        {
+          "title": "Enlarge by the smallest factor that works",
+          "body": "Enter the minimum width and height that actually clear your requirement, not the largest number you can imagine. A modest enlargement keeps the picture close to its captured detail; an extreme one spends it all."
+        },
+        {
+          "title": "Start from the largest original you have",
+          "body": "If the file you were sent has a bigger sibling — the original camera photo rather than a compressed copy — enlarge that one. Quality in, quality out: the enlargement can only work with the pixels it is given."
+        },
+        {
+          "title": "Separate the two requirements",
+          "body": "When both a pixel floor and a byte floor apply, fix the pixels first with a clean enlargement, then adjust the file size. Which number to change, and when, is laid out in the guide to increasing a picture's resolution — pixel work and byte work are different jobs with different tools."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "Enlarge a picture in the tool, step by step",
+      "body": "The whole job is one file, two numbers and one button.",
+      "items": [
+        {
+          "title": "1. Drop in one file",
+          "body": "Drag a single JPEG, PNG or WebP into the tool at the top of the page — up to 25 MB. It is processed in your browser and never uploaded anywhere."
+        },
+        {
+          "title": "2. Type the minimum width and height",
+          "body": "Enter the smallest dimensions that clear your requirement. The picture keeps its proportions as it grows to meet both numbers."
+        },
+        {
+          "title": "3. Leave the format at the file's own",
+          "body": "Under More options, keep the output format matched to the file you dropped in — JPEG for photographs, PNG for screenshots and logos — unless you have a specific reason to switch."
+        },
+        {
+          "title": "4. Press Process image",
+          "body": "The tool enlarges, re-encodes at high quality and shows a receipt marked PASS or FAIL, with the finished file size and pixel dimensions printed beside your targets."
+        },
+        {
+          "title": "5. Check, download, upload",
+          "body": "Compare the result beside the original at 100% zoom, confirm the printed bytes and dimensions match the form, then download and send it on its way."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does enlarging a picture add detail or sharpen it?",
+      "answer": "No. The enlarger redraws your existing pixels at a larger size cleanly — it does not invent faces, text or texture, and it is not an AI enhancement tool. If the original is blurry or tiny, the enlargement will be a faithful but soft larger version of it."
+    },
+    {
+      "question": "Does my picture leave my device?",
+      "answer": "No. The enlargement and re-encode happen inside your browser, so the file never travels to a server — which also means there is no account to make and no queue waiting for someone else's computer."
+    }
+  ]
+}

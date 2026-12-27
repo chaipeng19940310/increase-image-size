@@ -294,6 +294,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/image-enlarger-without-losing-quality/",
+      "contentKey": "image-enlarger-without-losing-quality",
+      "role": "guide",
+      "title": "Image Enlarger Without Losing Quality: Pixels & KB",
+      "description": "Enlarge a photo to a pixel or KB target without blurring: pick the right format, size up in pixels instead of padding, and check the result at 100% zoom.",
+      "index": true,
+      "navLabel": "Enlarge without losing quality",
+      "lastModified": "2026-12-27",
+      "canonical": "/image-enlarger-without-losing-quality/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
         {
           "label": "KB and MB guide",
           "href": "/increase-image-size-in-kb/"
+        },
+        {
+          "label": "Enlarge without losing quality",
+          "href": "/image-enlarger-without-losing-quality/"
         }
       ]
     }
@@ -1440,6 +1455,10 @@
         {
           "label": "KB and MB guide",
           "href": "/increase-image-size-in-kb/"
+        },
+        {
+          "label": "Enlarge without losing quality",
+          "href": "/image-enlarger-without-losing-quality/"
         }
       ]
     },
