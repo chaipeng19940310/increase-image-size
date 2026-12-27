@@ -610,6 +610,15 @@ html[data-state="working"] .iis-sample-line {
   margin: 0;
 }
 
+/* An item's lead sentence followed by scannable facts: nested list, spaced. */
+.prose-items ul {
+  list-style: disc;
+  margin: 8px 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 6px;
+}
+
 .point-list p {
   margin: 0;
   font-size: 0.9375rem;

@@ -2,7 +2,7 @@ import { Cards, Section as LayoutSection } from "@/components/Layout";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export type SectionItem = { anchor?: string; title: string; body?: string; detail?: string };
+export type SectionItem = { anchor?: string; title: string; body?: string; bullets?: string[]; detail?: string };
 export type SectionTableRow = string[] | { cells: string[] };
 export type SectionTable = {
   caption?: string;
@@ -306,6 +306,15 @@ export function SectionProse({ section, region = false }: { section: Section; re
                 <p>
                   <RichText text={item.body} />
                 </p>
+              ) : null}
+              {item.bullets?.length ? (
+                <ul>
+                  {item.bullets.map((bullet) => (
+                    <li key={bullet}>
+                      <RichText text={bullet} />
+                    </li>
+                  ))}
+                </ul>
               ) : null}
               {item.detail ? (
                 <p className="detail-text">
