@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Faq, FaqFigure, SectionProse, Toc, type FaqItem, type Section } from "./ContentBlocks";
@@ -36,6 +37,12 @@ export function IncreaseImageSizeInKbPage({ route, content, config }: NativeRout
             {sections.slice(1).map((section) => (
               <SectionProse key={section.id} section={section} />
             ))}
+            <p>
+              If the job is the picture itself — a bigger image whose pixels stay sharp at the
+              new size — the guide to <Link href="/image-enlarger-without-losing-quality/">
+              enlarging an image without losing quality</Link> covers the pixel side this page
+              only touches in passing.
+            </p>
           </div>
         </div>
         <Faq items={faq} heading={t.faqHeading} figure={<FaqFigure />} />

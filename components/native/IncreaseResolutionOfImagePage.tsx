@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Faq, FaqFigure, Sections, type FaqItem, type Section } from "./ContentBlocks";
@@ -54,6 +55,16 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
           "what-enlarging-pixels-does-not-do": "what-not-to-expect",
           "worked-example": "when-higher-resolution-is-the-real-fix",
         }} />
+        <section className="band" id="related-guides">
+          <div className="wrap">
+            <p>
+              If the job is a minimum file size rather than more pixels, the guide to{" "}
+              <Link href="/increase-image-size-in-kb/">increasing image size in KB</Link>{" "}
+              covers the byte side; for a bigger picture that still looks clean at its new size,
+              see <Link href="/image-enlarger-without-losing-quality/">image enlarger without losing quality</Link>.
+            </p>
+          </div>
+        </section>
         <Faq items={(content.faq ?? []) as FaqItem[]} heading={t.faqHeading} figure={<FaqFigure />} />
       </main>
       <SiteFooter config={config} path={route.path} />
