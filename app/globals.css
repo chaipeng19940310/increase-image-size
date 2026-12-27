@@ -1474,10 +1474,6 @@ select.iis-field-control {
   margin-block-start: 10px;
 }
 
-.iis-run {
-  inline-size: 100%;
-}
-
 @media (max-width: 900px) {
   /* The sign-in control stays on the page at every width: only the wordmark
      gives way, so the account and the menu button still fit 390px. The area
