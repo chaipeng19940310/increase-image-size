@@ -2,7 +2,7 @@
   "title": "How to Increase Resolution of an Image and Make It Bigger",
   "description": "Increase image resolution by setting a larger pixel width or height. Making an image bigger means raising its pixel dimensions — see when resizing keeps proportions or crops, and verify the result.",
   "h1": "How to Increase Resolution of an Image and Make It Bigger",
-  "heroText": "Making an image bigger means raising its pixel dimensions: the width and height in pixels, not the byte count. Enter one larger dimension to keep the photo’s proportions, or enter both to fill an exact size, cropping if the proportions differ. Use the [homepage tool](/) to make a picture bigger — it resizes one JPEG, PNG or WebP in your browser.",
+  "heroText": "To keep the whole picture, fill only one side; fill both only for a specified crop frame. Use the [homepage tool](/) to make a picture bigger — it resizes one JPEG, PNG or WebP in your browser.",
   "ctas": [
     {
       "label": "Open the pixel size controls",
@@ -14,26 +14,7 @@
     {
       "id": "two-different-numbers",
       "title": "How to increase the pixel size of an image without stretching it",
-      "body": "Multiply both original dimensions by the same factor to keep their proportions. If you know the target width, divide it by the starting width to find the factor. Multiply the starting height by that factor and round to the nearest pixel. For the 360 × 240 px photo below, 720 ÷ 360 = 2, so the proportional height is 240 × 2 = 480 px."
-    },
-    {
-      "id": "what-the-tool-changes",
-      "title": "A measured image resolution increase",
-      "body": "The same 360 × 240 px JPEG was run twice in the homepage tool. The dimensions shown before download matched the downloaded JPEGs in both runs.",
-      "steps": [
-        {
-          "title": "Set one dimension to keep the whole photo",
-          "body": "Choose your image. In Pixel size (optional), enter 720 for width and leave height blank. The tool calculates the height from the original aspect ratio: 720 × 480 px in this example."
-        },
-        {
-          "title": "Set two dimensions to fill a specific box",
-          "body": "Enter 720 for width and 720 for height. The tool scales the photo to fill the square, cropping the sides rather than stretching the photo or adding blank space."
-        },
-        {
-          "title": "Check actual dimensions before downloading",
-          "body": "Read the pixel dimensions in the result: 720 × 480 px for width only, or 720 × 720 px for the square crop. If the form also specifies format or file size, check those separately."
-        }
-      ]
+      "body": "First decide whether the requirement is a minimum size or an exact match. A minimum — the form asks for at least 720 px on every side — needs only one filled side, because the tool scales the photo by one factor on both axes: 720 ÷ 240 = 3 for the 360 × 240 px photo below, so the whole picture comes back at 360 × 3 = 1080 px wide. An exact box — the form asks for exactly 720 × 720 — needs both sides filled, and the photo is cropped to that frame rather than stretched or padded with blank space."
     },
     {
       "id": "when-higher-resolution-is-the-real-fix",

@@ -656,6 +656,11 @@ html[data-state="working"] .iis-sample-line {
   vertical-align: top;
 }
 
+/* row headers keep one readable line instead of wrapping mid-word on phones */
+.data-table th[scope="row"] {
+  min-width: 8rem;
+}
+
 .data-table thead th {
   font-family: var(--font-heading);
   font-size: 0.875rem;
