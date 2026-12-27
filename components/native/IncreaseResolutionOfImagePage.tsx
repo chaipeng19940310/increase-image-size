@@ -7,8 +7,8 @@ import type { NativeRouteProps } from "./registry";
 const media = "/images/resolution-guide";
 const examples = [
   { file: "input", width: 360, height: 240, label: "Input JPEG", alt: "Original framing of the red kitten photo" },
-  { file: "proportional", width: 720, height: 480, label: "Width only", alt: "Enlarged kitten photo with the original framing intact" },
-  { file: "crop", width: 720, height: 720, label: "Width and height", alt: "Square crop of the kitten photo with the sides removed" },
+  { file: "proportional", width: 1080, height: 720, label: "Height only: 720", alt: "The whole kitten photo enlarged to 1080 × 720 with the original framing intact" },
+  { file: "crop", width: 720, height: 720, label: "Width and height: 720", alt: "Square 720 × 720 crop of the kitten photo with the sides removed" },
 ];
 
 export function IncreaseResolutionOfImagePage({ route, content, config }: NativeRouteProps) {
@@ -29,10 +29,17 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
             </div>
           </div>
         </section>
-        <Sections sections={sections.slice(0, 2)} headingIds={{ "what-it-returns": "two-different-numbers" }} />
+        <Sections sections={sections.slice(0, 1)} headingIds={{ "what-it-returns": "two-different-numbers" }} />
         <section className="section" id="what-the-tool-changes" aria-labelledby="resolution-demo-title">
           <div className="wrap">
             <h2 id="resolution-demo-title">See what changes in each output</h2>
+            <p>
+              Both results below come from running this actual 360 × 240 px JPEG through the homepage tool and opening
+              the downloaded files: entering 720 for height and leaving width blank returns the whole picture at
+              1080 × 720 px (720 ÷ 240 = 3, so 360 × 3 = 1080); entering 720 for both width and height returns a
+              720 × 720 px crop of the middle. The tool scales one side proportionally or crops to an exact width and
+              height, and the pixel dimensions it prints before the download are the numbers to check against the form.
+            </p>
             <div className="resolution-examples">
               {examples.map(({ file, width, height, label, alt }) => (
                 <figure key={file}>
@@ -46,12 +53,12 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
               <video controls playsInline preload="none" poster={`${media}/input.jpg`} width={960} height={540} aria-label="Silent demo comparing the input and both homepage outputs">
                 <source src={`${media}/demo.mp4`} type="video/mp4" />
               </video>
-              <figcaption>Silent demo: start with the 360 × 240 JPEG. Set width to 720 and leave height blank for 720 × 480. Enter 720 in both fields for a square crop. Check the actual pixel dimensions in the result before downloading.</figcaption>
+              <figcaption>Silent demo: start with the 360 × 240 JPEG. Set width to 720 and leave height blank for 720 × 480. Enter 720 in both fields for a 720 × 720 square crop. Check the actual pixel dimensions in the result before downloading.</figcaption>
             </figure>
             <p>Photo: <a href="https://commons.wikimedia.org/wiki/File:Red_Kitten_01.jpg">Red Kitten 01</a> by Mathias Erhart. The original was resized to 360 × 240; the tool then enlarged it with and without cropping. The adapted images and video are licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
           </div>
         </section>
-        <Sections sections={sections.slice(2)} headingIds={{
+        <Sections sections={sections.slice(1)} headingIds={{
           "what-enlarging-pixels-does-not-do": "what-not-to-expect",
           "worked-example": "when-higher-resolution-is-the-real-fix",
         }} />
