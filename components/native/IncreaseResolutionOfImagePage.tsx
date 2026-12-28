@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Faq, FaqFigure, Sections, type FaqItem, type Section } from "./ContentBlocks";
+import { Section as LayoutSection } from "@/components/Layout";
 import type { NativeRouteProps } from "./registry";
 
 const media = "/images/resolution-guide";
@@ -30,16 +31,26 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
           </div>
         </section>
         <Sections sections={sections.slice(0, 1)} headingIds={{ "what-it-returns": "two-different-numbers" }} />
-        <section className="section" id="what-the-tool-changes" aria-labelledby="resolution-demo-title">
-          <div className="wrap">
-            <h2 id="resolution-demo-title">See what changes in each output</h2>
-            <p>
-              Both results below come from running this actual 360 × 240 px JPEG through the homepage tool and opening
-              the downloaded files: entering 720 for height and leaving width blank returns the whole picture at
-              1080 × 720 px (720 ÷ 240 = 3, so 360 × 3 = 1080); entering 720 for both width and height returns a
-              720 × 720 px crop of the middle. The tool scales one side proportionally or crops to an exact width and
-              height, and the pixel dimensions it prints before the download are the numbers to check against the form.
-            </p>
+        <LayoutSection
+          id="what-the-tool-changes"
+          title={<span id="resolution-demo-title">See what changes in each output</span>}
+          lead="Both results below come from running this actual 360 × 240 px JPEG through the homepage tool and opening the downloaded files."
+        >
+          <ul>
+            <li>
+              <strong>Height only: 720</strong> — leaving width blank returns the whole picture at
+              1080 × 720 px (720 ÷ 240 = 3, so 360 × 3 = 1080).
+            </li>
+            <li>
+              <strong>Width and height: 720</strong> — entering 720 for both returns a 720 × 720 px
+              crop of the middle.
+            </li>
+          </ul>
+          <p>
+            The tool scales one side proportionally or crops to an exact width and height, and the
+            pixel dimensions it prints before the download are the numbers to check against the
+            form.
+          </p>
             <div className="resolution-examples">
               {examples.map(({ file, width, height, label, alt }) => (
                 <figure key={file}>
@@ -56,8 +67,7 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
               <figcaption>Silent demo: start with the 360 × 240 JPEG. Set width to 720 and leave height blank for 720 × 480. Enter 720 in both fields for a 720 × 720 square crop. Check the actual pixel dimensions in the result before downloading.</figcaption>
             </figure>
             <p>Photo: <a href="https://commons.wikimedia.org/wiki/File:Red_Kitten_01.jpg">Red Kitten 01</a> by Mathias Erhart. The original was resized to 360 × 240; the tool then enlarged it with and without cropping. The adapted images and video are licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</p>
-          </div>
-        </section>
+        </LayoutSection>
         <Sections sections={sections.slice(1)} headingIds={{
           "what-enlarging-pixels-does-not-do": "what-not-to-expect",
           "worked-example": "when-higher-resolution-is-the-real-fix",
