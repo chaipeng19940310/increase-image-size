@@ -127,7 +127,7 @@
     },
     {
       "id": "steps",
-      "title": "Enlarge a picture in the tool, step by step",
+      "title": "How to enlarge an image (step by step)",
       "body": "The whole job is one file, two numbers and one button.",
       "items": [
         {
@@ -136,7 +136,7 @@
         },
         {
           "title": "2. Type the minimum width and height",
-          "body": "Enter the smallest dimensions that clear your requirement. The picture keeps its proportions as it grows to meet both numbers."
+          "body": "Enter the smallest width and height that clear your pixel requirement, or a minimum file size in KB if the form checks weight instead — the picture grows just enough to meet the number you set."
         },
         {
           "title": "3. Leave the format at the file's own",
@@ -148,7 +148,7 @@
         },
         {
           "title": "5. Check, download, upload",
-          "body": "Compare the result beside the original at 100% zoom, confirm the printed bytes and dimensions match the form, then download and send it on its way."
+          "body": "Compare the result beside the original at 100% zoom, then download the file and open its Properties or Get Info to confirm the byte count and pixel dimensions match the form — only then send it on its way."
         }
       ]
     }
