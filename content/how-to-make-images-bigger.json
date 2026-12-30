@@ -1,0 +1,110 @@
+{
+  "title": "How to Increase Megapixels of a Picture",
+  "description": "Work out which side to enter for a megapixel minimum while keeping the original aspect ratio, then verify the receipt and downloaded image dimensions.",
+  "h1": "How to Increase Megapixels of a Picture",
+  "heroText": "To reach a megapixel minimum without stretching the picture, calculate one target side from the original width and height, enter only that side in the minimum width or height field, and leave the other blank. Then process the image and check the dimensions on the file you download. [Open the image size tool](/) to work through the steps below.",
+  "ctas": [
+    {
+      "label": "Open the image size tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "megapixels-versus-bytes",
+      "title": "A megapixel minimum is about pixels, not file weight",
+      "body": "One megapixel is 1,000,000 pixels, using mega in its decimal sense. The governing reference is the arithmetic definition itself, together with the formula for the area of a rectangle: pixel count = width × height, with width and height measured in pixels. A requirement such as \"at least 2 megapixels\" therefore concerns that product. It does not mean the file must contain a stated number of kilobytes or megabytes, and a megabyte is not a megapixel.\n\nBefore calculating anything, read the form's wording carefully. \"Minimum width,\" \"minimum height\" and \"minimum resolution\" can describe different conditions. If it gives a total pixel area rather than a required side, you can choose either width or height as the side to calculate, provided you preserve the original aspect ratio. If it specifies a side, use that side."
+    },
+    {
+      "id": "target-side-calculation",
+      "title": "Calculate the side to enter",
+      "body": "You need three values: the target pixels, the original width and the original height. If any is missing or unknown, do not derive a result from a guess. Measure the original dimensions first; the tool reports them when you load the image. The formula also requires positive original dimensions, since a division by zero has no useful meaning here.\n\nBecause enlarging proportionally scales both sides by the same factor, target pixels divided by original width × height gives the square of that scale factor. Taking its square root and rounding the required side up produces these formulas:",
+      "items": [
+        {
+          "title": "When entering a minimum width",
+          "body": "Use width = ceil(sqrt(target pixels × original width ÷ original height)). Here ceil means round up to the next whole pixel, not round to the nearest one. Choose this route when the form specifies width or when you have freely chosen width as the controlling side."
+        },
+        {
+          "title": "When entering a minimum height",
+          "body": "Use height = ceil(sqrt(target pixels × original height ÷ original width)). This is the equivalent calculation with height in the numerator's second position and width as the divisor. It gives a minimum height input rather than a number to put in the width field."
+        },
+        {
+          "title": "Why rounding up matters",
+          "body": "Rounding a required side down can leave the proportional output just below the requested pixel area. Rounding up is only a safeguard for the calculation; the enlarged picture's other side is rounded by the tool during resizing, so verify the decoded output rather than assuming the arithmetic proves the receipt."
+        }
+      ]
+    },
+    {
+      "id": "one-dimension-workflow",
+      "title": "Enter one minimum side and leave the other blank",
+      "body": "The verified workflow uses one dimension field only. For a calculated width, enter that value as the minimum width and leave minimum height blank. For a calculated height, do the reverse. Leave the file-size target blank unless the form separately gives you a byte requirement.\n\nLeaving the second side blank lets the tool preserve the original aspect ratio and round the resulting other dimension. The displayed result is therefore the check on your input: it tells you the dimensions the tool actually produced, rather than simply repeating the formula.",
+      "items": [
+        {
+          "title": "When entering both dimensions is justified",
+          "body": "Enter both only when the form requires an exact box, such as a precise width and a precise height. That case crops to fit the box rather than stretching the picture. Cropping can remove content at the edges, so do not use it as a shortcut for a total-megapixel requirement."
+        },
+        {
+          "title": "What not to type",
+          "body": "Do not enter the megapixel number itself into a dimension field. The fields take pixel dimensions, while your target of 2 megapixels, for example, belongs in the pixel-area formula. Also do not copy the calculated width into both fields."
+        }
+      ]
+    },
+    {
+      "id": "worked-sample",
+      "title": "Worked example: a portrait reaching 2 megapixels",
+      "body": "Use the sample portrait to follow the complete calculation from known input to a chosen form value. It loads at 867 × 1300 px, and the requirement used here is a 2,000,000-pixel minimum. Because the requirement concerns total area rather than a named side, this example chooses width as the side to calculate.",
+      "items": [
+        {
+          "title": "1. Calculate the minimum width",
+          "body": "Substitute the measured dimensions into the width formula: ceil(sqrt(2,000,000 × 867 ÷ 1,300)) = 1155. The required input is 1155 pixels of width. This is a calculated input, not yet an observed output."
+        },
+        {
+          "title": "2. Enter only the calculated side",
+          "body": "In the tool, set minimum width to 1155. Leave minimum height blank and leave the file-size target blank. You can type the value and move through the controls with the keyboard; the important point is that height remains empty when you submit."
+        },
+        {
+          "title": "3. Process and read the receipt",
+          "body": "Press Process image and inspect the result panel before downloading. For this sample, the panel displayed 1155 x 1732 px and PASS. The panel's dimensions are the observed result from the run; 1155 by itself was only the input."
+        },
+        {
+          "title": "4. Check the independent decode",
+          "body": "Independently decoding the downloaded link's image confirmed 1155 × 1732 px. That second measurement agrees with the panel, but it is a separate check of the image data rather than a restatement of the receipt."
+        }
+      ]
+    },
+    {
+      "id": "post-download-check",
+      "title": "Verify the downloaded file yourself",
+      "body": "The check that matters for an upload is performed on the file you will submit, not solely on a number you saw on screen. Download the result first so you are inspecting that copy.\n\nOn Windows, right-click the file, choose Properties and look under Details for dimensions. On macOS, select the file and press Cmd-I to open Get Info. You can also decode the image with another image viewer or an image library. Confirm the dimensions are 1155 × 1732 px, then calculate the area directly: 1155 × 1732 = 2,000,460 pixels. Since 2,000,460 exceeds 2,000,000, this file clears the stated pixel-area minimum.\n\nIf your file has different dimensions, do not multiply the dimensions you hoped to receive. Multiply the dimensions actually decoded from that file. If the product falls below the form's minimum, return to the calculation with the measured original dimensions and use a side appropriate to the requirement."
+    },
+    {
+      "id": "mistakes-and-fixes",
+      "title": "Likely mistakes and how to correct them",
+      "body": "Most failures come from mixing a pixel-area requirement with a side requirement, or treating a calculated value as a verified result.",
+      "items": [
+        {
+          "title": "You used the width formula for the height field",
+          "body": "Move the value or recalculate with the height formula, then clear the width field. A calculated minimum width is not automatically the correct minimum height for the same portrait."
+        },
+        {
+          "title": "You filled both fields to preserve shape",
+          "body": "Clear one of them. Preserving shape in this workflow comes from leaving the second dimension blank, whereas supplying both asks for an exact box and triggers cropping."
+        },
+        {
+          "title": "You rounded the formula to a convenient number",
+          "body": "Use ceil and keep the whole-pixel result of the square-root expression. If the form requires an exact side rather than an area, the area calculation may not be the right method at all."
+        },
+        {
+          "title": "You assumed more pixels means more detail",
+          "body": "For help with resolution requirements as a broader task, read [how to increase the resolution of an image](/increase-resolution-of-image/). Resizing can meet a dimension or pixel-count rule, but it is not AI enlargement and does not recover detail that the original never recorded."
+        }
+      ]
+    },
+    {
+      "id": "pixels-bytes-and-detail",
+      "title": "Pixels, file bytes and image detail are separate",
+      "body": "A megapixel output does not directly set the file's size in KB or MB. Encoding format, compression and the picture's content all affect how many bytes a given pixel grid occupies. If the form also states a file-size rule, follow that rule separately through the form's file-size fields and check the resulting byte count on the downloaded file. Do not infer byte compliance from a pixel PASS, or pixel compliance from a large download.\n\nFinally, adding pixels by resizing cannot restore detail missing from the original image. It creates a larger pixel grid from the information already present. That can satisfy a dimensional or megapixel condition, but it cannot make an indistinct face, number or text line genuinely sharper. The [general image size tool](/) is the place to run the resize; keep its measured result and your downloaded-file check as the evidence that the numeric requirement was met."
+    }
+  ]
+}

@@ -305,6 +305,17 @@
       "navLabel": "Enlarge without losing quality",
       "lastModified": "2026-12-27",
       "canonical": "/image-enlarger-without-losing-quality/"
+    },
+    {
+      "path": "/how-to-make-images-bigger/",
+      "contentKey": "how-to-make-images-bigger",
+      "role": "guide",
+      "title": "How to Increase Megapixels of a Picture",
+      "description": "Work out which side to enter for a megapixel minimum while keeping the original aspect ratio, then verify the receipt and downloaded image dimensions.",
+      "index": true,
+      "navLabel": "Increase megapixels",
+      "lastModified": "2026-12-30",
+      "canonical": "/how-to-make-images-bigger/"
     }
   ],
   "nav": [
@@ -315,6 +326,10 @@
     {
       "label": "Increase image size in KB",
       "href": "/increase-image-size-in-kb/"
+    },
+    {
+      "label": "Increase megapixels",
+      "href": "/how-to-make-images-bigger/"
     },
     {
       "label": "Pricing",
@@ -336,6 +351,10 @@
         {
           "label": "Enlarge without losing quality",
           "href": "/image-enlarger-without-losing-quality/"
+        },
+        {
+          "label": "Increase megapixels",
+          "href": "/how-to-make-images-bigger/"
         }
       ]
     }
@@ -1459,6 +1478,10 @@
         {
           "label": "Enlarge without losing quality",
           "href": "/image-enlarger-without-losing-quality/"
+        },
+        {
+          "label": "Increase megapixels",
+          "href": "/how-to-make-images-bigger/"
         }
       ]
     },
