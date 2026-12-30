@@ -162,6 +162,8 @@ h3 {
 .site-nav a {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   min-height: 44px;
   padding: 0 12px;
   border-radius: var(--radius-control);
@@ -239,7 +241,7 @@ h3 {
   background: var(--surface-alt);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .site-nav {
     display: none;
   }

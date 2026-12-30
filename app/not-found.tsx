@@ -1,7 +1,8 @@
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
-import { Brand, Footer, Header, Section } from "@/components/Layout";
+import { Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import "./frame.css";
 import "./globals.css";
 
@@ -68,8 +69,7 @@ export default function NotFound() {
   const language = documentLanguage(siteConfig.language);
   const copy = notFoundCopy(language);
   const recipeStylesHref = staticAssetHref(recipeStyles);
-  const links = siteConfig.nav.filter((item) => item.href !== "/").slice(0, 8);
-  const groups = (siteConfig.footerGroups ?? []).filter((group) => group.links?.length);
+
   return (
     <html lang={language}>
       <head>
@@ -88,24 +88,13 @@ export default function NotFound() {
         {/* The 404 wears the site's chrome: the kit's header and footer with the site's brand, nav and footer
             groups, painted by app/frame.css and the site's app/globals.css (Key Finder, 2026-12-11: a bare
             <header> and an unstyled list). The site may render its own SiteHeader and SiteFooter here instead. */}
-        <Header
-          brand={<Brand name={siteConfig.brandName} logo={siteConfig.brandLogo ? <img src={siteConfig.brandLogo} alt="" width={28} height={28} /> : null} />}
-          menuLabel={copy.menu}
-          links={links.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-        />
+        <SiteHeader config={siteConfig} path="/404" />
         <main id="main">
           <Section id="not-found" title={copy.heading} level={1} lead={copy.body}>
             <p><a className="ss-primary" href="/">{copy.home}</a></p>
           </Section>
         </main>
-        <Footer>
-          {groups.map((group) => (
-            <div key={group.title}>
-              <h2>{group.title}</h2>
-              <ul>{group.links.map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>
-            </div>
-          ))}
-        </Footer>
+        <SiteFooter config={siteConfig} path="/404" />
       </body>
     </html>
   );
