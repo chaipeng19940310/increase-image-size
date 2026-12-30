@@ -870,6 +870,9 @@ main li {
   display: grid;
   grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.4fr);
   gap: 24px 56px;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
 }
 
 .toc {
