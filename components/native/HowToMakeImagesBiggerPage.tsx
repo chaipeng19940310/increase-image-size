@@ -115,14 +115,19 @@ export function HowToMakeImagesBiggerPage({ route, content, config }: NativeRout
             {sections.map((section) => (
               <SectionBody key={section.id} section={section} />
             ))}
+            <p>
+              If a form sets a minimum file size rather than a pixel size, you can{" "}
+              <Link href="/increase-image-size-in-kb/">increase image size in kb</Link>{" "}
+              directly.
+            </p>
           </div>
         </div>
         <section className="band" id="related-guides">
           <div>
             <p>
               Need to increase a specific side instead of total pixels? Read the guide to{" "}
-              <Link href="/increase-resolution-of-image/">increasing image resolution</Link>, or see
-              how to <Link href="/increase-image-size-in-kb/">increase image size in KB</Link> when a
+              <Link href="/increase-resolution-of-image/">increasing image resolution</Link> or follow our guide to{" "}
+              <Link href="/increase-image-size-in-kb/">increase image size in kb</Link> when a
               form sets a file-size minimum.
             </p>
           </div>
