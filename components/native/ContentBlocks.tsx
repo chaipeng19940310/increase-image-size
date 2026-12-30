@@ -118,7 +118,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
   if (rows?.length) {
     return (
       <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
-        <div className={index % 2 ? "wrap ss-stack" : "ss-stack"}>
+        <div className="ss-stack">
           <div className="section-head section-body">
             <h2 id={headingId}>{section.title}</h2>
             {lead}
@@ -147,7 +147,7 @@ export function SectionBlock({ section, index, headingId, leadWithHeading }: { l
   }
   return (
     <section className={`band${index % 2 === 1 ? " band-alt" : ""}`} id={section.id}>
-      <div className={leadWithHeading && index % 2 === 0 ? "section-grid" : "wrap section-grid"}>
+      <div className="section-grid">
         <div className={leadWithHeading ? "section-head section-body" : "section-head"}>
           <h2 id={headingId}>{section.title}</h2>
           {leadWithHeading && lead}
@@ -405,7 +405,7 @@ export function Faq({ items, heading, headingId, figure }: { items: FaqItem[]; h
   if (!items?.length) return null;
   return (
     <section className="band band-alt" id="faq">
-      <div className="wrap section-grid">
+      <div className="section-grid">
         <div className="section-head">
           <h2 id={headingId}>{heading}</h2>
           {figure}
