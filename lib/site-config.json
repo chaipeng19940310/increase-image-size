@@ -310,10 +310,10 @@
       "path": "/how-to-make-images-bigger/",
       "contentKey": "how-to-make-images-bigger",
       "role": "guide",
-      "title": "How to Increase Megapixels of a Picture",
-      "description": "Work out which side to enter for a megapixel minimum while keeping the original aspect ratio, then verify the receipt and downloaded image dimensions.",
+      "title": "How to Make an Image Bigger: Pixels and KB",
+      "description": "Learn how to make images bigger in pixels or KB: which box to fill, 3 browser-local steps, a worked example, and how to check real output.",
       "index": true,
-      "navLabel": "Increase megapixels",
+      "navLabel": "How to make images bigger",
       "lastModified": "2026-12-30",
       "canonical": "/how-to-make-images-bigger/"
     }
@@ -328,7 +328,7 @@
       "href": "/increase-image-size-in-kb/"
     },
     {
-      "label": "Increase megapixels",
+      "label": "How to make images bigger",
       "href": "/how-to-make-images-bigger/"
     },
     {
@@ -353,7 +353,7 @@
           "href": "/image-enlarger-without-losing-quality/"
         },
         {
-          "label": "Increase megapixels",
+          "label": "How to make images bigger",
           "href": "/how-to-make-images-bigger/"
         }
       ]
@@ -1480,7 +1480,7 @@
           "href": "/image-enlarger-without-losing-quality/"
         },
         {
-          "label": "Increase megapixels",
+          "label": "How to make images bigger",
           "href": "/how-to-make-images-bigger/"
         }
       ]

@@ -1,110 +1,158 @@
 {
-  "title": "How to Increase Megapixels of a Picture",
-  "description": "Work out which side to enter for a megapixel minimum while keeping the original aspect ratio, then verify the receipt and downloaded image dimensions.",
-  "h1": "How to Increase Megapixels of a Picture",
-  "heroText": "To reach a megapixel minimum without stretching the picture, calculate one target side from the original width and height, enter only that side in the minimum width or height field, and leave the other blank. Then process the image and check the dimensions on the file you download. [Open the image size tool](/) to work through the steps below.",
+  "title": "How to Make an Image Bigger: Pixels and KB",
+  "description": "Learn how to make images bigger in pixels or KB: which box to fill, 3 browser-local steps, a worked example, and how to check real output.",
+  "h1": "How to Make an Image Bigger",
+  "heroText": "Need a bigger file for an upload limit, or larger pixel dimensions for a print or display? Use [the image size tool](/#tool) to raise a KB floor, set pixel dimensions, or both — processed locally in your browser from JPEG, PNG or WebP files. Below, learn how to choose the right target box and verify the downloaded file's real bytes, width, height and format.",
   "ctas": [
     {
       "label": "Open the image size tool",
-      "href": "/",
-      "primary": true
+      "href": "/#tool"
     }
   ],
   "sections": [
     {
-      "id": "megapixels-versus-bytes",
-      "title": "A megapixel minimum is about pixels, not file weight",
-      "body": "One megapixel is 1,000,000 pixels, using mega in its decimal sense. The governing reference is the arithmetic definition itself, together with the formula for the area of a rectangle: pixel count = width × height, with width and height measured in pixels. A requirement such as \"at least 2 megapixels\" therefore concerns that product. It does not mean the file must contain a stated number of kilobytes or megabytes, and a megabyte is not a megapixel.\n\nBefore calculating anything, read the form's wording carefully. \"Minimum width,\" \"minimum height\" and \"minimum resolution\" can describe different conditions. If it gives a total pixel area rather than a required side, you can choose either width or height as the side to calculate, provided you preserve the original aspect ratio. If it specifies a side, use that side."
+      "id": "direct-answer-pixels-vs-kb",
+      "title": "Direct answer: separate file size in KB from width and height in pixels",
+      "body": "To make an image bigger, first work out which number is too small: the file size in kilobytes (KB), or the width and height in pixels (px). File size is how many bytes are stored on disk, while pixel dimensions are how many picture elements sit across and down the image. A photo can have large dimensions yet weigh very little in KB, and a heavier file is not automatically sharper or larger in pixels. Once you know which measure you need, open [the image size tool](/#tool) and fill only the boxes for that goal.\n\nIf you are looking up how to make images bigger, you will see advice about resizing, re-encoding and padding side by side because two different jobs share the same words. Much of the confusion around how to increase size of image comes from mixing file weight with resolution. To make image bigger in a way your upload form accepts, match the box you fill to the unit printed in its error message: KB or MB points to file weight, while px, width, height or dimensions point to pixels.",
+      "table": {
+        "caption": "Two kinds of size you might need to increase",
+        "columns": [
+          "What you measure",
+          "Unit",
+          "Where to read it now",
+          "What changing it does not guarantee"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "File size (weight)",
+              "KB or MB (bytes on disk)",
+              "File Properties on Windows, Get Info on macOS",
+              "A heavier file is not necessarily wider or taller in pixels"
+            ]
+          },
+          {
+            "cells": [
+              "Pixel dimensions",
+              "Width × height in px",
+              "Image details in your photo viewer, or the tool's file line",
+              "More pixels cannot restore detail missing from the original"
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "target-side-calculation",
-      "title": "Calculate the side to enter",
-      "body": "You need three values: the target pixels, the original width and the original height. If any is missing or unknown, do not derive a result from a guess. Measure the original dimensions first; the tool reports them when you load the image. The formula also requires positive original dimensions, since a division by zero has no useful meaning here.\n\nBecause enlarging proportionally scales both sides by the same factor, target pixels divided by original width × height gives the square of that scale factor. Taking its square root and rounding the required side up produces these formulas:",
+      "id": "which-box-to-fill",
+      "title": "Which box to fill for a KB floor, width in px, and height in px",
+      "body": "The tool shows three number boxes side by side, and each one has a different rule. You do not need to fill all three unless your form asks for all three at once; leave an unused box blank.",
       "items": [
         {
-          "title": "When entering a minimum width",
-          "body": "Use width = ceil(sqrt(target pixels × original width ÷ original height)). Here ceil means round up to the next whole pixel, not round to the nearest one. Choose this route when the form specifies width or when you have freely chosen width as the controlling side."
+          "title": "For a KB floor: fill Minimum file size (KB)",
+          "body": "Enter the kilobyte minimum your form prints, such as 200 for an upload that must be at least 200 KB. The tool converts KB using 1 KB = 1,024 bytes, so a 200 KB floor means at least 204,800 bytes. That number is a minimum target, never a maximum cap: the saved image may weigh more than 200 KB. When you fill only this box, the tool works on file weight by re-encoding (and padding when needed) rather than forcing a new width or height."
         },
         {
-          "title": "When entering a minimum height",
-          "body": "Use height = ceil(sqrt(target pixels × original height ÷ original width)). This is the equivalent calculation with height in the numerator's second position and width as the divisor. It gives a minimum height input rather than a number to put in the width field."
+          "title": "For width in pixels: fill Minimum width (px)",
+          "body": "Type a width in Minimum width (px) with Minimum height (px) left blank to set a minimum width floor. If your picture is narrower than that number, the tool scales it up proportionally so height grows by the same ratio and nothing is cropped. If the picture is already at least that wide, a width-only target leaves its pixel dimensions where they are."
         },
         {
-          "title": "Why rounding up matters",
-          "body": "Rounding a required side down can leave the proportional output just below the requested pixel area. Rounding up is only a safeguard for the calculation; the enlarged picture's other side is rounded by the tool during resizing, so verify the decoded output rather than assuming the arithmetic proves the receipt."
+          "title": "For height in pixels, or an exact box: Minimum height (px)",
+          "body": "Typing only Minimum height (px) works the same way for height: the image is scaled proportionally to reach at least that height, keeping its aspect ratio. Typing both Minimum width (px) and Minimum height (px) switches to a different rule: the output is made to that exact width × height box by scaling and cropping from the centre, without stretching the picture. Leave both pixel boxes empty for a weight-only change."
         }
       ]
     },
     {
-      "id": "one-dimension-workflow",
-      "title": "Enter one minimum side and leave the other blank",
-      "body": "The verified workflow uses one dimension field only. For a calculated width, enter that value as the minimum width and leave minimum height blank. For a calculated height, do the reverse. Leave the file-size target blank unless the form separately gives you a byte requirement.\n\nLeaving the second side blank lets the tool preserve the original aspect ratio and round the resulting other dimension. The displayed result is therefore the check on your input: it tells you the dimensions the tool actually produced, rather than simply repeating the formula.",
-      "items": [
+      "id": "three-steps-enlarge",
+      "title": "3 steps to enlarge an image with the tool",
+      "body": "This guide explains the process, but the working tool itself is not embedded on this page. Select [Open the image size tool on the homepage](/#tool) to jump straight to the tool at the top of the homepage, where its upload area and target boxes sit. It handles JPEG, PNG and WebP files, and all processing runs browser-locally on your own device rather than sending your photo to a remote processing server.",
+      "steps": [
         {
-          "title": "When entering both dimensions is justified",
-          "body": "Enter both only when the form requires an exact box, such as a precise width and a precise height. That case crops to fit the box rather than stretching the picture. Cropping can remove content at the edges, so do not use it as a shortcut for a total-megapixel requirement."
+          "title": "Add your image to the tool",
+          "body": "Open [/#tool](/#tool), then click the upload area or drop a JPEG, PNG or WebP file into it. Once the image loads, the file line beneath the picker shows its file name, current width × height and file size, so you can see your starting point before typing any target."
         },
         {
-          "title": "What not to type",
-          "body": "Do not enter the megapixel number itself into a dimension field. The fields take pixel dimensions, while your target of 2 megapixels, for example, belongs in the pixel-area formula. Also do not copy the calculated width into both fields."
+          "title": "Type your minimum target in the matching box",
+          "body": "Fill Minimum file size (KB), Minimum width (px), or Minimum height (px) according to what you want to raise, following the rules in the previous section. Need a different output format? Open More options and choose JPEG, PNG or WebP in Output format; its default setting, Same as the file, keeps the source format."
+        },
+        {
+          "title": "Press Process image, read the receipt, and download",
+          "body": "Click Process image (the button reads Add an image first until a file is loaded). Watch the stage label and progress bar while your browser renders and encodes the file locally. When it finishes, read the receipt's Weight, Pixels and format checks, then click Download the image. Your original file on disk is left untouched."
         }
       ]
     },
     {
-      "id": "worked-sample",
-      "title": "Worked example: a portrait reaching 2 megapixels",
-      "body": "Use the sample portrait to follow the complete calculation from known input to a chosen form value. It loads at 867 × 1300 px, and the requirement used here is a 2,000,000-pixel minimum. Because the requirement concerns total area rather than a named side, this example chooses width as the side to calculate.",
-      "items": [
+      "id": "worked-example-portrait",
+      "title": "Worked example: 867 × 1300 px, 81,660-byte portrait with 200 KB and 1200 × 1800",
+      "body": "Here is a real run you can repeat on the homepage. The built-in sample portrait is portrait-input.jpg, measured at 867 × 1300 pixels and 81,660 bytes. Suppose an upload form asks for a file of at least 200 KB and an image size of 1200 × 1800 pixels: both requirements are above what this sample starts with.",
+      "steps": [
         {
-          "title": "1. Calculate the minimum width",
-          "body": "Substitute the measured dimensions into the width formula: ceil(sqrt(2,000,000 × 867 ÷ 1,300)) = 1155. The required input is 1155 pixels of width. This is a calculated input, not yet an observed output."
+          "title": "Load the sample portrait",
+          "body": "Go to [the tool at /#tool](/#tool) and open More options. Click Use the sample portrait. Confirm the file line shows the 867 × 1300 pixel dimensions and 81,660-byte input (also displayed as a formatted KB size)."
         },
         {
-          "title": "2. Enter only the calculated side",
-          "body": "In the tool, set minimum width to 1155. Leave minimum height blank and leave the file-size target blank. You can type the value and move through the controls with the keyboard; the important point is that height remains empty when you submit."
+          "title": "Enter 200, 1200 and 1800 in their boxes",
+          "body": "Type 200 into Minimum file size (KB), 1200 into Minimum width (px), and 1800 into Minimum height (px). Because both pixel boxes are filled, 1200 × 1800 is treated as an exact output box. The sample's 2:3 shape matches that frame closely, so scaling to the exact box does not stretch the portrait."
         },
         {
-          "title": "3. Process and read the receipt",
-          "body": "Press Process image and inspect the result panel before downloading. For this sample, the panel displayed 1155 x 1732 px and PASS. The panel's dimensions are the observed result from the run; 1155 by itself was only the input."
+          "title": "Click Process image",
+          "body": "Press Process image and let the local stages finish. To clear the 200 KB floor of 204,800 bytes, the encoder tries higher JPEG quality settings first and pads the encoded file if the pixels alone still encode below the minimum byte count."
         },
         {
-          "title": "4. Check the independent decode",
-          "body": "Independently decoding the downloaded link's image confirmed 1155 × 1732 px. That second measurement agrees with the panel, but it is a separate check of the image data rather than a restatement of the receipt."
+          "title": "Read the receipt and download the result",
+          "body": "The receipt shows the large output size figure and a Weight row giving exact bytes alongside Pass or Fail, plus a Pixels row for 1200 × 1800. We deliberately do not state a fixed output byte count for this example: the receipt and the saved download are the source of truth, not an estimate made before running. Click Download the image when Weight and Pixels both show Pass."
         }
       ]
     },
     {
-      "id": "post-download-check",
-      "title": "Verify the downloaded file yourself",
-      "body": "The check that matters for an upload is performed on the file you will submit, not solely on a number you saw on screen. Download the result first so you are inspecting that copy.\n\nOn Windows, right-click the file, choose Properties and look under Details for dimensions. On macOS, select the file and press Cmd-I to open Get Info. You can also decode the image with another image viewer or an image library. Confirm the dimensions are 1155 × 1732 px, then calculate the area directly: 1155 × 1732 = 2,000,460 pixels. Since 2,000,460 exceeds 2,000,000, this file clears the stated pixel-area minimum.\n\nIf your file has different dimensions, do not multiply the dimensions you hoped to receive. Multiply the dimensions actually decoded from that file. If the product falls below the form's minimum, return to the calculation with the measured original dimensions and use a side appropriate to the requirement."
-    },
-    {
-      "id": "mistakes-and-fixes",
-      "title": "Likely mistakes and how to correct them",
-      "body": "Most failures come from mixing a pixel-area requirement with a side requirement, or treating a calculated value as a verified result.",
+      "id": "check-downloaded-file",
+      "title": "How to check actual downloaded bytes, width, height, and format",
+      "body": "Never substitute an estimate for a measurement after download. Guessing that a 1200 × 1800 JPEG should weigh a certain number of kilobytes, or assuming 200 KB means exactly 200,000 bytes, can get a valid file rejected. Check the file you actually saved in four quick checks:",
       "items": [
         {
-          "title": "You used the width formula for the height field",
-          "body": "Move the value or recalculate with the height formula, then clear the width field. A calculated minimum width is not automatically the correct minimum height for the same portrait."
+          "title": "Measure exact bytes in Properties or Get Info",
+          "body": "On Windows, right-click the downloaded file, choose Properties and read the General tab: Size gives the exact byte count (distinct from Size on disk). On macOS, select the file in Finder and choose File > Get Info or press Command+I to read Size in bytes. Compare that byte figure with 204,800 for a 200 KB floor."
         },
         {
-          "title": "You filled both fields to preserve shape",
-          "body": "Clear one of them. Preserving shape in this workflow comes from leaving the second dimension blank, whereas supplying both asks for an exact box and triggers cropping."
+          "title": "Read width and height from the downloaded image",
+          "body": "In the same Windows Properties window, open Details to read Dimensions (width and height in pixels). On a Mac, Get Info lists pixel dimensions in More Info, or open the file in Preview and check Adjust Size or the Inspector. Measure the saved file, not the on-screen preview box."
         },
         {
-          "title": "You rounded the formula to a convenient number",
-          "body": "Use ceil and keep the whole-pixel result of the square-root expression. If the form requires an exact side rather than an area, the area calculation may not be the right method at all."
-        },
-        {
-          "title": "You assumed more pixels means more detail",
-          "body": "For help with resolution requirements as a broader task, read [how to increase the resolution of an image](/increase-resolution-of-image/). Resizing can meet a dimension or pixel-count rule, but it is not AI enlargement and does not recover detail that the original never recorded."
+          "title": "Confirm the format and cross-check the receipt",
+          "body": "Check that the saved extension and format match what you intended: .jpg or .jpeg for JPEG, .png for PNG, and .webp for WebP, especially if you changed Output format away from Same as the file. The tool receipt is your second source: Weight lists exact bytes, Pixels lists width × height, and a Format row appears when you chose a specific format, each beside its own pass/fail verdict."
         }
       ]
     },
     {
-      "id": "pixels-bytes-and-detail",
-      "title": "Pixels, file bytes and image detail are separate",
-      "body": "A megapixel output does not directly set the file's size in KB or MB. Encoding format, compression and the picture's content all affect how many bytes a given pixel grid occupies. If the form also states a file-size rule, follow that rule separately through the form's file-size fields and check the resulting byte count on the downloaded file. Do not infer byte compliance from a pixel PASS, or pixel compliance from a large download.\n\nFinally, adding pixels by resizing cannot restore detail missing from the original image. It creates a larger pixel grid from the information already present. That can satisfy a dimensional or megapixel condition, but it cannot make an indistinct face, number or text line genuinely sharper. The [general image size tool](/) is the place to run the resize; keep its measured result and your downloaded-file check as the evidence that the numeric requirement was met."
+      "id": "more-pixels-less-quality-loss",
+      "title": "When you only want more pixels with less quality loss",
+      "body": "Sometimes you do not care about KB at all and only want larger pixel dimensions for a bigger print or display. Resizing on a canvas adds pixels by interpolation: it spreads the existing colour information over a larger grid. That makes the dimensions bigger, but it cannot recreate fine texture, eyelashes or lettering that the smaller source never captured. Cropping to an exact two-number box also trims the edges rather than revealing new scene content.\n\nTo enlarge pixels while losing as little quality as possible, start from the highest-resolution original you can find — the camera card file or full-resolution cloud backup rather than a copy forwarded through a chat app, which is often resized down. Enlarge once from that original instead of re-saving the same JPEG over and over, since repeated JPEG encoding adds compression losses. Where file weight is not restricted, PNG preserves the resized pixels without JPEG-style loss, though PNG files are usually heavier. Afterwards, inspect the downloaded image at 100% zoom on a desktop screen rather than judging from a small thumbnail.\n\nFor a deeper comparison of resizing methods, formats and what to expect from a small source, read our [image enlarger without losing quality guide](/image-enlarger-without-losing-quality/). If your goal is a specific print resolution, the [guide to increasing image resolution](/increase-resolution-of-image/) covers pixel dimensions and print size in more detail."
+    },
+    {
+      "id": "faq-back-to-tool",
+      "title": "FAQ and getting back to the tool",
+      "body": "These short answers cover the questions that come up most often once you start entering targets. When you are ready to try your own file, use the entry link at the end of this section.",
+      "items": [
+        {
+          "title": "What if my form gives a maximum KB size instead of a minimum?",
+          "body": "This tool's KB box is a floor, not a ceiling, so it is designed for forms that reject files as too small (below a minimum KB or MB). If a form rejects files for exceeding a maximum size, typing that maximum into Minimum file size (KB) will push the file above it rather than below it."
+        },
+        {
+          "title": "Is 1 KB counted as 1,000 or 1,024 bytes?",
+          "body": "The tool multiplies the KB number you enter by 1,024 to get its byte floor. For 200 KB that is 204,800 bytes, which also clears a decimal check of 200,000 bytes. Always confirm the exact byte figure in the receipt and in your system's file properties."
+        },
+        {
+          "title": "What happens if I leave all three target boxes empty?",
+          "body": "The tool still processes and re-encodes the image at its own pixel size and tells you on the receipt that no target was typed. Enter at least one KB or pixel target before running if you want the pass/fail checks to verify a specific minimum or exact box for you."
+        },
+        {
+          "title": "Do I need an account, or does my photo leave my browser?",
+          "body": "You can add a JPEG, PNG or WebP and run the local image processing without uploading your photo to a processing server; the browser renders the result on your device. Download the file before closing or refreshing the page so you keep a saved copy on disk."
+        },
+        {
+          "title": "Ready to make your image bigger now?",
+          "body": "Open [the image size tool at /#tool](/#tool), add your JPEG, PNG or WebP, enter only the KB or pixel boxes you need, click Process image, verify the receipt, and download the result. If you only needed file weight raised, revisit [which box to fill for a KB floor](#which-box-to-fill) above."
+        }
+      ]
     }
   ]
 }

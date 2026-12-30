@@ -80,14 +80,15 @@ function SectionBody({ section }: { section: Section }) {
 }
 
 /**
- * Megapixel guide: the same guide shell and reading components as the KB guide,
- * with the copy rendered verbatim (no tool embedded on this content page).
+ * Image-size guide: the same guide shell and reading components as the KB guide,
+ * rendering the page's own sections first, then the preserved guide sections,
+ * with copy rendered verbatim (no tool embedded on this content page).
  */
 export function HowToMakeImagesBiggerPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const sections: Section[] = [
-    ...(frozenGuideSections as Section[]),
     ...((content.sections ?? []) as Section[]),
+    ...(frozenGuideSections as Section[]),
   ];
   const cta = content.ctas?.[0];
 
