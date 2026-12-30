@@ -91,23 +91,9 @@ export function HowToMakeImagesBiggerPage({ route, content, config }: NativeRout
     ...(frozenGuideSections as Section[]),
   ];
   const cta = content.ctas?.[0];
-  const faqItems = (sections.find((section) => section.id === "faq-back-to-tool")?.items ?? [])
-    .filter((item) => item.title && item.body);
-  const faqJsonLd = faqItems.length ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.title,
-      acceptedAnswer: { "@type": "Answer", text: item.body },
-    })),
-  } : null;
 
   return (
     <>
-      {faqJsonLd ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      ) : null}
       <SiteHeader config={config} path={route.path} />
       <main id="main">
         <section className="guide-hero" id="top">

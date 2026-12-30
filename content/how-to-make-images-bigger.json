@@ -154,5 +154,27 @@
         }
       ]
     }
+  ],
+  "faq": [
+    {
+      "question": "What if my form gives a maximum KB size instead of a minimum?",
+      "answer": "This tool's KB box is a floor, not a ceiling, so it is designed for forms that reject files as too small (below a minimum KB or MB). If a form rejects files for exceeding a maximum size, typing that maximum into Minimum file size (KB) will push the file above it rather than below it."
+    },
+    {
+      "question": "Is 1 KB counted as 1,000 or 1,024 bytes?",
+      "answer": "The tool multiplies the KB number you enter by 1,024 to get its byte floor. For 200 KB that is 204,800 bytes, which also clears a decimal check of 200,000 bytes. Always confirm the exact byte figure in the receipt and in your system's file properties."
+    },
+    {
+      "question": "What happens if I leave all three target boxes empty?",
+      "answer": "The tool still processes and re-encodes the image at its own pixel size and tells you on the receipt that no target was typed. Enter at least one KB or pixel target before running if you want the pass/fail checks to verify a specific minimum or exact box for you."
+    },
+    {
+      "question": "Do I need an account, or does my photo leave my browser?",
+      "answer": "You can add a JPEG, PNG or WebP and run the local image processing without uploading your photo to a processing server; the browser renders the result on your device. Download the file before closing or refreshing the page so you keep a saved copy on disk."
+    },
+    {
+      "question": "Ready to make your image bigger now?",
+      "answer": "Open the image size tool at /#tool, add your JPEG, PNG or WebP, enter only the KB or pixel boxes you need, click Process image, verify the receipt, and download the result. If you only needed file weight raised, revisit which box to fill for a KB floor above."
+    }
   ]
 }
