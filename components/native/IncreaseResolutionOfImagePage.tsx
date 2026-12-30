@@ -77,8 +77,11 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
             <p>
               If the job is a minimum file size rather than more pixels, the guide to{" "}
               <Link href="/increase-image-size-in-kb/">increasing image size in KB</Link>{" "}
-              covers the byte side; for a bigger picture that still looks clean at its new size,
-              see <Link href="/image-enlarger-without-losing-quality/">image enlarger without losing quality</Link>.
+              covers the byte side; for a form that asks for a minimum in megapixels rather than
+              pixels on one side, see{" "}
+              <Link href="/how-to-make-images-bigger/">how to increase the megapixels of a picture</Link>;
+              for a bigger picture that still looks clean at its new size, see{" "}
+              <Link href="/image-enlarger-without-losing-quality/">image enlarger without losing quality</Link>.
             </p>
           </div>
         </section>
