@@ -73,7 +73,7 @@ export function IncreaseResolutionOfImagePage({ route, content, config }: Native
           "worked-example": "when-higher-resolution-is-the-real-fix",
         }} />
         <section className="band" id="related-guides">
-          <div className="wrap">
+          <div>
             <p>
               If the job is a minimum file size rather than more pixels, the guide to{" "}
               <Link href="/increase-image-size-in-kb/">increasing image size in KB</Link>{" "}

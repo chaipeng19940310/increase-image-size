@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import frozenGuideSections from "@/lib/bigger-guide-sections.json";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { RichText, Toc, type Section, type SectionItem } from "./ContentBlocks";
 import type { NativeRouteProps } from "./registry";
@@ -47,6 +48,33 @@ function SectionBody({ section }: { section: Section }) {
           ))}
         </ul>
       ) : null}
+      {section.table ? (
+        <div className="ss-scroll">
+          <table>
+            {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+            <thead>
+              <tr>
+                {(section.table.columns ?? section.table.head ?? []).map((header) => (
+                  <th key={header} scope="col">
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(section.table.rows ?? []).map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {(Array.isArray(row) ? row : row.cells).map((cell, cellIndex) => (
+                    <td key={cellIndex}>
+                      <RichText text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -57,7 +85,10 @@ function SectionBody({ section }: { section: Section }) {
  */
 export function HowToMakeImagesBiggerPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
-  const sections = (content.sections ?? []) as Section[];
+  const sections: Section[] = [
+    ...(frozenGuideSections as Section[]),
+    ...((content.sections ?? []) as Section[]),
+  ];
   const cta = content.ctas?.[0];
 
   return (
@@ -86,7 +117,7 @@ export function HowToMakeImagesBiggerPage({ route, content, config }: NativeRout
           </div>
         </div>
         <section className="band" id="related-guides">
-          <div className="wrap">
+          <div>
             <p>
               Need to increase a specific side instead of total pixels? Read the guide to{" "}
               <Link href="/increase-resolution-of-image/">increasing image resolution</Link>, or see
